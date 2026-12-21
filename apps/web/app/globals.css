@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f8f5;
+  --surface: #ffffff;
+  --foreground: #132638;
+  --muted-foreground: #52616b;
+  --brand: #123d54;
+  --brand-foreground: #ffffff;
+  --accent: #176b6b;
+  --border: #dce4e7;
+  --focus: #006d77;
+  --success: #17643d;
+  --warning: #9a5300;
+  --error: #b42318;
+}
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--brand-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-ring: var(--focus);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --spacing: 0.25rem;
+  --radius-button: 0.5625rem;
+  --radius-card: 1rem;
+  --text-hero: clamp(2rem, 5vw, 4rem);
+  --text-section: clamp(1.5625rem, 3vw, 2.375rem);
+  --text-heading: clamp(1.25rem, 2vw, 1.625rem);
+}
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+@utility container-page {
+  width: min(100% - 2 * clamp(1rem, 4vw, 4rem), 78rem);
+  margin-inline: auto;
+}

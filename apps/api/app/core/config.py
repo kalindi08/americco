@@ -1,0 +1,40 @@
+from typing import Annotated, Literal, Self
+
+from pydantic import Field, SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+Password = Annotated[SecretStr, Field(min_length=32)]
+
+
+class DatabaseSettings(BaseSettings):
+    model_config = SettingsConfigDict(hide_input_in_errors=True, extra="forbid")
+    app_env: Literal["development", "test"]
+    db_host: Literal["postgres", "127.0.0.1"] = "postgres"
+    db_user: Literal["americco_reader", "americco_migrator", "americco_seed"] = "americco_reader"
+    db_password: Password
+
+    @property
+    def url(self) -> URL:
+        return URL.create(
+            "postgresql+asyncpg",
+            username=self.db_user,
+            password=self.db_password.get_secret_value(),
+            host=self.db_host,
+            database="americco",
+        )
+
+
+class Settings(DatabaseSettings):
+    redis_host: Literal["redis", "127.0.0.1"] = "redis"
+    redis_password: Password
+    rate_key: Password
+    fastmytrip_mode: Literal["disabled", "development_mock"] = "disabled"
+
+    @model_validator(mode="after")
+    def restrict_runtime(self) -> Self:
+        if self.db_user != "americco_reader":
+            raise ValueError("API requires a read-only role")
+        if self.fastmytrip_mode == "development_mock" and self.app_env != "development":
+            raise ValueError("Mock requires the development environment")
+        return self

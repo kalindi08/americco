@@ -1,0 +1,39 @@
+# Credentials, local state and private exports
+.env
+.env.*
+!.env.example
+.local/
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.dump
+*.backup
+*.sql.gz
+*.log
+.aws/
+# Node and browser artifacts
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+# Editor state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

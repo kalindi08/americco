@@ -1,0 +1,132 @@
+name: americco-local
+
+x-health: &health
+  interval: 5s
+  timeout: 4s
+  retries: 20
+  start_period: 10s
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: infra/docker/api.Dockerfile
+  networks: [data]
+  security_opt: [no-new-privileges:true]
+
+x-runtime: &runtime
+  <<: *backend
+  environment:
+    APP_ENV: development
+    FASTMYTRIP_MODE: ${FASTMYTRIP_MODE:-development_mock}
+  secrets:
+    - source: reader
+      target: db_password
+    - redis_password
+    - rate_key
+
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: infra/docker/data.Dockerfile
+      target: postgres
+    networks: [data]
+    environment:
+      POSTGRES_DB: americco
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [postgres_admin, reader, migrator, seed]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/docker/init-db.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    healthcheck:
+      <<: *health
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "americco"]
+
+  redis:
+    build:
+      context: .
+      dockerfile: infra/docker/data.Dockerfile
+      target: redis
+    command: ["redis-server", "--aclfile", "/run/secrets/redis_acl", "--appendonly", "yes"]
+    networks: [data]
+    volumes: [redisdata:/data]
+    secrets: [redis_acl, redis_password]
+    healthcheck:
+      <<: *health
+      test: ["CMD-SHELL", 'REDISCLI_AUTH=$$(cat /run/secrets/redis_password) redis-cli ping | grep -qx PONG']
+
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      APP_ENV: development
+      DB_USER: americco_migrator
+    secrets:
+      - source: migrator
+        target: db_password
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.seed"]
+    environment:
+      APP_ENV: development
+      DB_USER: americco_seed
+    secrets:
+      - source: seed
+        target: db_password
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    <<: *runtime
+    networks: [data, front]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      worker: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+
+  checks:
+    <<: *runtime
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+      target: checks
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+    environment:
+      API_BASE_URL: http://api:8000
+    networks: [front]
+    ports: ["127.0.0.1:${WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      <<: *health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1))"]
+
+networks:
+  front:
+  data:
+    internal: true
+volumes:
+  pgdata:
+  redisdata:
+secrets:
+  postgres_admin: { file: ./.local/postgres_admin }
+  reader: { file: ./.local/reader }
+  migrator: { file: ./.local/migrator }
+  seed: { file: ./.local/seed }
+  redis_password: { file: ./.local/redis_password }
+  redis_acl: { file: ./.local/redis_acl }
+  rate_key: { file: ./.local/rate_key }

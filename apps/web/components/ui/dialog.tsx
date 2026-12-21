@@ -1,0 +1,59 @@
+"use client";
+
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+// The CSS backdrop and :has() scroll lock keep the nonce-only style policy intact.
+export function Dialog({
+  title,
+  description,
+  children,
+  onDismiss,
+  onRestore,
+  drawer = false,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+  onDismiss: () => void;
+  onRestore: () => void;
+  drawer?: boolean;
+}) {
+  return (
+    <DialogPrimitive.Root
+      open
+      onOpenChange={(open) => {
+        if (!open) onDismiss();
+      }}
+    >
+      <DialogPrimitive.Portal>
+        <div className="dialog-shade" aria-hidden="true" />
+        <DialogPrimitive.Content
+          className={cn("review-dialog", drawer && "menu-drawer")}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            onRestore();
+          }}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <DialogPrimitive.Title className="text-heading font-semibold tracking-tight text-primary">
+              {title}
+            </DialogPrimitive.Title>
+            <DialogPrimitive.Close
+              className="icon-control -mt-1.5 -mr-2"
+              aria-label="Close"
+            >
+              <X size={22} />
+            </DialogPrimitive.Close>
+          </div>
+          <DialogPrimitive.Description className="mb-6 text-sm leading-relaxed text-muted-foreground">
+            {description}
+          </DialogPrimitive.Description>
+          {children}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}

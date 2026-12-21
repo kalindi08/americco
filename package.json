@@ -1,0 +1,28 @@
+{
+  "name": "americco",
+  "private": true,
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24.11 <25",
+    "npm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/web",
+    "lint": "npm run lint -w apps/web",
+    "typecheck": "npm run typecheck -w apps/web",
+    "test": "npm test -w apps/web",
+    "test:e2e": "npm run test:e2e -w apps/web",
+    "contracts": "node packages/contracts/generate.mjs",
+    "contracts:check": "npm run contracts -- --check",
+    "format:check": "prettier --check apps/web packages/contracts/generate.mjs README.md .github/workflows"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}

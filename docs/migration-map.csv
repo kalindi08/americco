@@ -1,0 +1,12 @@
+legacy_path,evidence_2026_12_22,proposed_target,review_priority,owner,open_check
+/,Homepage content viewed,/,First,TBD,Verify canonical hostname and approved branding
+/destination.php,Public destination page viewed,/destinations,First,TBD,Export full destination and slug list
+/package.php?pack=Bali,Public navigation link only,/destinations/bali,First,TBD,Confirm category intent and exact query casing
+/package.php?pack=THAILAND,Public navigation link only,/destinations/thailand,First,TBD,Check all equivalent legacy links
+/package-details.php,Detail route family only,/holidays/[slug],First,TBD,Map each package identifier from an authorized content export
+/fare.php,Public navigation link only,TBD,First,TBD,Confirm type of fare and service ownership
+/visa.php,Public navigation link only,TBD,First,TBD,Confirm advisory or enquiry scope and permissions
+/contact.php,Public navigation link only,/contact,First,TBD,Verify customer support channels
+/about.php,Public navigation link,/about,Later,TBD,Obtain approved company history and identity
+/blog.php,Public navigation link only,/blog,Later,TBD,Inventory posts and rights for each asset
+/gallery.php,Public navigation link only,TBD,Later,TBD,Identify rights and successor content
