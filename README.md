@@ -2,6 +2,8 @@
 
 Local, noindex homepage prototype for a guest-first travel storefront. [Review the design and discovery notes](docs/design/REVIEW.md) and open [the desktop and mobile layouts](docs/design/layouts.html) in a browser. All itineraries are samples. No customer data, live availability, payments or partner handoffs are enabled.
 
+> **Private and proprietary.** This repository belongs to Americco Holidays. See [LICENSE](LICENSE). Read [CONTRIBUTING](CONTRIBUTING.md) before making changes, report vulnerabilities privately as described in [SECURITY](SECURITY.md), and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Start locally
 
 Run from the repository root with Python 3.14 and Docker Desktop running Linux containers with Compose v2.24+ or v5. The first build needs registry access. In PowerShell, start Docker Desktop first if necessary with `docker desktop start`.
@@ -62,6 +64,14 @@ uvx pip-audit==2.10.1 --require-hashes --disable-pip -r .local/requirements.txt
 
 Run `npm.cmd run contracts` after changing FastAPI schemas. Review the generated TypeScript diff and test incompatible runtime responses. Review migrations before startup. The initial registry migration refuses destructive downgrade. Later schema changes require reviewed recovery steps.
 
+## Keeping secrets safe
+
+- Run `python infra/init_local.py` to generate local credentials. They stay in `.local/`, which Git and Docker both ignore. Never move them elsewhere in the repository.
+- Put optional overrides in `.env`, never in `.env.example`. `.gitignore` blocks `.env` files, keys, certificates, credential JSON, `.npmrc`, Terraform state and database dumps.
+- Never commit real customer data, real booking details or production credentials. The project needs none of them to run locally.
+- Before committing, check that `git status` lists only the files you meant to change. CI runs Gitleaks to catch secrets that slip through.
+- If a secret is committed, rotate it first, then follow [SECURITY](SECURITY.md).
+
 ## Project map
 
 | Path                       | Purpose                                                                                                                |
@@ -73,4 +83,8 @@ Run `npm.cmd run contracts` after changing FastAPI schemas. Review the generated
 | `.github/workflows/ci.yml` | Read-only checkout, tests, builds, migrations and security scans, with no deployment job                               |
 | `docs`                     | Original specifications, task evidence, decision history and [security boundaries](docs/FOUNDATION.md)                 |
 
-Start with [AGENTS.md](AGENTS.md). Review [TASKS](docs/TASKS.md) and [MEMORY](docs/MEMORY.md) before starting the next milestone.
+Start with [AGENTS.md](AGENTS.md) and [CONTRIBUTING](CONTRIBUTING.md). Review [TASKS](docs/TASKS.md) and [MEMORY](docs/MEMORY.md) before starting the next milestone. Each agent records its work in its own file in [docs/handoffs](docs/handoffs/).
+
+## Licence
+
+Proprietary. Copyright © 2026 Americco Holidays. All rights reserved. See [LICENSE](LICENSE).

@@ -1,0 +1,20 @@
+Copyright (c) 2026 Americco Holidays. All rights reserved.
+
+This repository, including its source code, designs, documentation and
+images, is proprietary and confidential.
+
+No licence is granted to use, copy, modify, merge, publish, distribute,
+sublicense or sell any part of it, or to create derivative works from it,
+without the prior written permission of Americco Holidays.
+
+Access to this repository does not grant any of these rights. People and
+agents authorized by Americco Holidays may use it only to develop, test and
+operate the Americco Holidays website.
+
+Third-party packages listed in package-lock.json and apps/api/uv.lock remain
+under their own licences. Photographs and other media are used under the
+terms recorded in docs/design/REVIEW.md and may not be reused separately.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

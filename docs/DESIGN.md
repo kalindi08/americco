@@ -1,7 +1,7 @@
 # Americco Holidays — UI/UX Design Specification
 
-**Version:** 1.0 | **Date:** 22 December 2026 | **Status:** Proposed creative direction; pending brand approval  
-**Reference:** PayMyTravel is functional inspiration only. Build an original Americco Holidays identity rather than a replica. This is a text design specification, not a final Figma file, and no visual mockup has been approved.
+**Version:** 1.1 | **Date:** 22 December 2026 | **Status:** Homepage design and color palette approved by the owner on 22 December 2026; logo and photography rights still pending  
+**Reference:** PayMyTravel is functional inspiration only. Build an original Americco Holidays identity rather than a replica. The approved reference is the UX-03 homepage prototype (section 5), not a Figma file.
 
 ## 1. Design objective
 
@@ -15,9 +15,9 @@ Make the website feel like an established, trustworthy modern travel company: cl
 - Premium doesn't mean excessive motion. Motion supports feedback and orientation, not decoration or scrolling control.
 - Accessible, honest copy, plain-language navigation, transparent price basis and booking responsibilities.
 
-## 2. Proposed visual foundation
+## 2. Approved visual foundation
 
-These tokens are a starting point, not an assertion of the official brand colors. Replace after owner/brand audit; verify text/interactive contrast in every theme/state.
+The owner approved this palette on 22 December 2026 after reviewing the UX-03 homepage. Use these tokens for all new pages and don't add one-off colors. Axe found no contrast failures at 320, 390, 768 and 1440 px or in the dialogs. Check contrast again for every new state.
 
 | Token | Light value | Usage |
 |---|---|---|
@@ -34,9 +34,33 @@ These tokens are a starting point, not an assertion of the official brand colors
 | --warning | #9A5300 | Indicative fares / expiry notices |
 | --error | #B42318 | Validation/errors |
 
-Typography: choose one licensed variable sans system (e.g. Geist or Inter); optional editorial serif for selective destination titles only after design approval. Avoid extra large font loads. Proposed type scale: hero 48–64 px desktop, 32–42 px mobile; H2 30–38 / 25–32; H3 20–26; body 16; secondary 14 minimum for key labels. Responsive fluid hierarchy, max content line-length ~65–75 characters.
+Homepage additions, defined in `apps/web/app/home.css`:
 
-Layout spacing: 4 px base; common gaps 8, 12, 16, 24, 32, 48, 64, 96. Page gutter 16–24 mobile, 32 tablet, 48–64 desktop. Content width 1200–1320 px. Cards medium radius 12–16 px, buttons 8–10 px; restrained shadows. Do not use full pill style for every element.
+| Token | Value | Usage |
+|---|---|---|
+| --sun | #E3A461 | Logo sun and the Saved count on dark backgrounds |
+| --navy | #0C2133 | Featured destinations band |
+| Accent on dark | #8FD0C6 | Replaces --accent on the photo header and navy band |
+
+On a photograph or navy background, text, icons and focus rings are white. Search panels and dialogs are always white with the light tokens.
+
+Typography (approved): Inter Variable for interface text, and Newsreader Variable for the hero headline, section headings and destination names only. Both are self-hosted.
+
+Type scale as built (fluid, desktop / mobile):
+
+| Role | Size |
+|---|---|
+| Hero headline (Newsreader) | 44–68 px / 36–48 px |
+| Section heading H2 (Newsreader) | 34–46 px / 26–34 px |
+| Featured destination name (Newsreader) | 30–40 px |
+| City names and dates in the search panel | 22–28 px / 22 px |
+| Holiday card title | 18–22 px |
+| Body and links | 15–16 px |
+| Field labels, airport names, notes | 13 px |
+
+Key labels should be at least 14 px. The 13 px search-panel labels are a known exception until the owner decides otherwise. Keep lines to about 65–75 characters.
+
+Layout as built: 4 px spacing base. Page gutter 16 px on phones, growing with the screen to 64 px. Content width 1248 px. Card, panel and deck radius 16 px; search field group 12 px; buttons 9 px. Shadows are soft and used only to lift the search panel and deck cards. Full pill shapes are used only for the main search action, deck labels and position dots.
 
 Imagery: owned or licensed real photographs (no unverified asset scraping, inaccurate landmarks or implied services). Use 3:2 or 4:3 cards and carefully positioned 16:9/landscape heroes; provide alt text, allow responsive crop and reserve aspect ratio. Use gradients/overlay only for legibility when needed.
 
@@ -47,8 +71,10 @@ Imagery: owned or licensed real photographs (no unverified asset scraping, inacc
 | 320–479 px | Single-column discovery/search; 16 px gutters; full-width primary CTA; accessible mobile nav |
 | 480–767 px | Adaptive cards, two columns only where naturally readable; stacked search groups |
 | 768–1023 px | Two-column cards, responsive navigation, 24–32 px gutters |
-| 1024–1439 px | 3-column package grid, larger search bar, sticky filters where beneficial |
-| 1440+ px | 3–4 column destination cards, centered max-width layout and controlled hero crop |
+| 1024–1439 px | 3-column holiday and destination grids; search fields in one row; sticky filters where beneficial |
+| 1440+ px | Same 3-column grids within the 1248 px content width; controlled hero crop |
+
+On the homepage, the featured destinations deck shows five cards from 768 px up, and one card with the edges of its neighbours below that.
 
 Use CSS responsive layouts and modern image sizing; avoid fixed-width grids that cause overflow. Main content remains reachable with browser zoom and text resize. Avoid blocking overlays. Sticky booking CTA optional on mobile with safe-area and unobstructed content; no stacking competing fixed widgets.
 
@@ -70,6 +96,32 @@ Use CSS responsive layouts and modern image sizing; avoid fixed-width grids that
 Header: original Americco logo (owner asset pending), primary links, approved support contact; no fake loyalty or account elements. Optional local account icon later. Remaining services in accessible overflow/mega menu only if needed. Mobile drawer includes support and services; closable by keyboard and has correct focus restoration.
 
 ## 5. Home page blueprint
+
+### Approved homepage (UX-03, 22 December 2026)
+
+```text
+COVER PHOTO (arrows change the photo)
+  Logo · Home  Destinations  Holiday packages  Travel guide · Saved · [Plan a trip]
+  See the world at your pace.                     Location  [←] [→]
+  ┌ white search panel ───────────────────────────────────────────
+  │ [Flights] [Holidays]               Planning preview · nothing is booked
+  │ ( ) One way  (•) Round trip  ( ) Multi-city
+  │ From ⇄ To │ Departure │ Return │ Travellers & class
+  └──────────────────────── (Review trip) ────────────────────────
+NAVY BAND
+  Featured destinations                                   View all →
+    [small] [medium] [ LARGE CENTRE CARD ] [medium] [small]
+                    [←]  • • • • • •  [→]
+WHITE
+  Holiday packages · Travel guide · Footer
+```
+
+- The search panel opens on Flights. City names are large, airport codes small, and dates read as "23 Dec ’26, Wednesday". The single round action button overlaps the bottom edge of the panel. The Holidays tab holds the destination, style and length search, and each tab keeps its entries.
+- Flights is a local planning preview until FastMyTrip capability is confirmed. It checks the trip and shows an editable summary, but never shows fares or seats and never sends data. Section 6 (Flights/hotels) still governs any live search.
+- On phones, From and To stack, the two dates sit side by side, and the action button stays in reach. The deck shows one card with the edges of its neighbours.
+- The deck is static for now. Card motion is pending the owner's animation reference and must follow section 8.
+
+The outline below is the original proposal, kept for reference. Where they differ, the approved homepage above takes precedence.
 
 Desktop reading order:
 
@@ -180,6 +232,7 @@ SEO: SSR or appropriate prerender/revalidation for public pages, unique title/me
 
 ## 10. Design deliverables and handoff checklist
 
+- [x] Homepage visual direction, color palette and typography approved by the owner (22 December 2026, UX-03).
 - [ ] Brand assets/rights and tone approved.
 - [ ] Sitemap + user flows for guest, enquiry, handoff, admin.
 - [ ] Low-fidelity desktop/mobile wireframes (home, listing, detail, review, enquiry, key admin).

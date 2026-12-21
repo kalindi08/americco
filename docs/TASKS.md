@@ -11,6 +11,7 @@ The original planning handoff contained documentation only. The owner subsequent
 - P0 = launch blocker; P1 = optional post-MVP; P2 = growth; estimates are indicative working days for a small experienced team and not commitments.
 - Each task includes a testable exit condition. Break large tasks into smaller PRs; cross-reference PRD FR IDs and relevant decisions.
 - Revisit scope when FastMyTrip docs arrive. Don't hardcode/invent parent endpoints.
+- Codex and Cursor work only on owner-assigned tasks and track active work in [docs/handoffs/](handoffs/). Agents propose status and evidence changes there; they are integrated here after owner review. See [AGENTS section 11](AGENTS.md#11-multi-agent-collaboration).
 
 ## 2. Milestone overview
 
@@ -63,6 +64,7 @@ Exit: approved design notes and prototype covering MVP. No interface replica; no
 | INF-04 | P0 | TODO | Select/approve staging host, private network/data services, KMS, secrets, object storage, monitoring; use isolated environment and noindex/protected access. |
 | PARTNER-POC | P0 | BLOCKED | Dep: DISC-01. Create capability flags + adapter interface and dev mock regardless; verify one owner-approved real link/session in sandbox only when contract available. Document status and fallback. |
 | DATA-01 | P0 | IN_PROGRESS | Initial migrations: destination/package/itinerary, media, services, partner mapping, enquiries, content/audit/intent entities. Verify up migration and reviewed restore strategy on test DB. |
+| COORD-01 | P0 | REVIEW | Multi-agent protocol: local Git baseline, owner-assigned tasks, per-agent handoff files, one branch per task and one worktree per agent, coordination list for shared contracts, migrations, lockfiles, infrastructure and docs. Owner accepts the AGENTS.md changes. |
 
 Exit: clean clone, stable baseline CI and staging skeleton; partner POC evidence or documented fallback gate.
 
@@ -184,5 +186,6 @@ Exit: test evidence and release gates documented; no unresolved critical/high fi
 | 22 Dec 2026 | UX-01 through UX-05 | IN_PROGRESS | Proposed mark, type, responsive tokens, photo ledger, interaction notes and [six desktop and mobile layout pairs](design/layouts.html). Reviewed static layouts at 320, 390, 768, 821 and 1440 px. Owner approval, further flows and physical device QA outstanding. |
 | 22 Dec 2026 | FR-01 / UX-03 homepage prototype only | REVIEW | [Local homepage](http://127.0.0.1:3000/) and [captures](design/REVIEW.md). The first axe and field locator failures led to accessible name and select fixes. Final Playwright run passed 10 homepage and 6 foundation tests. Homepage widths 320, 375, 390, 768, 1024, 1440 and 1920 px. Median throttled local mobile LCP 1.64 s across three loads. Field metrics pending. |
 | 22 Dec 2026 | INF-01 through INF-03 regression | REVIEW (local only) | Format, lint, strict typing, 15 Vitest checks, Next.js build, web Compose build, contract freshness, 18 pytest unit checks, one Compose integration check and actionlint passed. npm audit found no known vulnerabilities. Trivy reported zero high or critical findings for the rebuilt web image. Hosted CI gates remain unverified. |
+| 22 Dec 2026 | COORD-01 | REVIEW | Cursor. Local baseline commit `a6b12ad` on `main` holds the 118 previously untracked files unchanged; Gitleaks found no leaks in the staged snapshot. Not pushed. Protocol added to [AGENTS section 11](AGENTS.md#11-multi-agent-collaboration) and the root entry point; [Cursor handoff](handoffs/cursor.md) created. Doc edits uncommitted pending owner review. |
 
 When working on a task, add exact PR/commit/test references and update status. Never mark entire phase done because a scaffold or mock exists.

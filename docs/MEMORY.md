@@ -24,6 +24,8 @@
 | F-05 | Include cache handler, rate limiter, load balancer and strong encryption for customer data. |
 | F-06 | Customer Google login/signup may be added later. |
 | F-07 | Requested six project files: PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md, TASKS.md, MEMORY.md. |
+| F-08 | Codex and Cursor both develop the project. The owner assigns each task dynamically and neither agent owns a layer. Each agent keeps its own handoff file in docs/handoffs/ and works on isolated branches or worktrees. Shared contracts, migrations, lockfiles, infrastructure and docs need coordination. |
+| F-09 | Authorized public-data scraping, structured exports and documented APIs may be considered for catalog synchronization, server-side only, without bypassing authentication, scraping customer records or accessing private checkout systems. Synchronized catalog data must stay distinct from live availability and confirmed prices. See D-13. |
 
 ## 3. Proposed decisions (not yet explicitly approved)
 
@@ -41,6 +43,7 @@
 | D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback | Requires verified legacy access |
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
 | D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
+| D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
 
 Record any explicit approvals below with date/owner and update related docs. No material proposal above is considered confirmed merely because it appears in a design document.
 
@@ -73,7 +76,7 @@ No credentials, source access, developer docs, repository, private platform data
 | UI design | [Local homepage and six layout pairs](design/REVIEW.md) proposed. Discovery and design approvals pending |
 | Tasks | See TASKS.md for current local review and open gates |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | Existing local Git repository with uncommitted foundation and design work |
+| Source repository | Local Git repository. Baseline commit `a6b12ad` on `main` holds the foundation and design work; not pushed, and `origin` is empty |
 | Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
 | Deployment | Not performed |
 | Tests | See the dated local evidence below. Hosted checks pending |
@@ -96,6 +99,7 @@ When a decision changes, update the governing document and task backlog; append 
 | 22 Dec 2026 | F-01–F-06 | Initial project direction given by user | Confirmed user request |
 | 22 Dec 2026 | D-01–D-12 | Proposed product/architecture/design plan drafted | Pending approval |
 | 22 Dec 2026 | F-07 | Companion documentation requested | Confirmed request; docs prepared |
+| 22 Dec 2026 | F-08, F-09, D-13 | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled | F-08 confirmed by owner; protocol edits in review; D-13 pending authorization |
 
 Template for future entry:
 
@@ -148,3 +152,15 @@ Follow-up / blocker:
 **Verified.** Initial browser failures exposed inconsistent accessible names and field labeling. Fixed those and extended the target to the whole search field. The final run passed 15 Vitest checks and 16 Chromium checks including six foundation regressions. Production-mode build, Compose web rebuild, lint, format, strict typing, contract freshness, actionlint, 18 API unit tests, one real Compose integration test and readiness passed. npm audit returned zero known vulnerabilities and Trivy found zero high or critical issues on the rebuilt web image. A smaller mobile hero and lower card priority reduced median throttled local LCP from 2.43 to 1.64 seconds. See the review notes for conditions. Real-device, assistive technology, other engines, field performance and hosted CI remain outstanding.
 
 **Stop point.** Await owner feedback on the visual direction, information architecture and service priorities before extending the storefront. Complete content and partner discovery independently of design sign-off. No Git staging, commit, push, deployment, paid provisioning, DNS change or real booking.
+
+## 12. Multi-agent protocol — 2026-12-22
+
+**Scope (COORD-01, Cursor).** The owner assigned Cursor to adopt a dynamic task-ownership protocol for Codex and Cursor (F-08), approved a local baseline commit by Cursor and asked for the protocol in AGENTS.md. Docs and Git only. No application code, contracts, migrations, lockfiles, Compose or CI files changed.
+
+**Baseline.** No commits existed, so branches and worktrees were impossible. After confirming that no file had changed since the last session, Cursor staged the 118 Git-visible files, scanned the staged export with the CI-pinned Gitleaks image (no leaks) and committed them unchanged as `a6b12ad` on `main`. The commit records earlier sessions only and approves no task. Nothing was pushed.
+
+**Protocol.** [AGENTS section 11](AGENTS.md#11-multi-agent-collaboration) now covers owner assignment, the pre-edit checklist, branch and worktree isolation with a separate Compose project per worktree, the list of shared areas that need coordination, the handoff file fields and the completion report. Sections 2, 4, 5 and 10 no longer ask agents to self-select tasks or to write TASKS and MEMORY before review. The root AGENTS.md points to section 11. [Cursor's handoff](handoffs/cursor.md) holds the evidence. Codex creates its own handoff file.
+
+**Pending.** Owner review of the protocol edits, which remain uncommitted. Decide whether to push the baseline and configure branch protection and hosted CI. D-13 catalog synchronization needs written authorization and a PRD update before any work. Earlier review gates for DISC, UX and INF tasks and O-01 through O-08 are unchanged.
+
+**Stop point.** Wait for the owner's next assignment. No push, deployment, DNS change, paid provisioning or partner request.

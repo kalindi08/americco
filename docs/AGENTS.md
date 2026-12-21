@@ -12,7 +12,7 @@ Guest-first MVP; prioritize curated holiday and destination discovery, approved 
 
 ## 2. Required repository context
 
-Read these six root documents at the beginning of a development session, using their current contents rather than stale summaries:
+Read these documents in `docs/` at the beginning of a development session, using their current contents rather than stale summaries:
 
 | File | Authority |
 |---|---|
@@ -22,6 +22,8 @@ Read these six root documents at the beginning of a development session, using t
 | DESIGN.md | Proposed visual identity, information architecture, UX states and accessibility |
 | TASKS.md | Task IDs, dependencies, phase gates, status and acceptance evidence |
 | MEMORY.md | Confirmed user facts, approved vs proposed decisions, unresolved blockers and session handoff |
+| FOUNDATION.md | Current trust boundaries and the gates before customer or staff features |
+| handoffs/codex.md, handoffs/cursor.md | Each agent's active tasks, files in progress and proposed shared-doc changes (section 11) |
 
 Consider the latest applicable user-approved decisions and more specific repository instructions. Do not resolve contradictions silently: identify the issue and obtain approval when material. Reference task IDs and requirements in your plan and tests. Read only relevant source files beyond these documents; do not recursively load dependency folders, builds or secrets.
 
@@ -55,10 +57,10 @@ PRD.md ARCHITECTURE.md RULES.md DESIGN.md TASKS.md MEMORY.md
 ## 4. Mandatory work protocol
 
 1. **Orient:** inspect repository root, Git status, existing source, lockfiles, applicable instructions, environment/runtime availability and docs. Preserve user changes; never assume a clean or blank repo.
-2. **Plan:** select next eligible task from TASKS.md, identify dependencies, acceptance criteria, files, migration/security risks and proposed checks. Ask only when a missing material decision blocks the task. If an external dependency is blocked, mark it honestly and proceed with an independent authorized local task rather than inventing answers.
+2. **Plan:** work on the task the owner assigned (section 11). Use TASKS.md for its dependencies and acceptance criteria, then identify files, migration/security risks and proposed checks. Ask only when a missing material decision blocks the task. If an external dependency is blocked, mark it honestly and propose an independent authorized task to the owner instead of starting it or inventing answers.
 3. **Implement:** make the smallest complete vertical slice of the approved scope. Avoid unrelated refactors, dependency bloat, alternate frameworks or fake placeholders deployed to customers.
 4. **Verify:** run relevant actual commands and record outcomes, including failure and unavailable tooling. Test normal, empty, unauthorized, invalid, boundary and outage paths. Inspect diff and user-facing mobile/accessibility behavior where relevant.
-5. **Document:** update TASKS.md status only from observed evidence; append meaningful decisions, verified progress and blockers to MEMORY.md. Update controlling specs if a change is approved. README must accurately describe setup/test commands.
+5. **Document:** record evidence, decisions and blockers in your own handoff file first. Integrate them into TASKS.md (status only from observed evidence) and MEMORY.md after owner review. Update controlling specs if a change is approved. README must accurately describe setup/test commands.
 6. **Handoff:** summarize work, changed files, tests, limitations, security/data considerations, remaining blockers and next eligible task. Stop at requested review/phase gate instead of deploying or broadening scope.
 
 Status vocabulary: TODO, IN_PROGRESS, BLOCKED, REVIEW, DONE. A mock, plan, screenshot or generated code alone is not proof of integration or feature completion.
@@ -79,6 +81,8 @@ Public pages and successful redirects are not proof of booking. Use local intent
 Handoff CTA: **Continue to FastMyTrip**. Validate intent/session ownership; revalidate price/availability where supported; request renewed consent for price changes; deduplicate via idempotency; validate exact parsed approved HTTPS origin, port and path; prohibit external arbitrary URL inputs. Use safe timeouts/retries and approved fallback. Raw PII and secret keys never enter URL query strings. Private handoff responses use no-store. Authenticated callback/status handling and replay defense only after the contract is verified.
 
 If partner access does not exist, leave real integration BLOCKED. Continue catalog, UX, local data and mock adapter work only as appropriate. A production Mode A fallback must be explicitly owner-approved.
+
+**Catalog synchronization (proposed, not enabled; MEMORY D-13).** The owner may consider authorized public-data scraping, structured exports or documented APIs for catalog content. Until MEMORY records who authorized which hosts, paths and request rate, PRD section 4 and RULES section 1 apply unchanged and no request goes to FastMyTrip. Any approved sync runs server-side only, never touches authentication, customer records or private checkout systems, and labels synchronized catalog data separately from live availability and confirmed prices.
 
 ## 6. Frontend safeguards
 
@@ -124,8 +128,59 @@ User-facing behavior verified:
 Security/privacy/architecture notes:
 Unverified behavior or failures:
 Decisions approved / assumptions still pending:
-TASKS.md and MEMORY.md updates:
-Next eligible task:
+Potential conflicts with the other agent:
+Handoff file updated:
+TASKS.md and MEMORY.md updates (made or proposed):
+Recommended next action:
 ```
 
 Do not record secrets, private customer data or raw sensitive partner payloads in project docs, reports or memory.
+
+## 11. Multi-agent collaboration
+
+Codex and Cursor both work on this repository. Neither owns a layer: either may be assigned frontend, backend, data, integration, security, infrastructure or testing work, and one assignment may span several layers.
+
+**Assignment.** Work only on tasks the owner explicitly assigns. Never claim a task the other agent is developing. When finished or blocked, propose the next task and wait. When ownership changes, read the previous agent's handoff entry and diff before continuing, and do not assume that work is absent, complete or correct.
+
+**Before editing:**
+
+1. Identify the task ID and its current status in TASKS.md.
+2. Check `git status`, the active branch and `git worktree list`.
+3. List the files and modules the task affects.
+4. Read the other agent's handoff file and compare its files in progress with yours.
+5. Confirm required API contracts, migrations and dependencies exist.
+
+**Isolation.**
+
+- Use one branch per task, named as in RULES section 3 (for example `feat/LEAD-01-enquiry-api`), and one worktree per agent. Keep the primary checkout on `main` for the owner.
+- Never switch branches, stash, reset, clean or overwrite uncommitted files in a working tree another agent may be using.
+- Each worktree needs its own dependency install, `.local/` secrets (`python infra/init_local.py`) and Compose project, for example `docker compose -p americco-cursor` with its own `WEB_PORT` and `API_PORT`.
+- Merges, pushes and commits to `main` require owner approval. Never resolve a conflict by deleting the other agent's functionality.
+
+**Coordinate with the owner before changing:**
+
+- `/api/v1` schemas and `packages/contracts/api.d.ts`.
+- `apps/api/alembic/versions/`, which must keep a single head, and database roles. Reserve the next revision number first.
+- `package-lock.json` and `apps/api/uv.lock`.
+- `compose.yaml`, `infra/` and `.github/workflows/`.
+- Shared foundations: `apps/api/app/core/`, `apps/web/proxy.ts`, `apps/web/app/globals.css` and `apps/web/components/ui/`.
+- AGENTS.md, this file, PRD, ARCHITECTURE, RULES, DESIGN, TASKS and MEMORY.
+
+Do not perform unrelated refactoring, dependency upgrades, migrations or architecture changes outside the assigned scope.
+
+**Handoff files.** Codex writes only `docs/handoffs/codex.md` and Cursor writes only `docs/handoffs/cursor.md`. Both agents read both files. Record for every assigned task:
+
+- Task ID and description
+- Agent responsible
+- Active branch and worktree
+- Status (TODO, IN_PROGRESS, BLOCKED, REVIEW or DONE)
+- Files being modified
+- API or database dependencies
+- Design and architectural decisions
+- Actual verification commands and results
+- Remaining blockers
+- Work requiring coordination
+
+Draft proposed TASKS.md and MEMORY.md entries in the handoff file and integrate them after owner review. Never record secrets, credentials, customer data or raw partner payloads there.
+
+**Completion.** Run the checks in section 9 and RULES section 7 that apply to the change and inspect the final diff for unrelated edits. Report the task and status, files changed, implementation details, test commands and results, potential conflicts with the other agent, unresolved dependencies, documentation and handoff updates, and the recommended next action. Then stop and wait for the next assignment.
