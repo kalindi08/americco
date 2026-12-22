@@ -15,3 +15,7 @@
 		format json
 	}
 }
+
+www.{$SITE_HOST} {
+	redir https://{$SITE_HOST}{uri} permanent
+}

@@ -46,4 +46,6 @@ for path in / /destinations /our-offices /flights; do
 done
 code="$(status /foundation)"
 [ "$code" = 404 ] || { echo "/foundation must not be public (got $code)" >&2; exit 1; }
+code="$(curl -sS -o /dev/null -w '%{http_code}' --resolve "www.$SITE_HOST:443:127.0.0.1" "https://www.$SITE_HOST/" || true)"
+[ "$code" = 301 ] || { echo "www.$SITE_HOST must redirect (got $code)" >&2; exit 1; }
 echo "Deployed $(git rev-parse --short HEAD) to https://$SITE_HOST"

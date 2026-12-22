@@ -28,8 +28,21 @@ Production differs from local Compose:
    from root's keys, and turns off SSH password login. Check `ssh deploy@SERVER_IP` works in a new terminal
    before closing the root session.
 
-4. Add a DNS A record for the subdomain pointing to `SERVER_IP` (and AAAA if the VPS has IPv6). Caddy cannot
-   issue the certificate until the record resolves.
+4. Point the domain's A record at `SERVER_IP`. Caddy cannot issue the certificate until the record resolves.
+
+### Live server (23 Dec 2026)
+
+- Hostinger VPS `srv2297343`, `62.72.13.125`, **Arch Linux**. `server-setup.sh` is Ubuntu-only, so the equivalent
+  steps were done by hand as root: Docker was already installed and enabled; `ufw` allows only 22/tcp, 80/tcp,
+  443/tcp and 443/udp and is enabled at boot; the clock syncs through systemd-timesyncd; `komal` (wheel) is in the
+  `docker` group and runs deploys. SSH password login stays on at the owner's request. Arch has no unattended
+  upgrades: run `pacman -Syu` regularly.
+- Checkout: `/home/komal/projects/americco`, with `.env` setting `SITE_HOST=americcoholidays.com`.
+  `www.americcoholidays.com` redirects to the main domain.
+- DNS is served by the old hosting provider (`ns1`–`ns4.mysecurecloudhost.com`), not GoDaddy, so records are
+  edited in that panel. Only the `@` A record points at the VPS. `www` stays a CNAME to `@`. `mail`, MX and SPF
+  stay on the old Plesk host (`190.92.174.194`), which still holds the domain's email. Do not add an AAAA record.
+- **Back to the old website:** set the `@` A record back to `190.92.174.194`. The TTL is 24 hours.
 
 ## 2. Get the code (once)
 
@@ -57,7 +70,8 @@ The script refuses to run if tracked files were edited on the server. It then:
 2. Creates missing secrets in `.local/`. Existing ones are kept.
 3. Takes a database backup if Postgres is running.
 4. Builds the images and starts them. Migrations and the insert-only content import run first.
-5. Smoke-tests `/`, `/destinations`, `/our-offices` and `/flights` (200) and `/foundation` (404) over HTTPS.
+5. Smoke-tests `/`, `/destinations`, `/our-offices` and `/flights` (200), `/foundation` (404) and the `www`
+   redirect (301) over HTTPS.
 
 The first deploy can take a minute longer while the certificate is issued.
 
