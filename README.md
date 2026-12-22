@@ -1,12 +1,14 @@
 # Americco Holidays
 
-Local, noindex homepage prototype for a guest-first travel storefront. [Review the design and discovery notes](docs/design/REVIEW.md) and open [the desktop and mobile layouts](docs/design/layouts.html) in a browser. All itineraries are samples. No customer data, live availability, payments or partner handoffs are enabled.
+The [approved homepage](docs/DESIGN.md) opens on **Flights**. Plan and review a trip locally, or switch to **Holidays** to filter sample itineraries. Browse the featured destinations and save ideas for this visit. Switching tabs preserves edits; refreshing clears the drafts and shortlist.
+
+This is a local, noindex preview. It does not collect personal details, check live fares or availability, book trips, take payments or contact FastMyTrip. See the [screenshots and discovery notes](docs/design/REVIEW.md) and [desktop and mobile layouts](docs/design/layouts.html).
 
 > **Private and proprietary.** This repository belongs to Americco Holidays. See [LICENSE](LICENSE). Read [CONTRIBUTING](CONTRIBUTING.md) before making changes, report vulnerabilities privately as described in [SECURITY](SECURITY.md), and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Start locally
 
-Run from the repository root with Python 3.14 and Docker Desktop running Linux containers with Compose v2.24+ or v5. The first build needs registry access. In PowerShell, start Docker Desktop first if necessary with `docker desktop start`.
+Run from the root of the primary checkout (`main`). You only need one stack. Use Python 3.14 and Docker Desktop running Linux containers with Compose v2.24+ or v5. The first build needs registry access. In PowerShell, start Docker Desktop first if necessary with `docker desktop start`.
 
 ```powershell
 python infra/init_local.py
@@ -14,7 +16,9 @@ docker compose up --build --wait -d
 docker compose ps -a
 ```
 
-Open [the homepage](http://127.0.0.1:3000/) to filter, inspect and shortlist sample trips. Reload to clear the list. The separate [connection check](http://127.0.0.1:3000/foundation) shows **API connected** and the development mock disclosure. Check [liveness](http://127.0.0.1:8000/health/live), [readiness](http://127.0.0.1:8000/health/ready) and [the versioned status](http://127.0.0.1:8000/api/v1/status). The API and web ports bind to loopback. PostgreSQL and Redis have no published host ports.
+Open **[http://127.0.0.1:3100/](http://127.0.0.1:3100/)**. The [connection check](http://127.0.0.1:3100/foundation) shows **API connected** and the development mock disclosure. The API stays on port 8000: [liveness](http://127.0.0.1:8000/health/live), [readiness](http://127.0.0.1:8000/health/ready) and [versioned status](http://127.0.0.1:8000/api/v1/status). Both services bind to loopback. PostgreSQL and Redis have no published host ports.
+
+If upgrading from the previous preview, remove any old `WEB_PORT` override from `.env` and your shell (`$env:WEB_PORT = $null` in PowerShell). Stop any separate preview using 3100, then rerun the startup command. Docker's `3100->3000` mapping is one website: 3100 is the browser port and 3000 is internal to the container.
 
 - The setup script generates local credentials once under ignored `.local/`. Keep that folder private and paired with the development volumes. Use synthetic data only. No real secrets or credentials are needed.
 - Optional `.env` overrides are listed in `.env.example`. The Compose defaults work without copying it. The API accepts only local development or test environments. Compose explicitly enables `development_mock`. Use `FASTMYTRIP_MODE=disabled` to disable it. No live mode exists.
@@ -32,7 +36,7 @@ uv sync --project apps/api --locked
 npm.cmd exec -- playwright install --only-shell chromium
 ```
 
-For frontend hot reload with the default API port, run `docker compose stop web` after starting the stack, then `npm.cmd run dev`. Stop the dev server before restarting Compose or building. Only the Next.js server accesses FastAPI. The allowlist for this local test is the internal API service and loopback port 8000.
+For frontend hot reload with the default API port, run `docker compose stop web` after starting the stack, then `npm.cmd run dev`. The Next.js dev and start scripts also use 3100. Stop the dev server before restarting Compose or building. Only the Next.js server accesses FastAPI. The allowlist for this local test is the internal API service and loopback port 8000.
 
 ```powershell
 npm.cmd run contracts:check
@@ -51,7 +55,7 @@ uv run --locked python -m pytest -q -m "not integration"
 Pop-Location
 ```
 
-The next checks require the default running Compose stack, including the built web app with the mock enabled. Playwright uses port 3000 unless `WEB_PORT` is set in the shell.
+The next checks require the running Compose stack, including the built web app with the mock enabled. Playwright defaults to 3100. If testing an isolated Compose project, set `WEB_PORT` in the test shell to match its published web port.
 
 ```powershell
 docker compose run --rm --no-deps migrate alembic current

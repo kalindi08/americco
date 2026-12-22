@@ -1,6 +1,7 @@
 # Americco Holidays — Persistent Project Memory
 
-**Version:** 1.0 | **Last updated:** 22 December 2026  
+**Version:** 1.1 | **Last updated:** 22 December 2026
+
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
 ## 1. Project identity
@@ -11,7 +12,7 @@
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
 - Reference site informs service discovery and business flow, not an exact visual or asset copy.
-- Current phase: **discovery and homepage prototype review**. The last dated handoff below supersedes the planning-only baseline. No production deploy, DNS changes or real partner integration.
+- Current phase: **discovery and remaining UX design**. The [Flights-first homepage](http://127.0.0.1:3100/) is the approved reference. No production deployment, DNS changes or real partner integration.
 
 ## 2. Explicitly supplied by the user
 
@@ -26,10 +27,11 @@
 | F-07 | Requested six project files: PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md, TASKS.md, MEMORY.md. |
 | F-08 | Codex and Cursor both develop the project. The owner assigns each task dynamically and neither agent owns a layer. Each agent keeps its own handoff file in docs/handoffs/ and works on isolated branches or worktrees. Shared contracts, migrations, lockfiles, infrastructure and docs need coordination. |
 | F-09 | Authorized public-data scraping, structured exports and documented APIs may be considered for catalog synchronization, server-side only, without bypassing authentication, scraping customer records or accessing private checkout systems. Synchronized catalog data must stay distinct from live availability and confirmed prices. See D-13. |
+| F-10 | The owner selected the Flights-first design previously previewed on 3100. Replace the holidays-only homepage, retain Holidays as a tab and use 3100 as the primary web port. |
 
-## 3. Proposed decisions (not yet explicitly approved)
+## 3. Decisions and proposals
 
-| ID | Proposal | Rationale / dependency |
+| ID | Direction | Rationale / approval |
 |---|---|---|
 | D-01 | Guest-first MVP, prioritize holidays/destinations plus flight/hotel entry when supported; additional services by capability | Avoid unnecessary login/scope creep; confirm launch service matrix |
 | D-02 | FastMyTrip authoritative for final reservation/payment and verified status; Americco handles discovery/content/enquiries/handoff | Matches stated parent-platform relationship; confirm merchant/operator/support details |
@@ -38,14 +40,14 @@
 | D-05 | Redis shared cache/rate limiter, background queue, object storage, managed KMS/secrets, Cloudflare-equivalent edge | Security/scale; exact providers/budget pending |
 | D-06 | Staff MFA/RBAC at MVP; optional local customer Google OIDC later, no presumed parent SSO | Protect admin/enquiries without mandatory signup |
 | D-07 | AES-256-GCM envelope encryption for necessary sensitive fields, minimum collection, no payment/passport data at MVP | Strong data protection; detailed ownership/retention and KMS pending |
-| D-08 | Premium light editorial identity, deep ink/navy, warm neutral, teal accents, real licensed travel imagery, restrained motion | Original design proposal; brand owner approval needed |
+| D-08 | **Approved for the homepage, 22 Dec 2026.** Photo header, white Flights/Holidays panel, navy destination deck, warm neutrals, teal accents, Inter and Newsreader. | Owner selected [UX-03](DESIGN.md) as the design reference. Logo, publication rights, content voice, motion and other screens still require review. |
 | D-09 | Managed frontend/API + data services preferred; VPS alternative; true HA requires multiple failure domains | Budget, traffic, region, availability targets pending |
 | D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback | Requires verified legacy access |
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
 | D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
 | D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
 
-Record any explicit approvals below with date/owner and update related docs. No material proposal above is considered confirmed merely because it appears in a design document.
+Unless explicitly approved, these directions remain proposals. Record the owner, date and scope of approval below and update related docs.
 
 ## 4. Open questions / blockers
 
@@ -57,26 +59,26 @@ Record any explicit approvals below with date/owner and update related docs. No 
 | O-04 | High | Legacy code/content/URLs, image rights, logo files, verified contact/claims, DNS/hosting/email access? | Inventory and obtain approved assets. |
 | O-05 | High | Hosting budget, traffic forecast, region, managed/VPS, HA needs, service providers? | Infrastructure decision with owner. |
 | O-06 | High | Data collection/retention, deletion, marketing/analytics consent and privacy disclosures? | Owner/counsel review before production. |
-| O-07 | Medium | Official visual palette, typography, brand approval and content voice? | UX discovery. |
+| O-07 | Medium | Partially resolved: homepage, palette and typography approved (D-08). | Confirm the final logo, content voice and publication rights. Review the remaining layouts separately. |
 | O-08 | Medium | Language, currency, customer regions and pricing basis at MVP? | Confirm market scope. |
 
 ## 5. Verified evidence vs non-evidence
 
 Public indexed pages were reviewed while producing PRD.md. PayMyTravel presents travel service navigation; Americco has existing destinations/packages/blog/services; FastMyTrip publicly offers booking/customer-related entry points. Public pages do **not** prove a supported integration API, endpoint schema, exact checkout links, real-time inventory, payment ownership, status callbacks or shared identity.
 
-No credentials, source access, developer docs, repository, private platform data, confirmed brand assets, hosting account or deployment authorization have been supplied in this planning phase.
+The local repository and preview are available. They provide no evidence of partner credentials, private platform access, commercial media rights, hosting approval or deployment authorization.
 
 ## 6. Current implementation status
 
 | Area | Status |
 |---|---|
-| Product PRD | Draft prepared; stakeholder approval pending |
+| Product PRD | Draft; homepage design approved, broader launch scope pending |
 | Technical architecture | Proposed specification prepared |
 | Engineering rules | Draft prepared |
-| UI design | [Local homepage and six layout pairs](design/REVIEW.md) proposed. Discovery and design approvals pending |
+| UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Five other layout pairs remain proposals. |
 | Tasks | See TASKS.md for current local review and open gates |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | Local Git repository. Baseline commit `a6b12ad` on `main` holds the foundation and design work; not pushed, and `origin` is empty |
+| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. The homepage change is local only. |
 | Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
 | Deployment | Not performed |
 | Tests | See the dated local evidence below. Hosted checks pending |
@@ -86,7 +88,7 @@ No credentials, source access, developer docs, repository, private platform data
 - PRD.md: requirements, scope, acceptance, launch gates.
 - ARCHITECTURE.md: technology decisions, module boundaries, integration and deployment.
 - RULES.md: engineering/AI operating and safety requirements.
-- DESIGN.md: brand proposal, navigation, UX flows, component and responsiveness.
+- DESIGN.md: approved homepage and visual tokens, proposed navigation, UX flows and component states.
 - TASKS.md: status, dependency order, evidence and release checklist.
 - MEMORY.md: facts, accepted decisions, blockers, verified status and handoff notes.
 
@@ -100,6 +102,7 @@ When a decision changes, update the governing document and task backlog; append 
 | 22 Dec 2026 | D-01–D-12 | Proposed product/architecture/design plan drafted | Pending approval |
 | 22 Dec 2026 | F-07 | Companion documentation requested | Confirmed request; docs prepared |
 | 22 Dec 2026 | F-08, F-09, D-13 | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled | F-08 confirmed by owner; protocol edits in review; D-13 pending authorization |
+| 22 Dec 2026 | F-10, D-08, O-07 | Owner approved the Flights-first homepage, colors and typography and chose one default preview on 3100 | [Design reference](DESIGN.md) and [Cursor evidence](handoffs/cursor.md). Local commit and fast-forward approved after checks; no push. |
 
 Template for future entry:
 
@@ -115,6 +118,8 @@ Follow-up / blocker:
 ```
 
 ## 9. Original planning handoff
+
+Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepage proposals, port assignments and Git status notes.
 
 1. Read all six docs and review open questions. Ask for FastMyTrip official integration details first; do not test undocumented checkout endpoints.
 2. Confirm MVP services, brand and hosting constraints; obtain legacy inventory.
@@ -145,11 +150,11 @@ Follow-up / blocker:
 
 **DISC-02, DISC-03 and DISC-06.** Reviewed public information architecture and prepared a [service matrix](design/REVIEW.md) and [draft migration map](migration-map.csv). A public product mention is insufficient to enable it. DISC-01 and PARTNER-POC remain blocked. The owner still needs to confirm authorized products, content and photography rights, price sources, markets, customer support and merchant responsibilities. Obtain the documented partner contract and sandbox or an explicitly approved link before any handoff. O-01 through O-08 remain open.
 
-**UX-01 through UX-05.** Proposed a navy and teal wordmark with sunrise accent, Inter for controls and Newsreader for editorial text. The serif and larger title sizes are experiments awaiting owner review. The [layout board](design/layouts.html) pairs actual homepage captures with static studies for destinations, package listing, details, services and handoff. Only the homepage runs as an interactive storefront prototype. Added a Radix dialog, Lucide icons and local variable font with exact npm lock updates. CSS handles motion. The [photo ledger](design/REVIEW.md#photography-ledger) covers 12 photographs and 27 local WebP variants.
+**UX-01 through UX-05.** Proposed a navy and teal wordmark with sunrise accent, Inter for controls and Newsreader for editorial text. The early headline scale was an experiment superseded by D-08. The [layout board](design/layouts.html) pairs actual homepage captures with static studies for destinations, package listing, details, services and handoff. Only the homepage runs as an interactive storefront prototype. Added a Radix dialog, Lucide icons and local variable font with exact npm lock updates. CSS handles motion. The [photo ledger](design/REVIEW.md#photography-ledger) covers 12 photographs and 27 local WebP variants.
 
 **Prototype boundary.** The manual carousel, native search fields, six sample itineraries, guide and ephemeral shortlist run locally. No personal details, analytics, customer API writes, booking links, availability checks, quotes or confirmations. The examples, preview notices, guide and connection-check entry are temporary. Enquiry, staff workflows and final catalog routes remain future work.
 
-**Verified.** Initial browser failures exposed inconsistent accessible names and field labeling. Fixed those and extended the target to the whole search field. The final run passed 15 Vitest checks and 16 Chromium checks including six foundation regressions. Production-mode build, Compose web rebuild, lint, format, strict typing, contract freshness, actionlint, 18 API unit tests, one real Compose integration test and readiness passed. npm audit returned zero known vulnerabilities and Trivy found zero high or critical issues on the rebuilt web image. A smaller mobile hero and lower card priority reduced median throttled local LCP from 2.43 to 1.64 seconds. See the review notes for conditions. Real-device, assistive technology, other engines, field performance and hosted CI remain outstanding.
+**Verified on the initial prototype.** Initial browser failures exposed inconsistent accessible names and field labeling. Fixed those and extended the target to the whole search field. The final run passed 15 Vitest checks and 16 Chromium checks including six foundation regressions. Production-mode build, Compose web rebuild, lint, format, strict typing, contract freshness, actionlint, 18 API unit tests, one real Compose integration test and readiness passed. npm audit returned zero known vulnerabilities and Trivy found zero high or critical issues on the rebuilt web image. A smaller mobile hero and lower card priority reduced median throttled local LCP from 2.43 to 1.64 seconds on that earlier version. Real-device, assistive technology, other engines, field performance and hosted CI remain outstanding.
 
 **Stop point.** Await owner feedback on the visual direction, information architecture and service priorities before extending the storefront. Complete content and partner discovery independently of design sign-off. No Git staging, commit, push, deployment, paid provisioning, DNS change or real booking.
 
@@ -161,6 +166,16 @@ Follow-up / blocker:
 
 **Protocol.** [AGENTS section 11](AGENTS.md#11-multi-agent-collaboration) now covers owner assignment, the pre-edit checklist, branch and worktree isolation with a separate Compose project per worktree, the list of shared areas that need coordination, the handoff file fields and the completion report. Sections 2, 4, 5 and 10 no longer ask agents to self-select tasks or to write TASKS and MEMORY before review. The root AGENTS.md points to section 11. [Cursor's handoff](handoffs/cursor.md) holds the evidence. Codex creates its own handoff file.
 
-**Pending.** Owner review of the protocol edits, which remain uncommitted. Decide whether to push the baseline and configure branch protection and hosted CI. D-13 catalog synchronization needs written authorization and a PRD update before any work. Earlier review gates for DISC, UX and INF tasks and O-01 through O-08 are unchanged.
+**Subsequent history.** `6c72489` includes the protocol edits, README and repository policies. The local `origin/main` reference pointed to that commit before homepage consolidation. Hosted checks and branch protection are unverified. D-13 catalog synchronization needs written authorization and a PRD update before any work.
 
 **Stop point.** Wait for the owner's next assignment. No push, deployment, DNS change, paid provisioning or partner request.
+
+## 13. Approved homepage and single preview — 2026-12-22
+
+**Decision (F-10, D-08, UX-03/04/05).** The owner approved the Flights-first design and palette for continued work. Use [the homepage](http://127.0.0.1:3100/) from `main`, not a second worktree. The white panel over the photograph opens on Flights with Round trip selected. Holidays keeps its filters when switching tabs. The navy deck changes manually and opens sample itineraries. The shortlist and drafts clear on refresh.
+
+**Local setup (INF-02).** Follow [README](../README.md#start-locally). Compose, Next.js and Playwright use web port 3100. Port 3000 is internal to Docker only. The API stays on 8000. `/foundation` is a diagnostic on the same web server. Preserve separate volumes, local credentials and ports for any future agent stack.
+
+**Evidence.** [Cursor's handoff](handoffs/cursor.md) records the build, formatting, lint, typing and contract checks, 24 web and 18 API unit tests, one Compose integration test, no migration drift and 17 passing Chromium checks (11 homepage, six foundation). The homepage and connection check returned 200 on 3100 with no host listener on 3000. See the [updated captures and measurements](design/REVIEW.md) for the desktop, tablet and phone layouts.
+
+**Limits.** Review trip is a local planning summary, not a partner search, price, reservation or checkout. No customer data, live inventory or FastMyTrip requests. Keep DISC-01 and PARTNER-POC blocked. O-07 is partially resolved; final assets, other screens, physical device and screen-reader QA remain open. No push or deployment authorized.

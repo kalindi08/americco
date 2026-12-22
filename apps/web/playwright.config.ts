@@ -4,7 +4,7 @@ export default defineConfig({
   forbidOnly: true,
   workers: 1,
   use: {
-    baseURL: "http://127.0.0.1:" + (process.env.WEB_PORT ?? "3000"),
+    baseURL: "http://127.0.0.1:" + (process.env.WEB_PORT || "3100"),
     reducedMotion: "reduce",
     screenshot: "only-on-failure",
   },

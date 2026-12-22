@@ -1,7 +1,8 @@
 # Americco Holidays — UI/UX Design Specification
 
-**Version:** 1.1 | **Date:** 22 December 2026 | **Status:** Homepage design and color palette approved by the owner on 22 December 2026; logo and photography rights still pending  
-**Reference:** PayMyTravel is functional inspiration only. Build an original Americco Holidays identity rather than a replica. The approved reference is the UX-03 homepage prototype (section 5), not a Figma file.
+**Version:** 1.2 | **Date:** 22 December 2026 | **Status:** Owner-approved homepage design, palette and typography. Logo and photography rights remain open.
+
+**Reference:** Use the [Flights-first homepage on port 3100](http://127.0.0.1:3100/) and its [responsive screenshots](design/REVIEW.md) for future work. This is the single approved UX-03 design. PayMyTravel is functional inspiration only.
 
 ## 1. Design objective
 
@@ -25,9 +26,9 @@ The owner approved this palette on 22 December 2026 after reviewing the UX-03 ho
 | --surface | #FFFFFF | Cards, forms, modal |
 | --foreground | #132638 | Ink text |
 | --muted-foreground | #52616B | Secondary text |
-| --brand | #123D54 | Header, primary CTA |
+| --brand | #123D54 | Primary controls and search action on hover |
 | --brand-foreground | #FFFFFF | On brand CTA |
-| --accent | #176B6B | Links and selection |
+| --accent | #176B6B | Active tab, search action, links and selection |
 | --border | #DCE4E7 | Inputs, dividers |
 | --focus | #006D77 | Visible focus outline |
 | --success | #17643D | Verified success |
@@ -53,14 +54,14 @@ Type scale as built (fluid, desktop / mobile):
 | Hero headline (Newsreader) | 44–68 px / 36–48 px |
 | Section heading H2 (Newsreader) | 34–46 px / 26–34 px |
 | Featured destination name (Newsreader) | 30–40 px |
-| City names and dates in the search panel | 22–28 px / 22 px |
+| City names and date numerals in the search panel | 22–28 px / 22 px (20 px below 360 px) |
 | Holiday card title | 18–22 px |
 | Body and links | 15–16 px |
 | Field labels, airport names, notes | 13 px |
 
 Key labels should be at least 14 px. The 13 px search-panel labels are a known exception until the owner decides otherwise. Keep lines to about 65–75 characters.
 
-Layout as built: 4 px spacing base. Page gutter 16 px on phones, growing with the screen to 64 px. Content width 1248 px. Card, panel and deck radius 16 px; search field group 12 px; buttons 9 px. Shadows are soft and used only to lift the search panel and deck cards. Full pill shapes are used only for the main search action, deck labels and position dots.
+Layout as built: 4 px spacing base. Gutters scale from 16 to 64 px at 4% of the viewport until the content reaches its 1248 px cap. Card, panel and deck radius 16 px; search field group 12 px; buttons 9 px. Soft shadows lift the panel, its action and the deck cards. Use pill shapes for the main search action, deck labels and position dots.
 
 Imagery: owned or licensed real photographs (no unverified asset scraping, inaccurate landmarks or implied services). Use 3:2 or 4:3 cards and carefully positioned 16:9/landscape heroes; provide alt text, allow responsive crop and reserve aspect ratio. Use gradients/overlay only for legibility when needed.
 
@@ -68,17 +69,19 @@ Imagery: owned or licensed real photographs (no unverified asset scraping, inacc
 
 | Viewport | Grid and navigation |
 |---|---|
-| 320–479 px | Single-column discovery/search; 16 px gutters; full-width primary CTA; accessible mobile nav |
-| 480–767 px | Adaptive cards, two columns only where naturally readable; stacked search groups |
-| 768–1023 px | Two-column cards, responsive navigation, 24–32 px gutters |
-| 1024–1439 px | 3-column holiday and destination grids; search fields in one row; sticky filters where beneficial |
-| 1440+ px | Same 3-column grids within the 1248 px content width; controlled hero crop |
+| 320–479 px | Drawer, stacked From and To, paired dates and centred action. One column of cards. |
+| 480–767 px | Same search layout and compact header; two columns of cards. |
+| 768–1023 px | Drawer and visible Plan a trip. Route above dates and travellers; holiday filters in one row. Two columns of cards. |
+| 1024–1439 px | Full navigation, one row per flight and three-column holiday and destination grids. |
+| 1440+ px | Same layouts within the 1248 px content width; controlled hero crop. |
 
 On the homepage, the featured destinations deck shows five cards from 768 px up, and one card with the edges of its neighbours below that.
 
 Use CSS responsive layouts and modern image sizing; avoid fixed-width grids that cause overflow. Main content remains reachable with browser zoom and text resize. Avoid blocking overlays. Sticky booking CTA optional on mobile with safe-area and unobstructed content; no stacking competing fixed widgets.
 
 ## 4. Site navigation and IA
+
+The local preview implements `/` and the development-only [connection check](http://127.0.0.1:3100/foundation). Header links navigate within the homepage. Flights and Holidays are tabs, not separate routes. The following table is the proposed production sitemap.
 
 | Group | Pages |
 |---|---|
@@ -93,7 +96,7 @@ Use CSS responsive layouts and modern image sizing; avoid fixed-width grids that
 | Legal | /privacy, /terms, /booking-policy |
 | Staff | /admin/* separate protected layout |
 
-Header: original Americco logo (owner asset pending), primary links, approved support contact; no fake loyalty or account elements. Optional local account icon later. Remaining services in accessible overflow/mega menu only if needed. Mobile drawer includes support and services; closable by keyboard and has correct focus restoration.
+Production header: original Americco logo (owner asset pending), primary links and verified support contact. Only add services and account controls when supported. Preserve the keyboard-accessible mobile drawer and focus restoration.
 
 ## 5. Home page blueprint
 
@@ -101,7 +104,7 @@ Header: original Americco logo (owner asset pending), primary links, approved su
 
 ```text
 COVER PHOTO (arrows change the photo)
-  Logo · Home  Destinations  Holiday packages  Travel guide · Saved · [Plan a trip]
+  Logo · Preview · Home  Destinations  Holiday packages  Travel guide · Saved · [Plan a trip]
   See the world at your pace.                     Location  [←] [→]
   ┌ white search panel ───────────────────────────────────────────
   │ [Flights] [Holidays]               Planning preview · nothing is booked
@@ -112,48 +115,19 @@ NAVY BAND
   Featured destinations                                   View all →
     [small] [medium] [ LARGE CENTRE CARD ] [medium] [small]
                     [←]  • • • • • •  [→]
-WHITE
+LIGHT SECTIONS
   Holiday packages · Travel guide · Footer
 ```
 
-- The search panel opens on Flights. City names are large, airport codes small, and dates read as "23 Dec ’26, Wednesday". The single round action button overlaps the bottom edge of the panel. The Holidays tab holds the destination, style and length search, and each tab keeps its entries.
-- Flights is a local planning preview until FastMyTrip capability is confirmed. It checks the trip and shows an editable summary, but never shows fares or seats and never sends data. Section 6 (Flights/hotels) still governs any live search.
-- On phones, From and To stack, the two dates sit side by side, and the action button stays in reach. The deck shows one card with the edges of its neighbours.
-- The deck is static for now. Card motion is pending the owner's animation reference and must follow section 8.
-
-The outline below is the original proposal, kept for reference. Where they differ, the approved homepage above takes precedence.
-
-Desktop reading order:
-
-```text
-┌────────────────────────────────────────────────────────────┐
-│ Americco logo       Holidays  Destinations  Services  Help │
-├────────────────────────────────────────────────────────────┤
-│  Original destination photograph                          │
-│  Clear travel value proposition                            │
-│  [Explore holidays]  [Ask our team]                         │
-│                                                            │
-│  [Holiday search/destination] [Dates*] [Travelers*] [Search] │
-├────────────────────────────────────────────────────────────┤
-│ Enabled travel services: Flights / Hotels / Holidays / ... │
-├────────────────────────────────────────────────────────────┤
-│ Featured destinations      [View all]                      │
-│ [photo + label] [photo + label] [photo + label]             │
-├────────────────────────────────────────────────────────────┤
-│ Curated holiday packages                                   │
-│ [image, duration, verified price basis, CTA] ...             │
-├────────────────────────────────────────────────────────────┤
-│ Verified service advantages / travel enquiry               │
-├────────────────────────────────────────────────────────────┤
-│ Travel inspiration/blog + footer/legal/support             │
-└────────────────────────────────────────────────────────────┘
-```
-
-*Dates/travelers only when relevant to the approved service. Curated local search may simply use destination/category. Do not imply live inventory.
-
-Mobile: concise header; compact hero with optimized image; stacked search with labeled fields; horizontal service shortcuts only if accessible and discoverable; single/two-column cards sized naturally; prominent support and booking info. Avoid huge hero height pushing search below initial viewport. Do not use forced auto-carousel for critical search.
+- **Search panel:** Flights opens first with Round trip selected. Keep the active tab underlined, the planning notice visible and a single centred teal action overlapping the white panel. Arrow keys, Home and End switch tabs. Switching preserves both drafts.
+- **Flights:** Show cities prominently with airport details beneath. Support one way, round trip and up to four multi-city legs, dates, up to nine travellers and cabin class. **Review trip** focuses the first invalid field or opens an editable local summary. It never requests fares, inventory or reservations. This is distinct from booking review in section 6.
+- **Holidays:** Filter six sample itineraries by destination, travel style and duration. On phones the destination spans both columns above style and duration. Provide a result count, reset, edit and no-match recovery.
+- **Featured destinations:** Arrows, position dots and side cards change the centre photo immediately. Open its itinerary, save it or choose **View all** for the six-card grid. No autoplay or deck animation; motion awaits the owner's reference and must follow section 8.
+- **Saved:** Hearts share a shortlist across the deck, grids and itinerary dialog. Selections live in memory for this page only. The guide and footer explain the preview.
 
 ## 6. Page requirements
+
+These requirements describe future production flows. Homepage approval does not enable live search, enquiries, staff access or a FastMyTrip handoff.
 
 ### Holidays listing
 - Breadcrumb, title, useful context only, search results count, sort and filters (destination, duration, category, price only where valid).
@@ -233,6 +207,7 @@ SEO: SSR or appropriate prerender/revalidation for public pages, unique title/me
 ## 10. Design deliverables and handoff checklist
 
 - [x] Homepage visual direction, color palette and typography approved by the owner (22 December 2026, UX-03).
+- [x] Flights-first homepage, Holidays tab and manual deck checked at 320–1920 px; [desktop, tablet and phone references](design/REVIEW.md) refreshed.
 - [ ] Brand assets/rights and tone approved.
 - [ ] Sitemap + user flows for guest, enquiry, handoff, admin.
 - [ ] Low-fidelity desktop/mobile wireframes (home, listing, detail, review, enquiry, key admin).
@@ -240,6 +215,6 @@ SEO: SSR or appropriate prerender/revalidation for public pages, unique title/me
 - [ ] Prototype interactions including failure states, reduced motion and handoff disclosure.
 - [ ] Token sheet, typography/spacing, component variants, asset exports and implementation notes.
 - [ ] Review with owner and developer; resolve decisions in MEMORY.md.
-- [ ] Validate screenshots and responsive behavior after implementation; use spec and PRD acceptance criteria.
+- [ ] Validate remaining screens and test on physical devices and with screen readers.
 
-No final Figma prototype, photography pack or interface implementation is delivered by this document. They remain tasks in TASKS.md.
+The running homepage is the approved visual baseline. The [other five layout studies](design/layouts.html) remain proposals. See [TASKS](TASKS.md) for outstanding design and launch checks.

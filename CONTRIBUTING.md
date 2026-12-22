@@ -11,7 +11,8 @@ This is a private, proprietary project (see [LICENSE](LICENSE)). Only people and
 ## Branches and worktrees
 
 - Use one branch per task, named `feat/<TASK-ID>-short-name` or `fix/<TASK-ID>-short-name`.
-- Each agent works in its own Git worktree. Give each worktree its own Compose project and ports, for example `docker compose -p americco-cursor up` with `WEB_PORT=3100` and `API_PORT=8100`.
+- Reserve web port `3100` and API port `8000` for the primary checkout. Use the [approved homepage](docs/DESIGN.md) as the design reference.
+- Each agent works in its own Git worktree. For a parallel preview, use separate local credentials, a unique Compose project and free ports, for example `docker compose -p americco-cursor up --build --wait -d` with `WEB_PORT=3200` and `API_PORT=8100` in that shell. Keep the same `WEB_PORT` for Playwright.
 - Never commit, push, merge or deploy without the owner's approval.
 
 ## Ask first

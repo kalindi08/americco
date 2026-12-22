@@ -1,6 +1,6 @@
 # Codex Kickoff Prompt — Americco Holidays
 
-Copy the prompt below into a new Codex session from the root of your local project directory after extracting the documentation. This is the first build request, not a request to publish the website or perform real bookings.
+**Historical first-build prompt.** The local foundation now exists. For new assignments, follow [AGENTS](AGENTS.md) and [TASKS](TASKS.md). Use the [approved Flights-first homepage](http://127.0.0.1:3100/) and [design tokens](DESIGN.md) as the reference. The original proposal and permissions below apply only to the initial build.
 
 ---
 

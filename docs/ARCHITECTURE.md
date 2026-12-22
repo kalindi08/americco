@@ -126,6 +126,10 @@ Use feature boundaries. Each backend module keeps schemas, service logic and rep
 
 ## 4. Frontend architecture
 
+**Current local implementation (UX-03 / INF-02).** The primary Next.js preview is [http://127.0.0.1:3100/](http://127.0.0.1:3100/). Compose forwards loopback port 3100 to the web container's internal port 3000. FastAPI stays on loopback port 8000. The development `/foundation` route checks the API server-side; it is not a second storefront.
+
+The server renders the [approved homepage](DESIGN.md) and supplies the initial calendar day. `apps/web/features/home` keeps the Flights and Holidays drafts, local validation, sample filters, deck selection and Saved list in React state. The two tabs share one page. No trip data goes into URLs, persistent storage, API calls or partner requests. Production catalog search and booking review below are separate requirements.
+
 - App Router route groups separate public and protected layouts. Public catalog, destination and blog pages render server-side or pre-render/revalidate when supported. Admin and booking routes are dynamic/private.
 - Feature modules own search filters, cards, review widgets, forms and domain UI. Shared UI components wrap accessible primitives with project tokens.
 - State: URL query parameters for public search/filter criteria; component state for transient UI; server state from typed API. Add TanStack Query only if repeated client-side server-state needs justify it; do not create unnecessary global store.

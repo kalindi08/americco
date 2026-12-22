@@ -61,7 +61,7 @@ export function Finder({
       id="finder"
       role="search"
       aria-label="Find sample holidays"
-      className="finder container-page"
+      className="finder"
       onSubmit={(e) => {
         e.preventDefault();
         search();
@@ -91,7 +91,7 @@ export function Finder({
         options={lengths}
         onChange={(length) => change({ ...value, length })}
       />
-      <Button type="submit" className="search-action">
+      <Button type="submit" className="panel-action">
         <Search size={20} />
         Search holidays
       </Button>

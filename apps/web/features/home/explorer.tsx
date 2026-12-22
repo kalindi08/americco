@@ -4,7 +4,6 @@ import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   ChevronRight,
   Heart,
   Menu,
@@ -19,6 +18,10 @@ import { Dialog } from "@/components/ui/dialog";
 import { Spotlight } from "./spotlight";
 import { Photo } from "./photography";
 import { Finder } from "./finder";
+import { FlightFinder } from "./flight-finder";
+import { SearchPanel, type Tab } from "./search-panel";
+import { Cards } from "./cards";
+import { Deck } from "./deck";
 import {
   filters,
   ideas,
@@ -51,91 +54,17 @@ function focusSection(id: string) {
   section?.scrollIntoView({ block: "start" });
 }
 
-function Save({
-  idea,
-  saved,
-  toggle,
+export function Explorer({
+  brand,
+  today,
 }: {
-  idea: Idea;
-  saved: boolean;
-  toggle: () => void;
+  brand: ReactNode;
+  today: string;
 }) {
-  return (
-    <button
-      type="button"
-      className="icon-control save-idea"
-      aria-label={`Save ${idea.place}`}
-      aria-pressed={saved}
-      onClick={toggle}
-    >
-      <Heart size={19} fill={saved ? "currentColor" : "none"} />
-    </button>
-  );
-}
-
-function Cards({
-  list,
-  places,
-  open,
-  saved,
-  toggle,
-}: {
-  list: Idea[];
-  places?: boolean;
-  open: (idea: Idea) => void;
-  saved: string[];
-  toggle: (idea: Idea) => void;
-}) {
-  return (
-    <ul className={places ? "destination-grid" : "holiday-grid"}>
-      {list.map((idea) => (
-        <li key={idea.place} className="trip-card">
-          <button
-            type="button"
-            className="card-action"
-            onClick={() => open(idea)}
-            aria-label={places ? `Explore ${idea.place}` : undefined}
-          >
-            <span className="card-photo">
-              <Photo name={places ? idea.photo : idea.cover} />
-            </span>
-            {places ? (
-              <span className="place-title">
-                {idea.place}
-                <ArrowUpRight size={22} />
-              </span>
-            ) : (
-              <span className="trip-text">
-                <span className="flex items-center gap-2 text-sm font-medium text-accent">
-                  <CalendarDays size={16} />
-                  {idea.days} days <span aria-hidden="true">·</span>
-                  {idea.style}
-                </span>
-                <span className="trip-title">
-                  {idea.title}
-                  <ArrowUpRight size={20} />
-                </span>
-                <span className="text-sm leading-relaxed text-muted-foreground">
-                  {idea.stops.join("  ·  ")}
-                </span>
-              </span>
-            )}
-          </button>
-          <Save
-            idea={idea}
-            saved={saved.includes(idea.place)}
-            toggle={() => toggle(idea)}
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function Explorer({ brand }: { brand: ReactNode }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
   const [expanded, setExpanded] = useState(false);
+  const [tab, setTab] = useState<Tab>("flights");
   const [draft, setDraft] = useState(filters);
   const [selection, setSelection] = useState<Filters | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
@@ -193,8 +122,11 @@ export function Explorer({ brand }: { brand: ReactNode }) {
   const cardActions = { open, saved, toggle };
   return (
     <>
-      <a className="skip-link" href="#finder">
-        Skip to holiday search
+      <a
+        className="skip-link"
+        href={tab === "flights" ? "#flight-search" : "#finder"}
+      >
+        Skip to trip search
       </a>
       <header className="site-header">
         <div className="container-page header-inner">
@@ -237,39 +169,61 @@ export function Explorer({ brand }: { brand: ReactNode }) {
         </div>
       </header>
       <main>
-        <Spotlight />
-        <Finder value={draft} change={setDraft} search={() => search(draft)} />
-        <section
-          className="container-page home-section"
-          aria-labelledby="destinations"
-        >
-          <div className="section-heading">
-            <h2 id="destinations" tabIndex={-1}>
-              Featured destinations
-            </h2>
-            <button
-              className="text-action"
-              aria-expanded={expanded}
-              aria-controls="destination-list"
-              onClick={() => setExpanded(!expanded)}
-            >
+        <Spotlight>
+          <SearchPanel
+            tab={tab}
+            select={setTab}
+            flights={
+              <FlightFinder
+                today={today}
+                explore={(place) => {
+                  setTab("holidays");
+                  search({ ...filters, place });
+                }}
+              />
+            }
+            holidays={
+              <Finder
+                value={draft}
+                change={setDraft}
+                search={() => search(draft)}
+              />
+            }
+          />
+        </Spotlight>
+        <section className="destinations-band" aria-labelledby="destinations">
+          <div className="container-page">
+            <div className="section-heading">
+              <div>
+                <h2 id="destinations" tabIndex={-1}>
+                  Featured destinations
+                </h2>
+                <p>Six sample journeys, from island coves to alpine valleys.</p>
+              </div>
+              <button
+                className="text-action"
+                aria-expanded={expanded}
+                aria-controls="destination-list"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {expanded ? (
+                  "Show fewer"
+                ) : (
+                  <>
+                    View all
+                    <span className="hidden sm:inline"> destinations</span>
+                  </>
+                )}
+                <ArrowRight size={18} />
+              </button>
+            </div>
+            <div id="destination-list">
               {expanded ? (
-                "Show fewer"
+                <Cards places list={ideas} {...cardActions} />
               ) : (
-                <>
-                  View all
-                  <span className="hidden sm:inline"> destinations</span>
-                </>
+                <Deck {...cardActions} />
               )}
-              <ArrowRight size={18} />
-            </button>
-          </div>
-          <div id="destination-list">
-            <Cards
-              places
-              list={expanded ? ideas : ideas.slice(0, 4)}
-              {...cardActions}
-            />
+            </div>
           </div>
         </section>
         <section
@@ -316,7 +270,15 @@ export function Explorer({ brand }: { brand: ReactNode }) {
           {selection && (
             <button
               className="text-action mt-4"
-              onClick={() => document.querySelector("select")?.focus()}
+              onClick={() => {
+                setTab("holidays");
+                requestAnimationFrame(() => {
+                  const field =
+                    document.querySelector<HTMLElement>("#finder select");
+                  field?.scrollIntoView({ block: "center" });
+                  field?.focus({ preventScroll: true });
+                });
+              }}
             >
               Edit search
               <ArrowRight size={18} />
@@ -362,8 +324,8 @@ export function Explorer({ brand }: { brand: ReactNode }) {
           )}
           {panel === "preview" && (
             <p>
-              Explore destinations, try the holiday filters and save ideas for
-              this visit. No details are sent to FastMyTrip.
+              Plan a flight, explore destinations, try the holiday filters and
+              save ideas for this visit. No details are sent to FastMyTrip.
             </p>
           )}
           {panel === "plan" && (

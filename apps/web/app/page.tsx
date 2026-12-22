@@ -7,9 +7,9 @@ import { Explorer } from "@/features/home/explorer";
 import "./home.css";
 
 export const metadata = {
-  title: "Holiday ideas | Americco Holidays — Design preview",
+  title: "Plan flights and holidays | Americco Holidays — Design preview",
   description:
-    "Explore sample holidays across India and beyond in the local Americco Holidays design preview.",
+    "Review a flight plan or explore sample holidays in the local Americco Holidays preview. No live fares or bookings.",
 };
 
 function Brand() {
@@ -33,7 +33,7 @@ function Brand() {
 const guide = [
   [
     "Where should I start?",
-    "Pick a destination or choose a travel style. For a short city break, try Dubai. For a longer mountain trip, compare the Swiss route with the other sample itineraries.",
+    "Choose Flights to plan a route and review your dates, or Holidays to find a sample itinerary by destination, travel style and duration. You can switch tabs without losing your edits.",
   ],
   [
     "How do I compare holidays?",
@@ -47,9 +47,10 @@ const guide = [
 
 export default async function Home() {
   await connection();
+  const today = new Date().toISOString().slice(0, 10);
   return (
     <div id="home" className="homepage" tabIndex={-1}>
-      <Explorer brand={<Brand />} />
+      <Explorer brand={<Brand />} today={today} />
       <section className="guide" aria-labelledby="guide">
         <div className="container-page">
           <h2 id="guide" tabIndex={-1}>

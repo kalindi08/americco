@@ -104,9 +104,11 @@ export type Photograph = keyof typeof photos;
 export function Photo({
   name,
   detail = false,
+  sizes = "(max-width:479px) 92vw, (max-width:1023px) 46vw, (max-width:1440px) 31vw, 408px",
 }: {
   name: Photograph;
   detail?: boolean;
+  sizes?: string;
 }) {
   const { main, compact, wide, alt }: Photo = photos[name];
   return (
@@ -120,7 +122,7 @@ export function Photo({
         !detail && (
           <source
             srcSet={`${compact.src} ${compact.width}w, ${main.src} ${main.width}w`}
-            sizes="(max-width:479px) 92vw, (max-width:1023px) 46vw, (max-width:1440px) 31vw, 408px"
+            sizes={sizes}
           />
         )
       )}

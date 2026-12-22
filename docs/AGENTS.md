@@ -8,7 +8,7 @@ Rebuild **americcoholidays.com** from scratch as an original, premium travel dis
 
 Guest-first MVP; prioritize curated holiday and destination discovery, approved travel services, transparent package details, enquiries, secure partner handoff and a protected admin CMS. Staff MFA and RBAC are mandatory at MVP. Optional customer Google OIDC is deferred. Do not duplicate the booking engine or build a payment gateway without separately approved scope.
 
-**Current state:** planning documents only at creation. Read current files/Git history to establish actual state; do not assume app code, live credentials, deployment or integration exist.
+**Current state:** local foundation and [approved Flights-first homepage](DESIGN.md) on [port 3100](http://127.0.0.1:3100/). Flights is an in-memory planner, Holidays uses samples and `/foundation` checks the local API. See [TASKS](TASKS.md), [MEMORY](MEMORY.md) and current Git history before work. Homepage approval does not enable partner access or production deployment.
 
 ## 2. Required repository context
 
@@ -19,7 +19,7 @@ Read these documents in `docs/` at the beginning of a development session, using
 | PRD.md | Product goals, scope, requirements, acceptance and launch gates |
 | ARCHITECTURE.md | Implementation boundaries, topology, data, APIs and integration modes |
 | RULES.md | Detailed mandatory engineering, privacy and security rules |
-| DESIGN.md | Proposed visual identity, information architecture, UX states and accessibility |
+| DESIGN.md | Approved homepage, palette and typography; proposed routes, UX states and accessibility |
 | TASKS.md | Task IDs, dependencies, phase gates, status and acceptance evidence |
 | MEMORY.md | Confirmed user facts, approved vs proposed decisions, unresolved blockers and session handoff |
 | FOUNDATION.md | Current trust boundaries and the gates before customer or staff features |
@@ -154,7 +154,7 @@ Codex and Cursor both work on this repository. Neither owns a layer: either may 
 
 - Use one branch per task, named as in RULES section 3 (for example `feat/LEAD-01-enquiry-api`), and one worktree per agent. Keep the primary checkout on `main` for the owner.
 - Never switch branches, stash, reset, clean or overwrite uncommitted files in a working tree another agent may be using.
-- Each worktree needs its own dependency install, `.local/` secrets (`python infra/init_local.py`) and Compose project, for example `docker compose -p americco-cursor` with its own `WEB_PORT` and `API_PORT`.
+- Each worktree needs its own dependency install, `.local/` secrets (`python infra/init_local.py`) and Compose project, for example `docker compose -p americco-cursor` with its own `WEB_PORT` and `API_PORT`. Reserve 3100 and 8000 for the primary checkout; see [CONTRIBUTING](../CONTRIBUTING.md#branches-and-worktrees).
 - Merges, pushes and commits to `main` require owner approval. Never resolve a conflict by deleting the other agent's functionality.
 
 **Coordinate with the owner before changing:**

@@ -1,12 +1,13 @@
 # Americco Holidays — Product Requirements Document (PRD)
 
-**Version:** 1.0 — draft for stakeholder approval  
+**Version:** 1.1 — draft for stakeholder approval
+
 **Date:** 22 December 2026  
 **Project type:** Ground-up rebuild of a travel storefront and booking gateway  
 **Primary domain:** https://americcoholidays.com/  
 **Parent booking platform:** https://fastmytrip.com/  
 **Functional reference:** https://www.paymytravel.com/  
-**Status:** Planning; no production changes made
+**Status:** Local homepage design approved. Discovery and production scope remain open. No production changes made.
 
 > This document is intended to be the implementation contract for designers, developers and coding assistants. Requirements marked MUST are launch blockers; SHOULD are recommended; MAY are optional. All targets and provisional architecture decisions require stakeholder approval. Where FastMyTrip's contract is unknown, use a mock adapter only in development and do not claim integration is live.
 
@@ -118,17 +119,19 @@ Launch without mandatory public accounts. Staff authentication and authorization
 
 ## 5. Design and UX
 
-### 5.1 Creative direction (proposed)
+### 5.1 Approved homepage direction (UX-03, D-08)
 
-Premium editorial travel aesthetic: deep navy/ink, warm off-white, subtle ocean/teal accents (brand approval pending); high-quality licensed destination photography; crisp type; restrained motion and spacious hierarchy. Use brand-derived design tokens rather than imposing a fixed palette. No generic AI-dashboard appearance, excessive gradients, cluttered badges or unnecessary animations.
+On 22 December 2026 the owner selected the [Flights-first homepage](http://127.0.0.1:3100/) as the reference for future pages. Use the [approved palette, typography and spacing](DESIGN.md): deep navy and ink, warm off-white, white panels, teal actions, Inter for controls and Newsreader for editorial headings. Keep the photo-led header and manual destination deck. Final logo and photography rights still need confirmation.
 
-Build a Figma design system first or approved equivalent: tokens, semantic colors, typography, spacing, radii, focus states, surfaces, iconography, image ratios, motion durations, breakpoints, elevation and interaction states.
+The [working prototype and captures](design/REVIEW.md) are the homepage design reference. Extend these tokens and accessible component states as the remaining screens are approved. This decision does not approve the launch service list, live search, booking or partner access.
 
 ### 5.2 Information architecture
 
+The table describes the target product. Only `/` and the development-only `/foundation` connection check run locally. The two homepage tabs are not standalone service pages.
+
 | Route | Page/function | Priority |
 |---|---|---|
-| / | Homepage with visual destination-led hero, service discovery, search, featured collections, support | M0 |
+| / | Photo header, Flights and Holidays panel, featured destinations, holiday packages, guide and footer | M0 |
 | /holidays | Filterable holiday packages | M0 |
 | /holidays/[slug] | Itinerary, duration, images, inclusions/exclusions, price basis, policies and CTA | M0 |
 | /destinations | Browse destinations | M0 |
@@ -147,9 +150,11 @@ Build a Figma design system first or approved equivalent: tokens, semantic color
 
 ### 5.3 Responsive layouts and components
 
-- Header: brand mark, concise service/destination navigation, support CTA; mobile drawer with keyboard and touch support.
-- Home hero: optimized full-width destination imagery with recognizable search/discovery interaction; avoid auto-playing heavy video by default.
-- Travel service tabs or cards, accessible date and traveler selectors where supported, search controls with clear validation.
+- Header: brand mark and navigation over the cover photograph, Saved, Plan a trip and a keyboard-accessible mobile drawer. Add verified support channels before launch.
+- Home: white panel with Flights selected by default and Holidays second. Preserve edits on tab switches. Stack cities and pair round-trip dates on phones. Keep one centred action per tab.
+- Local preview only: **Review trip** validates one-way, round-trip or multi-city plans and opens an editable summary. **Search holidays** filters six samples. Trip choices and Saved stay in memory; no quote, availability check, booking intent or partner request is created.
+- Featured destinations: navy band with manually selected layered photos and a **View all** grid. Keep the deck free of autoplay and animation pending an approved motion reference.
+- Production service controls must match documented capabilities. Show dates, travellers, live results and handoff actions only as allowed by sections 4 and 6.
 - Destination cards and package cards with verified images, duration, price basis and badges only when factual.
 - Package details: summary, itinerary timeline, inclusions/exclusions, pricing conditions, terms, related destinations, booking/enquiry action.
 - Review: selected package/service, travel dates/pax when supported, non-guaranteed indicative pricing, explicit handoff label, clear continuation CTA.
@@ -582,7 +587,8 @@ Plan build vertical slices: approved mock/real handoff proof-of-concept should b
 
 - [ ] DISC-01: Confirm partner owner, capability matrix, URL/API contract, sandbox and responsibility split.
 - [ ] DISC-02: Crawl/import inventory and confirm approved assets, support details, terms and verified offers.
-- [ ] UX-01: Approve sitemap, homepage + holiday detail + review + mobile designs.
+- [x] UX-03 / UX-04 / UX-05 (homepage only): Approve responsive Flights-first preview, palette and type.
+- [ ] UX-01 through UX-05: Confirm assets, sitemap and remaining detail, review, enquiry, service and admin screens.
 - [ ] INF-01: Initialize monorepo, environment schemas, Compose, DB/Redis, baseline CI/CD, protected branches.
 - [ ] INF-02: Provision staging, private network/configuration, KMS/secrets and health probes.
 - [ ] DATA-01: Implement catalog/destination/content schema, constraints, migrations, seed dev only.
@@ -660,4 +666,4 @@ Technical guidance:
 
 ---
 
-**Next action:** approve the M0 scope and obtain FastMyTrip integration documentation. Then create AGENTS.md, the design system, infrastructure skeleton and an authorized booking-handoff proof of concept. Do not begin real payment functionality or change production DNS in this planning phase.
+**Next action:** confirm M0 services, content rights and the remaining screens against the approved homepage. Obtain authorized FastMyTrip documentation before a handoff proof of concept. Follow [TASKS.md](TASKS.md) for current status and dependencies. Do not enable payments or change production DNS.

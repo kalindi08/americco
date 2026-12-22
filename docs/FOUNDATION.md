@@ -4,11 +4,13 @@
 
 | Boundary                | In this checkpoint                                                                                           | Gate before expansion                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| Browser to Next.js      | Server rendering, noindex, nonce-based CSP, no customer inputs, local Inter variable font and reduced motion | Approve brand and content rights, test screen readers and modest devices, verify production TLS and ingress      |
+| Browser to Next.js      | SSR, noindex, nonce CSP, local fonts, reduced motion and in-memory planning without personal details | Confirm media rights, test screen readers and modest devices, verify production TLS and ingress |
 | Next.js to FastAPI      | Server-only fixed local origin, no redirect following, timeout, runtime validation and generated types       | Define routing, edge limits and trusted proxy configuration before serving customers                             |
 | API to data services    | Private Compose network, separate PostgreSQL roles, bounded pool, authenticated Redis, migration check       | Private TLS, managed secrets, encrypted volumes, least privilege per module, backup and recovery drill           |
 | FastMyTrip              | Disabled capability flags and explicit development mock only                                                 | DISC-01 requires owner-approved documentation, service matrix, responsibility split and sandbox or approved link |
 | Staff and personal data | No admin routes, writes from visitors, sessions, enquiry data or booking records                             | AUTH-01, SEC-KEY-01 and privacy review before exposing protected resources or storing customer data              |
+
+The [homepage](http://127.0.0.1:3100/) opens on Flights. Trip review, holiday filters and Saved use page memory only. The planner never sends selections to FastAPI or FastMyTrip. The [connection check](http://127.0.0.1:3100/foundation) is a development diagnostic on the same web server. Its server-side request uses the local API, published on loopback port 8000.
 
 The status endpoint checks connectivity to FastAPI and exercises Redis. Only readiness also checks the migrated table with the runtime role. Liveness stays independent. The Redis rolling window allows 120 validated status reads per minute per TCP peer. It uses server time, an expiring keyed digest, and atomic Lua. Unavailable rate storage returns 503. A full window returns 429 and Retry-After. Forwarded headers are untrusted. In Compose the Next.js server shares one bucket across visitors. Probes and validation failures are outside this limit. Public deployment needs separate edge, search, session, enquiry, handoff and staff policies.
 
@@ -23,4 +25,6 @@ The current API rejects request bodies, uses server-generated correlation IDs an
 
 ## Review decisions
 
-Use the detailed IDs in TASKS.md where PRD section 20 groups infrastructure work differently. This session covers independent local work under INF-01 through INF-03. Staging (INF-04), the full DATA-01 schema and product screens remain separate. The seed worker has no queue or customer jobs. Choose a queue with JOB-01. Animation and third-party showcase components await a specific interaction, license, accessibility and performance review. The preview artwork and palette remain proposals.
+Use the detailed IDs in TASKS.md where PRD section 20 groups infrastructure work differently. The local foundation covers INF-01 through INF-03. Staging (INF-04), the full DATA-01 schema and production screens remain separate. The seed worker has no queue or customer jobs. Choose a queue with JOB-01.
+
+The owner approved the [homepage, palette and typography](DESIGN.md) on 22 December 2026. Logo and photography rights, new motion and third-party components require separate review.
