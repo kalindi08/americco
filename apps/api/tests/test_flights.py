@@ -83,7 +83,7 @@ def test_airport_lookup(client: TestClient) -> None:
         ("Kerala", ["COK", "CCJ", "TRV"]),
         ("rajasthan", ["JAI", "JDH", "UDR"]),
         ("UAE", ["AUH", "DXB"]),
-        ("Turkey", ["NAV", "IST"]),
+        ("Turkey", ["NAV", "IST", "SAW", "ASR"]),
         ("bombay", ["BOM"]),
         ("not found", []),
     ):
@@ -92,7 +92,7 @@ def test_airport_lookup(client: TestClient) -> None:
     kochi = client.get(AIRPORTS, params={"q": "COK"}).json()["items"][0]
     assert (kochi["state"], kochi["country"]) == ("Kerala", "India")
     everything = client.get(AIRPORTS, params={"limit": 100}).json()
-    assert everything["total"] == len(everything["items"]) > 60
+    assert everything["total"] > len(everything["items"]) == 100
     assert everything["items"][0]["country"] == "India"
     all_items = client.get(AIRPORTS).json()["items"]
     page = client.get(AIRPORTS, params={"offset": 1, "limit": 2}).json()

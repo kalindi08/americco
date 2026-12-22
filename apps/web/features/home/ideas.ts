@@ -20,7 +20,7 @@ export const ideas: Idea[] = [
   {
     place: "Bali",
     slug: "temples-and-terraces-of-bali",
-    placeSlug: "bali",
+    placeSlug: "indonesia/bali",
     region: "Indonesia",
     photo: "bali",
     cover: "temple",
@@ -34,7 +34,7 @@ export const ideas: Idea[] = [
   {
     place: "Dubai",
     slug: "dubai-creek-to-coast",
-    placeSlug: "dubai",
+    placeSlug: "united-arab-emirates/dubai",
     region: "United Arab Emirates",
     photo: "dubai",
     cover: "dubai",
@@ -62,7 +62,7 @@ export const ideas: Idea[] = [
   {
     place: "Rajasthan",
     slug: "rajasthan-in-colour",
-    placeSlug: "rajasthan",
+    placeSlug: "india/rajasthan",
     region: "India",
     photo: "jaipur",
     cover: "jaipur",
@@ -90,7 +90,7 @@ export const ideas: Idea[] = [
   {
     place: "Cappadocia",
     slug: "the-valleys-of-cappadocia",
-    placeSlug: "cappadocia",
+    placeSlug: "turkiye/cappadocia",
     region: "Türkiye",
     photo: "cappadocia",
     cover: "cappadocia",

@@ -166,7 +166,8 @@ API conventions:
 
 | Method | Path | Notes |
 |---|---|---|
-| GET | /api/v1/destinations, /api/v1/destinations/{slug} | Published content |
+| GET | /api/v1/destinations/regions, /categories, /countries, /countries/{country}, /countries/{country}/cities/{city}, .../attractions/{attraction}, /search, /featured | Implemented (GEO-01); published content only, see [DESTINATIONS](DESTINATIONS.md) |
+| GET | /api/v1/offices | Implemented (GEO-01); FastMyTrip branch countries |
 | GET | /api/v1/packages, /api/v1/packages/{slug} | Catalog and filters |
 | GET | /api/v1/services, /api/v1/offers, /api/v1/blog | Enabled/valid/published entries |
 | GET | /api/v1/flights/capabilities, /api/v1/airports/search | Implemented; development provider only, otherwise disabled |
@@ -182,7 +183,9 @@ API conventions:
 
 ```mermaid
 erDiagram
-  DESTINATIONS ||--o{ PACKAGES : contains
+  COUNTRIES ||--o{ CITIES : contains
+  CITIES ||--o{ ATTRACTIONS : contains
+  COUNTRIES ||--o{ PACKAGES : contains
   PACKAGES ||--o{ ITINERARY_DAYS : includes
   PACKAGES ||--o{ PACKAGE_MEDIA : displays
   MEDIA_ASSETS ||--o{ PACKAGE_MEDIA : links

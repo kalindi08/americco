@@ -2,7 +2,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from app.db.models import SLUG
+from app.db.base import SLUG
 
 Slug = Annotated[str, Field(pattern=SLUG, max_length=64)]
 Style = Literal["beach", "mountains", "culture", "city"]
@@ -26,9 +26,11 @@ class Price(BaseModel):
 
 
 class DestinationRef(BaseModel):
-    slug: str
+    """The city or area when the package has one, otherwise the country."""
+
     name: str
     country: str
+    path: str
 
 
 class PackageSummary(BaseModel):
@@ -57,22 +59,6 @@ class PackageDetail(PackageSummary):
     exclusions: list[str]
 
 
-class DestinationSummary(BaseModel):
-    slug: str
-    name: str
-    country: str
-    region: str
-    summary: str
-    photo: Photo | None
-    package_count: int
-    source: Source
-
-
-class DestinationDetail(DestinationSummary):
-    description: str
-    packages: list[PackageSummary]
-
-
 class PackagePage(BaseModel):
     items: list[PackageSummary]
     total: int
@@ -80,16 +66,9 @@ class PackagePage(BaseModel):
     limit: int
 
 
-class DestinationPage(BaseModel):
-    items: list[DestinationSummary]
-    total: int
-    offset: int
-    limit: int
-
-
 class PackageQuery(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    destination: Slug | None = None
+    country: Slug | None = None
     style: Style | None = None
     min_days: int | None = Field(default=None, ge=1, le=60)
     max_days: int | None = Field(default=None, ge=1, le=60)
@@ -101,9 +80,3 @@ class PackageQuery(BaseModel):
         if self.min_days and self.max_days and self.min_days > self.max_days:
             raise ValueError("min_days exceeds max_days")
         return self
-
-
-class DestinationQuery(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    offset: int = Field(default=0, ge=0, le=1000)
-    limit: int = Field(default=24, ge=1, le=24)

@@ -71,40 +71,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/destinations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Destination List */
-        get: operations["destination_list_api_v1_destinations_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/destinations/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Destination Detail */
-        get: operations["destination_detail_api_v1_destinations__slug__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/packages": {
         parameters: {
             query?: never;
@@ -131,6 +97,193 @@ export interface paths {
         };
         /** Package Detail */
         get: operations["package_detail_api_v1_packages__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Region List */
+        get: operations["region_list_api_v1_destinations_regions_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/regions/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Region Detail */
+        get: operations["region_detail_api_v1_destinations_regions__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Category List */
+        get: operations["category_list_api_v1_destinations_categories_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/countries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Country List */
+        get: operations["country_list_api_v1_destinations_countries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/countries/{country}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Country Detail */
+        get: operations["country_detail_api_v1_destinations_countries__country__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/countries/{country}/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** City List */
+        get: operations["city_list_api_v1_destinations_countries__country__cities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/countries/{country}/cities/{city}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** City Detail */
+        get: operations["city_detail_api_v1_destinations_countries__country__cities__city__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/countries/{country}/cities/{city}/attractions/{attraction}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Attraction Detail */
+        get: operations["attraction_detail_api_v1_destinations_countries__country__cities__city__attractions__attraction__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Destination Search */
+        get: operations["destination_search_api_v1_destinations_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/featured": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Destination Featured */
+        get: operations["destination_featured_api_v1_destinations_featured_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/offices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Office List */
+        get: operations["office_list_api_v1_offices_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -228,6 +381,66 @@ export interface components {
             /** Offset */
             offset: number;
         };
+        /** ArrivalAirport */
+        ArrivalAirport: {
+            /** Iata */
+            iata: string;
+            /** Name */
+            name: string;
+            /** City */
+            city: string | null;
+            /**
+             * Flights
+             * @description The flight search knows this airport, so it can pre-fill
+             */
+            flights: boolean;
+        };
+        /** AttractionDetail */
+        AttractionDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /** Summary */
+            summary: string;
+            /** Introduction */
+            introduction: string | null;
+            /** Review */
+            review: boolean;
+            photo: components["schemas"]["Photo"] | null;
+            /** Gallery */
+            gallery: components["schemas"]["GalleryPhoto"][];
+            /** Categories */
+            categories: components["schemas"]["Category"][];
+            /** Guides */
+            guides: components["schemas"]["Guide"][];
+            /** Faqs */
+            faqs: components["schemas"]["Faq"][];
+            /** Sources */
+            sources: components["schemas"]["Reference"][];
+            /** Seo Title */
+            seo_title: string | null;
+            /** Seo Description */
+            seo_description: string | null;
+            /** Published At */
+            published_at: string | null;
+            /** Last Verified At */
+            last_verified_at: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            country: components["schemas"]["Link"];
+            city: components["schemas"]["Link"];
+            /** Official Url */
+            official_url: string | null;
+            visitor: components["schemas"]["Visitor"] | null;
+            /** Nearby */
+            nearby: components["schemas"]["Card"][];
+        };
         /** BusEnquiry */
         BusEnquiry: {
             /**
@@ -273,35 +486,39 @@ export interface components {
              */
             status_verification: false;
         };
-        /** DestinationDetail */
-        DestinationDetail: {
+        /**
+         * Card
+         * @description A country, city or attraction in lists, search results and related places.
+         */
+        Card: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "country" | "city" | "attraction";
             /** Slug */
             slug: string;
             /** Name */
             name: string;
-            /** Country */
-            country: string;
-            /** Region */
-            region: string;
+            /** Path */
+            path: string;
+            /** Context */
+            context: string;
             /** Summary */
             summary: string;
             photo: components["schemas"]["Photo"] | null;
-            /** Package Count */
-            package_count: number;
+            /** Categories */
+            categories: string[];
             /**
-             * Source
-             * @enum {string}
+             * Review
+             * @description Not yet published. Only returned in local development.
              */
-            source: "sample" | "owner" | "fastmytrip";
-            /** Description */
-            description: string;
-            /** Packages */
-            packages: components["schemas"]["PackageSummary"][];
+            review: boolean;
         };
-        /** DestinationPage */
-        DestinationPage: {
+        /** CardPage */
+        CardPage: {
             /** Items */
-            items: components["schemas"]["DestinationSummary"][];
+            items: components["schemas"]["Card"][];
             /** Total */
             total: number;
             /** Offset */
@@ -309,35 +526,163 @@ export interface components {
             /** Limit */
             limit: number;
         };
-        /** DestinationRef */
-        DestinationRef: {
+        /** Category */
+        Category: {
             /** Slug */
             slug: string;
             /** Name */
             name: string;
-            /** Country */
-            country: string;
-        };
-        /** DestinationSummary */
-        DestinationSummary: {
-            /** Slug */
-            slug: string;
-            /** Name */
-            name: string;
-            /** Country */
-            country: string;
-            /** Region */
-            region: string;
             /** Summary */
             summary: string;
+        };
+        /** CategoryCount */
+        CategoryCount: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Summary */
+            summary: string;
+            /** Count */
+            count: number;
+        };
+        /** CityDetail */
+        CityDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /** Summary */
+            summary: string;
+            /** Introduction */
+            introduction: string | null;
+            /** Review */
+            review: boolean;
             photo: components["schemas"]["Photo"] | null;
-            /** Package Count */
-            package_count: number;
+            /** Gallery */
+            gallery: components["schemas"]["GalleryPhoto"][];
+            /** Categories */
+            categories: components["schemas"]["Category"][];
+            /** Guides */
+            guides: components["schemas"]["Guide"][];
+            /** Faqs */
+            faqs: components["schemas"]["Faq"][];
+            /** Sources */
+            sources: components["schemas"]["Reference"][];
+            /** Seo Title */
+            seo_title: string | null;
+            /** Seo Description */
+            seo_description: string | null;
+            /** Published At */
+            published_at: string | null;
+            /** Last Verified At */
+            last_verified_at: string | null;
             /**
-             * Source
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /**
+             * Kind
              * @enum {string}
              */
-            source: "sample" | "owner" | "fastmytrip";
+            kind: "city" | "area";
+            country: components["schemas"]["Link"];
+            /** Airports */
+            airports: components["schemas"]["ArrivalAirport"][];
+            /** Attractions */
+            attractions: components["schemas"]["Card"][];
+            /** Itineraries */
+            itineraries: components["schemas"]["Itinerary"][];
+            /** Related */
+            related: components["schemas"]["Card"][];
+            /** Packages */
+            packages: components["schemas"]["PackageSummary"][];
+        };
+        /** ContinentGroup */
+        ContinentGroup: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /** Count */
+            count: number;
+            /** Regions */
+            regions: components["schemas"]["RegionCount"][];
+        };
+        /** CountryDetail */
+        CountryDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+            /** Summary */
+            summary: string;
+            /** Introduction */
+            introduction: string | null;
+            /** Review */
+            review: boolean;
+            photo: components["schemas"]["Photo"] | null;
+            /** Gallery */
+            gallery: components["schemas"]["GalleryPhoto"][];
+            /** Categories */
+            categories: components["schemas"]["Category"][];
+            /** Guides */
+            guides: components["schemas"]["Guide"][];
+            /** Faqs */
+            faqs: components["schemas"]["Faq"][];
+            /** Sources */
+            sources: components["schemas"]["Reference"][];
+            /** Seo Title */
+            seo_title: string | null;
+            /** Seo Description */
+            seo_description: string | null;
+            /** Published At */
+            published_at: string | null;
+            /** Last Verified At */
+            last_verified_at: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Iso2 */
+            iso2: string;
+            continent: components["schemas"]["Link"];
+            region: components["schemas"]["Link"] | null;
+            facts: components["schemas"]["Facts"];
+            /** Airports */
+            airports: components["schemas"]["ArrivalAirport"][];
+            /** Cities */
+            cities: components["schemas"]["Card"][];
+            /** Attractions */
+            attractions: components["schemas"]["Card"][];
+            /** Itineraries */
+            itineraries: components["schemas"]["Itinerary"][];
+            /** Related */
+            related: components["schemas"]["Card"][];
+            /** Offices */
+            offices: components["schemas"]["Office"][];
+            /** Packages */
+            packages: components["schemas"]["PackageSummary"][];
+        };
+        /**
+         * DestinationRef
+         * @description The city or area when the package has one, otherwise the country.
+         */
+        DestinationRef: {
+            /** Name */
+            name: string;
+            /** Country */
+            country: string;
+            /** Path */
+            path: string;
         };
         /** EnquiryLeg */
         EnquiryLeg: {
@@ -410,6 +755,24 @@ export interface components {
             message: string;
             /** Request Id */
             request_id: string;
+        };
+        /** Facts */
+        Facts: {
+            /** Capital */
+            capital: string | null;
+            /** Currencies */
+            currencies: string[];
+            /** Languages */
+            languages: string[];
+            /** Time Zones */
+            time_zones: string[];
+        };
+        /** Faq */
+        Faq: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
         };
         /** FlightCapabilities */
         FlightCapabilities: {
@@ -625,6 +988,46 @@ export interface components {
             marketing_carrier?: components["schemas"]["Airline"] | null;
             operating_carrier?: components["schemas"]["Airline"] | null;
         };
+        /** GalleryPhoto */
+        GalleryPhoto: {
+            /** Key */
+            key: string;
+            /** Alt */
+            alt: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "hero" | "gallery";
+            /** Caption */
+            caption: string | null;
+            /** Creator */
+            creator: string | null;
+            /** Licence */
+            licence: string | null;
+            /** Source */
+            source: string;
+            /** Focal X */
+            focal_x: number;
+            /** Focal Y */
+            focal_y: number;
+        };
+        /** Guide */
+        Guide: {
+            /**
+             * Section
+             * @enum {string}
+             */
+            section: "overview" | "best_time" | "climate" | "culture" | "cuisine" | "getting_around" | "connectivity" | "visa" | "tips" | "things_to_do" | "food_and_drink" | "where_to_stay";
+            /** Heading */
+            heading: string | null;
+            /** Body */
+            body: string;
+            /** Audience */
+            audience: string | null;
+            /** Last Verified At */
+            last_verified_at: string | null;
+        };
         /** Health */
         Health: {
             /**
@@ -634,6 +1037,28 @@ export interface components {
              */
             status: "ok";
         };
+        /** Itinerary */
+        Itinerary: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Summary */
+            summary: string;
+            /** Duration Days */
+            duration_days: number;
+            /** Days */
+            days: components["schemas"]["ItineraryDay"][];
+        };
+        /** ItineraryDay */
+        ItineraryDay: {
+            /** Day */
+            day: number;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string | null;
+        };
         /** ItineraryStop */
         ItineraryStop: {
             /** Day */
@@ -642,6 +1067,50 @@ export interface components {
             title: string;
             /** Description */
             description: string | null;
+        };
+        /** Link */
+        Link: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Path */
+            path: string;
+        };
+        /**
+         * Office
+         * @description A FastMyTrip branch record. Contact details appear only once verified.
+         */
+        Office: {
+            /**
+             * Operator
+             * @constant
+             */
+            operator: "FastMyTrip";
+            /** Country */
+            country: string;
+            /** Iso2 */
+            iso2: string;
+            /** Path */
+            path: string | null;
+            /** City */
+            city: string | null;
+            /** Name */
+            name: string | null;
+            /** Address */
+            address: string | null;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Hours */
+            hours: string | null;
+            /** Languages */
+            languages: string[];
+            /** Contact Verified At */
+            contact_verified_at: string | null;
+            /** Last Verified At */
+            last_verified_at: string | null;
         };
         /** PackageDetail */
         PackageDetail: {
@@ -753,6 +1222,55 @@ export interface components {
              */
             verified_at: string;
         };
+        /** Reference */
+        Reference: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "official_tourism" | "government" | "immigration" | "attraction" | "open_data" | "owner";
+            /** Organization */
+            organization: string;
+            /** Title */
+            title: string | null;
+            /** Url */
+            url: string | null;
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+        };
+        /** RegionCount */
+        RegionCount: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Summary */
+            summary: string | null;
+            /** Path */
+            path: string;
+            /** Count */
+            count: number;
+        };
+        /** RegionDetail */
+        RegionDetail: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "continent" | "region";
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Summary */
+            summary: string | null;
+            continent: components["schemas"]["Link"] | null;
+            /** Countries */
+            countries: components["schemas"]["Card"][];
+        };
         /** Status */
         Status: {
             /**
@@ -787,6 +1305,18 @@ export interface components {
             adults: number;
             /** Children */
             children: number;
+        };
+        /** Visitor */
+        Visitor: {
+            /** Opening Hours */
+            opening_hours: string | null;
+            /** Entry Fees */
+            entry_fees: string | null;
+            /**
+             * Verified At
+             * Format: date-time
+             */
+            verified_at: string;
         };
     };
     responses: never;
@@ -1112,136 +1642,10 @@ export interface operations {
             };
         };
     };
-    destination_list_api_v1_destinations_get: {
-        parameters: {
-            query?: {
-                offset?: number;
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DestinationPage"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Too Many Requests */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-        };
-    };
-    destination_detail_api_v1_destinations__slug__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["DestinationDetail"];
-                };
-            };
-            /** @description Not Found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Too Many Requests */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Internal Server Error */
-            500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Error"];
-                };
-            };
-        };
-    };
     package_list_api_v1_packages_get: {
         parameters: {
             query?: {
-                destination?: string | null;
+                country?: string | null;
                 style?: ("beach" | "mountains" | "culture" | "city") | null;
                 min_days?: number | null;
                 max_days?: number | null;
@@ -1328,6 +1732,699 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    region_list_api_v1_destinations_regions_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ContinentGroup"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    region_detail_api_v1_destinations_regions__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegionDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    category_list_api_v1_destinations_categories_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CategoryCount"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    country_list_api_v1_destinations_countries_get: {
+        parameters: {
+            query?: {
+                q?: string;
+                continent?: string | null;
+                region?: string | null;
+                category?: string | null;
+                featured?: boolean;
+                holidays?: boolean;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardPage"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    country_detail_api_v1_destinations_countries__country__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                country: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountryDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    city_list_api_v1_destinations_countries__country__cities_get: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                country: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardPage"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    city_detail_api_v1_destinations_countries__country__cities__city__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                country: string;
+                city: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CityDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    attraction_detail_api_v1_destinations_countries__country__cities__city__attractions__attraction__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                country: string;
+                city: string;
+                attraction: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttractionDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    destination_search_api_v1_destinations_search_get: {
+        parameters: {
+            query: {
+                q: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CardPage"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    destination_featured_api_v1_destinations_featured_get: {
+        parameters: {
+            query?: {
+                category?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Card"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    office_list_api_v1_offices_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Office"][];
                 };
             };
             /** @description Unprocessable Content */

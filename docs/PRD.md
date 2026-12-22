@@ -131,8 +131,10 @@ The table describes the target product. Only `/` and the development-only `/foun
 | / | Photo header, Flights, Hotels, Holidays and Bus panel, featured destinations, holiday packages, guide and footer | M0 |
 | /holidays | Filterable holiday packages | M0 |
 | /holidays/[slug] | Itinerary, duration, images, inclusions/exclusions, price basis, policies and CTA | M0 |
-| /destinations | Browse destinations | M0 |
-| /destinations/[slug] | Destination overview and relevant packages | M0 |
+| /destinations | Search and filter countries by continent, region and interest | M0 |
+| /destinations/region/[slug] | Continent or region with its countries | M0 |
+| /destinations/[country], /[country]/[city], /[country]/[city]/[attraction] | Place overview, sourced guides, airports, relevant packages (GEO-01, see [DESTINATIONS](DESTINATIONS.md)) | M0 |
+| /our-offices | FastMyTrip branch countries, kept apart from the destination catalogue | M0 |
 | /flights | Flight search/entry or approved redirect/enquiry | Conditional M0 |
 | /hotels | Hotel search/entry or approved redirect/enquiry | Conditional M0 |
 | /buses | Bus search/entry or approved redirect/enquiry | Conditional M0 |
@@ -364,8 +366,8 @@ PostgreSQL is authoritative for published content, local enquiries and booking h
 
 | Entity | Main fields (illustrative) |
 |---|---|
-| destinations | id, slug, name, country, region, description, SEO metadata, published_at |
-| packages | id, destination_id, slug, title, duration_days, overview, starting_price_minor, currency, price_basis, valid_until, status, verified_at |
+| countries, cities, attractions | Destination hierarchy with editorial status, sources and verification dates; see [DESTINATIONS](DESTINATIONS.md) |
+| packages | id, country_id, city_id, slug, title, duration_days, overview, starting_price_minor, currency, price_basis, valid_until, status, verified_at |
 | package_itinerary_days | id, package_id, day_number, title, description |
 | media_assets | id, storage_key, alt_text, dimensions, source/licence, status |
 | package_media | package_id, media_id, sort_order |
@@ -387,8 +389,8 @@ Use constraints for unique valid mappings, publication lifecycle, status transit
 
 | Method and route | Responsibility |
 |---|---|
-| GET /api/v1/destinations | Published listing, pagination, filters |
-| GET /api/v1/destinations/{slug} | Public destination details |
+| GET /api/v1/destinations/... | Published regions, categories, countries, cities and attractions, search and featured places (GEO-01, see [DESTINATIONS](DESTINATIONS.md)) |
+| GET /api/v1/offices | Published FastMyTrip branch countries |
 | GET /api/v1/packages | Published packages, bounded pagination and validated filters |
 | GET /api/v1/packages/{slug} | Public package details |
 | GET /api/v1/services | Supported capabilities and service metadata |

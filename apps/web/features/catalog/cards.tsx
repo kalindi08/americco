@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarDays } from "lucide-react";
 import { Photo } from "../home/photography";
-import {
-  formatPrice,
-  plural,
-  styleNames,
-  type DestinationSummary,
-  type PackageSummary,
-} from "./model";
+import { formatPrice, styleNames, type PackageSummary } from "./model";
 
 export function PackageCards({ list }: { list: PackageSummary[] }) {
   return (
@@ -40,39 +34,6 @@ export function PackageCards({ list }: { list: PackageSummary[] }) {
                   From {formatPrice(item.price)}
                 </span>
               )}
-            </span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export function DestinationCards({ list }: { list: DestinationSummary[] }) {
-  return (
-    <ul className="destination-grid">
-      {list.map((place) => (
-        <li key={place.slug} className="trip-card">
-          <Link
-            href={`/destinations/${place.slug}`}
-            prefetch={false}
-            className="card-action"
-          >
-            <span className="card-photo">
-              {place.photo && <Photo name={place.photo.key} />}
-              <span className="place-title">
-                {place.name}
-                <ArrowRight size={18} />
-              </span>
-            </span>
-            <span className="trip-text">
-              <span className="text-sm font-medium text-accent">
-                {place.country} <span aria-hidden="true">·</span> {place.region}
-              </span>
-              <span className="leading-relaxed">{place.summary}</span>
-              <span className="text-sm text-muted-foreground">
-                {plural(place.package_count, "holiday")}
-              </span>
             </span>
           </Link>
         </li>

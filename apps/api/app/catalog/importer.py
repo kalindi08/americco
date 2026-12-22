@@ -9,12 +9,12 @@ from typing import Annotated, Literal, Self
 from uuid import UUID, uuid5
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import func
+from sqlalchemy import func, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.catalog.contracts import PriceBasis, Slug, Source, Style
-from app.db.models import Destination, ItineraryDay, Media, Package, PackageMedia
+from app.db.models import ItineraryDay, Media, Package, PackageMedia
 
 SAMPLES = Path(__file__).with_name("samples.json")
 NAMESPACE = UUID("6f1f6d1e-6a3c-4f0e-9a51-1d0f2b7c9e40")
@@ -51,21 +51,10 @@ class DayIn(Strict):
     description: Body | None = None
 
 
-class DestinationIn(Strict):
-    slug: Slug
-    name: Name
-    country: Name
-    region: Name
-    summary: Line
-    description: Body
-    photo: Slug | None = None
-    rank: Rank = 100
-    published: bool = True
-
-
 class PackageIn(Strict):
     slug: Slug
-    destination: Slug
+    country: Slug
+    city: Slug | None = None
     title: Title
     duration_days: int = Field(ge=1, le=60)
     style: Style
@@ -91,22 +80,18 @@ class PackageIn(Strict):
 class Catalog(Strict):
     source: Source
     photos: list[PhotoIn] = Field(max_length=500)
-    destinations: list[DestinationIn] = Field(max_length=200)
     packages: list[PackageIn] = Field(max_length=1000)
 
     @model_validator(mode="after")
     def references(self) -> Self:
         photos = {photo.key for photo in self.photos}
-        places = {place.slug for place in self.destinations}
         slugs = [package.slug for package in self.packages]
-        if len(photos) != len(self.photos) or len(places) != len(self.destinations):
-            raise ValueError("Duplicate photo or destination")
+        if len(photos) != len(self.photos):
+            raise ValueError("Duplicate photo")
         if len(set(slugs)) != len(slugs):
             raise ValueError("Duplicate package")
-        used = {place.photo for place in self.destinations if place.photo}
-        used.update(key for package in self.packages for key in package.photos)
-        if not used <= photos or not {p.destination for p in self.packages} <= places:
-            raise ValueError("Unknown photo or destination")
+        if not {key for package in self.packages for key in package.photos} <= photos:
+            raise ValueError("Unknown photo")
         return self
 
 
@@ -118,8 +103,14 @@ def read(path: Path = SAMPLES) -> Catalog:
     return Catalog.model_validate_json(path.read_bytes())
 
 
-async def load(conn: AsyncConnection, catalog: Catalog) -> None:
-    """Idempotent. Rows that already exist are left unchanged, so no UPDATE right is needed."""
+def places(package: PackageIn) -> dict[str, UUID | None]:
+    """Same identifiers as the destination importer, so packages can point at imported places."""
+    city = ident("city", f"{package.country}/{package.city}") if package.city else None
+    return {"country_id": ident("country", package.country), "city_id": city}
+
+
+async def load_photos(conn: AsyncConnection, catalog: Catalog) -> None:
+    """Idempotent. Rows that already exist are left unchanged."""
     if catalog.photos:
         await conn.execute(
             insert(Media)
@@ -137,29 +128,13 @@ async def load(conn: AsyncConnection, catalog: Catalog) -> None:
             )
             .on_conflict_do_nothing()
         )
-    if catalog.destinations:
-        await conn.execute(
-            insert(Destination)
-            .values(
-                [
-                    {
-                        "id": ident("destination", place.slug),
-                        "slug": place.slug,
-                        "name": place.name,
-                        "country": place.country,
-                        "region": place.region,
-                        "summary": place.summary,
-                        "description": place.description,
-                        "cover_media_id": ident("media", place.photo) if place.photo else None,
-                        "source": catalog.source,
-                        "rank": place.rank,
-                        "published_at": func.now() if place.published else None,
-                    }
-                    for place in catalog.destinations
-                ]
-            )
-            .on_conflict_do_nothing()
-        )
+
+
+async def load_packages(conn: AsyncConnection, catalog: Catalog) -> None:
+    """Idempotent. Runs after the destination import because packages reference its places.
+
+    Packages seeded before destinations existed gain their place once; nothing else is updated.
+    """
     for package in catalog.packages:
         package_id = ident("package", package.slug)
         price = package.price
@@ -167,7 +142,7 @@ async def load(conn: AsyncConnection, catalog: Catalog) -> None:
             insert(Package)
             .values(
                 id=package_id,
-                destination_id=ident("destination", package.destination),
+                **places(package),
                 slug=package.slug,
                 title=package.title,
                 duration_days=package.duration_days,
@@ -212,4 +187,9 @@ async def load(conn: AsyncConnection, catalog: Catalog) -> None:
                 ]
             )
             .on_conflict_do_nothing()
+        )
+        await conn.execute(
+            update(Package)
+            .where(Package.slug == package.slug, Package.country_id.is_(None))
+            .values(**places(package))
         )

@@ -114,11 +114,13 @@ function Example({ sample, search }: { sample: Sample; search: Search }) {
 export function Discovery({
   options,
   previewAction,
+  to,
 }: {
   options: Options;
   previewAction: (search: Search) => Promise<Preview>;
+  to?: string;
 }) {
-  const [search, setSearch] = useState(() => initialSearch(options));
+  const [search, setSearch] = useState(() => initialSearch(options, to));
   const [preview, setPreview] = useState<Preview | null>(null);
   const [busy, setBusy] = useState(false);
   const feedback = useRef<HTMLDivElement>(null);

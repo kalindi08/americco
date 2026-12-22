@@ -26,6 +26,7 @@ import temple from "./photos/temple.webp";
 import templeCompact from "./photos/temple-card.webp";
 import alpine from "./photos/alpine.webp";
 import alpineCompact from "./photos/alpine-card.webp";
+import { countryPhotos } from "./country-photos";
 
 // The CDN renditions are bundled locally. No image proxy, remote URLs or inline CSS.
 type Photo = {
@@ -98,10 +99,15 @@ const photos = {
     compact: alpineCompact,
     alt: "Sunlight on the cliffs of Lauterbrunnen",
   },
+  ...countryPhotos,
 } satisfies Record<string, Photo>;
 export type Photograph = keyof typeof photos;
 export function isPhotograph(key: string): key is Photograph {
   return Object.hasOwn(photos, key);
+}
+export function photoSource(name: Photograph) {
+  const { main } = photos[name] as Photo;
+  return { url: main.src, width: main.width, height: main.height };
 }
 
 export function Photo({

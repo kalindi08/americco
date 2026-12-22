@@ -77,10 +77,7 @@ export default async function Holiday({ params }: Props) {
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href={`/destinations/${trip.destination.slug}`}
-                      prefetch={false}
-                    >
+                    <Link href={trip.destination.path} prefetch={false}>
                       {trip.destination.name}
                     </Link>
                   </li>
@@ -95,8 +92,10 @@ export default async function Holiday({ params }: Props) {
                   <Compass size={16} /> {styleNames[trip.style]}
                 </li>
                 <li>
-                  <MapPin size={16} /> {trip.destination.name},{" "}
-                  {trip.destination.country}
+                  <MapPin size={16} />{" "}
+                  {trip.destination.name === trip.destination.country
+                    ? trip.destination.name
+                    : `${trip.destination.name}, ${trip.destination.country}`}
                 </li>
               </ul>
               {trip.source === "sample" && (
@@ -199,7 +198,7 @@ export default async function Holiday({ params }: Props) {
                 Search sample flights <ArrowRight size={18} />
               </Link>
               <Link
-                href={`/destinations/${trip.destination.slug}`}
+                href={trip.destination.path}
                 prefetch={false}
                 className="text-action"
               >

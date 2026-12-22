@@ -17,14 +17,14 @@ from sqlalchemy import (
     text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 
-SLUG = "^[a-z0-9]+(-[a-z0-9]+)*$"
+from app.db.base import SLUG, Base
+from app.destinations import models as destinations
+
+__all__ = ["SLUG", "Base", "destinations"]
+
 SOURCES = "('sample', 'owner', 'fastmytrip')"
-
-
-class Base(DeclarativeBase):
-    pass
 
 
 class Service(Base):
@@ -52,10 +52,13 @@ class Media(Base):
     height: Mapped[int | None]
     source: Mapped[str] = mapped_column(String(200))
     licence: Mapped[str | None] = mapped_column(String(200))
+    creator: Mapped[str | None] = mapped_column(String(200))
     status: Mapped[str] = mapped_column(String(16), server_default="active")
 
 
 class Destination(Base):
+    """Flat sample places from migration 0002, replaced by countries and cities (GEO-01)."""
+
     __tablename__ = "destinations"
     __table_args__ = (
         CheckConstraint(f"slug ~ '{SLUG}'", name="destination_slug"),
@@ -102,7 +105,9 @@ class Package(Base):
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True)
-    destination_id: Mapped[UUID] = mapped_column(ForeignKey("destinations.id"), index=True)
+    destination_id: Mapped[UUID | None] = mapped_column(ForeignKey("destinations.id"), index=True)
+    country_id: Mapped[UUID | None] = mapped_column(ForeignKey("countries.id"), index=True)
+    city_id: Mapped[UUID | None] = mapped_column(ForeignKey("cities.id"), index=True)
     slug: Mapped[str] = mapped_column(String(64), unique=True)
     title: Mapped[str] = mapped_column(String(120))
     duration_days: Mapped[int] = mapped_column(SmallInteger)

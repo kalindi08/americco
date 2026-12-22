@@ -56,167 +56,187 @@
       "licence": "Unsplash License, owner review pending"
     }
   ],
-  "destinations": [
-    {
-      "slug": "thailand",
-      "name": "Thailand",
-      "country": "Thailand",
-      "region": "Southeast Asia",
-      "summary": "Limestone cliffs and island boat trips",
-      "description": "Krabi’s coast on the Andaman Sea, with the cliffs of Railay close by and the Phi Phi Islands offshore.",
-      "photo": "thailand",
-      "rank": 10
-    },
-    {
-      "slug": "bali",
-      "name": "Bali",
-      "country": "Indonesia",
-      "region": "Southeast Asia",
-      "summary": "Rice terraces, lake temples and a slow coast",
-      "description": "An Indonesian island of terraced hillsides around Ubud, temples in the cool central highlands and quiet beaches in the south.",
-      "photo": "bali",
-      "rank": 20
-    },
-    {
-      "slug": "switzerland",
-      "name": "Switzerland",
-      "country": "Switzerland",
-      "region": "Europe",
-      "summary": "Lakes, valleys and mountain railways",
-      "description": "Travel by train between Lake Lucerne, the waterfalls of Lauterbrunnen and the Matterhorn above Zermatt.",
-      "photo": "switzerland",
-      "rank": 30
-    },
-    {
-      "slug": "rajasthan",
-      "name": "Rajasthan",
-      "country": "India",
-      "region": "North India",
-      "summary": "Palaces, old cities and lakes",
-      "description": "Jaipur’s pink sandstone, the blue old city of Jodhpur and the lakes of Udaipur in India’s north-west.",
-      "photo": "jaipur",
-      "rank": 40
-    },
-    {
-      "slug": "dubai",
-      "name": "Dubai",
-      "country": "United Arab Emirates",
-      "region": "Middle East",
-      "summary": "Old creekside lanes and a modern waterfront",
-      "description": "A city on the Gulf where abras still cross the creek beside the lanes of Al Fahidi, a short ride from Downtown and the Marina.",
-      "photo": "dubai",
-      "rank": 50
-    },
-    {
-      "slug": "cappadocia",
-      "name": "Cappadocia",
-      "country": "Türkiye",
-      "region": "Central Anatolia",
-      "summary": "Rock valleys and balloons at sunrise",
-      "description": "A region of central Türkiye known for its rock formations, cave towns and hot air balloons over Göreme at dawn.",
-      "photo": "cappadocia",
-      "rank": 60
-    }
-  ],
   "packages": [
     {
       "slug": "island-days-in-krabi",
-      "destination": "thailand",
+      "country": "thailand",
+      "city": "krabi",
       "title": "Island days in Krabi",
       "duration_days": 5,
       "style": "beach",
       "overview": "Base yourself in Krabi for a few slow mornings on the shore. Set aside time for Railay’s limestone cliffs and a boat trip around the Phi Phi Islands.",
       "itinerary": [
-        { "day": 1, "title": "Ao Nang", "description": "A few slow mornings on the shore" },
-        { "day": 3, "title": "Railay", "description": "Railay’s limestone cliffs" },
-        { "day": 4, "title": "Phi Phi Islands", "description": "A boat trip around the islands" }
+        {
+          "day": 1,
+          "title": "Ao Nang",
+          "description": "A few slow mornings on the shore"
+        },
+        {
+          "day": 3,
+          "title": "Railay",
+          "description": "Railay’s limestone cliffs"
+        },
+        {
+          "day": 4,
+          "title": "Phi Phi Islands",
+          "description": "A boat trip around the islands"
+        }
       ],
       "photos": ["krabi", "thailand"],
       "rank": 10
     },
     {
       "slug": "temples-and-terraces-of-bali",
-      "destination": "bali",
+      "country": "indonesia",
+      "city": "bali",
       "title": "Temples & terraces of Bali",
       "duration_days": 6,
       "style": "culture",
       "overview": "Start in Ubud for walks through the rice terraces. Head into the highlands for lakeside temples, then spend your last two days by the sea.",
       "itinerary": [
-        { "day": 1, "title": "Ubud", "description": "Walks through the rice terraces" },
-        { "day": 3, "title": "Bedugul", "description": "Lakeside temples in the highlands" },
-        { "day": 5, "title": "Sanur", "description": "Two last days by the sea" }
+        {
+          "day": 1,
+          "title": "Ubud",
+          "description": "Walks through the rice terraces"
+        },
+        {
+          "day": 3,
+          "title": "Bedugul",
+          "description": "Lakeside temples in the highlands"
+        },
+        {
+          "day": 5,
+          "title": "Sanur",
+          "description": "Two last days by the sea"
+        }
       ],
       "photos": ["temple", "bali"],
       "rank": 20
     },
     {
       "slug": "swiss-valleys-by-rail",
-      "destination": "switzerland",
+      "country": "switzerland",
       "title": "Swiss valleys by rail",
       "duration_days": 8,
       "style": "mountains",
       "overview": "Follow the railway from the shores of Lake Lucerne to the waterfalls of Lauterbrunnen. Leave a few days for mountain walks in Zermatt.",
       "itinerary": [
-        { "day": 1, "title": "Lucerne", "description": "The shores of Lake Lucerne" },
-        { "day": 3, "title": "Lauterbrunnen", "description": "By rail to the valley of waterfalls" },
-        { "day": 6, "title": "Zermatt", "description": "A few days for mountain walks" }
+        {
+          "day": 1,
+          "title": "Lucerne",
+          "description": "The shores of Lake Lucerne"
+        },
+        {
+          "day": 3,
+          "title": "Lauterbrunnen",
+          "description": "By rail to the valley of waterfalls"
+        },
+        {
+          "day": 6,
+          "title": "Zermatt",
+          "description": "A few days for mountain walks"
+        }
       ],
       "photos": ["alpine", "switzerland"],
       "rank": 30
     },
     {
       "slug": "rajasthan-in-colour",
-      "destination": "rajasthan",
+      "country": "india",
+      "city": "rajasthan",
       "title": "Rajasthan in colour",
       "duration_days": 7,
       "style": "culture",
       "overview": "Take in Jaipur’s sandstone façades in the morning light, explore the old city of Jodhpur and finish by Lake Pichola.",
       "itinerary": [
-        { "day": 1, "title": "Jaipur", "description": "Sandstone façades in the morning light" },
-        { "day": 3, "title": "Jodhpur", "description": "The old city" },
-        { "day": 6, "title": "Udaipur", "description": "Finish by Lake Pichola" }
+        {
+          "day": 1,
+          "title": "Jaipur",
+          "description": "Sandstone façades in the morning light"
+        },
+        {
+          "day": 3,
+          "title": "Jodhpur",
+          "description": "The old city"
+        },
+        {
+          "day": 6,
+          "title": "Udaipur",
+          "description": "Finish by Lake Pichola"
+        }
       ],
       "photos": ["jaipur"],
       "rank": 40
     },
     {
       "slug": "dubai-creek-to-coast",
-      "destination": "dubai",
+      "country": "united-arab-emirates",
+      "city": "dubai",
       "title": "Dubai, creek to coast",
       "duration_days": 4,
       "style": "city",
       "overview": "Cross Dubai Creek by abra, wander the lanes of Al Fahidi and save an evening for a walk along the waterfront.",
       "itinerary": [
-        { "day": 1, "title": "Al Fahidi", "description": "Cross the creek by abra and wander the lanes" },
-        { "day": 2, "title": "Downtown Dubai" },
-        { "day": 4, "title": "Dubai Marina", "description": "An evening walk along the waterfront" }
+        {
+          "day": 1,
+          "title": "Al Fahidi",
+          "description": "Cross the creek by abra and wander the lanes"
+        },
+        {
+          "day": 2,
+          "title": "Downtown Dubai"
+        },
+        {
+          "day": 4,
+          "title": "Dubai Marina",
+          "description": "An evening walk along the waterfront"
+        }
       ],
       "photos": ["dubai"],
       "rank": 50
     },
     {
       "slug": "the-valleys-of-cappadocia",
-      "destination": "cappadocia",
+      "country": "turkiye",
+      "city": "cappadocia",
       "title": "The valleys of Cappadocia",
       "duration_days": 4,
       "style": "culture",
       "overview": "Watch the sky from Göreme at first light, walk between the rock formations of Love Valley and end the day in Uçhisar.",
       "itinerary": [
-        { "day": 1, "title": "Göreme", "description": "Watch the sky at first light" },
-        { "day": 2, "title": "Love Valley", "description": "Walk between the rock formations" },
-        { "day": 3, "title": "Uçhisar", "description": "End the day in Uçhisar" }
+        {
+          "day": 1,
+          "title": "Göreme",
+          "description": "Watch the sky at first light"
+        },
+        {
+          "day": 2,
+          "title": "Love Valley",
+          "description": "Walk between the rock formations"
+        },
+        {
+          "day": 3,
+          "title": "Uçhisar",
+          "description": "End the day in Uçhisar"
+        }
       ],
       "photos": ["cappadocia"],
       "rank": 60
     },
     {
       "slug": "forts-of-rajasthan-draft",
-      "destination": "rajasthan",
+      "country": "india",
+      "city": "rajasthan",
       "title": "Forts of Rajasthan",
       "duration_days": 9,
       "style": "culture",
       "overview": "Development draft that must never appear publicly.",
-      "itinerary": [{ "day": 1, "title": "Jaipur" }],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Jaipur"
+        }
+      ],
       "photos": ["jaipur"],
       "status": "draft",
       "rank": 70

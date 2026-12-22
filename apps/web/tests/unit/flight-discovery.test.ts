@@ -99,6 +99,20 @@ describe("WEB-05 form", () => {
     expect(matchesAirports(airports, "Vietnam")).toEqual([airports[1]]);
     expect(matchesAirports(airports, "  ")).toEqual([]);
   });
+  it("pre-fills a destination from a destination page only when it is offered", () => {
+    expect(initialSearch(options, "SGN")).toMatchObject({
+      origin: "NAG",
+      destination: "SGN",
+    });
+    expect(initialSearch(options, "NAG")).toMatchObject({
+      origin: "SGN",
+      destination: "NAG",
+    });
+    expect(initialSearch(options, "XXX")).toMatchObject({
+      origin: "NAG",
+      destination: "SGN",
+    });
+  });
   it("loads every reference airport in one bounded request", async () => {
     const fetch = vi
       .fn()
@@ -111,6 +125,37 @@ describe("WEB-05 form", () => {
     expect(String(fetch.mock.calls[1]?.[0])).toMatch(
       /\/api\/v1\/airports\/search\?limit=100$/,
     );
+  });
+  it("reads a second bounded page when the reference set passes 100", async () => {
+    const many = Array.from({ length: 126 }, (_, index) => ({
+      ...airports[0],
+      code: `A${String.fromCharCode(65 + Math.floor(index / 26))}${String.fromCharCode(65 + (index % 26))}`,
+    }));
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(capabilities))
+      .mockResolvedValueOnce(
+        Response.json({ items: many.slice(0, 100), offset: 0, total: 126 }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ items: many.slice(100), offset: 100, total: 126 }),
+      );
+    vi.stubGlobal("fetch", fetch);
+    const result = await flightOptions();
+    expect(result).toMatchObject({ airports: { length: 126 } });
+    expect(String(fetch.mock.calls[2]?.[0])).toMatch(
+      /\/api\/v1\/airports\/search\?limit=100&offset=100$/,
+    );
+    fetch.mockClear();
+    fetch
+      .mockResolvedValueOnce(Response.json(capabilities))
+      .mockResolvedValueOnce(
+        Response.json({ items: many.slice(0, 100), offset: 0, total: 126 }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({ items: many.slice(100), offset: 100, total: 127 }),
+      );
+    expect(await flightOptions()).toBeNull();
   });
   it.each([
     [{ origin: "XXX" }, "origin"],

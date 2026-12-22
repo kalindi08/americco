@@ -411,6 +411,7 @@ test("From and To suggest airports only after typing a city, state or country", 
   await to.fill("thailand");
   await expect(page.locator("#leg-0-to-options li b")).toHaveText([
     "BKK",
+    "DMK",
     "KBV",
     "HKT",
   ]);

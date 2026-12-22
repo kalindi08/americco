@@ -12,7 +12,8 @@ import {
 import { PageHeader } from "@/features/catalog/page-header";
 import { Unavailable } from "@/features/catalog/states";
 import { SiteFooter } from "@/features/home/footer";
-import { listDestinations, listPackages } from "@/lib/api/catalog";
+import { listPackages } from "@/lib/api/catalog";
+import { listHolidayCountries } from "@/lib/api/destinations";
 import "../home.css";
 import "../catalog.css";
 
@@ -34,17 +35,17 @@ export default async function Holidays({
 }) {
   await connection();
   const requested = readFilters(await searchParams);
-  const places = await listDestinations();
+  const places = await listHolidayCountries();
   const destinations: [string, string][] =
     places.state === "ok"
       ? places.data.items.map((place) => [place.slug, place.name])
       : [];
   const known =
     places.state !== "ok" ||
-    destinations.some(([slug]) => slug === requested.destination);
-  const filters = known ? requested : { ...requested, destination: "" };
+    destinations.some(([slug]) => slug === requested.country);
+  const filters = known ? requested : { ...requested, country: "" };
   const result = await listPackages(filters);
-  const filtered = !!(filters.destination || filters.style || filters.length);
+  const filtered = !!(filters.country || filters.style || filters.length);
   return (
     <div className="homepage catalog-page">
       <a className="skip-link" href="#results">

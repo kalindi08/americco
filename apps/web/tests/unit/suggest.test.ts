@@ -15,7 +15,7 @@ describe("type-to-search places", () => {
   it("finds airports by state, country, city, airport name or code", () => {
     expect(codes("Kerala")).toEqual(["COK", "CCJ", "TRV"]);
     expect(codes("goa")).toEqual(["GOI", "GOX"]);
-    expect(codes("thailand")).toEqual(["BKK", "KBV", "HKT"]);
+    expect(codes("thailand")).toEqual(["BKK", "DMK", "KBV", "HKT"]);
     expect(codes("Switzerland")).toEqual(["GVA", "ZRH"]);
     expect(codes("india")).toHaveLength(
       airports.filter((item) => item.country === "India").length,
@@ -23,15 +23,15 @@ describe("type-to-search places", () => {
     expect(codes("Kempegowda")).toEqual(["BLR"]);
     expect(codes("lhr")[0]).toBe("LHR");
     expect(codes("nevsehir")).toEqual(["NAV"]);
-    expect(codes("Ile-de")).toEqual(["CDG"]);
+    expect(codes("Ile-de")).toEqual(["CDG", "ORY"]);
   });
 
   it("understands everyday names and ranks exact codes, then cities", () => {
     expect(codes("UAE")).toEqual(["AUH", "DXB"]);
     expect(codes("Bombay")).toEqual(["BOM"]);
     expect(codes("bangalore")).toEqual(["BLR"]);
-    expect(codes("turkey")).toEqual(["NAV", "IST"]);
-    expect(codes("usa")).toEqual(["JFK", "SFO"]);
+    expect(codes("turkey")).toEqual(["NAV", "IST", "SAW", "ASR"]);
+    expect(codes("usa")).toEqual(["LAX", "EWR", "JFK", "SFO"]);
     expect(codes("nag")).toEqual(["NAG", "SXR"]);
     expect(codes("pa")[0]).toBe("PAT");
   });

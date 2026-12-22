@@ -6,6 +6,19 @@ const config: NextConfig = {
   outputFileTracingRoot: path.resolve(__dirname, "../.."),
   poweredByHeader: false,
   devIndicators: false,
+  // Earlier flat sample paths now live under their country (GEO-01).
+  async redirects() {
+    return [
+      ["bali", "indonesia/bali"],
+      ["rajasthan", "india/rajasthan"],
+      ["dubai", "united-arab-emirates/dubai"],
+      ["cappadocia", "turkiye/cappadocia"],
+    ].map(([from, to]) => ({
+      source: `/destinations/${from}`,
+      destination: `/destinations/${to}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

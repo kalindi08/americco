@@ -28,10 +28,14 @@ function watch(page: Page) {
 }
 
 const pages = [
-  ["/holidays", "Holiday packages"],
-  ["/holidays/temples-and-terraces-of-bali", "Temples & terraces of Bali"],
-  ["/destinations", "Destinations"],
-  ["/destinations/bali", "Bali"],
+  ["/holidays", "Holiday packages", /^Sample/],
+  [
+    "/holidays/temples-and-terraces-of-bali",
+    "Temples & terraces of Bali",
+    /^Sample/,
+  ],
+  ["/destinations", "Destinations", /^Drafts for review/],
+  ["/destinations/indonesia/bali", "Bali", /^Draft for review/],
 ] as const;
 
 for (const width of [320, 390, 768, 1440]) {
@@ -40,14 +44,14 @@ for (const width of [320, 390, 768, 1440]) {
   }) => {
     const seen = watch(page);
     await page.setViewportSize({ width, height: width < 768 ? 844 : 960 });
-    for (const [path, title] of pages) {
+    for (const [path, title, note] of pages) {
       const response = await page.goto(path);
       expect(response?.status()).toBe(200);
       expect(response?.headers()["cache-control"]).toContain("no-store");
       await expect(
         page.getByRole("heading", { level: 1, name: title }),
       ).toBeVisible();
-      await expect(page.getByText(/^Sample/).first()).toBeVisible();
+      await expect(page.getByText(note).first()).toBeVisible();
       await fits(page, width);
       await audit(page);
     }
@@ -74,9 +78,9 @@ test("WEB-03 filters live in the URL and can be cleared", async ({ page }) => {
     "The valleys of Cappadocia",
   ]);
 
-  await page.getByLabel("Destination").selectOption("dubai");
+  await page.getByLabel("Destination").selectOption("united-arab-emirates");
   await page.getByRole("button", { name: "Show holidays" }).click();
-  await expect(page).toHaveURL(/destination=dubai&style=culture$/);
+  await expect(page).toHaveURL(/country=united-arab-emirates&style=culture$/);
   await expect(page.getByText("No holidays match these filters")).toBeVisible();
   await page.getByRole("link", { name: "Clear filters" }).click();
   await expect(page).toHaveURL(/\/holidays$/);
@@ -86,7 +90,7 @@ test("WEB-03 filters live in the URL and can be cleared", async ({ page }) => {
 
 test("WEB-03 ignores unknown or unsafe filter values", async ({ page }) => {
   const response = await page.goto(
-    "/holidays?destination=nowhere&style=%3Cscript%3E&length=99&page=-1&redirect=https%3A%2F%2Fexample.com",
+    "/holidays?country=nowhere&style=%3Cscript%3E&length=99&page=-1&redirect=https%3A%2F%2Fexample.com",
   );
   expect(response?.status()).toBe(200);
   await expect(
@@ -117,7 +121,7 @@ test("WEB-04 holiday detail shows the route without prices or booking", async ({
   ).toBeVisible();
   await expect(page.getByRole("button", { name: /book|pay/i })).toHaveCount(0);
   await page.getByRole("link", { name: "More about Bali" }).click();
-  await expect(page).toHaveURL(/\/destinations\/bali$/);
+  await expect(page).toHaveURL(/\/destinations\/indonesia\/bali$/);
   await expect(
     page.getByRole("heading", { name: "Holidays in Bali" }),
   ).toBeVisible();
@@ -131,7 +135,11 @@ test("WEB-04 drafts, unknown slugs and unknown paths return 404", async ({
   for (const path of [
     "/holidays/forts-of-rajasthan-draft",
     "/holidays/not-a-holiday",
-    "/destinations/Bali",
+    "/destinations/atlantis",
+    "/destinations/thailand/atlantis",
+    "/destinations/thailand/krabi/atlantis",
+    "/destinations/region/atlantis",
+    "/destinations/Not_A_Slug",
     `/destinations/${"a".repeat(65)}`,
     "/no-such-page",
   ]) {
@@ -144,12 +152,12 @@ test("WEB-04 drafts, unknown slugs and unknown paths return 404", async ({
   await audit(page);
 });
 
-test("WEB-03 destination cards link to their detail pages", async ({
+test("GEO-01 destination cards link to their detail pages", async ({
   page,
 }) => {
   await page.goto("/destinations");
   await expect(
-    page.getByRole("heading", { name: "6 sample destinations" }),
+    page.getByRole("heading", { name: "46 destinations" }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Switzerland/ }).click();
   await expect(page).toHaveURL(/\/destinations\/switzerland$/);

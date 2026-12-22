@@ -7,9 +7,10 @@ from sqlalchemy import delete, func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import create_async_engine
 
-from app.catalog.importer import load, read
+from app.catalog import importer as catalog_import
 from app.core.config import DatabaseSettings
 from app.db.models import Enquiry, Service
+from app.destinations import importer as destination_import
 
 
 async def seed(settings: DatabaseSettings) -> None:
@@ -21,7 +22,10 @@ async def seed(settings: DatabaseSettings) -> None:
             await conn.execute(
                 insert(Service).values(id=UUID(int=1), slug="local-test").on_conflict_do_nothing()
             )
-            await load(conn, read())
+            catalog = catalog_import.read()
+            await catalog_import.load_photos(conn, catalog)
+            await destination_import.load(conn, destination_import.read())
+            await catalog_import.load_packages(conn, catalog)
             # Retention runs on each start until a scheduled worker exists (JOB-01).
             await conn.execute(delete(Enquiry).where(Enquiry.retention_until <= func.now()))
     finally:

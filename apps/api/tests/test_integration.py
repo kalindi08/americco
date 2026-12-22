@@ -68,15 +68,73 @@ async def check_catalog() -> None:
         bali = (await client.get("/api/v1/packages/temples-and-terraces-of-bali")).json()
         assert [stop["day"] for stop in bali["itinerary"]] == [1, 3, 5]
         assert [photo["key"] for photo in bali["photos"]] == ["temple", "bali"]
-        places = (await client.get("/api/v1/destinations")).json()
-        counts = {place["slug"]: place["package_count"] for place in places["items"]}
-        assert places["total"] == 6 and counts["rajasthan"] == 1
-        place = (await client.get("/api/v1/destinations/bali")).json()
-        assert [item["slug"] for item in place["packages"]] == ["temples-and-terraces-of-bali"]
+        assert bali["destination"] == {
+            "name": "Bali",
+            "country": "Indonesia",
+            "path": "/destinations/indonesia/bali",
+        }
+        dubai = await client.get("/api/v1/packages", params={"country": "united-arab-emirates"})
+        assert [item["slug"] for item in dubai.json()["items"]] == ["dubai-creek-to-coast"]
     async with lifespan(app):
         runtime: Runtime = app.state.runtime
         async with runtime.engine.connect() as conn:
             for table in ("destinations", "packages", "media_assets", "package_media"):
+                writable = await conn.scalar(
+                    text("SELECT has_table_privilege(current_user, :t, 'INSERT,UPDATE,DELETE')"),
+                    {"t": table},
+                )
+                assert writable is False
+
+
+@pytest.mark.integration
+def test_destination_stack() -> None:
+    asyncio.run(check_destinations())
+
+
+async def check_destinations() -> None:
+    root = "/api/v1/destinations"
+    async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
+        listing = (await client.get(f"{root}/countries", params={"limit": 24})).json()
+        assert listing["total"] == 46 and all(item["review"] for item in listing["items"])
+        holidays = await client.get(f"{root}/countries", params={"holidays": True})
+        assert {item["slug"] for item in holidays.json()["items"]} == {
+            "india",
+            "indonesia",
+            "switzerland",
+            "thailand",
+            "turkiye",
+            "united-arab-emirates",
+        }
+        beach = (await client.get(f"{root}/countries", params={"category": "beach"})).json()
+        assert "maldives" in {item["slug"] for item in beach["items"]}
+        found = (await client.get(f"{root}/search", params={"q": "turkey"})).json()
+        assert found["items"][0]["path"] == "/destinations/turkiye"
+        bali = (await client.get(f"{root}/search", params={"q": "bali"})).json()["items"][0]
+        assert (bali["kind"], bali["context"]) == ("city", "Indonesia")
+        regions = (await client.get(f"{root}/regions")).json()
+        asia = next(group for group in regions if group["slug"] == "asia")
+        assert asia["count"] > 0 and asia["regions"]
+        featured = (await client.get(f"{root}/featured")).json()
+        assert 0 < len(featured) <= 12
+        india = (await client.get(f"{root}/countries/india")).json()
+        assert india["review"] and india["published_at"] is None
+        assert any(port["iata"] == "DEL" and port["flights"] for port in india["airports"])
+        assert {source["kind"] for source in india["sources"]} == {"open_data"}
+        assert [office["operator"] for office in india["offices"]] == ["FastMyTrip"]
+        city = (await client.get(f"{root}/countries/indonesia/cities/bali")).json()
+        assert [item["slug"] for item in city["packages"]] == ["temples-and-terraces-of-bali"]
+        assert city["photo"]["key"] == "bali" and city["country"]["name"] == "Indonesia"
+        spot = await client.get(
+            f"{root}/countries/cambodia/cities/siem-reap/attractions/angkor-wat"
+        )
+        assert spot.status_code == 200 and spot.json()["visitor"] is None
+        offices = (await client.get("/api/v1/offices")).json()
+        assert {office["iso2"] for office in offices} == {"IN", "US", "GB", "SG", "KE"}
+        assert not any(office["address"] or office["phone"] for office in offices)
+    async with lifespan(app):
+        runtime: Runtime = app.state.runtime
+        async with runtime.engine.connect() as conn:
+            for table in ("countries", "cities", "regional_offices", "content_sources"):
                 writable = await conn.scalar(
                     text("SELECT has_table_privilege(current_user, :t, 'INSERT,UPDATE,DELETE')"),
                     {"t": table},

@@ -1,55 +1,31 @@
 import "server-only";
 import { cache } from "react";
-import { isPhotograph } from "../../features/home/photography";
 import {
   apiQuery,
   isSlug,
   styleNames,
-  type DestinationDetail,
-  type DestinationSummary,
   type Filters,
   type PackageDetail,
   type PackageSummary,
   type Page,
-  type Photo,
   type Price,
   type Result,
   type Source,
   type Style,
 } from "../../features/catalog/model";
 import { localApi } from "./client";
+import {
+  count,
+  instant,
+  photo,
+  record,
+  sitePath,
+  text,
+  texts,
+} from "./validate";
 
-type Data = Record<string, unknown>;
-
-function record(value: unknown): value is Data {
-  return !!value && typeof value === "object" && !Array.isArray(value);
-}
-function text(value: unknown, max = 200): value is string {
-  return typeof value === "string" && value.length > 0 && value.length <= max;
-}
-function count(value: unknown, max: number): value is number {
-  return (
-    Number.isSafeInteger(value) &&
-    (value as number) >= 0 &&
-    (value as number) <= max
-  );
-}
-function texts(value: unknown, max = 60): value is string[] {
-  return (
-    Array.isArray(value) && value.length <= max && value.every((v) => text(v))
-  );
-}
 function source(value: unknown): value is Source {
   return value === "sample" || value === "owner" || value === "fastmytrip";
-}
-function instant(value: unknown): value is string {
-  return typeof value === "string" && Number.isFinite(Date.parse(value));
-}
-
-// Unknown photo keys are dropped, so only bundled, reviewed files are ever shown.
-function photo(value: unknown): Photo | null {
-  if (!record(value) || !text(value.key, 64) || !text(value.alt)) return null;
-  return isPhotograph(value.key) ? { key: value.key, alt: value.alt } : null;
 }
 
 function price(value: unknown): Price | null | undefined {
@@ -77,16 +53,16 @@ function price(value: unknown): Price | null | undefined {
   };
 }
 
-function packageSummary(value: unknown): PackageSummary | null {
+export function packageSummary(value: unknown): PackageSummary | null {
   if (!record(value) || !record(value.destination)) return null;
   const { destination } = value;
   const cost = price(value.price);
   if (
     !isSlug(value.slug) ||
     !text(value.title, 120) ||
-    !isSlug(destination.slug) ||
     !text(destination.name, 80) ||
     !text(destination.country, 80) ||
+    !sitePath(destination.path) ||
     !count(value.duration_days, 60) ||
     value.duration_days === 0 ||
     typeof value.style !== "string" ||
@@ -100,9 +76,9 @@ function packageSummary(value: unknown): PackageSummary | null {
     slug: value.slug,
     title: value.title,
     destination: {
-      slug: destination.slug,
       name: destination.name,
       country: destination.country,
+      path: destination.path,
     },
     duration_days: value.duration_days as number,
     style: value.style as Style,
@@ -113,41 +89,18 @@ function packageSummary(value: unknown): PackageSummary | null {
   };
 }
 
-function destinationSummary(value: unknown): DestinationSummary | null {
-  if (
-    !record(value) ||
-    !isSlug(value.slug) ||
-    !text(value.name, 80) ||
-    !text(value.country, 80) ||
-    !text(value.region, 80) ||
-    !text(value.summary) ||
-    !count(value.package_count, 1000) ||
-    !source(value.source)
-  )
-    return null;
-  return {
-    slug: value.slug,
-    name: value.name,
-    country: value.country,
-    region: value.region,
-    summary: value.summary,
-    photo: photo(value.photo),
-    package_count: value.package_count as number,
-    source: value.source,
-  };
-}
-
-function page<T>(
+export function page<T>(
   value: unknown,
   item: (v: unknown) => T | null,
+  max = 24,
 ): Page<T> | null {
   if (
     !record(value) ||
     !Array.isArray(value.items) ||
-    value.items.length > 24 ||
+    value.items.length > max ||
     !count(value.total, 100000) ||
     !count(value.offset, 1000) ||
-    !count(value.limit, 24)
+    !count(value.limit, max)
   )
     return null;
   const items = value.items.map(item);
@@ -160,7 +113,7 @@ function page<T>(
   };
 }
 
-function result<T>(status: number, data: T | null): Result<T> {
+export function result<T>(status: number, data: T | null): Result<T> {
   if (status === 404) return { state: "missing" };
   return data ? { state: "ok", data } : { state: "unavailable" };
 }
@@ -172,11 +125,6 @@ export async function listPackages(filters: Filters, limit?: number) {
     query,
   });
   return result(status === 404 ? 503 : status, page(data, packageSummary));
-}
-
-export async function listDestinations() {
-  const { status, data } = await localApi("/api/v1/destinations");
-  return result(status === 404 ? 503 : status, page(data, destinationSummary));
 }
 
 export const getPackage = cache(
@@ -221,37 +169,6 @@ export const getPackage = cache(
         photos: data.photos.map(photo).filter((item) => item !== null),
         inclusions: data.inclusions,
         exclusions: data.exclusions,
-      },
-    };
-  },
-);
-
-export const getDestination = cache(
-  async (slug: string): Promise<Result<DestinationDetail>> => {
-    const { status, data } = await localApi(
-      "/api/v1/destinations/{slug}",
-      undefined,
-      {
-        slug,
-      },
-    );
-    const summary = destinationSummary(data);
-    if (
-      !summary ||
-      !record(data) ||
-      data.slug !== slug ||
-      !text(data.description, 4000) ||
-      !Array.isArray(data.packages)
-    )
-      return result<DestinationDetail>(status, null);
-    const packages = data.packages.map(packageSummary);
-    if (packages.some((item) => item === null)) return { state: "unavailable" };
-    return {
-      state: "ok",
-      data: {
-        ...summary,
-        description: data.description,
-        packages: packages as PackageSummary[],
       },
     };
   },

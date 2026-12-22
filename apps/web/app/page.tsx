@@ -1,10 +1,13 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { Plus } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
+import { DestinationSections } from "@/features/destinations/home";
 import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
 import { SiteFooter } from "@/features/home/footer";
 import "./home.css";
+import "./destinations.css";
 
 export const metadata = {
   title: "Plan flights and holidays | Americco Holidays — Design preview",
@@ -33,6 +36,9 @@ export default async function Home() {
   return (
     <div id="home" className="homepage" tabIndex={-1}>
       <Explorer brand={<Brand />} today={today} />
+      <Suspense fallback={null}>
+        <DestinationSections />
+      </Suspense>
       <section className="guide" aria-labelledby="guide">
         <div className="container-page">
           <h2 id="guide" tabIndex={-1}>

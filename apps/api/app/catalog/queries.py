@@ -2,15 +2,11 @@ from collections.abc import Sequence
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import ColumnElement, Row, and_, func, select
+from sqlalchemy import ColumnElement, Row, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.catalog.contracts import (
-    DestinationDetail,
-    DestinationPage,
-    DestinationQuery,
     DestinationRef,
-    DestinationSummary,
     ItineraryStop,
     PackageDetail,
     PackagePage,
@@ -19,21 +15,18 @@ from app.catalog.contracts import (
     Photo,
     Price,
 )
-from app.db.models import Destination, ItineraryDay, Media, Package, PackageMedia
-
-
-def visible_destination(samples: bool) -> ColumnElement[bool]:
-    rules = [Destination.published_at.is_not(None), Destination.published_at <= func.now()]
-    if not samples:
-        rules.append(Destination.source != "sample")
-    return and_(*rules)
+from app.db.models import ItineraryDay, Media, Package, PackageMedia
+from app.destinations.models import City, Country
+from app.destinations.rules import visible
 
 
 def visible_package(samples: bool) -> ColumnElement[bool]:
+    """A package shows only while its country, and its city if it has one, can be shown."""
     rules = [
         Package.status == "published",
         Package.published_at <= func.now(),
-        visible_destination(samples),
+        visible(Country, samples),
+        or_(Package.city_id.is_(None), visible(City, samples)),
     ]
     if not samples:
         rules.append(Package.source != "sample")
@@ -53,10 +46,19 @@ SUMMARY = (
     Package.valid_until,
     Package.verified_at,
     (Package.valid_until > func.now()).label("price_current"),
-    Destination.slug.label("destination_slug"),
-    Destination.name.label("destination_name"),
-    Destination.country.label("destination_country"),
+    Country.slug.label("country_slug"),
+    Country.name.label("country_name"),
+    City.slug.label("city_slug"),
+    City.name.label("city_name"),
 )
+
+
+def _joined(*columns: Any) -> Any:
+    return (
+        select(*SUMMARY, *columns)
+        .join(Country, Package.country_id == Country.id)
+        .outerjoin(City, Package.city_id == City.id)
+    )
 
 
 def _price(row: Row[Any]) -> Price | None:
@@ -69,6 +71,15 @@ def _price(row: Row[Any]) -> Price | None:
         valid_until=row.valid_until,
         verified_at=row.verified_at,
     )
+
+
+def _place(row: Row[Any]) -> DestinationRef:
+    path = f"/destinations/{row.country_slug}"
+    if row.city_slug:
+        return DestinationRef(
+            name=row.city_name, country=row.country_name, path=f"{path}/{row.city_slug}"
+        )
+    return DestinationRef(name=row.country_name, country=row.country_name, path=path)
 
 
 async def _photos(conn: AsyncConnection, ids: Sequence[UUID]) -> dict[UUID, list[Photo]]:
@@ -106,11 +117,7 @@ async def _summaries(conn: AsyncConnection, rows: Sequence[Row[Any]]) -> list[Pa
         PackageSummary(
             slug=row.slug,
             title=row.title,
-            destination=DestinationRef(
-                slug=row.destination_slug,
-                name=row.destination_name,
-                country=row.destination_country,
-            ),
+            destination=_place(row),
             duration_days=row.duration_days,
             style=row.style,
             stops=[stop.title for stop in days.get(row.id, [])],
@@ -124,8 +131,8 @@ async def _summaries(conn: AsyncConnection, rows: Sequence[Row[Any]]) -> list[Pa
 
 def _package_rules(query: PackageQuery, samples: bool) -> list[ColumnElement[bool]]:
     rules = [visible_package(samples)]
-    if query.destination:
-        rules.append(Destination.slug == query.destination)
+    if query.country:
+        rules.append(Country.slug == query.country)
     if query.style:
         rules.append(Package.style == query.style)
     if query.min_days:
@@ -135,9 +142,14 @@ def _package_rules(query: PackageQuery, samples: bool) -> list[ColumnElement[boo
     return rules
 
 
-async def packages(conn: AsyncConnection, query: PackageQuery, samples: bool) -> PackagePage:
-    rules = _package_rules(query, samples)
-    joined = select(*SUMMARY).join(Destination, Package.destination_id == Destination.id)
+async def packages(
+    conn: AsyncConnection,
+    query: PackageQuery,
+    samples: bool,
+    *where: ColumnElement[bool],
+) -> PackagePage:
+    rules = [*_package_rules(query, samples), *where]
+    joined = _joined()
     total = await conn.scalar(select(func.count()).select_from(joined.where(*rules).subquery()))
     rows = await conn.execute(
         joined.where(*rules)
@@ -156,9 +168,9 @@ async def packages(conn: AsyncConnection, query: PackageQuery, samples: bool) ->
 async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDetail | None:
     row = (
         await conn.execute(
-            select(*SUMMARY, Package.overview, Package.inclusions, Package.exclusions)
-            .join(Destination, Package.destination_id == Destination.id)
-            .where(Package.slug == slug, visible_package(samples))
+            _joined(Package.overview, Package.inclusions, Package.exclusions).where(
+                Package.slug == slug, visible_package(samples)
+            )
         )
     ).first()
     if row is None:
@@ -173,82 +185,4 @@ async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDet
         photos=photos.get(row.id, []),
         inclusions=row.inclusions,
         exclusions=row.exclusions,
-    )
-
-
-def _destination_columns(samples: bool) -> tuple[Any, ...]:
-    count = (
-        select(func.count(Package.id))
-        .where(
-            Package.destination_id == Destination.id,
-            Package.status == "published",
-            Package.published_at <= func.now(),
-            *([] if samples else [Package.source != "sample"]),
-        )
-        .scalar_subquery()
-    )
-    return (
-        Destination.slug,
-        Destination.name,
-        Destination.country,
-        Destination.region,
-        Destination.summary,
-        Destination.description,
-        Destination.source,
-        Media.storage_key,
-        Media.alt_text,
-        count.label("package_count"),
-    )
-
-
-def _destination(row: Row[Any]) -> DestinationSummary:
-    return DestinationSummary(
-        slug=row.slug,
-        name=row.name,
-        country=row.country,
-        region=row.region,
-        summary=row.summary,
-        photo=Photo(key=row.storage_key, alt=row.alt_text) if row.storage_key else None,
-        package_count=row.package_count,
-        source=row.source,
-    )
-
-
-def _destinations(samples: bool) -> Any:
-    return select(*_destination_columns(samples)).outerjoin(
-        Media, and_(Destination.cover_media_id == Media.id, Media.status == "active")
-    )
-
-
-async def destinations(
-    conn: AsyncConnection, query: DestinationQuery, samples: bool
-) -> DestinationPage:
-    rule = visible_destination(samples)
-    total = await conn.scalar(select(func.count(Destination.id)).where(rule))
-    rows = await conn.execute(
-        _destinations(samples)
-        .where(rule)
-        .order_by(Destination.rank, Destination.name)
-        .offset(query.offset)
-        .limit(query.limit)
-    )
-    return DestinationPage(
-        items=[_destination(row) for row in rows],
-        total=total or 0,
-        offset=query.offset,
-        limit=query.limit,
-    )
-
-
-async def destination(conn: AsyncConnection, slug: str, samples: bool) -> DestinationDetail | None:
-    row = (
-        await conn.execute(
-            _destinations(samples).where(Destination.slug == slug, visible_destination(samples))
-        )
-    ).first()
-    if row is None:
-        return None
-    page = await packages(conn, PackageQuery(destination=slug, limit=24), samples)
-    return DestinationDetail(
-        **_destination(row).model_dump(), description=row.description, packages=page.items
     )

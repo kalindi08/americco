@@ -34,21 +34,28 @@ function choices<T extends string>(
   );
 }
 
-const airportLimit = 100;
+const airportPage = 100;
+const airportLimit = 200;
 
 // The complete, small reference set stays in the page. No raw typing goes into a URL.
-function airportList(page: unknown): Airport[] | null {
-  if (
-    !record(page) ||
-    !Array.isArray(page.items) ||
-    page.offset !== 0 ||
-    page.total !== page.items.length ||
-    page.total < 2 ||
-    page.total > airportLimit
-  )
-    return null;
+function airportList(pages: unknown[]): Airport[] | null {
+  const items: unknown[] = [];
+  let total = 0;
+  for (const [index, page] of pages.entries()) {
+    if (
+      !record(page) ||
+      !Array.isArray(page.items) ||
+      page.offset !== index * airportPage ||
+      typeof page.total !== "number" ||
+      (index > 0 && page.total !== total)
+    )
+      return null;
+    total = page.total;
+    items.push(...page.items);
+  }
+  if (total !== items.length || total < 2 || total > airportLimit) return null;
   const airports: Airport[] = [];
-  for (const item of page.items) {
+  for (const item of items) {
     if (
       !record(item) ||
       !code(item.code) ||
@@ -96,12 +103,23 @@ export async function flightOptions(): Promise<Options | "disabled" | null> {
     data.earliest_date > data.latest_date
   )
     return null;
-  const airports = airportList(
+  const page = async (offset: number) =>
     (
       await localApi("/api/v1/airports/search", undefined, {
-        query: new URLSearchParams({ limit: String(airportLimit) }),
+        query: new URLSearchParams({
+          limit: String(airportPage),
+          ...(offset ? { offset: String(offset) } : {}),
+        }),
       })
-    ).data,
+    ).data;
+  const first = await page(0);
+  const more =
+    record(first) &&
+    typeof first.total === "number" &&
+    first.total > airportPage &&
+    first.total <= airportLimit;
+  const airports = airportList(
+    more ? [first, await page(airportPage)] : [first],
   );
   if (!airports) return null;
   return {

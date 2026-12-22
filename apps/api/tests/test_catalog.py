@@ -40,7 +40,9 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
 SUMMARY = PackageSummary(
     slug="island-days-in-krabi",
     title="Island days in Krabi",
-    destination=DestinationRef(slug="thailand", name="Thailand", country="Thailand"),
+    destination=DestinationRef(
+        name="Krabi", country="Thailand", path="/destinations/thailand/krabi"
+    ),
     duration_days=5,
     style="beach",
     stops=["Ao Nang", "Railay"],
@@ -57,22 +59,20 @@ SUMMARY = PackageSummary(
         "/api/v1/packages?limit=0",
         "/api/v1/packages?offset=1001",
         "/api/v1/packages?style=desert",
-        "/api/v1/packages?destination=Not%20A%20Slug",
+        "/api/v1/packages?country=Not%20A%20Slug",
+        "/api/v1/packages?destination=thailand",
         "/api/v1/packages?min_days=8&max_days=5",
         "/api/v1/packages?min_days=61",
         "/api/v1/packages?redirect=https://unsafe.invalid",
         "/api/v1/packages/Not_A_Slug",
         "/api/v1/packages/" + "a" * 65,
         "/api/v1/packages/island-days-in-krabi?preview=1",
-        "/api/v1/destinations?limit=25",
-        "/api/v1/destinations/bali?draft=1",
     ],
 )
 def test_rejects_invalid_queries(client: TestClient, path: str) -> None:
     with (
         patch.object(queries, "packages") as listing,
         patch.object(queries, "package") as detail,
-        patch.object(queries, "destination") as place,
     ):
         result = client.get(path)
     assert result.status_code == 422
@@ -80,18 +80,17 @@ def test_rejects_invalid_queries(client: TestClient, path: str) -> None:
     assert "unsafe" not in result.text and "Not_A_Slug" not in result.text
     listing.assert_not_called()
     detail.assert_not_called()
-    place.assert_not_called()
 
 
 def test_listing_shape_and_filters(client: TestClient) -> None:
     page = PackagePage(items=[SUMMARY], total=1, offset=0, limit=12)
     with patch.object(queries, "packages", AsyncMock(return_value=page)) as listing:
-        result = client.get("/api/v1/packages?destination=thailand&style=beach&min_days=5")
+        result = client.get("/api/v1/packages?country=thailand&style=beach&min_days=5")
     assert result.status_code == 200
     assert result.headers["cache-control"] == "no-store"
     assert result.json()["items"][0]["stops"] == ["Ao Nang", "Railay"]
     query = listing.await_args_list[0].args[1]
-    assert (query.destination, query.style, query.min_days, query.max_days) == (
+    assert (query.country, query.style, query.min_days, query.max_days) == (
         "thailand",
         "beach",
         5,
@@ -99,15 +98,9 @@ def test_listing_shape_and_filters(client: TestClient) -> None:
     )
 
 
-@pytest.mark.parametrize(
-    ("path", "name"),
-    [
-        ("/api/v1/packages/missing-trip", "package"),
-        ("/api/v1/destinations/atlantis", "destination"),
-    ],
-)
-def test_unknown_or_unpublished_is_not_found(client: TestClient, path: str, name: str) -> None:
-    with patch.object(queries, name, AsyncMock(return_value=None)):
+def test_unknown_or_unpublished_is_not_found(client: TestClient) -> None:
+    path = "/api/v1/packages/missing-trip"
+    with patch.object(queries, "package", AsyncMock(return_value=None)):
         result = client.get(path)
     assert result.status_code == 404
     assert result.json()["code"] == "not_found"
@@ -141,7 +134,7 @@ def test_samples_only_in_development(client: TestClient) -> None:
 def test_catalogue_has_its_own_rate_limit(client: TestClient) -> None:
     limit = AsyncMock(return_value=7)
     with patch.object(app.state.runtime.redis, "eval", limit):
-        result = client.get("/api/v1/destinations")
+        result = client.get("/api/v1/packages")
     assert result.status_code == 429
     assert result.headers["retry-after"] == "7"
     key, quota = limit.await_args_list[0].args[2:4]
@@ -157,12 +150,16 @@ def test_visibility_rules() -> None:
     for rule in (
         "packages.status = 'published'",
         "packages.published_at <= now()",
-        "destinations.published_at <= now()",
+        "countries.published_at <= now()",
+        "packages.city_id IS NULL",
         "packages.source != 'sample'",
-        "destinations.source != 'sample'",
+        "countries.source != 'sample'",
+        "cities.source != 'sample'",
     ):
         assert rule in public
-    assert "source" not in sql(queries.visible_package(samples=True))
+    preview = sql(queries.visible_package(samples=True))
+    assert "source" not in preview and "countries.status = 'review'" in preview
+    assert "draft" not in preview
 
 
 def catalog(**changes: Any) -> dict[str, Any]:
@@ -185,7 +182,8 @@ def test_import_rejects_inconsistent_data() -> None:
     later = (datetime.now(UTC) + timedelta(days=30)).isoformat()
     for broken in (
         {**package, "photos": ["unknown-photo"]},
-        {**package, "destination": "atlantis"},
+        {**package, "country": "Not A Slug"},
+        {**package, "city": "atlantis city"},
         {**package, "itinerary": [{"day": 9, "title": "Beyond the trip"}]},
         {**package, "itinerary": [{"day": 2, "title": "B"}, {"day": 1, "title": "A"}]},
         {**package, "price": {"amount_minor": 100, "currency": "INR", "valid_until": later}},

@@ -5,18 +5,18 @@ import {
   formatPrice,
   readFilters,
 } from "../../features/catalog/model";
-import {
-  getDestination,
-  getPackage,
-  listPackages,
-} from "../../lib/api/catalog";
+import { getPackage, listPackages } from "../../lib/api/catalog";
 
 vi.mock("server-only", () => ({}));
 
 const summary = {
   slug: "island-days-in-krabi",
   title: "Island days in Krabi",
-  destination: { slug: "thailand", name: "Thailand", country: "Thailand" },
+  destination: {
+    name: "Krabi",
+    country: "Thailand",
+    path: "/destinations/thailand/krabi",
+  },
   duration_days: 5,
   style: "beach",
   stops: ["Ao Nang", "Railay"],
@@ -47,21 +47,21 @@ describe("catalogue filters", () => {
   it("keeps only known, well-formed values", () => {
     expect(
       readFilters({
-        destination: "bali",
+        country: "indonesia",
         style: "beach",
         length: "5-7",
         page: "2",
       }),
-    ).toEqual({ destination: "bali", style: "beach", length: "5-7", page: 2 });
+    ).toEqual({ country: "indonesia", style: "beach", length: "5-7", page: 2 });
     expect(
       readFilters({
-        destination: "../admin",
+        country: "../admin",
         style: ["beach", "city"],
         length: "forever",
         page: "0",
         redirect: "https://unsafe.invalid",
       }),
-    ).toEqual({ destination: "", style: "", length: "", page: 1 });
+    ).toEqual({ country: "", style: "", length: "", page: 1 });
     expect(readFilters({ page: "85" }).page).toBe(1);
   });
 
@@ -95,13 +95,13 @@ describe("catalogue API reads", () => {
       limit: 12,
     });
     const result = await listPackages(
-      readFilters({ destination: "thailand", style: "beach" }),
+      readFilters({ country: "thailand", style: "beach" }),
     );
     expect(result.state).toBe("ok");
     expect(fetch).toHaveBeenCalledOnce();
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(
-      "http://127.0.0.1:8000/api/v1/packages?destination=thailand&style=beach&limit=12&offset=0",
+      "http://127.0.0.1:8000/api/v1/packages?country=thailand&style=beach&limit=12&offset=0",
     );
     expect(init).toMatchObject({ cache: "no-store", redirect: "error" });
   });
@@ -127,6 +127,10 @@ describe("catalogue API reads", () => {
     for (const broken of [
       { ...summary, style: "desert" },
       { ...summary, slug: "../admin" },
+      {
+        ...summary,
+        destination: { ...summary.destination, path: "https://unsafe.invalid" },
+      },
       { ...summary, price: { ...price, currency: "rupees" } },
     ]) {
       respond(200, { items: [broken], total: 1, offset: 0, limit: 12 });
@@ -137,7 +141,7 @@ describe("catalogue API reads", () => {
   it("never fetches an invalid slug and reports missing items", async () => {
     const fetch = respond(200, {});
     expect(await getPackage("Not A Slug")).toEqual({ state: "missing" });
-    expect(await getDestination("a".repeat(65))).toEqual({ state: "missing" });
+    expect(await getPackage("a".repeat(65))).toEqual({ state: "missing" });
     expect(fetch).not.toHaveBeenCalled();
     respond(404, { code: "not_found" });
     expect(await getPackage("missing-trip")).toEqual({ state: "missing" });

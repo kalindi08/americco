@@ -45,6 +45,7 @@
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
 | D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
 | D-14 | Flight discovery uses a configured `FlightProvider` with explicit capability flags. Milestone 1 adds a separate `/flights` preview with a stateless synthetic example; multi-city and nearby airports stay out of discovery | Owner approved milestone 1 scope and shared schema, limit and contract changes on 22 Dec 2026; later milestones need separate approval ([flight discovery](FLIGHT-DISCOVERY.md)) |
+| D-15 | **Approved 23 Dec 2026.** First hosting on the owner's Hostinger VPS: one Docker Compose stack (web, API, PostgreSQL, Redis) behind Caddy with automatic TLS on an owner-chosen subdomain. Public production mode: only published content, no samples, drafts or mock fares; enquiry form off; `noindex` until SEO-01. Code reaches the server through GitHub, each push approved by the owner; the owner adds the DNS record | Single host is a single point of failure (PRD 18.1 option B). Off-site backups, monitoring and HA still need decisions |
 | D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
 
 Unless explicitly approved, these directions remain proposals. Record the owner, date and scope of approval below and update related docs.
@@ -78,7 +79,7 @@ The local repository and preview are available. They provide no evidence of part
 | UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Five other layout pairs remain proposals. |
 | Tasks | See TASKS.md for current local review and open gates |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs) is merged into local `main` and not pushed. |
+| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs), `aabadae` (LEAD-01) and GEO-01 Milestone A are merged into local `main` and not pushed. |
 | Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
 | Deployment | Not performed |
 | Tests | See the dated local evidence below. Hosted checks pending |
@@ -208,3 +209,11 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Delivered.** Contact details are sealed per record with AES-256-GCM under a local key-encryption key (`local-v1`); trip details stay readable. The API stores with `americco_intake` (INSERT only) and the worker purges expired rows. Automated submissions are dropped with the same response. [Handoff](handoffs/cursor.md#lead-01--enquiry-form-milestone-1--22-dec-2026).
 
 **Limits.** No per-visitor limit until RATE-01, purge only at worker start (JOB-01), local key instead of KMS (SEC-KEY-01), no notification or staff view (LEAD-02, AUTH-01). Consent text and retention need owner and legal review (DISC-05) before real enquiries. Existing checkouts must rerun `python infra/init_local.py` once.
+
+## 17. Destination discovery Milestone A accepted — 2026-12-23
+
+**Decision (GEO-01).** The owner approved Milestone A with migration `0004`, the read-only destination and office API, samples moved under their countries with permanent redirects, `/flights?to=IATA` and the shared doc updates, then approved committing it to local `main` before hosting. Not pushed.
+
+**Delivered.** Country, city and attraction hierarchy under `/destinations`; 46 countries as drafts in `review`; FastMyTrip branch countries (IN, US, GB, SG, KE) on `/our-offices`, separate from destinations; one credited Wikimedia Commons photo per country, owner review pending ([DESTINATIONS](DESTINATIONS.md) section 10). [Handoff](handoffs/cursor.md).
+
+**Limits.** No editor can publish until CMS-01 (after AUTH-01), so production shows no destinations yet. Facts, official sources, city photos and office contact details still need the owner. The web process caches public catalogue reads for 60 seconds until CACHE-01.

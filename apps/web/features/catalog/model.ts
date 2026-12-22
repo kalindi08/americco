@@ -39,7 +39,7 @@ export type Price = {
 export type PackageSummary = {
   slug: string;
   title: string;
-  destination: { slug: string; name: string; country: string };
+  destination: { name: string; country: string; path: string };
   duration_days: number;
   style: Style;
   stops: string[];
@@ -53,20 +53,6 @@ export type PackageDetail = PackageSummary & {
   photos: Photo[];
   inclusions: string[];
   exclusions: string[];
-};
-export type DestinationSummary = {
-  slug: string;
-  name: string;
-  country: string;
-  region: string;
-  summary: string;
-  photo: Photo | null;
-  package_count: number;
-  source: Source;
-};
-export type DestinationDetail = DestinationSummary & {
-  description: string;
-  packages: PackageSummary[];
 };
 export type Page<T> = {
   items: T[];
@@ -86,7 +72,7 @@ export function isSlug(value: unknown): value is string {
 }
 
 export type Filters = {
-  destination: string;
+  country: string;
   style: Style | "";
   length: Length | "";
   page: number;
@@ -99,12 +85,12 @@ export function readFilters(params: Params): Filters {
     const value = params[key];
     return typeof value === "string" ? value : "";
   };
-  const destination = one("destination");
+  const country = one("country");
   const style = one("style");
   const length = one("length");
   const page = Number(one("page") || "1");
   return {
-    destination: isSlug(destination) ? destination : "",
+    country: isSlug(country) ? country : "",
     style: Object.hasOwn(styleNames, style) ? (style as Style) : "",
     length: Object.hasOwn(lengthNames, length) ? (length as Length) : "",
     page: Number.isInteger(page) && page >= 1 && page <= 84 ? page : 1,
@@ -113,7 +99,7 @@ export function readFilters(params: Params): Filters {
 
 export function filterQuery(filters: Filters): URLSearchParams {
   const query = new URLSearchParams();
-  if (filters.destination) query.set("destination", filters.destination);
+  if (filters.country) query.set("country", filters.country);
   if (filters.style) query.set("style", filters.style);
   if (filters.length) query.set("length", filters.length);
   if (filters.page > 1) query.set("page", String(filters.page));
@@ -122,7 +108,7 @@ export function filterQuery(filters: Filters): URLSearchParams {
 
 export function apiQuery(filters: Filters): URLSearchParams {
   const query = new URLSearchParams();
-  if (filters.destination) query.set("destination", filters.destination);
+  if (filters.country) query.set("country", filters.country);
   if (filters.style) query.set("style", filters.style);
   if (filters.length) {
     const [min, max] = lengthDays[filters.length];

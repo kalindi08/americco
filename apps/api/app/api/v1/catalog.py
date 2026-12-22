@@ -10,18 +10,11 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from starlette.exceptions import HTTPException
 
 from app.catalog import queries
-from app.catalog.contracts import (
-    DestinationDetail,
-    DestinationPage,
-    DestinationQuery,
-    PackageDetail,
-    PackagePage,
-    PackageQuery,
-)
+from app.catalog.contracts import PackageDetail, PackagePage, PackageQuery
 from app.core.http import Error
 from app.core.limits import check_read_limit
 from app.core.runtime import Runtime, runtime
-from app.db.models import SLUG
+from app.db.base import SLUG
 
 router = APIRouter(
     prefix="/api/v1",
@@ -46,7 +39,7 @@ async def read[T](
     request: Request, resources: Runtime, work: Callable[[AsyncConnection, bool], Awaitable[T]]
 ) -> T:
     await check_read_limit(request, resources, "catalog")
-    # Sample content is development-only and never served in any other environment.
+    # Samples and content in review are development-only and never served anywhere else.
     samples = resources.settings.app_env == "development"
     try:
         async with asyncio.timeout(3):
@@ -60,20 +53,6 @@ def found[T](value: T | None) -> T:
     if value is None:
         raise HTTPException(404)
     return value
-
-
-@router.get("/destinations")
-async def destination_list(
-    request: Request, query: Annotated[DestinationQuery, Query()], resources: Resources
-) -> DestinationPage:
-    return await read(request, resources, lambda conn, s: queries.destinations(conn, query, s))
-
-
-@router.get("/destinations/{slug}", responses={404: {"model": Error}})
-async def destination_detail(
-    request: Request, slug: SlugPath, query: Annotated[NoQuery, Query()], resources: Resources
-) -> DestinationDetail:
-    return found(await read(request, resources, lambda conn, s: queries.destination(conn, slug, s)))
 
 
 @router.get("/packages")

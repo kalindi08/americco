@@ -63,12 +63,17 @@ export function calendarDay(value: unknown): value is string {
   );
 }
 
-export function initialSearch(options: Options): Search {
+// `to` comes from a destination page link; only a code the search offers is used.
+export function initialSearch(options: Options, to?: string): Search {
   const codes = options.airports.map((item) => item.code);
-  const origin = codes.includes("NAG") ? "NAG" : codes[0]!;
+  const wanted = to && codes.includes(to) ? to : "SGN";
+  const origin =
+    codes.includes("NAG") && wanted !== "NAG"
+      ? "NAG"
+      : codes.find((code) => code !== wanted)!;
   const destination =
-    codes.includes("SGN") && origin !== "SGN"
-      ? "SGN"
+    codes.includes(wanted) && origin !== wanted
+      ? wanted
       : codes.find((code) => code !== origin)!;
   const date = (offset: number) => {
     const value = shift(options.earliest_date, offset);

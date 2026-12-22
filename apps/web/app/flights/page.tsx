@@ -19,7 +19,7 @@ export const metadata = {
     "Explore sample flight routes locally. No live fares, availability or bookings.",
 };
 
-async function SearchPanel() {
+async function SearchPanel({ to }: { to?: string }) {
   const options = await flightOptions();
   if (!options || options === "disabled")
     return (
@@ -36,11 +36,18 @@ async function SearchPanel() {
         </form>
       </div>
     );
-  return <Discovery options={options} previewAction={previewFlight} />;
+  return <Discovery options={options} previewAction={previewFlight} to={to} />;
 }
 
-export default async function Flights() {
+export default async function Flights({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await connection();
+  const { to } = await searchParams;
+  const destination =
+    typeof to === "string" && /^[A-Z]{3}$/.test(to) ? to : undefined;
   return (
     <div className="homepage discovery-page">
       <a className="skip-link" href="#flight-details">
@@ -87,7 +94,7 @@ export default async function Flights() {
               </p>
             }
           >
-            <SearchPanel />
+            <SearchPanel to={destination} />
           </Suspense>
         </div>
       </main>

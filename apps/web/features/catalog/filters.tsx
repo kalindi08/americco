@@ -20,7 +20,7 @@ import {
   type Style,
 } from "./model";
 
-function Choice({
+export function Choice({
   icon: Icon,
   name,
   label,
@@ -89,12 +89,12 @@ export function HolidayFilters({
       <div className="finder">
         <Choice
           icon={MapPin}
-          name="destination"
+          name="country"
           label="Destination"
           placeholder="Anywhere"
           options={destinations}
-          value={draft.destination}
-          onChange={(destination) => setDraft({ ...draft, destination })}
+          value={draft.country}
+          onChange={(country) => setDraft({ ...draft, country })}
         />
         <Choice
           icon={Compass}

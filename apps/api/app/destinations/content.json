@@ -1,0 +1,2332 @@
+{
+  "source": "editorial",
+  "status": "review",
+  "checked_on": "2026-12-22",
+  "references": [
+    {
+      "kind": "open_data",
+      "organization": "International Organization for Standardization",
+      "title": "ISO 3166 country codes",
+      "url": "https://www.iso.org/iso-3166-country-codes.html"
+    },
+    {
+      "kind": "open_data",
+      "organization": "International Organization for Standardization",
+      "title": "ISO 4217 currency codes",
+      "url": "https://www.iso.org/iso-4217-currency-codes.html"
+    },
+    {
+      "kind": "open_data",
+      "organization": "Internet Assigned Numbers Authority",
+      "title": "Time zone database",
+      "url": "https://www.iana.org/time-zones"
+    },
+    {
+      "kind": "open_data",
+      "organization": "United Nations Statistics Division",
+      "title": "Standard country or area codes for statistical use (M49)",
+      "url": "https://unstats.un.org/unsd/methodology/m49/"
+    },
+    {
+      "kind": "open_data",
+      "organization": "International Air Transport Association",
+      "title": "Airline and airport code search",
+      "url": "https://www.iata.org/en/publications/directories/code-search/"
+    }
+  ],
+  "continents": [
+    {
+      "slug": "asia",
+      "name": "Asia",
+      "rank": 10
+    },
+    {
+      "slug": "europe",
+      "name": "Europe",
+      "rank": 20
+    },
+    {
+      "slug": "africa",
+      "name": "Africa",
+      "rank": 30
+    },
+    {
+      "slug": "north-america",
+      "name": "North America",
+      "rank": 40
+    },
+    {
+      "slug": "south-america",
+      "name": "South America",
+      "rank": 50
+    },
+    {
+      "slug": "oceania",
+      "name": "Oceania",
+      "rank": 60
+    }
+  ],
+  "regions": [
+    {
+      "slug": "south-asia",
+      "name": "South Asia",
+      "continent": "asia",
+      "rank": 10
+    },
+    {
+      "slug": "southeast-asia",
+      "name": "Southeast Asia",
+      "continent": "asia",
+      "rank": 20
+    },
+    {
+      "slug": "east-asia",
+      "name": "East Asia",
+      "continent": "asia",
+      "rank": 30
+    },
+    {
+      "slug": "middle-east",
+      "name": "Middle East",
+      "continent": "asia",
+      "rank": 40
+    }
+  ],
+  "categories": [
+    {
+      "slug": "beach",
+      "name": "Beach holidays",
+      "summary": "Coasts, islands and warm water",
+      "rank": 10
+    },
+    {
+      "slug": "luxury",
+      "name": "Luxury escapes",
+      "summary": "Places known for high-end stays and private experiences",
+      "rank": 20
+    },
+    {
+      "slug": "adventure",
+      "name": "Adventure travel",
+      "summary": "Trekking, mountains, diving and the outdoors",
+      "rank": 30
+    },
+    {
+      "slug": "culture-heritage",
+      "name": "Culture and heritage",
+      "summary": "Historic cities, temples, museums and living traditions",
+      "rank": 40
+    },
+    {
+      "slug": "honeymoon",
+      "name": "Honeymoons",
+      "summary": "Quiet, scenic places for two",
+      "rank": 50
+    },
+    {
+      "slug": "safari-wildlife",
+      "name": "Safari and wildlife",
+      "summary": "National parks, reserves and wildlife viewing",
+      "rank": 60
+    }
+  ],
+  "photos": [
+    {
+      "key": "india",
+      "alt": "The Taj Mahal in Agra beyond its long garden pool",
+      "creator": "Yann; edited by King of Hearts",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11293223"
+    },
+    {
+      "key": "nepal",
+      "alt": "Phewa Lake below the Annapurna range near Pokhara",
+      "creator": "Jmhullot",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40358783"
+    },
+    {
+      "key": "bhutan",
+      "alt": "Paro Taktsang, the Tiger's Nest monastery, on a cliff face",
+      "creator": "Bernard Gagnon",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/72823483"
+    },
+    {
+      "key": "sri-lanka",
+      "alt": "Sigiriya rock fortress rising above its water gardens",
+      "creator": "Wrobell",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/73810914"
+    },
+    {
+      "key": "maldives",
+      "alt": "An aerial view of Malé, the island capital of the Maldives",
+      "creator": "Shahee Ilyas",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/64751484"
+    },
+    {
+      "key": "singapore",
+      "alt": "Marina Bay in Singapore at dusk",
+      "creator": "Basile Morin",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81619823"
+    },
+    {
+      "key": "vietnam",
+      "alt": "Limestone islands in the green water of Ha Long Bay",
+      "creator": "Taewangkorea",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/83218156"
+    },
+    {
+      "key": "indonesia",
+      "alt": "The spires of Prambanan temple in Java",
+      "creator": "CEphoto, Uwe Aranas",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/43357334"
+    },
+    {
+      "key": "malaysia",
+      "alt": "The Petronas Towers above the Kuala Lumpur skyline",
+      "creator": "CEphoto, Uwe Aranas",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/37651385"
+    },
+    {
+      "key": "philippines",
+      "alt": "Boats moored in El Nido Bay, Palawan",
+      "creator": "Kalithecat00",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/150742886"
+    },
+    {
+      "key": "cambodia",
+      "alt": "Angkor Wat reflected in its pond",
+      "creator": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/3991230"
+    },
+    {
+      "key": "japan",
+      "alt": "Snow-capped Mount Fuji under a clear sky",
+      "creator": "Suicasmo",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/156462791"
+    },
+    {
+      "key": "south-korea",
+      "alt": "Seongsan Ilchulbong crater on Jeju Island from the air",
+      "creator": "Korea.net / Korean Culture and Information Service",
+      "licence": "CC BY-SA 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/31717273"
+    },
+    {
+      "key": "china",
+      "alt": "The Great Wall of China across green hills",
+      "creator": "Severin.stalder",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/39661035"
+    },
+    {
+      "key": "united-arab-emirates",
+      "alt": "Mountain ridges seen from Jebel Jais in Ras Al Khaimah",
+      "creator": "wilhelmtittes",
+      "licence": "CC BY 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/60640258"
+    },
+    {
+      "key": "qatar",
+      "alt": "Souq Waqif in Doha lit up at dusk",
+      "creator": "Diego Delso",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29341398"
+    },
+    {
+      "key": "saudi-arabia",
+      "alt": "Wooden balconies on old houses in Al-Balad, Jeddah",
+      "creator": "Francisco Anzola",
+      "licence": "CC BY 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/145177892"
+    },
+    {
+      "key": "oman",
+      "alt": "Old fortified buildings in Nizwa, Oman",
+      "creator": "Andries Oudshoorn",
+      "licence": "CC BY-SA 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/6841227"
+    },
+    {
+      "key": "turkiye",
+      "alt": "Hagia Sophia and its minarets in Istanbul",
+      "creator": "Adli Wahid",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/71442817"
+    },
+    {
+      "key": "jordan",
+      "alt": "Ad Deir, the Monastery carved into the rock at Petra",
+      "creator": "Azurfrog",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29674565"
+    },
+    {
+      "key": "united-kingdom",
+      "alt": "Tower Bridge lit up over the Thames at dusk",
+      "creator": "Fuzzypiggy",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35601800"
+    },
+    {
+      "key": "france",
+      "alt": "Mont-Saint-Michel and its abbey rising from the bay",
+      "creator": "Amaustan",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/79528206"
+    },
+    {
+      "key": "italy",
+      "alt": "Florence rooftops and the cathedral dome seen from the hills",
+      "creator": "PROPOLI87",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/93372210"
+    },
+    {
+      "key": "germany",
+      "alt": "Neuschwanstein Castle above the forest",
+      "creator": "AuHaidhausen",
+      "licence": "CC BY 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/151122520"
+    },
+    {
+      "key": "spain",
+      "alt": "The Alhambra in Granada below the Sierra Nevada",
+      "creator": "Diego Delso",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/149508861"
+    },
+    {
+      "key": "greece",
+      "alt": "White houses of Oia on the cliffs of Santorini",
+      "creator": "TomasEE",
+      "licence": "CC BY 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/59561602"
+    },
+    {
+      "key": "netherlands",
+      "alt": "Windmills along a canal at Kinderdijk",
+      "creator": "Tarod",
+      "licence": "CC BY-SA 3.0 nl, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/21194681"
+    },
+    {
+      "key": "austria",
+      "alt": "Hallstatt village on its lake below the mountains",
+      "creator": "C.Stadler/Bwag",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/80117844"
+    },
+    {
+      "key": "portugal",
+      "alt": "The yellow and red towers of Pena Palace in Sintra",
+      "creator": "Singa Hitam",
+      "licence": "CC BY 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/42653194"
+    },
+    {
+      "key": "kenya",
+      "alt": "The shore of Lake Nakuru seen from above the forest",
+      "creator": "Bjørn Christian Tørrissen",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/22879233"
+    },
+    {
+      "key": "tanzania",
+      "alt": "Mount Kilimanjaro above the plains",
+      "creator": "Sergey Pesterev",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/54046333"
+    },
+    {
+      "key": "south-africa",
+      "alt": "Blyde River Canyon and its reservoir",
+      "creator": "Claudirene",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/32565506"
+    },
+    {
+      "key": "egypt",
+      "alt": "The pyramids of Giza",
+      "creator": "KennyOMG",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40998161"
+    },
+    {
+      "key": "morocco",
+      "alt": "Blue-painted steps in Chefchaouen",
+      "creator": "Fbrandao.1963",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/66006858"
+    },
+    {
+      "key": "mauritius",
+      "alt": "Le Morne Brabant peninsula and its lagoon from the air",
+      "creator": "dronepicr",
+      "licence": "CC BY 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/148043211"
+    },
+    {
+      "key": "seychelles",
+      "alt": "An aerial view of the forested island of La Digue and its reef",
+      "creator": "dronepicr",
+      "licence": "CC BY 2.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/65465588"
+    },
+    {
+      "key": "united-states",
+      "alt": "Layered rock walls of the Grand Canyon",
+      "creator": "Lennart Sikkema",
+      "licence": "CC BY 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/73619388"
+    },
+    {
+      "key": "canada",
+      "alt": "Moraine Lake below the Valley of the Ten Peaks in Banff",
+      "creator": "Tobias Alt, Tobi 87",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4092789"
+    },
+    {
+      "key": "mexico",
+      "alt": "El Castillo pyramid at Chichén Itzá",
+      "creator": "Daniel Schwen",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/7647000"
+    },
+    {
+      "key": "brazil",
+      "alt": "Sugarloaf Mountain above Botafogo Bay in Rio de Janeiro",
+      "creator": "Arne Müseler",
+      "licence": "CC BY-SA 3.0 de, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/116726503"
+    },
+    {
+      "key": "peru",
+      "alt": "Machu Picchu below the peak of Huayna Picchu",
+      "creator": "Draceane",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/159377526"
+    },
+    {
+      "key": "argentina",
+      "alt": "The ice face of Perito Moreno Glacier",
+      "creator": "Fernando",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/156430999"
+    },
+    {
+      "key": "australia",
+      "alt": "The Sydney Opera House on the harbour",
+      "creator": "Matthew Field",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/4123591"
+    },
+    {
+      "key": "new-zealand",
+      "alt": "Mitre Peak rising over Milford Sound",
+      "creator": "Maros Mraz",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/996862"
+    }
+  ],
+  "countries": [
+    {
+      "iso2": "IN",
+      "slug": "india",
+      "name": "India",
+      "continent": "asia",
+      "region": "south-asia",
+      "capital": "New Delhi",
+      "currencies": ["INR"],
+      "languages": ["Hindi", "English"],
+      "time_zones": ["Asia/Kolkata"],
+      "summary": "Himalayan foothills, desert forts, backwaters and a long tropical coast, with regional food that changes from state to state.",
+      "categories": ["culture-heritage", "adventure", "beach"],
+      "photo": "india",
+      "rank": 10,
+      "cities": [
+        {
+          "slug": "new-delhi",
+          "name": "New Delhi",
+          "summary": "The capital, with Mughal monuments, old bazaars and wide colonial-era avenues.",
+          "aliases": ["delhi"],
+          "airports": [
+            {
+              "iata": "DEL",
+              "name": "Indira Gandhi International"
+            }
+          ]
+        },
+        {
+          "slug": "mumbai",
+          "name": "Mumbai",
+          "summary": "India's commercial centre on the Arabian Sea, known for its seafront, film industry and street food.",
+          "aliases": ["bombay"],
+          "airports": [
+            {
+              "iata": "BOM",
+              "name": "Chhatrapati Shivaji Maharaj International"
+            }
+          ]
+        },
+        {
+          "slug": "rajasthan",
+          "name": "Rajasthan",
+          "kind": "area",
+          "summary": "Palaces, old cities and lakes",
+          "introduction": "Jaipur’s pink sandstone, the blue old city of Jodhpur and the lakes of Udaipur in India’s north-west.",
+          "categories": ["culture-heritage"],
+          "photo": "jaipur",
+          "airports": [
+            {
+              "iata": "JAI",
+              "name": "Jaipur International"
+            },
+            {
+              "iata": "UDR",
+              "name": "Maharana Pratap"
+            },
+            {
+              "iata": "JDH",
+              "name": "Jodhpur Airport"
+            }
+          ]
+        },
+        {
+          "slug": "goa",
+          "name": "Goa",
+          "kind": "area",
+          "summary": "A small coastal state with beaches, Portuguese-era churches and spice farms inland.",
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "GOX",
+              "name": "Manohar International"
+            },
+            {
+              "iata": "GOI",
+              "name": "Dabolim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "NP",
+      "slug": "nepal",
+      "name": "Nepal",
+      "continent": "asia",
+      "region": "south-asia",
+      "capital": "Kathmandu",
+      "currencies": ["NPR"],
+      "languages": ["Nepali"],
+      "time_zones": ["Asia/Kathmandu"],
+      "summary": "A Himalayan country of trekking routes, mountain villages and temple squares in the Kathmandu Valley.",
+      "categories": ["adventure", "culture-heritage"],
+      "photo": "nepal",
+      "rank": 20,
+      "cities": [
+        {
+          "slug": "kathmandu",
+          "name": "Kathmandu",
+          "summary": "The capital, a starting point for treks, with durbar squares and stupas across the valley.",
+          "airports": [
+            {
+              "iata": "KTM",
+              "name": "Tribhuvan International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "BT",
+      "slug": "bhutan",
+      "name": "Bhutan",
+      "continent": "asia",
+      "region": "south-asia",
+      "capital": "Thimphu",
+      "currencies": ["BTN", "INR"],
+      "languages": ["Dzongkha"],
+      "time_zones": ["Asia/Thimphu"],
+      "summary": "A Himalayan kingdom of fortress monasteries, forested valleys and high mountain passes.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "bhutan",
+      "rank": 30,
+      "cities": [
+        {
+          "slug": "paro",
+          "name": "Paro",
+          "summary": "A valley town with Bhutan's international airport and the trail to Tiger's Nest monastery.",
+          "airports": [
+            {
+              "iata": "PBH",
+              "name": "Paro International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "LK",
+      "slug": "sri-lanka",
+      "name": "Sri Lanka",
+      "continent": "asia",
+      "region": "south-asia",
+      "capital": "Sri Jayawardenepura Kotte",
+      "currencies": ["LKR"],
+      "languages": ["Sinhala", "Tamil"],
+      "time_zones": ["Asia/Colombo"],
+      "summary": "An island of tea country, ancient cities, wildlife parks and beaches within a few hours of each other.",
+      "categories": ["beach", "culture-heritage", "safari-wildlife"],
+      "photo": "sri-lanka",
+      "rank": 40,
+      "cities": [
+        {
+          "slug": "colombo",
+          "name": "Colombo",
+          "summary": "The commercial capital on the west coast, with colonial buildings and a busy seafront.",
+          "airports": [
+            {
+              "iata": "CMB",
+              "name": "Bandaranaike International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "MV",
+      "slug": "maldives",
+      "name": "Maldives",
+      "continent": "asia",
+      "region": "south-asia",
+      "capital": "Malé",
+      "currencies": ["MVR"],
+      "languages": ["Dhivehi"],
+      "time_zones": ["Indian/Maldives"],
+      "summary": "Coral atolls in the Indian Ocean where many resorts each occupy their own island.",
+      "categories": ["beach", "luxury", "honeymoon"],
+      "photo": "maldives",
+      "featured": true,
+      "rank": 50,
+      "cities": [
+        {
+          "slug": "male",
+          "name": "Malé",
+          "summary": "The compact capital, reached by bridge from the airport island.",
+          "aliases": ["male"],
+          "airports": [
+            {
+              "iata": "MLE",
+              "name": "Velana International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "SG",
+      "slug": "singapore",
+      "name": "Singapore",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Singapore",
+      "currencies": ["SGD"],
+      "languages": ["English", "Malay", "Mandarin", "Tamil"],
+      "time_zones": ["Asia/Singapore"],
+      "summary": "A city-state of hawker centres, gardens and distinct neighbourhoods, easy to get around by metro.",
+      "categories": ["culture-heritage", "luxury"],
+      "photo": "singapore",
+      "rank": 60,
+      "cities": [
+        {
+          "slug": "singapore",
+          "name": "Singapore",
+          "summary": "The whole island is one city, from Chinatown and Kampong Glam to the Marina Bay waterfront.",
+          "airports": [
+            {
+              "iata": "SIN",
+              "name": "Changi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "TH",
+      "slug": "thailand",
+      "name": "Thailand",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Bangkok",
+      "currencies": ["THB"],
+      "languages": ["Thai"],
+      "time_zones": ["Asia/Bangkok"],
+      "summary": "Limestone coasts, island boat trips, northern hill towns and the temples and markets of Bangkok.",
+      "categories": ["beach", "culture-heritage", "honeymoon"],
+      "photo": "thailand",
+      "gallery": ["krabi"],
+      "featured": true,
+      "rank": 70,
+      "cities": [
+        {
+          "slug": "bangkok",
+          "name": "Bangkok",
+          "summary": "The capital on the Chao Phraya river, with grand temples, canals and night markets.",
+          "airports": [
+            {
+              "iata": "BKK",
+              "name": "Suvarnabhumi"
+            },
+            {
+              "iata": "DMK",
+              "name": "Don Mueang International"
+            }
+          ]
+        },
+        {
+          "slug": "phuket",
+          "name": "Phuket",
+          "kind": "area",
+          "summary": "Thailand's largest island, with west-coast beaches and boat trips into Phang Nga Bay.",
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "HKT",
+              "name": "Phuket International"
+            }
+          ]
+        },
+        {
+          "slug": "krabi",
+          "name": "Krabi",
+          "kind": "area",
+          "summary": "A coastal province of limestone cliffs, with Railay and the Phi Phi Islands nearby.",
+          "introduction": "Krabi’s coast on the Andaman Sea, with the cliffs of Railay close by and the Phi Phi Islands offshore.",
+          "categories": ["beach"],
+          "photo": "krabi",
+          "airports": [
+            {
+              "iata": "KBV",
+              "name": "Krabi International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "VN",
+      "slug": "vietnam",
+      "name": "Vietnam",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Hanoi",
+      "currencies": ["VND"],
+      "languages": ["Vietnamese"],
+      "time_zones": ["Asia/Ho_Chi_Minh"],
+      "summary": "A long coastline between the Red River and Mekong deltas, with limestone bays, old trading towns and busy cities.",
+      "aliases": ["viet nam"],
+      "categories": ["culture-heritage", "adventure", "beach"],
+      "photo": "vietnam",
+      "featured": true,
+      "rank": 80,
+      "cities": [
+        {
+          "slug": "hanoi",
+          "name": "Hanoi",
+          "summary": "The capital, with lakes, an old quarter of narrow trading streets and French-era buildings.",
+          "airports": [
+            {
+              "iata": "HAN",
+              "name": "Noi Bai International"
+            }
+          ]
+        },
+        {
+          "slug": "ho-chi-minh-city",
+          "name": "Ho Chi Minh City",
+          "summary": "Vietnam's largest city, a gateway to the Mekong Delta, known for street food and markets.",
+          "aliases": ["saigon"],
+          "airports": [
+            {
+              "iata": "SGN",
+              "name": "Tan Son Nhat International"
+            }
+          ]
+        },
+        {
+          "slug": "da-nang",
+          "name": "Da Nang",
+          "summary": "A central coastal city between the beaches and the old town of Hoi An.",
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "DAD",
+              "name": "Da Nang International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "ID",
+      "slug": "indonesia",
+      "name": "Indonesia",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Jakarta",
+      "currencies": ["IDR"],
+      "languages": ["Indonesian"],
+      "time_zones": ["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"],
+      "summary": "Thousands of islands across three time zones, from volcanic highlands to coral reefs.",
+      "categories": ["beach", "adventure", "culture-heritage"],
+      "photo": "indonesia",
+      "rank": 90,
+      "cities": [
+        {
+          "slug": "jakarta",
+          "name": "Jakarta",
+          "summary": "The capital on Java's north coast, a large city with an old Dutch quarter.",
+          "airports": [
+            {
+              "iata": "CGK",
+              "name": "Soekarno–Hatta International"
+            }
+          ]
+        },
+        {
+          "slug": "bali",
+          "name": "Bali",
+          "kind": "area",
+          "summary": "Rice terraces, lake temples and a slow coast",
+          "introduction": "An Indonesian island of terraced hillsides around Ubud, temples in the cool central highlands and quiet beaches in the south.",
+          "categories": ["beach", "culture-heritage", "honeymoon"],
+          "photo": "bali",
+          "gallery": ["temple"],
+          "featured": true,
+          "airports": [
+            {
+              "iata": "DPS",
+              "name": "I Gusti Ngurah Rai International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "MY",
+      "slug": "malaysia",
+      "name": "Malaysia",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Kuala Lumpur",
+      "currencies": ["MYR"],
+      "languages": ["Malay"],
+      "time_zones": ["Asia/Kuala_Lumpur", "Asia/Kuching"],
+      "summary": "Peninsular cities and hill stations, with rainforest and islands on Borneo.",
+      "categories": ["beach", "adventure", "culture-heritage"],
+      "photo": "malaysia",
+      "rank": 100,
+      "cities": [
+        {
+          "slug": "kuala-lumpur",
+          "name": "Kuala Lumpur",
+          "summary": "The capital, with Malay, Chinese and Indian neighbourhoods and the Petronas Towers.",
+          "airports": [
+            {
+              "iata": "KUL",
+              "name": "Kuala Lumpur International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "PH",
+      "slug": "philippines",
+      "name": "Philippines",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Manila",
+      "currencies": ["PHP"],
+      "languages": ["Filipino", "English"],
+      "time_zones": ["Asia/Manila"],
+      "summary": "An archipelago of more than 7,000 islands, known for beaches, diving and rice terraces in the north.",
+      "categories": ["beach", "adventure"],
+      "photo": "philippines",
+      "rank": 110,
+      "cities": [
+        {
+          "slug": "manila",
+          "name": "Manila",
+          "summary": "The capital on Manila Bay, with the walled Spanish-era district of Intramuros.",
+          "airports": [
+            {
+              "iata": "MNL",
+              "name": "Ninoy Aquino International"
+            }
+          ]
+        },
+        {
+          "slug": "cebu",
+          "name": "Cebu",
+          "summary": "A central city and island, a base for the Visayas islands and their beaches.",
+          "airports": [
+            {
+              "iata": "CEB",
+              "name": "Mactan–Cebu International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "KH",
+      "slug": "cambodia",
+      "name": "Cambodia",
+      "continent": "asia",
+      "region": "southeast-asia",
+      "capital": "Phnom Penh",
+      "currencies": ["KHR"],
+      "languages": ["Khmer"],
+      "time_zones": ["Asia/Phnom_Penh"],
+      "summary": "Home to the temples of Angkor, the Mekong riverfront of Phnom Penh and a quiet southern coast.",
+      "categories": ["culture-heritage"],
+      "photo": "cambodia",
+      "rank": 120,
+      "cities": [
+        {
+          "slug": "phnom-penh",
+          "name": "Phnom Penh",
+          "summary": "The capital where the Mekong and Tonlé Sap rivers meet.",
+          "airports": [
+            {
+              "iata": "KTI",
+              "name": "Techo International"
+            }
+          ]
+        },
+        {
+          "slug": "siem-reap",
+          "name": "Siem Reap",
+          "summary": "The town closest to the Angkor temple complex.",
+          "categories": ["culture-heritage"],
+          "airports": [
+            {
+              "iata": "SAI",
+              "name": "Siem Reap–Angkor International"
+            }
+          ],
+          "attractions": [
+            {
+              "slug": "angkor-wat",
+              "name": "Angkor Wat",
+              "summary": "A twelfth-century temple, the best-known monument in the Angkor complex.",
+              "categories": ["culture-heritage"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "JP",
+      "slug": "japan",
+      "name": "Japan",
+      "continent": "asia",
+      "region": "east-asia",
+      "capital": "Tokyo",
+      "currencies": ["JPY"],
+      "languages": ["Japanese"],
+      "time_zones": ["Asia/Tokyo"],
+      "summary": "Large cities, temple towns and mountain hot springs connected by a fast rail network.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "japan",
+      "featured": true,
+      "rank": 130,
+      "cities": [
+        {
+          "slug": "tokyo",
+          "name": "Tokyo",
+          "summary": "The capital, a group of very different districts from historic Asakusa to Shibuya.",
+          "airports": [
+            {
+              "iata": "HND",
+              "name": "Haneda"
+            },
+            {
+              "iata": "NRT",
+              "name": "Narita International"
+            }
+          ]
+        },
+        {
+          "slug": "osaka",
+          "name": "Osaka",
+          "summary": "A food-loving city and a base for day trips to Kyoto and Nara.",
+          "airports": [
+            {
+              "iata": "KIX",
+              "name": "Kansai International"
+            }
+          ]
+        },
+        {
+          "slug": "kyoto",
+          "name": "Kyoto",
+          "summary": "The former imperial capital, known for temples, gardens and wooden townhouses.",
+          "categories": ["culture-heritage"]
+        }
+      ]
+    },
+    {
+      "iso2": "KR",
+      "slug": "south-korea",
+      "name": "South Korea",
+      "continent": "asia",
+      "region": "east-asia",
+      "capital": "Seoul",
+      "currencies": ["KRW"],
+      "languages": ["Korean"],
+      "time_zones": ["Asia/Seoul"],
+      "summary": "Palaces and modern districts in Seoul, coastal Busan and the volcanic island of Jeju.",
+      "aliases": ["korea"],
+      "categories": ["culture-heritage"],
+      "photo": "south-korea",
+      "rank": 140,
+      "cities": [
+        {
+          "slug": "seoul",
+          "name": "Seoul",
+          "summary": "The capital, with Joseon-era palaces, traditional hanok quarters and late-night markets.",
+          "airports": [
+            {
+              "iata": "ICN",
+              "name": "Incheon International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "CN",
+      "slug": "china",
+      "name": "China",
+      "continent": "asia",
+      "region": "east-asia",
+      "capital": "Beijing",
+      "currencies": ["CNY"],
+      "languages": ["Standard Chinese"],
+      "time_zones": ["Asia/Shanghai"],
+      "summary": "A vast country of imperial capitals, river gorges, karst landscapes and very large modern cities.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "china",
+      "rank": 150,
+      "cities": [
+        {
+          "slug": "beijing",
+          "name": "Beijing",
+          "summary": "The capital, with the Forbidden City, hutong lanes and sections of the Great Wall nearby.",
+          "airports": [
+            {
+              "iata": "PEK",
+              "name": "Beijing Capital International"
+            },
+            {
+              "iata": "PKX",
+              "name": "Beijing Daxing International"
+            }
+          ]
+        },
+        {
+          "slug": "shanghai",
+          "name": "Shanghai",
+          "summary": "A port city known for the Bund waterfront and its former concession districts.",
+          "airports": [
+            {
+              "iata": "PVG",
+              "name": "Shanghai Pudong International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "AE",
+      "slug": "united-arab-emirates",
+      "name": "United Arab Emirates",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Abu Dhabi",
+      "currencies": ["AED"],
+      "languages": ["Arabic"],
+      "time_zones": ["Asia/Dubai"],
+      "summary": "Seven emirates on the Gulf, with modern skylines, desert landscapes and a long beach coast.",
+      "aliases": ["uae", "emirates"],
+      "categories": ["luxury", "beach"],
+      "photo": "united-arab-emirates",
+      "featured": true,
+      "rank": 160,
+      "cities": [
+        {
+          "slug": "dubai",
+          "name": "Dubai",
+          "summary": "Old creekside lanes and a modern waterfront",
+          "introduction": "A city on the Gulf where abras still cross the creek beside the lanes of Al Fahidi, a short ride from Downtown and the Marina.",
+          "categories": ["luxury"],
+          "photo": "dubai",
+          "airports": [
+            {
+              "iata": "DXB",
+              "name": "Dubai International"
+            }
+          ]
+        },
+        {
+          "slug": "abu-dhabi",
+          "name": "Abu Dhabi",
+          "summary": "The capital, with the Sheikh Zayed Grand Mosque and museums on Saadiyat Island.",
+          "airports": [
+            {
+              "iata": "AUH",
+              "name": "Zayed International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "QA",
+      "slug": "qatar",
+      "name": "Qatar",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Doha",
+      "currencies": ["QAR"],
+      "languages": ["Arabic"],
+      "time_zones": ["Asia/Qatar"],
+      "summary": "A small peninsula on the Gulf, centred on Doha's museums, souqs and corniche.",
+      "categories": ["luxury", "culture-heritage"],
+      "photo": "qatar",
+      "rank": 170,
+      "cities": [
+        {
+          "slug": "doha",
+          "name": "Doha",
+          "summary": "The capital, with the Museum of Islamic Art and the Souq Waqif market.",
+          "airports": [
+            {
+              "iata": "DOH",
+              "name": "Hamad International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "SA",
+      "slug": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Riyadh",
+      "currencies": ["SAR"],
+      "languages": ["Arabic"],
+      "time_zones": ["Asia/Riyadh"],
+      "summary": "Desert heritage sites such as AlUla, the Red Sea coast and historic Jeddah.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "saudi-arabia",
+      "rank": 180,
+      "cities": [
+        {
+          "slug": "riyadh",
+          "name": "Riyadh",
+          "summary": "The capital, with the restored mud-brick district of Diriyah on its edge.",
+          "airports": [
+            {
+              "iata": "RUH",
+              "name": "King Khalid International"
+            }
+          ]
+        },
+        {
+          "slug": "jeddah",
+          "name": "Jeddah",
+          "summary": "A Red Sea port whose old quarter, Al-Balad, has coral-stone tower houses.",
+          "airports": [
+            {
+              "iata": "JED",
+              "name": "King Abdulaziz International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "OM",
+      "slug": "oman",
+      "name": "Oman",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Muscat",
+      "currencies": ["OMR"],
+      "languages": ["Arabic"],
+      "time_zones": ["Asia/Muscat"],
+      "summary": "Mountain villages, desert dunes, forts and a long coastline on the Arabian Sea.",
+      "categories": ["adventure", "culture-heritage"],
+      "photo": "oman",
+      "rank": 190,
+      "cities": [
+        {
+          "slug": "muscat",
+          "name": "Muscat",
+          "summary": "The capital between mountains and sea, with a traditional souq in Mutrah.",
+          "airports": [
+            {
+              "iata": "MCT",
+              "name": "Muscat International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "TR",
+      "slug": "turkiye",
+      "name": "Türkiye",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Ankara",
+      "currencies": ["TRY"],
+      "languages": ["Turkish"],
+      "time_zones": ["Europe/Istanbul"],
+      "summary": "Istanbul on the Bosphorus, the rock valleys of Cappadocia and ancient sites along the Aegean coast.",
+      "aliases": ["turkey"],
+      "categories": ["culture-heritage", "adventure", "honeymoon"],
+      "photo": "turkiye",
+      "rank": 200,
+      "cities": [
+        {
+          "slug": "istanbul",
+          "name": "Istanbul",
+          "summary": "A city on two continents, with Byzantine and Ottoman monuments and busy ferry routes.",
+          "airports": [
+            {
+              "iata": "IST",
+              "name": "Istanbul Airport"
+            },
+            {
+              "iata": "SAW",
+              "name": "Sabiha Gökçen International"
+            }
+          ]
+        },
+        {
+          "slug": "cappadocia",
+          "name": "Cappadocia",
+          "kind": "area",
+          "summary": "Rock valleys and balloons at sunrise",
+          "introduction": "A region of central Türkiye known for its rock formations, cave towns and hot air balloons over Göreme at dawn.",
+          "categories": ["adventure", "honeymoon"],
+          "photo": "cappadocia",
+          "featured": true,
+          "airports": [
+            {
+              "iata": "NAV",
+              "name": "Nevşehir Kapadokya"
+            },
+            {
+              "iata": "ASR",
+              "name": "Kayseri Erkilet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "JO",
+      "slug": "jordan",
+      "name": "Jordan",
+      "continent": "asia",
+      "region": "middle-east",
+      "capital": "Amman",
+      "currencies": ["JOD"],
+      "languages": ["Arabic"],
+      "time_zones": ["Asia/Amman"],
+      "summary": "The rock-cut city of Petra, the desert of Wadi Rum and the shores of the Dead Sea.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "jordan",
+      "rank": 210,
+      "cities": [
+        {
+          "slug": "amman",
+          "name": "Amman",
+          "summary": "The capital, built over hills, with a Roman theatre and citadel in the centre.",
+          "airports": [
+            {
+              "iata": "AMM",
+              "name": "Queen Alia International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "GB",
+      "slug": "united-kingdom",
+      "name": "United Kingdom",
+      "continent": "europe",
+      "capital": "London",
+      "currencies": ["GBP"],
+      "languages": ["English"],
+      "time_zones": ["Europe/London"],
+      "summary": "London's museums and theatres, the Scottish Highlands and historic towns and countryside in between.",
+      "aliases": ["uk", "britain", "great britain"],
+      "categories": ["culture-heritage"],
+      "photo": "united-kingdom",
+      "rank": 220,
+      "cities": [
+        {
+          "slug": "london",
+          "name": "London",
+          "summary": "The capital on the Thames, with free national museums, royal parks and many distinct neighbourhoods.",
+          "airports": [
+            {
+              "iata": "LHR",
+              "name": "Heathrow"
+            },
+            {
+              "iata": "LGW",
+              "name": "Gatwick"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "FR",
+      "slug": "france",
+      "name": "France",
+      "continent": "europe",
+      "capital": "Paris",
+      "currencies": ["EUR"],
+      "languages": ["French"],
+      "time_zones": ["Europe/Paris"],
+      "summary": "Paris, wine regions, the Alps and the Mediterranean coast of Provence and the Riviera.",
+      "categories": ["culture-heritage", "luxury", "honeymoon"],
+      "photo": "france",
+      "rank": 230,
+      "cities": [
+        {
+          "slug": "paris",
+          "name": "Paris",
+          "summary": "The capital on the Seine, known for its museums, cafés and riverside walks.",
+          "airports": [
+            {
+              "iata": "CDG",
+              "name": "Charles de Gaulle"
+            },
+            {
+              "iata": "ORY",
+              "name": "Orly"
+            }
+          ],
+          "attractions": [
+            {
+              "slug": "louvre-museum",
+              "name": "Louvre Museum",
+              "summary": "A former royal palace that is now one of the world's largest art museums.",
+              "official_url": "https://www.louvre.fr",
+              "categories": ["culture-heritage"]
+            }
+          ]
+        },
+        {
+          "slug": "nice",
+          "name": "Nice",
+          "summary": "A city on the Riviera with a seafront promenade and an old town of narrow streets.",
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "NCE",
+              "name": "Nice Côte d'Azur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "CH",
+      "slug": "switzerland",
+      "name": "Switzerland",
+      "continent": "europe",
+      "capital": "Bern",
+      "currencies": ["CHF"],
+      "languages": ["German", "French", "Italian", "Romansh"],
+      "time_zones": ["Europe/Zurich"],
+      "summary": "Lakes, valleys and mountain railways",
+      "introduction": "Travel by train between Lake Lucerne, the waterfalls of Lauterbrunnen and the Matterhorn above Zermatt.",
+      "categories": ["adventure", "luxury", "honeymoon"],
+      "photo": "switzerland",
+      "gallery": ["alpine"],
+      "featured": true,
+      "rank": 240,
+      "cities": [
+        {
+          "slug": "zurich",
+          "name": "Zurich",
+          "summary": "A lakeside city and the country's main air hub, close to the central Alps.",
+          "airports": [
+            {
+              "iata": "ZRH",
+              "name": "Zurich Airport"
+            }
+          ]
+        },
+        {
+          "slug": "geneva",
+          "name": "Geneva",
+          "summary": "A French-speaking city at the end of Lake Geneva, near Chamonix and the western Alps.",
+          "airports": [
+            {
+              "iata": "GVA",
+              "name": "Geneva Airport"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "IT",
+      "slug": "italy",
+      "name": "Italy",
+      "continent": "europe",
+      "capital": "Rome",
+      "currencies": ["EUR"],
+      "languages": ["Italian"],
+      "time_zones": ["Europe/Rome"],
+      "summary": "Roman ruins, Renaissance cities, lakes in the north and coastlines in the south.",
+      "categories": ["culture-heritage", "honeymoon", "luxury"],
+      "photo": "italy",
+      "rank": 250,
+      "cities": [
+        {
+          "slug": "rome",
+          "name": "Rome",
+          "summary": "The capital, with ancient ruins, baroque squares and Vatican City within it.",
+          "airports": [
+            {
+              "iata": "FCO",
+              "name": "Leonardo da Vinci–Fiumicino"
+            }
+          ]
+        },
+        {
+          "slug": "venice",
+          "name": "Venice",
+          "summary": "A lagoon city of canals, where travel is by boat and on foot.",
+          "categories": ["honeymoon"],
+          "airports": [
+            {
+              "iata": "VCE",
+              "name": "Venice Marco Polo"
+            }
+          ]
+        },
+        {
+          "slug": "milan",
+          "name": "Milan",
+          "summary": "A design and fashion centre and a base for Lake Como.",
+          "airports": [
+            {
+              "iata": "MXP",
+              "name": "Milan Malpensa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "DE",
+      "slug": "germany",
+      "name": "Germany",
+      "continent": "europe",
+      "capital": "Berlin",
+      "currencies": ["EUR"],
+      "languages": ["German"],
+      "time_zones": ["Europe/Berlin"],
+      "summary": "Berlin's history and art, Bavarian towns and the castles and vineyards of the Rhine.",
+      "categories": ["culture-heritage"],
+      "photo": "germany",
+      "rank": 260,
+      "cities": [
+        {
+          "slug": "berlin",
+          "name": "Berlin",
+          "summary": "The capital, with museums, memorials and a strong arts scene.",
+          "airports": [
+            {
+              "iata": "BER",
+              "name": "Berlin Brandenburg"
+            }
+          ]
+        },
+        {
+          "slug": "munich",
+          "name": "Munich",
+          "summary": "The Bavarian capital and a gateway to the Alps.",
+          "airports": [
+            {
+              "iata": "MUC",
+              "name": "Munich Airport"
+            }
+          ]
+        },
+        {
+          "slug": "frankfurt",
+          "name": "Frankfurt",
+          "summary": "A financial centre on the Main and a major air hub.",
+          "airports": [
+            {
+              "iata": "FRA",
+              "name": "Frankfurt Airport"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "ES",
+      "slug": "spain",
+      "name": "Spain",
+      "continent": "europe",
+      "capital": "Madrid",
+      "currencies": ["EUR"],
+      "languages": ["Spanish"],
+      "time_zones": ["Europe/Madrid", "Atlantic/Canary"],
+      "summary": "Madrid's galleries, Barcelona's architecture, Andalusian cities and island coasts.",
+      "categories": ["culture-heritage", "beach"],
+      "photo": "spain",
+      "rank": 270,
+      "cities": [
+        {
+          "slug": "madrid",
+          "name": "Madrid",
+          "summary": "The capital, home to the Prado and the Retiro park.",
+          "airports": [
+            {
+              "iata": "MAD",
+              "name": "Adolfo Suárez Madrid–Barajas"
+            }
+          ]
+        },
+        {
+          "slug": "barcelona",
+          "name": "Barcelona",
+          "summary": "A Mediterranean city known for Gaudí's buildings and its old Gothic quarter.",
+          "airports": [
+            {
+              "iata": "BCN",
+              "name": "Josep Tarradellas Barcelona–El Prat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "GR",
+      "slug": "greece",
+      "name": "Greece",
+      "continent": "europe",
+      "capital": "Athens",
+      "currencies": ["EUR"],
+      "languages": ["Greek"],
+      "time_zones": ["Europe/Athens"],
+      "summary": "Ancient sites on the mainland and hundreds of islands in the Aegean and Ionian seas.",
+      "categories": ["beach", "culture-heritage", "honeymoon"],
+      "photo": "greece",
+      "rank": 280,
+      "cities": [
+        {
+          "slug": "athens",
+          "name": "Athens",
+          "summary": "The capital below the Acropolis, a starting point for island ferries.",
+          "airports": [
+            {
+              "iata": "ATH",
+              "name": "Athens International"
+            }
+          ]
+        },
+        {
+          "slug": "santorini",
+          "name": "Santorini",
+          "kind": "area",
+          "summary": "A volcanic island with clifftop villages above a flooded caldera.",
+          "categories": ["honeymoon", "beach"],
+          "airports": [
+            {
+              "iata": "JTR",
+              "name": "Santorini International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "NL",
+      "slug": "netherlands",
+      "name": "Netherlands",
+      "continent": "europe",
+      "capital": "Amsterdam",
+      "currencies": ["EUR"],
+      "languages": ["Dutch"],
+      "time_zones": ["Europe/Amsterdam"],
+      "summary": "Canal cities, cycling routes, museums and spring flower fields.",
+      "aliases": ["holland"],
+      "categories": ["culture-heritage"],
+      "photo": "netherlands",
+      "rank": 290,
+      "cities": [
+        {
+          "slug": "amsterdam",
+          "name": "Amsterdam",
+          "summary": "The capital, a city of canals, gabled houses and major art museums.",
+          "airports": [
+            {
+              "iata": "AMS",
+              "name": "Schiphol"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "AT",
+      "slug": "austria",
+      "name": "Austria",
+      "continent": "europe",
+      "capital": "Vienna",
+      "currencies": ["EUR"],
+      "languages": ["German"],
+      "time_zones": ["Europe/Vienna"],
+      "summary": "Imperial Vienna, Salzburg's music heritage and Alpine lakes and ski areas.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "austria",
+      "rank": 300,
+      "cities": [
+        {
+          "slug": "vienna",
+          "name": "Vienna",
+          "summary": "The capital, known for palaces, coffee houses and classical music.",
+          "airports": [
+            {
+              "iata": "VIE",
+              "name": "Vienna International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "PT",
+      "slug": "portugal",
+      "name": "Portugal",
+      "continent": "europe",
+      "capital": "Lisbon",
+      "currencies": ["EUR"],
+      "languages": ["Portuguese"],
+      "time_zones": ["Europe/Lisbon", "Atlantic/Azores", "Atlantic/Madeira"],
+      "summary": "Hillside Lisbon, the port wine valley of the Douro, the Algarve coast and Atlantic islands.",
+      "categories": ["beach", "culture-heritage"],
+      "photo": "portugal",
+      "rank": 310,
+      "cities": [
+        {
+          "slug": "lisbon",
+          "name": "Lisbon",
+          "summary": "The capital on the Tagus estuary, with trams, viewpoints and tiled facades.",
+          "airports": [
+            {
+              "iata": "LIS",
+              "name": "Humberto Delgado"
+            }
+          ]
+        },
+        {
+          "slug": "porto",
+          "name": "Porto",
+          "summary": "A river city known for its port wine lodges and old riverside quarter.",
+          "airports": [
+            {
+              "iata": "OPO",
+              "name": "Francisco Sá Carneiro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "KE",
+      "slug": "kenya",
+      "name": "Kenya",
+      "continent": "africa",
+      "capital": "Nairobi",
+      "currencies": ["KES"],
+      "languages": ["English", "Swahili"],
+      "time_zones": ["Africa/Nairobi"],
+      "summary": "Savannah reserves such as the Maasai Mara, the Rift Valley and Indian Ocean beaches.",
+      "categories": ["safari-wildlife", "beach", "adventure"],
+      "photo": "kenya",
+      "featured": true,
+      "rank": 320,
+      "cities": [
+        {
+          "slug": "nairobi",
+          "name": "Nairobi",
+          "summary": "The capital, with a national park on the edge of the city.",
+          "airports": [
+            {
+              "iata": "NBO",
+              "name": "Jomo Kenyatta International"
+            }
+          ]
+        },
+        {
+          "slug": "mombasa",
+          "name": "Mombasa",
+          "summary": "A historic port on the coast, close to the beaches north and south of the city.",
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "MBA",
+              "name": "Moi International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "TZ",
+      "slug": "tanzania",
+      "name": "Tanzania",
+      "continent": "africa",
+      "capital": "Dodoma",
+      "currencies": ["TZS"],
+      "languages": ["Swahili", "English"],
+      "time_zones": ["Africa/Dar_es_Salaam"],
+      "summary": "The Serengeti, the Ngorongoro Crater, Mount Kilimanjaro and the islands of Zanzibar.",
+      "categories": ["safari-wildlife", "adventure", "beach"],
+      "photo": "tanzania",
+      "rank": 330,
+      "cities": [
+        {
+          "slug": "arusha",
+          "name": "Arusha",
+          "summary": "The usual starting point for safaris in the northern parks.",
+          "categories": ["safari-wildlife"],
+          "airports": [
+            {
+              "iata": "JRO",
+              "name": "Kilimanjaro International"
+            }
+          ]
+        },
+        {
+          "slug": "zanzibar",
+          "name": "Zanzibar",
+          "kind": "area",
+          "summary": "An island group off the coast, with the old trading town of Stone Town and white beaches.",
+          "categories": ["beach", "honeymoon"],
+          "airports": [
+            {
+              "iata": "ZNZ",
+              "name": "Abeid Amani Karume International"
+            }
+          ]
+        },
+        {
+          "slug": "dar-es-salaam",
+          "name": "Dar es Salaam",
+          "summary": "The largest city and main port, with ferries to Zanzibar.",
+          "airports": [
+            {
+              "iata": "DAR",
+              "name": "Julius Nyerere International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "ZA",
+      "slug": "south-africa",
+      "name": "South Africa",
+      "continent": "africa",
+      "capital": "Pretoria",
+      "currencies": ["ZAR"],
+      "languages": [
+        "Afrikaans",
+        "English",
+        "isiNdebele",
+        "isiXhosa",
+        "isiZulu",
+        "Sepedi",
+        "Sesotho",
+        "Setswana",
+        "siSwati",
+        "Tshivenda",
+        "Xitsonga",
+        "South African Sign Language"
+      ],
+      "time_zones": ["Africa/Johannesburg"],
+      "summary": "Cape Town and the winelands, the Garden Route coast and game reserves around Kruger.",
+      "categories": ["safari-wildlife", "adventure", "luxury"],
+      "photo": "south-africa",
+      "rank": 340,
+      "cities": [
+        {
+          "slug": "cape-town",
+          "name": "Cape Town",
+          "summary": "A city between Table Mountain and the sea, near the Cape winelands.",
+          "airports": [
+            {
+              "iata": "CPT",
+              "name": "Cape Town International"
+            }
+          ]
+        },
+        {
+          "slug": "johannesburg",
+          "name": "Johannesburg",
+          "summary": "The largest city and the usual air gateway for the Kruger area.",
+          "airports": [
+            {
+              "iata": "JNB",
+              "name": "O. R. Tambo International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "EG",
+      "slug": "egypt",
+      "name": "Egypt",
+      "continent": "africa",
+      "capital": "Cairo",
+      "currencies": ["EGP"],
+      "languages": ["Arabic"],
+      "time_zones": ["Africa/Cairo"],
+      "summary": "The pyramids of Giza, temples along the Nile and Red Sea reefs.",
+      "categories": ["culture-heritage", "beach"],
+      "photo": "egypt",
+      "rank": 350,
+      "cities": [
+        {
+          "slug": "cairo",
+          "name": "Cairo",
+          "summary": "The capital on the Nile, with Islamic Cairo's old streets and the pyramids nearby.",
+          "airports": [
+            {
+              "iata": "CAI",
+              "name": "Cairo International"
+            }
+          ]
+        },
+        {
+          "slug": "luxor",
+          "name": "Luxor",
+          "summary": "A Nile city of temples, opposite the Valley of the Kings.",
+          "categories": ["culture-heritage"],
+          "airports": [
+            {
+              "iata": "LXR",
+              "name": "Luxor International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "MA",
+      "slug": "morocco",
+      "name": "Morocco",
+      "continent": "africa",
+      "capital": "Rabat",
+      "currencies": ["MAD"],
+      "languages": ["Arabic", "Tamazight"],
+      "time_zones": ["Africa/Casablanca"],
+      "summary": "Old medinas, the Atlas Mountains, Saharan dunes and an Atlantic coast.",
+      "categories": ["culture-heritage", "adventure"],
+      "photo": "morocco",
+      "rank": 360,
+      "cities": [
+        {
+          "slug": "marrakesh",
+          "name": "Marrakesh",
+          "summary": "A walled medina of souqs and riads at the foot of the Atlas.",
+          "aliases": ["marrakech"],
+          "airports": [
+            {
+              "iata": "RAK",
+              "name": "Marrakesh Menara"
+            }
+          ]
+        },
+        {
+          "slug": "casablanca",
+          "name": "Casablanca",
+          "summary": "The largest city, on the Atlantic, with the Hassan II Mosque on the seafront.",
+          "airports": [
+            {
+              "iata": "CMN",
+              "name": "Mohammed V International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "MU",
+      "slug": "mauritius",
+      "name": "Mauritius",
+      "continent": "africa",
+      "capital": "Port Louis",
+      "currencies": ["MUR"],
+      "languages": ["English", "French", "Mauritian Creole"],
+      "time_zones": ["Indian/Mauritius"],
+      "summary": "A volcanic island ringed by lagoons and reefs, with forested uplands in the south-west.",
+      "categories": ["beach", "honeymoon", "luxury"],
+      "photo": "mauritius",
+      "rank": 370,
+      "airports": [
+        {
+          "iata": "MRU",
+          "name": "Sir Seewoosagur Ramgoolam International"
+        }
+      ],
+      "cities": [
+        {
+          "slug": "port-louis",
+          "name": "Port Louis",
+          "summary": "The capital and port, with a large central market and waterfront."
+        }
+      ]
+    },
+    {
+      "iso2": "SC",
+      "slug": "seychelles",
+      "name": "Seychelles",
+      "continent": "africa",
+      "capital": "Victoria",
+      "currencies": ["SCR"],
+      "languages": ["Seychellois Creole", "English", "French"],
+      "time_zones": ["Indian/Mahe"],
+      "summary": "Granite and coral islands in the Indian Ocean with protected forests and beaches.",
+      "categories": ["beach", "honeymoon", "luxury"],
+      "photo": "seychelles",
+      "rank": 380,
+      "cities": [
+        {
+          "slug": "mahe",
+          "name": "Mahé",
+          "kind": "area",
+          "summary": "The main island, home to the capital Victoria and the international airport.",
+          "aliases": ["mahe"],
+          "airports": [
+            {
+              "iata": "SEZ",
+              "name": "Seychelles International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "US",
+      "slug": "united-states",
+      "name": "United States",
+      "continent": "north-america",
+      "capital": "Washington, D.C.",
+      "currencies": ["USD"],
+      "languages": ["English"],
+      "time_zones": [
+        "America/New_York",
+        "America/Chicago",
+        "America/Denver",
+        "America/Los_Angeles",
+        "America/Anchorage",
+        "Pacific/Honolulu"
+      ],
+      "summary": "Major cities on both coasts, national parks across the west and long road-trip routes in between.",
+      "aliases": ["usa", "us", "america"],
+      "categories": ["adventure", "culture-heritage"],
+      "photo": "united-states",
+      "rank": 390,
+      "cities": [
+        {
+          "slug": "new-york",
+          "name": "New York",
+          "summary": "A city of five boroughs, known for its museums, theatres and skyline.",
+          "airports": [
+            {
+              "iata": "JFK",
+              "name": "John F. Kennedy International"
+            },
+            {
+              "iata": "EWR",
+              "name": "Newark Liberty International"
+            }
+          ]
+        },
+        {
+          "slug": "los-angeles",
+          "name": "Los Angeles",
+          "summary": "A sprawling Southern California city of beaches, studios and canyon drives.",
+          "airports": [
+            {
+              "iata": "LAX",
+              "name": "Los Angeles International"
+            }
+          ]
+        },
+        {
+          "slug": "san-francisco",
+          "name": "San Francisco",
+          "summary": "A hilly bay city and a base for Napa Valley and Yosemite.",
+          "airports": [
+            {
+              "iata": "SFO",
+              "name": "San Francisco International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "CA",
+      "slug": "canada",
+      "name": "Canada",
+      "continent": "north-america",
+      "capital": "Ottawa",
+      "currencies": ["CAD"],
+      "languages": ["English", "French"],
+      "time_zones": [
+        "America/St_Johns",
+        "America/Halifax",
+        "America/Toronto",
+        "America/Winnipeg",
+        "America/Edmonton",
+        "America/Vancouver"
+      ],
+      "summary": "The Rocky Mountains, lakes and forests, and cities from Vancouver to Montreal.",
+      "categories": ["adventure", "safari-wildlife"],
+      "photo": "canada",
+      "rank": 400,
+      "cities": [
+        {
+          "slug": "toronto",
+          "name": "Toronto",
+          "summary": "The largest city, on Lake Ontario, within reach of Niagara Falls.",
+          "airports": [
+            {
+              "iata": "YYZ",
+              "name": "Toronto Pearson International"
+            }
+          ]
+        },
+        {
+          "slug": "vancouver",
+          "name": "Vancouver",
+          "summary": "A Pacific city between mountains and sea, a base for the Rockies and Whistler.",
+          "airports": [
+            {
+              "iata": "YVR",
+              "name": "Vancouver International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "MX",
+      "slug": "mexico",
+      "name": "Mexico",
+      "continent": "north-america",
+      "capital": "Mexico City",
+      "currencies": ["MXN"],
+      "languages": ["Spanish"],
+      "time_zones": [
+        "America/Mexico_City",
+        "America/Cancun",
+        "America/Tijuana"
+      ],
+      "summary": "Mexico City, colonial towns, Maya sites and Caribbean and Pacific beaches.",
+      "categories": ["culture-heritage", "beach"],
+      "photo": "mexico",
+      "rank": 410,
+      "cities": [
+        {
+          "slug": "mexico-city",
+          "name": "Mexico City",
+          "summary": "The capital, a high-altitude city of museums, markets and historic plazas.",
+          "airports": [
+            {
+              "iata": "MEX",
+              "name": "Mexico City International"
+            }
+          ]
+        },
+        {
+          "slug": "cancun",
+          "name": "Cancún",
+          "summary": "A Caribbean resort city and a base for the Riviera Maya and Maya sites.",
+          "aliases": ["cancun"],
+          "categories": ["beach"],
+          "airports": [
+            {
+              "iata": "CUN",
+              "name": "Cancún International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "BR",
+      "slug": "brazil",
+      "name": "Brazil",
+      "continent": "south-america",
+      "capital": "Brasília",
+      "currencies": ["BRL"],
+      "languages": ["Portuguese"],
+      "time_zones": ["America/Sao_Paulo", "America/Manaus"],
+      "summary": "Rio de Janeiro, the Amazon, the Iguaçu Falls and a very long Atlantic coast.",
+      "categories": ["beach", "adventure", "safari-wildlife"],
+      "photo": "brazil",
+      "rank": 420,
+      "cities": [
+        {
+          "slug": "rio-de-janeiro",
+          "name": "Rio de Janeiro",
+          "summary": "A city of beaches and granite peaks, including Sugarloaf and Corcovado.",
+          "airports": [
+            {
+              "iata": "GIG",
+              "name": "Rio de Janeiro/Galeão International"
+            }
+          ]
+        },
+        {
+          "slug": "sao-paulo",
+          "name": "São Paulo",
+          "summary": "Brazil's largest city, known for its food, museums and neighbourhoods.",
+          "aliases": ["sao paulo"],
+          "airports": [
+            {
+              "iata": "GRU",
+              "name": "São Paulo/Guarulhos International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "PE",
+      "slug": "peru",
+      "name": "Peru",
+      "continent": "south-america",
+      "capital": "Lima",
+      "currencies": ["PEN"],
+      "languages": ["Spanish", "Quechua", "Aymara"],
+      "time_zones": ["America/Lima"],
+      "summary": "Machu Picchu and the Sacred Valley, the Amazon basin and Lima's food scene.",
+      "categories": ["adventure", "culture-heritage"],
+      "photo": "peru",
+      "rank": 430,
+      "cities": [
+        {
+          "slug": "lima",
+          "name": "Lima",
+          "summary": "The capital on the Pacific, known for its restaurants and colonial centre.",
+          "airports": [
+            {
+              "iata": "LIM",
+              "name": "Jorge Chávez International"
+            }
+          ]
+        },
+        {
+          "slug": "cusco",
+          "name": "Cusco",
+          "summary": "A former Inca capital in the Andes and the gateway to Machu Picchu.",
+          "categories": ["culture-heritage", "adventure"],
+          "airports": [
+            {
+              "iata": "CUZ",
+              "name": "Alejandro Velasco Astete International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "AR",
+      "slug": "argentina",
+      "name": "Argentina",
+      "continent": "south-america",
+      "capital": "Buenos Aires",
+      "currencies": ["ARS"],
+      "languages": ["Spanish"],
+      "time_zones": ["America/Argentina/Buenos_Aires"],
+      "summary": "Buenos Aires, the glaciers of Patagonia, the Iguazú Falls and wine country near Mendoza.",
+      "categories": ["adventure", "culture-heritage"],
+      "photo": "argentina",
+      "rank": 440,
+      "cities": [
+        {
+          "slug": "buenos-aires",
+          "name": "Buenos Aires",
+          "summary": "The capital, known for its European-style avenues, cafés and tango.",
+          "airports": [
+            {
+              "iata": "EZE",
+              "name": "Ministro Pistarini International"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "AU",
+      "slug": "australia",
+      "name": "Australia",
+      "continent": "oceania",
+      "capital": "Canberra",
+      "currencies": ["AUD"],
+      "languages": ["English"],
+      "time_zones": [
+        "Australia/Sydney",
+        "Australia/Brisbane",
+        "Australia/Adelaide",
+        "Australia/Darwin",
+        "Australia/Perth"
+      ],
+      "summary": "Harbour cities, the Great Barrier Reef, the red centre and distinctive wildlife.",
+      "categories": ["beach", "adventure", "safari-wildlife"],
+      "photo": "australia",
+      "rank": 450,
+      "cities": [
+        {
+          "slug": "sydney",
+          "name": "Sydney",
+          "summary": "A harbour city with ocean beaches, the Opera House and coastal walks.",
+          "airports": [
+            {
+              "iata": "SYD",
+              "name": "Sydney Kingsford Smith"
+            }
+          ],
+          "attractions": [
+            {
+              "slug": "sydney-opera-house",
+              "name": "Sydney Opera House",
+              "summary": "A performing arts centre on Bennelong Point, known for its shell-shaped roofs.",
+              "official_url": "https://www.sydneyoperahouse.com",
+              "categories": ["culture-heritage"]
+            }
+          ]
+        },
+        {
+          "slug": "melbourne",
+          "name": "Melbourne",
+          "summary": "A city of laneway cafés, galleries and sport, near the Great Ocean Road.",
+          "airports": [
+            {
+              "iata": "MEL",
+              "name": "Melbourne Airport"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso2": "NZ",
+      "slug": "new-zealand",
+      "name": "New Zealand",
+      "continent": "oceania",
+      "capital": "Wellington",
+      "currencies": ["NZD"],
+      "languages": ["English", "Māori", "New Zealand Sign Language"],
+      "time_zones": ["Pacific/Auckland"],
+      "summary": "Fjords, volcanoes, glaciers and walking tracks across two main islands.",
+      "categories": ["adventure", "honeymoon"],
+      "photo": "new-zealand",
+      "rank": 460,
+      "cities": [
+        {
+          "slug": "auckland",
+          "name": "Auckland",
+          "summary": "The largest city, set between two harbours with islands offshore.",
+          "airports": [
+            {
+              "iata": "AKL",
+              "name": "Auckland Airport"
+            }
+          ]
+        },
+        {
+          "slug": "queenstown",
+          "name": "Queenstown",
+          "summary": "A lakeside town in the Southern Alps, a base for Milford Sound and outdoor activities.",
+          "categories": ["adventure"],
+          "airports": [
+            {
+              "iata": "ZQN",
+              "name": "Queenstown Airport"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "offices": [
+    {
+      "country": "IN",
+      "rank": 10
+    },
+    {
+      "country": "US",
+      "rank": 20
+    },
+    {
+      "country": "GB",
+      "rank": 30
+    },
+    {
+      "country": "SG",
+      "rank": 40
+    },
+    {
+      "country": "KE",
+      "rank": 50
+    }
+  ],
+  "office_confirmation": {
+    "organization": "Americco Holidays project owner",
+    "title": "FastMyTrip branch countries confirmed in the GEO-01 brief",
+    "verified_on": "2026-12-22"
+  }
+}
