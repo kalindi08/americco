@@ -6,7 +6,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### WEB-05 · Flight discovery milestone 1 · 22 Dec 2026
 
-- **Agent / status:** Cursor, REVIEW (uncommitted) on `feat/WEB-05-flight-discovery` in `americco-cursor` from `6bff045`. The owner's accepted UX-03 preview remains on `main` (3100/8000); use 3200/8100 for isolated checks. No Codex handoff or competing task worktree at preflight.
+- **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) on `feat/WEB-05-flight-discovery` in `americco-cursor` from `6bff045`. The owner's accepted UX-03 preview remains on `main` (3100/8000); use 3200/8100 for isolated checks. No Codex handoff or competing task worktree at preflight.
 - **Owner scope:** WEB-05, local PARTNER-POC and DATA-01 design only (FR-05/06/15). Approved shared flight and airport schemas, scoped JSON and limits, generated TS and requested documentation for this milestone. Leave uncommitted for review. No migration, role, infrastructure, lockfile, external or `main` changes.
 - **Files:**
   - API, new: `app/flights/{airports,contracts,provider,service}.py`, `app/api/v1/flights.py`, `tests/test_flights.py`. Changed: `app/core/http.py` (403/408/415 codes, preview-only body policy), `app/core/limits.py` (scoped `read:{scope}:` windows, preview 30/min), `app/main.py`, `tests/test_integration.py`.
@@ -28,7 +28,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### Homepage Hotels and Bus tabs, type-to-search airports · 22 Dec 2026
 
-- **Agent / status:** Cursor, REVIEW (uncommitted) in the same worktree. Owner asked for Hotels and Bus tabs beside Flights and Holidays, and for From and To to suggest airports only after typing a city, state or country. Owner chose local planning forms that send nothing, the change on both `/` and `/flights`, state and country in the airport API, an expanded airport list, and a PRD update.
+- **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) in the same worktree. Owner asked for Hotels and Bus tabs beside Flights and Holidays, and for From and To to suggest airports only after typing a city, state or country. Owner chose local planning forms that send nothing, the change on both `/` and `/flights`, state and country in the airport API, an expanded airport list, and a PRD update.
 - **Files:**
   - API: `app/flights/airports.py` (68 airports: 37 Indian, 31 international; `state` and `country` fields; aliases such as Bombay, UAE and USA; ranked matching; search `limit` maximum 100, was 25), `tests/test_flights.py`. Mock sample routes are unchanged, so new airports return no sample.
   - Contracts: regenerated `packages/contracts/api.d.ts` (`Airport.state`, `Airport.country`).
@@ -41,7 +41,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### WEB-03 / WEB-04 · Holiday and destination pages · 22 Dec 2026
 
-- **Agent / status:** Cursor, REVIEW (uncommitted) in the same worktree on top of DATA-01 and API-01. Owner chose `/holidays` with filters in the URL, `/holidays/[slug]`, `/destinations` and `/destinations/[slug]` reading from the new API, and to keep the approved homepage unchanged until real FastMyTrip content arrives.
+- **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) in the same worktree on top of DATA-01 and API-01. Owner chose `/holidays` with filters in the URL, `/holidays/[slug]`, `/destinations` and `/destinations/[slug]` reading from the new API, and to keep the approved homepage unchanged until real FastMyTrip content arrives.
 - **Files:** new `app/{holidays,holidays/[slug],destinations,destinations/[slug]}/page.tsx`, `app/not-found.tsx`, `app/catalog.css`, `features/catalog/{model,cards,filters,page-header,states}.ts(x)`, `lib/api/catalog.ts`, `tests/unit/catalog.test.ts`, `tests/e2e/catalog.spec.ts`. Changed: `lib/api/client.ts` (fixed paths with a validated `{slug}` and a query string), `features/home/footer.tsx` (Explore links to `/destinations` and `/holidays`), `features/home/photography.tsx` (`isPhotograph`).
 - **Behaviour:** Server-rendered, `no-store`, no client fetches. Filters (destination, style, length, page) are read from the URL against fixed lists; anything else is ignored, and the form still works as a plain GET without JavaScript. Every API response is validated; unknown photo keys and expired prices are dropped, malformed items show "Holiday information is temporarily unavailable" with a retry link. Invalid slugs never reach the API. Drafts and unknown slugs return 404 with a shared not-found page. Sample content is labelled on every page. The detail card says "Prices aren’t available in this preview" and "Booking and payment are disabled in this preview"; there is no booking or enquiry action.
 - **Design:** Inner pages share a navy band under the header (with a raised filter panel on `/holidays`), the homepage cards and the shared footer. Detail pages put the text beside a 4:3 photo because destination photos are 840 px wide. The route uses the dashed-line signature for itinerary stops. Phones get a disclosure menu.
@@ -53,7 +53,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### DATA-01 / API-01 · Holiday catalogue backend · 22 Dec 2026
 
-- **Agent / status:** Cursor, REVIEW (uncommitted) in the same worktree on top of WEB-05 and the polish, as the owner chose. The WEB-03 and WEB-04 pages below read from these routes.
+- **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) in the same worktree on top of WEB-05 and the polish, as the owner chose. The WEB-03 and WEB-04 pages below read from these routes.
 - **Owner decisions:** Build the catalogue now with the six labelled samples. Migration `0002`, the four read routes and regenerated types approved. Real content and prices come from FastMyTrip through its developer (API or export), not page scraping. MEMORY D-13 and PRD section 4 still apply.
 - **Files:** new `alembic/versions/0002_catalog.py`, `app/catalog/{__init__,contracts,importer,queries}.py`, `app/catalog/samples.json`, `app/api/v1/catalog.py`, `tests/test_catalog.py`. Changed: `app/db/models.py`, `app/core/limits.py` (`catalog` scope, 240 per minute), `app/main.py`, `app/seed.py` (loads samples), `tests/test_integration.py`, `packages/contracts/api.d.ts`.
 - **Data:** `media_assets`, `destinations`, `packages`, `package_itinerary_days`, `package_media` per PRD section 11, plus `source` (sample, owner, fastmytrip), `rank` and a destination cover photo. Prices need amount, currency, basis, validity and verification together and are returned only before `valid_until`. Reader gets SELECT, the development seed role INSERT only. Downgrade requires a reviewed backup, as in `0001`. SEO fields wait for WEB-07 and CMS-01.
@@ -63,7 +63,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### Frontend polish (unslop) · 22 Dec 2026
 
-- **Agent / status:** Cursor, REVIEW (uncommitted) on top of WEB-05 in the same branch and worktree. Owner chose a polish pass, upright headlines and this worktree.
+- **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) on top of WEB-05 in the same branch and worktree. Owner chose a polish pass, upright headlines and this worktree.
 - **Direction:** Product, travellers from India plan flights and handpicked holidays, then book on FastMyTrip. Character, unhurried, assured, a little warm. World, coastlines at first light, navy nights and paper itineraries. Moments, the hero photo and destination deck, and the `/flights` itinerary card. Signature, a dashed route line with a plane.
 - **Files:** `app/globals.css` (`--sun`, `--navy`, `--editorial`, `--ease`, icon stroke, wordmark moved here), `app/home.css`, `app/flights/flights.css`, `app/page.tsx`, `app/flights/page.tsx`, `app/foundation/page.tsx`, `components/ui/{button,dialog}.tsx`, `features/home/{cards,explorer,finder,flight-finder,search-panel,spotlight}.tsx`, `features/flights/discovery.tsx`, new `features/flights/route-line.tsx`, `tests/e2e/{home,flights}.spec.ts` (copy without trailing periods) and `docs/DESIGN.md` (section 2, homepage sketch, `/flights` note).
 - **Preserved:** D-08 palette, Inter and Newsreader, the logo lockup, photography, section order, copy facts, behaviour, routes and API. No dependency, lockfile, contract, API or migration change.

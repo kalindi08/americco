@@ -78,7 +78,7 @@ The local repository and preview are available. They provide no evidence of part
 | UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Five other layout pairs remain proposals. |
 | Tasks | See TASKS.md for current local review and open gates |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. The homepage change is local only. |
+| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs) is merged into local `main` and not pushed. |
 | Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
 | Deployment | Not performed |
 | Tests | See the dated local evidence below. Hosted checks pending |
@@ -102,6 +102,7 @@ When a decision changes, update the governing document and task backlog; append 
 | 22 Dec 2026 | D-01–D-12 | Proposed product/architecture/design plan drafted | Pending approval |
 | 22 Dec 2026 | F-07 | Companion documentation requested | Confirmed request; docs prepared |
 | 22 Dec 2026 | F-08, F-09, D-13 | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled | F-08 confirmed by owner; protocol edits in review; D-13 pending authorization |
+| 22 Dec 2026 | WEB-05, DATA-01, API-01, WEB-03, WEB-04 | Owner reviewed the flight sample, catalogue, holiday pages and homepage Hotels and Bus tabs, approved one commit and a local merge into `main` | `4f2ff10`; section 15 |
 | 22 Dec 2026 | F-10, D-08, O-07 | Owner approved the Flights-first homepage, colors and typography and chose one default preview on 3100 | [Design reference](DESIGN.md) and [Cursor evidence](handoffs/cursor.md). Local commit and fast-forward approved after checks; no push. |
 | 22 Dec 2026 | F-11, D-14 | Owner specified phased flight discovery and FastMyTrip handoff; approved milestone 1 only, with multi-city kept in the homepage planner | In review, uncommitted. See section 14. |
 | 22 Dec 2026 | F-02 | Owner withdrew the earlier third-party reference website. Design and functionality follow the approved homepage, owner requirements and verified FastMyTrip capabilities only | Markdown documentation updated; no code change |
@@ -184,10 +185,18 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 
 ## 14. Flight discovery milestone 1 — 2026-12-22
 
-**Scope (F-11, D-14, WEB-05).** The owner approved milestone 1 only: repository review, provider and API contracts, a reusable search form, documented data design and a development-only provider. Changes stay uncommitted on `feat/WEB-05-flight-discovery` in the Cursor worktree for review. No migration, infrastructure, lockfile or `main` change.
+**Scope (F-11, D-14, WEB-05).** The owner approved milestone 1 only: repository review, provider and API contracts, a reusable search form, documented data design and a development-only provider. Developed on `feat/WEB-05-flight-discovery` in the Cursor worktree and accepted with the later work in section 15.
 
 **Delivered.** `/flights` searches eight reference airports for one-way or return trips with travellers, cabin and direct only, and shows one synthetic itinerary labelled "Test total · not a fare" or a no-match message. FastAPI adds capabilities, airport search and a stateless preview; discovery is disabled unless the development mock is configured. The homepage planner, multi-city, Holidays and Saved are unchanged apart from a link. [Flight discovery](FLIGHT-DISCOVERY.md) records the journey, contracts, data design, intent lifecycle and gates.
 
 **Evidence.** [Cursor's handoff](handoffs/cursor.md#web-05--flight-discovery-milestone-1--22-dec-2026): 59 web and 52 API unit tests, two Compose integration tests, no migration drift and 25 Chromium checks at 320–1440 px with axe.
 
 **Next.** Milestone 2 (search sessions, results, sorting, filters, Redis cache) needs approval of the migration number, Redis key and ACL scope and guest session approach. Milestone 4 waits on the DISC-01 contract. O-01 remains open.
+
+## 15. Catalogue, holiday pages and homepage tabs accepted — 2026-12-22
+
+**Decision.** The owner reviewed the work on port 3200 and approved a single commit, `4f2ff10`, merged into local `main`. Nothing is pushed or deployed.
+
+**Accepted.** Flight milestone 1 (section 14). Catalogue migration `0002` with six labelled samples and published-only read routes. `/holidays`, `/holidays/[slug]`, `/destinations` and `/destinations/[slug]` with no price or booking action. Homepage Hotels and Bus tabs as preview-only planners that send nothing, recorded in PRD section 4. Type-to-search place fields on `/` and `/flights`: nothing listed until typing; city, state, country or alias suggests airports; 68 airports; the airport API returns `state` and `country` with a limit of 100.
+
+**Limits.** Homepage cards still use local samples, and sample slugs exist only in development. Airport data and aliases are duplicated between the API and the web app. Hotel and bus cities are planning places, not inventory. Price basis, inclusions and booking CTA wait on verified FastMyTrip or owner content. DISC-01 still blocks real search and handoff.
