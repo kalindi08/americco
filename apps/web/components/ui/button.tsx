@@ -5,7 +5,7 @@ import { cn } from "../../lib/utils";
 
 // Owned shadcn/ui Button variant, with one Radix composition point.
 const buttonVariants = cva(
-  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-button px-6 py-3 font-semibold text-base motion-safe:transition-colors motion-safe:duration-150 active:opacity-90 disabled:pointer-events-none disabled:opacity-60",
+  "inline-flex min-h-12 items-center justify-center gap-2.5 rounded-button px-6 py-3 font-medium text-base motion-safe:transition-colors motion-safe:duration-150 active:opacity-90 disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {

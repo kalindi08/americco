@@ -8,10 +8,8 @@
 
 - Project: **Americco Holidays** ground-up website rebuild.
 - Main website: https://americcoholidays.com/
-- Functional reference: https://www.paymytravel.com/
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
-- Reference site informs service discovery and business flow, not an exact visual or asset copy.
 - Current phase: **discovery and remaining UX design**. The [Flights-first homepage](http://127.0.0.1:3100/) is the approved reference. No production deployment, DNS changes or real partner integration.
 
 ## 2. Explicitly supplied by the user
@@ -19,7 +17,7 @@
 | ID | Fact / requested direction |
 |---|---|
 | F-01 | Americco Holidays website should be rebuilt from scratch and deployed. |
-| F-02 | PayMyTravel is the reference site; FastMyTrip is existing parent booking platform and customer handoff destination. |
+| F-02 | FastMyTrip is the existing parent booking platform and customer handoff destination. No third-party website serves as a design or functional reference. |
 | F-03 | Desired frontend Next.js, backend FastAPI, database PostgreSQL. |
 | F-04 | UI library candidates: Animate UI, Radix UI, shadcn/ui, React Bits, 21st.dev. |
 | F-05 | Include cache handler, rate limiter, load balancer and strong encryption for customer data. |
@@ -28,6 +26,7 @@
 | F-08 | Codex and Cursor both develop the project. The owner assigns each task dynamically and neither agent owns a layer. Each agent keeps its own handoff file in docs/handoffs/ and works on isolated branches or worktrees. Shared contracts, migrations, lockfiles, infrastructure and docs need coordination. |
 | F-09 | Authorized public-data scraping, structured exports and documented APIs may be considered for catalog synchronization, server-side only, without bypassing authentication, scraping customer records or accessing private checkout systems. Synchronized catalog data must stay distinct from live availability and confirmed prices. See D-13. |
 | F-10 | The owner selected the Flights-first design previously previewed on 3100. Replace the holidays-only homepage, retain Holidays as a tab and use 3100 as the primary web port. |
+| F-11 | Americco owns flight search, results, itinerary and fare review; FastMyTrip owns passengers, payment, reservation, ticketing and confirmation. Deliver in milestones; no real booking, partner request or invented FastMyTrip API. |
 
 ## 3. Decisions and proposals
 
@@ -45,6 +44,7 @@
 | D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback | Requires verified legacy access |
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
 | D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
+| D-14 | Flight discovery uses a configured `FlightProvider` with explicit capability flags. Milestone 1 adds a separate `/flights` preview with a stateless synthetic example; multi-city and nearby airports stay out of discovery | Owner approved milestone 1 scope and shared schema, limit and contract changes on 22 Dec 2026; later milestones need separate approval ([flight discovery](FLIGHT-DISCOVERY.md)) |
 | D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
 
 Unless explicitly approved, these directions remain proposals. Record the owner, date and scope of approval below and update related docs.
@@ -64,7 +64,7 @@ Unless explicitly approved, these directions remain proposals. Record the owner,
 
 ## 5. Verified evidence vs non-evidence
 
-Public indexed pages were reviewed while producing PRD.md. PayMyTravel presents travel service navigation; Americco has existing destinations/packages/blog/services; FastMyTrip publicly offers booking/customer-related entry points. Public pages do **not** prove a supported integration API, endpoint schema, exact checkout links, real-time inventory, payment ownership, status callbacks or shared identity.
+Public indexed pages were reviewed while producing PRD.md. Americco has existing destinations/packages/blog/services; FastMyTrip publicly offers booking/customer-related entry points. Public pages do **not** prove a supported integration API, endpoint schema, exact checkout links, real-time inventory, payment ownership, status callbacks or shared identity.
 
 The local repository and preview are available. They provide no evidence of partner credentials, private platform access, commercial media rights, hosting approval or deployment authorization.
 
@@ -103,6 +103,8 @@ When a decision changes, update the governing document and task backlog; append 
 | 22 Dec 2026 | F-07 | Companion documentation requested | Confirmed request; docs prepared |
 | 22 Dec 2026 | F-08, F-09, D-13 | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled | F-08 confirmed by owner; protocol edits in review; D-13 pending authorization |
 | 22 Dec 2026 | F-10, D-08, O-07 | Owner approved the Flights-first homepage, colors and typography and chose one default preview on 3100 | [Design reference](DESIGN.md) and [Cursor evidence](handoffs/cursor.md). Local commit and fast-forward approved after checks; no push. |
+| 22 Dec 2026 | F-11, D-14 | Owner specified phased flight discovery and FastMyTrip handoff; approved milestone 1 only, with multi-city kept in the homepage planner | In review, uncommitted. See section 14. |
+| 22 Dec 2026 | F-02 | Owner withdrew the earlier third-party reference website. Design and functionality follow the approved homepage, owner requirements and verified FastMyTrip capabilities only | Markdown documentation updated; no code change |
 
 Template for future entry:
 
@@ -179,3 +181,13 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Evidence.** [Cursor's handoff](handoffs/cursor.md) records the build, formatting, lint, typing and contract checks, 24 web and 18 API unit tests, one Compose integration test, no migration drift and 17 passing Chromium checks (11 homepage, six foundation). The homepage and connection check returned 200 on 3100 with no host listener on 3000. See the [updated captures and measurements](design/REVIEW.md) for the desktop, tablet and phone layouts.
 
 **Limits.** Review trip is a local planning summary, not a partner search, price, reservation or checkout. No customer data, live inventory or FastMyTrip requests. Keep DISC-01 and PARTNER-POC blocked. O-07 is partially resolved; final assets, other screens, physical device and screen-reader QA remain open. No push or deployment authorized.
+
+## 14. Flight discovery milestone 1 — 2026-12-22
+
+**Scope (F-11, D-14, WEB-05).** The owner approved milestone 1 only: repository review, provider and API contracts, a reusable search form, documented data design and a development-only provider. Changes stay uncommitted on `feat/WEB-05-flight-discovery` in the Cursor worktree for review. No migration, infrastructure, lockfile or `main` change.
+
+**Delivered.** `/flights` searches eight reference airports for one-way or return trips with travellers, cabin and direct only, and shows one synthetic itinerary labelled "Test total · not a fare" or a no-match message. FastAPI adds capabilities, airport search and a stateless preview; discovery is disabled unless the development mock is configured. The homepage planner, multi-city, Holidays and Saved are unchanged apart from a link. [Flight discovery](FLIGHT-DISCOVERY.md) records the journey, contracts, data design, intent lifecycle and gates.
+
+**Evidence.** [Cursor's handoff](handoffs/cursor.md#web-05--flight-discovery-milestone-1--22-dec-2026): 59 web and 52 API unit tests, two Compose integration tests, no migration drift and 25 Chromium checks at 320–1440 px with axe.
+
+**Next.** Milestone 2 (search sessions, results, sorting, filters, Redis cache) needs approval of the migration number, Redis key and ACL scope and guest session approach. Milestone 4 waits on the DISC-01 contract. O-01 remains open.

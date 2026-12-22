@@ -5,6 +5,8 @@ export const styles = ["Beach", "Mountains", "Culture", "City"] as const;
 export const lengths = ["1–4 days", "5–7 days", "8+ days"] as const;
 export type Idea = {
   place: string;
+  slug: string;
+  placeSlug: string;
   region: string;
   photo: Photograph;
   cover: Photograph;
@@ -17,6 +19,8 @@ export type Idea = {
 export const ideas: Idea[] = [
   {
     place: "Bali",
+    slug: "temples-and-terraces-of-bali",
+    placeSlug: "bali",
     region: "Indonesia",
     photo: "bali",
     cover: "temple",
@@ -29,6 +33,8 @@ export const ideas: Idea[] = [
   },
   {
     place: "Dubai",
+    slug: "dubai-creek-to-coast",
+    placeSlug: "dubai",
     region: "United Arab Emirates",
     photo: "dubai",
     cover: "dubai",
@@ -41,6 +47,8 @@ export const ideas: Idea[] = [
   },
   {
     place: "Switzerland",
+    slug: "swiss-valleys-by-rail",
+    placeSlug: "switzerland",
     region: "Europe",
     photo: "switzerland",
     cover: "alpine",
@@ -53,6 +61,8 @@ export const ideas: Idea[] = [
   },
   {
     place: "Rajasthan",
+    slug: "rajasthan-in-colour",
+    placeSlug: "rajasthan",
     region: "India",
     photo: "jaipur",
     cover: "jaipur",
@@ -65,6 +75,8 @@ export const ideas: Idea[] = [
   },
   {
     place: "Thailand",
+    slug: "island-days-in-krabi",
+    placeSlug: "thailand",
     region: "Southeast Asia",
     photo: "thailand",
     cover: "krabi",
@@ -77,6 +89,8 @@ export const ideas: Idea[] = [
   },
   {
     place: "Cappadocia",
+    slug: "the-valleys-of-cappadocia",
+    placeSlug: "cappadocia",
     region: "Türkiye",
     photo: "cappadocia",
     cover: "cappadocia",

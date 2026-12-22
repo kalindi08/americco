@@ -1,0 +1,413 @@
+/* WEB-03 and WEB-04: catalogue pages share the navy band, cards and footer. */
+.catalog-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--background);
+}
+.catalog-page main {
+  flex: 1;
+}
+
+/* Header navigation for inner pages */
+.page-nav {
+  display: flex;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+.page-nav a,
+.page-menu nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.15s var(--ease);
+}
+.page-nav a:hover {
+  color: var(--accent);
+}
+.page-nav a[aria-current="page"]:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.125rem;
+  height: 2px;
+  background: currentColor;
+}
+.page-menu {
+  display: none;
+  position: relative;
+}
+.page-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.page-menu summary::-webkit-details-marker {
+  display: none;
+}
+.page-menu[open] summary {
+  background: #ffffff26;
+}
+.page-menu nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 5;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 16px 40px rgb(12 33 51 / 0.24);
+}
+.page-menu nav a {
+  padding-inline: 0.75rem;
+  border-radius: 0.25rem;
+}
+.page-menu nav a:hover,
+.page-menu nav a[aria-current="page"] {
+  color: var(--accent);
+}
+.page-menu nav a:hover {
+  background: var(--background);
+}
+.page-menu nav :focus-visible {
+  outline-color: var(--focus);
+}
+
+/* Navy band under the header */
+.page-band {
+  --accent: #8fd0c6;
+  padding-block: clamp(7rem, 10vw, 8.5rem) clamp(3rem, 5vw, 4rem);
+  background: var(--navy);
+  color: white;
+}
+.page-band :focus-visible {
+  outline-color: white;
+}
+.page-band.with-panel {
+  padding-bottom: 7.5rem;
+}
+.page-band h1 {
+  font: 400 clamp(2.5rem, 4.2vw, 3.75rem) / 1.05 var(--editorial);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.page-band .lede {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.82);
+  text-wrap: pretty;
+}
+.catalog-body {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem) var(--section-space);
+}
+.catalog-body.raised {
+  position: relative;
+  margin-top: -5rem;
+  padding-top: 0;
+}
+
+/* Filters reuse the holiday finder inside a raised panel */
+.filter-panel {
+  position: relative;
+  padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 2.2vw, 1.75rem) 3.25rem;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.filter-panel .finder {
+  margin-top: 0;
+}
+.filter-panel :focus-visible {
+  outline-color: var(--focus);
+}
+.catalog-results {
+  margin-top: clamp(3.5rem, 6vw, 4.5rem);
+}
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+.results-head h2 {
+  font: 400 clamp(1.75rem, 2.6vw, 2.25rem) / 1.15 var(--editorial);
+  letter-spacing: -0.02em;
+}
+.catalog-page .results-note {
+  margin: -0.5rem 0 1.5rem;
+}
+.catalog-page .place-title {
+  z-index: 1;
+}
+.card-price {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.catalog-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Detail pages: text beside the photograph */
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.detail-photo {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--brand);
+}
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.76);
+}
+.breadcrumb li + li:before {
+  content: "/";
+  margin-right: 0.5rem;
+  color: rgb(255 255 255 / 0.5);
+}
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  transition: color 0.15s var(--ease);
+}
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.88);
+}
+.detail-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.detail-meta svg {
+  color: var(--accent);
+}
+.sample-note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.72);
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.detail-section + .detail-section {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+.detail-section h2 {
+  font: 400 clamp(1.75rem, 2.6vw, 2.25rem) / 1.15 var(--editorial);
+  letter-spacing: -0.02em;
+}
+.detail-section > p,
+.destination-story {
+  max-width: 65ch;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.destination-story {
+  margin-top: 0;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+/* Route: stops joined by the dashed line from the route signature */
+.route-stops {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.route-stops li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-left: 2rem;
+}
+.route-stops li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.375rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--background);
+}
+.route-stops li:last-child:before {
+  background: var(--accent);
+}
+.route-stops li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: calc(0.375rem - 0.5px);
+  top: 1.25rem;
+  bottom: -1.375rem;
+  border-left: 1px dashed var(--accent);
+}
+.route-day {
+  padding-top: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.route-stops b {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.route-stops p {
+  grid-column: 2;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.photo-strip:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Price and booking card */
+.detail-card {
+  position: sticky;
+  top: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.detail-card h2 {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.detail-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.detail-card .detail-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.detail-card .detail-price-missing {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.detail-card hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.detail-terms {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+}
+.detail-terms dt {
+  font-weight: 500;
+}
+.detail-terms dd + dt {
+  margin-top: 0.5rem;
+}
+.detail-actions {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+.detail-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: white;
+  font-weight: 500;
+  transition: background-color 0.2s var(--ease);
+}
+.detail-action:hover {
+  background: var(--brand);
+}
+.catalog-related {
+  padding-bottom: var(--section-space);
+}
+
+@media (max-width: 1023px) {
+  .detail-hero,
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail-card {
+    position: static;
+  }
+}
+@media (max-width: 767px) {
+  .page-nav {
+    display: none;
+  }
+  .page-menu {
+    display: block;
+  }
+}
+@media (max-width: 479px) {
+  .photo-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .route-stops li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+  .route-stops p {
+    grid-column: 1;
+  }
+}

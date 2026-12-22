@@ -6,6 +6,7 @@ from uuid import UUID
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import create_async_engine
 
+from app.catalog.importer import load, read
 from app.core.config import DatabaseSettings
 from app.db.models import Service
 
@@ -19,6 +20,7 @@ async def seed(settings: DatabaseSettings) -> None:
             await conn.execute(
                 insert(Service).values(id=UUID(int=1), slug="local-test").on_conflict_do_nothing()
             )
+            await load(conn, read())
     finally:
         await engine.dispose()
 

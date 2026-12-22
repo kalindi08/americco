@@ -100,17 +100,23 @@ const photos = {
   },
 } satisfies Record<string, Photo>;
 export type Photograph = keyof typeof photos;
+export function isPhotograph(key: string): key is Photograph {
+  return Object.hasOwn(photos, key);
+}
 
 export function Photo({
   name,
   detail = false,
+  lazy = false,
   sizes = "(max-width:479px) 92vw, (max-width:1023px) 46vw, (max-width:1440px) 31vw, 408px",
 }: {
   name: Photograph;
   detail?: boolean;
+  lazy?: boolean;
   sizes?: string;
 }) {
   const { main, compact, wide, alt }: Photo = photos[name];
+  const eager = !lazy && (wide || detail);
   return (
     <picture>
       {wide ? (
@@ -130,9 +136,9 @@ export function Photo({
         src={main.src}
         width={main.width}
         height={main.height}
-        loading={wide || detail ? "eager" : "lazy"}
+        loading={eager ? "eager" : "lazy"}
         decoding="async"
-        fetchPriority={wide || detail ? "high" : "low"}
+        fetchPriority={eager ? "high" : "low"}
         alt={alt}
       />
     </picture>

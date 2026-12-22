@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, Heart } from "lucide-react";
+import { ArrowRight, CalendarDays, Heart } from "lucide-react";
 import { Photo } from "./photography";
 import type { Idea } from "./ideas";
 
@@ -27,7 +27,7 @@ export function Save({
       aria-pressed={saved}
       onClick={toggle}
     >
-      <Heart size={19} fill={saved ? "currentColor" : "none"} />
+      <Heart size={18} fill={saved ? "currentColor" : "none"} />
     </button>
   );
 }
@@ -55,7 +55,7 @@ export function Cards({
             {places ? (
               <span className="place-title">
                 {idea.place}
-                <ArrowUpRight size={22} />
+                <ArrowRight size={18} />
               </span>
             ) : (
               <span className="trip-text">
@@ -66,7 +66,7 @@ export function Cards({
                 </span>
                 <span className="trip-title">
                   {idea.title}
-                  <ArrowUpRight size={20} />
+                  <ArrowRight size={18} />
                 </span>
                 <span className="text-sm leading-relaxed text-muted-foreground">
                   {idea.stops.join("  ·  ")}

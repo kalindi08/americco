@@ -38,14 +38,14 @@ export function Dialog({
           }}
         >
           <div className="flex items-start justify-between gap-3">
-            <DialogPrimitive.Title className="text-heading font-semibold tracking-tight text-primary">
+            <DialogPrimitive.Title className="text-heading font-medium text-primary">
               {title}
             </DialogPrimitive.Title>
             <DialogPrimitive.Close
               className="icon-control -mt-1.5 -mr-2"
               aria-label="Close"
             >
-              <X size={22} />
+              <X size={18} />
             </DialogPrimitive.Close>
           </div>
           <DialogPrimitive.Description className="mb-6 text-sm leading-relaxed text-muted-foreground">

@@ -9,12 +9,11 @@ You are the lead full-stack engineer working with me to build Americco Holidays 
 ## Project context
 
 - Main website being rebuilt: https://americcoholidays.com/
-- Functional reference only: https://www.paymytravel.com/
 - Existing parent booking platform: https://fastmytrip.com/
 
 Americco Holidays is the customer-facing travel storefront for discovery, holiday packages, destination information, supported service entry points, enquiries, and secure booking continuation. The parent platform handles actual reservation and payment according to its approved contract. Users should be clearly informed before continuing to FastMyTrip.
 
-Build an original, responsive, premium travel design; do not copy the reference site's exact UI, content or proprietary assets.
+Build an original, responsive, premium travel design; do not copy any third-party website's UI, content or proprietary assets.
 
 ## Step 1 — Required reading and read-only preflight
 

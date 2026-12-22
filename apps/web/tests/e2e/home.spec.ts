@@ -67,7 +67,19 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await expect(page.getByRole("radio", { name: "Round trip" })).toBeFocused();
+    await expect(page.getByRole("tab")).toHaveText([
+      "Flights",
+      "Hotels",
+      "Holidays",
+      "Bus",
+    ]);
     await flights.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: "Hotels" })).toBeFocused();
+    await expect(skip).toHaveAttribute("href", "#stay-search");
+    await expect(
+      page.getByRole("combobox", { name: "Where to", exact: true }),
+    ).toBeVisible();
     await page.keyboard.press("ArrowRight");
     await expect(page.getByRole("tab", { name: "Holidays" })).toBeFocused();
     await expect(page.getByRole("tab", { name: "Holidays" })).toHaveAttribute(
@@ -141,11 +153,12 @@ test("UX-05 plans a flight locally, explains problems and reviews it without sen
   });
   await page.goto("/");
   const submissions = watchSubmissions(page);
-  const from = page.getByLabel("From", { exact: true });
-  const to = page.getByLabel("To", { exact: true });
+  const from = page.getByRole("combobox", { name: "From", exact: true });
+  const to = page.getByRole("combobox", { name: "To", exact: true });
   const review = page.getByRole("button", { name: "Review trip" });
 
-  await to.selectOption("DEL");
+  await to.fill("Delhi");
+  await page.getByRole("option", { name: /^DEL / }).click();
   await page.locator("#leg-0-date").fill("2020-01-01");
   await review.click();
   await expect(to).toBeFocused();
@@ -155,7 +168,8 @@ test("UX-05 plans a flight locally, explains problems and reviews it without sen
   await expect(page.locator("#leg-0-date")).toHaveAccessibleDescription(
     "The departure date for your flight has already passed.",
   );
-  await to.selectOption("DXB");
+  await to.fill("UAE");
+  await page.getByRole("option", { name: /^DXB / }).click();
   await page.locator("#leg-0-date").fill("2099-03-02");
   await page.locator("#back").fill("2099-03-01");
   await review.click();
@@ -166,8 +180,8 @@ test("UX-05 plans a flight locally, explains problems and reviews it without sen
   await page
     .getByRole("button", { name: "Swap departure and arrival cities" })
     .click();
-  await expect(from).toHaveValue("DXB");
-  await expect(to).toHaveValue("DEL");
+  await expect(from).toHaveValue("Dubai");
+  await expect(to).toHaveValue("New Delhi");
   await page
     .getByRole("button", { name: "Swap departure and arrival cities" })
     .click();
@@ -201,9 +215,9 @@ test("UX-05 plans a flight locally, explains problems and reviews it without sen
   await page.getByRole("radio", { name: "Multi-city" }).check();
   await page.getByRole("button", { name: "Add another flight" }).click();
   await expect(page.locator("#leg-2-from")).toBeFocused();
-  await expect(page.locator(".trip-row")).toHaveCount(3);
+  await expect(page.locator("#flight-search .trip-row")).toHaveCount(3);
   await page.getByRole("button", { name: "Remove flight 3" }).click();
-  await expect(page.locator(".trip-row")).toHaveCount(2);
+  await expect(page.locator("#flight-search .trip-row")).toHaveCount(2);
   await page.getByRole("radio", { name: "Round trip" }).check();
 
   await review.click();
@@ -228,7 +242,7 @@ test("UX-05 plans a flight locally, explains problems and reviews it without sen
   );
   await expect(page.locator(".holiday-grid li")).toHaveCount(1);
   await page.getByRole("tab", { name: "Flights" }).click();
-  await expect(to).toHaveValue("DXB");
+  await expect(to).toHaveValue("Dubai");
   expect(new URL(page.url()).search).toBe("");
   expect(submissions).toEqual([]);
   expect(errors).toEqual([]);
@@ -239,13 +253,14 @@ test("UX-05 filters combine and recover from no matches without sending data", a
 }) => {
   await page.goto("/");
   const submissions = watchSubmissions(page);
-  const from = page.getByLabel("From", { exact: true });
-  await from.selectOption("CCU");
+  const from = page.getByRole("combobox", { name: "From", exact: true });
+  await from.fill("West Bengal");
+  await page.getByRole("option", { name: /^CCU / }).click();
   await page.getByRole("tab", { name: "Holidays" }).click();
   await page.getByLabel("Destination", { exact: true }).selectOption("Bali");
   await page.getByLabel("Travel style").selectOption("City");
   await page.getByRole("tab", { name: "Flights" }).click();
-  await expect(from).toHaveValue("CCU");
+  await expect(from).toHaveValue("Kolkata");
   await page.getByRole("tab", { name: "Holidays" }).click();
   await expect(page.getByLabel("Destination", { exact: true })).toHaveValue(
     "Bali",
@@ -254,7 +269,7 @@ test("UX-05 filters combine and recover from no matches without sending data", a
   const submit = page.getByRole("button", { name: "Search holidays" });
   await submit.click();
   await expect(
-    page.getByText("No sample holidays match these filters."),
+    page.getByText("No sample holidays match these filters"),
   ).toBeVisible();
   await expect(page.locator("#holidays")).toBeFocused();
   await page.getByRole("button", { name: "Show all holidays" }).click();
@@ -329,4 +344,175 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
   await dialog.getByRole("button", { name: "Beach" }).click();
   await expect(page.locator(".holiday-grid")).toContainText("Krabi");
   expect(errors).toEqual([]);
+});
+
+test("WEB-03 homepage links to the holiday and destination pages", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const header = page.getByRole("navigation", { name: "Main" });
+  await expect(
+    header.getByRole("link", { name: "Holiday packages" }),
+  ).toHaveAttribute("href", "/holidays");
+  await header.getByRole("link", { name: "Destinations" }).click();
+  await expect(page).toHaveURL(/\/destinations$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Destinations" }),
+  ).toBeVisible();
+
+  await page.goto("/");
+  await page.locator(".holiday-grid .card-action").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("link", { name: "About Thailand" }),
+  ).toHaveAttribute("href", "/destinations/thailand");
+  await dialog.getByRole("link", { name: "View full itinerary" }).click();
+  await expect(page).toHaveURL(/\/holidays\/island-days-in-krabi$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Island days in Krabi" }),
+  ).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page
+    .getByRole("navigation", { name: "Mobile" })
+    .getByRole("link", { name: "Holiday packages" })
+    .click();
+  await expect(page).toHaveURL(/\/holidays$/);
+});
+
+test("From and To suggest airports only after typing a city, state or country", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const submissions = watchSubmissions(page);
+  const from = page.getByRole("combobox", { name: "From", exact: true });
+  const to = page.getByRole("combobox", { name: "To", exact: true });
+  await from.click();
+  await expect(from).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("option")).toHaveCount(0);
+
+  await from.fill("Kerala");
+  await expect(from).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#leg-0-from-options li b")).toHaveText([
+    "COK",
+    "CCJ",
+    "TRV",
+  ]);
+  await audit(page);
+  await from.press("ArrowDown");
+  await from.press("Enter");
+  await expect(from).toHaveValue("Kochi");
+  await expect(page.locator("#leg-0-from-detail")).toHaveText(
+    "COK, Cochin International",
+  );
+
+  await to.fill("thailand");
+  await expect(page.locator("#leg-0-to-options li b")).toHaveText([
+    "BKK",
+    "KBV",
+    "HKT",
+  ]);
+  await page.getByRole("option", { name: /^HKT / }).click();
+  await expect(to).toHaveValue("Phuket");
+
+  await to.fill("Atlantis");
+  await expect(page.getByText(/No matching airports/)).toBeVisible();
+  await page.getByRole("button", { name: "Review trip" }).click();
+  await expect(to).toBeFocused();
+  await expect(to).toHaveAccessibleDescription(
+    "Type and choose an arrival city for your flight.",
+  );
+  expect(submissions).toEqual([]);
+});
+
+test("Hotels plans a stay locally and explains problems", async ({ page }) => {
+  await page.goto("/");
+  const submissions = watchSubmissions(page);
+  await page.getByRole("tab", { name: "Hotels" }).click();
+  const where = page.getByRole("combobox", { name: "Where to", exact: true });
+  const review = page.getByRole("button", { name: "Review stay" });
+  await review.click();
+  await expect(where).toBeFocused();
+  await expect(where).toHaveAccessibleDescription(
+    "Type and choose where you’d like to stay.",
+  );
+  await where.fill("Himachal");
+  await expect(page.locator("#stay-city-options li")).toHaveText([
+    /Dharamshala/,
+    /Manali/,
+    /Shimla/,
+  ]);
+  await page.getByRole("option", { name: /Manali/ }).click();
+  await expect(page.locator("#stay-city-detail")).toHaveText(
+    "Himachal Pradesh, India",
+  );
+
+  const guests = page.getByRole("button", { name: /Rooms & guests/ });
+  await guests.click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "More rooms" }).click();
+  await expect(
+    dialog.getByRole("button", { name: "More rooms" }),
+  ).toBeDisabled();
+  await dialog.getByRole("button", { name: "More children" }).click();
+  await audit(page);
+  await page.keyboard.press("Escape");
+  await expect(guests).toBeFocused();
+  await expect(guests).toHaveAccessibleName(
+    "Rooms & guests 3 Guests 2 rooms · 3 nights",
+  );
+
+  await review.click();
+  await expect(dialog).toContainText("Review your stay");
+  await expect(dialog).toContainText("Manali");
+  await expect(dialog).toContainText("3 nights");
+  await expect(dialog).toContainText("2 rooms, 2 adults, 1 child");
+  await expect(dialog).toContainText("nothing has been booked");
+  await audit(page);
+  await dialog.getByRole("button", { name: "Edit stay" }).click();
+  await expect(where).toBeFocused();
+  expect(submissions).toEqual([]);
+});
+
+test("Bus plans a journey between Indian cities locally", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const submissions = watchSubmissions(page);
+  await page.getByRole("tab", { name: "Bus" }).click();
+  const from = page.getByRole("combobox", { name: "From", exact: true });
+  const to = page.getByRole("combobox", { name: "To", exact: true });
+  await expect(from).toHaveAttribute("id", "bus-from");
+  await from.fill("Rajasthan");
+  await expect(page.locator("#bus-from-options li")).toHaveText([
+    /Jaipur/,
+    /Jaisalmer/,
+    /Jodhpur/,
+    /Udaipur/,
+  ]);
+  await page.getByRole("option", { name: /Jaipur/ }).click();
+  await to.fill("dubai");
+  await expect(page.getByText(/No matching places/)).toBeVisible();
+  await to.fill("Udai");
+  await to.press("Enter");
+  await expect(to).toHaveValue("Udaipur");
+  await page.getByRole("button", { name: /Passengers/ }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "More passengers" }).click();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Review journey" }).click();
+  await expect(dialog).toContainText("Review your bus journey");
+  await expect(dialog).toContainText("Jaipur to Udaipur");
+  await expect(dialog).toContainText("2 passengers");
+  await audit(page);
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await page
+    .getByRole("button", { name: "Swap departure and destination cities" })
+    .click();
+  await expect(from).toHaveValue("Udaipur");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  expect(submissions).toEqual([]);
 });

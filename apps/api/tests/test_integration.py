@@ -1,6 +1,7 @@
 """INF-02. Only run via the checks service against the local Compose project."""
 
 import asyncio
+from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
@@ -43,3 +44,73 @@ async def check_stack() -> None:
         values = await asyncio.gather(*(attempt() for _ in range(6)))
         assert values.count(0) == 2
         assert all(0 <= delay <= 60 for delay in values)
+
+
+@pytest.mark.integration
+def test_catalog_stack() -> None:
+    asyncio.run(check_catalog())
+
+
+async def check_catalog() -> None:
+    async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
+        listing = (await client.get("/api/v1/packages")).json()
+        slugs = [item["slug"] for item in listing["items"]]
+        assert listing["total"] == 6 and slugs[0] == "island-days-in-krabi"
+        assert "forts-of-rajasthan-draft" not in slugs
+        assert all(item["source"] == "sample" and not item["price"] for item in listing["items"])
+        draft = await client.get("/api/v1/packages/forts-of-rajasthan-draft")
+        assert draft.status_code == 404
+        culture = await client.get("/api/v1/packages", params={"style": "culture", "max_days": 6})
+        assert [item["slug"] for item in culture.json()["items"]] == [
+            "temples-and-terraces-of-bali",
+            "the-valleys-of-cappadocia",
+        ]
+        bali = (await client.get("/api/v1/packages/temples-and-terraces-of-bali")).json()
+        assert [stop["day"] for stop in bali["itinerary"]] == [1, 3, 5]
+        assert [photo["key"] for photo in bali["photos"]] == ["temple", "bali"]
+        places = (await client.get("/api/v1/destinations")).json()
+        counts = {place["slug"]: place["package_count"] for place in places["items"]}
+        assert places["total"] == 6 and counts["rajasthan"] == 1
+        place = (await client.get("/api/v1/destinations/bali")).json()
+        assert [item["slug"] for item in place["packages"]] == ["temples-and-terraces-of-bali"]
+    async with lifespan(app):
+        runtime: Runtime = app.state.runtime
+        async with runtime.engine.connect() as conn:
+            for table in ("destinations", "packages", "media_assets", "package_media"):
+                writable = await conn.scalar(
+                    text("SELECT has_table_privilege(current_user, :t, 'INSERT,UPDATE,DELETE')"),
+                    {"t": table},
+                )
+                assert writable is False
+
+
+@pytest.mark.integration
+def test_flight_preview_stack() -> None:
+    asyncio.run(check_flight_preview())
+
+
+async def check_flight_preview() -> None:
+    async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
+        flags = (await client.get("/api/v1/flights/capabilities")).json()
+        assert not flags["live_inventory"] and not flags["handoff"]
+        airports = await client.get("/api/v1/airports/search", params={"q": "Nagpur"})
+        result = await client.post(
+            "/api/v1/flights/preview",
+            json={
+                "origin": "NAG",
+                "destination": "SGN",
+                "journey": "one_way",
+                "departure_date": (datetime.now(UTC).date() + timedelta(days=7)).isoformat(),
+                "passengers": {"adults": 1, "children": 0, "infants": 0},
+                "cabin": "economy",
+                "direct_only": False,
+            },
+        )
+        assert result.headers["cache-control"] == "no-store"
+        assert result.headers["x-request-id"] != airports.headers["x-request-id"]
+        if flags["source"] == "disabled":
+            assert airports.status_code == result.status_code == 403
+        else:
+            assert airports.json()["items"][0]["code"] == "NAG"
+            assert result.json()["offer"]["price_status"] == "synthetic"
+            assert result.json()["offer"]["outbound"]["connections"] == ["DEL"]

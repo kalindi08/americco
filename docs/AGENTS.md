@@ -4,7 +4,7 @@
 
 ## 1. Project mission and scope
 
-Rebuild **americcoholidays.com** from scratch as an original, premium travel discovery and booking storefront. **fastmytrip.com** is the existing parent booking platform; use PayMyTravel (https://www.paymytravel.com/) for functional inspiration, not as a visual template or source of proprietary assets. The storefront owns local content, enquiries and approved booking handoffs. FastMyTrip owns final reservation/payment in the proposed scope; actual operator responsibilities must be verified before launch.
+Rebuild **americcoholidays.com** from scratch as an original, premium travel discovery and booking storefront. **fastmytrip.com** is the existing parent booking platform. The storefront owns local content, enquiries and approved booking handoffs. FastMyTrip owns final reservation/payment in the proposed scope; actual operator responsibilities must be verified before launch.
 
 Guest-first MVP; prioritize curated holiday and destination discovery, approved travel services, transparent package details, enquiries, secure partner handoff and a protected admin CMS. Staff MFA and RBAC are mandatory at MVP. Optional customer Google OIDC is deferred. Do not duplicate the booking engine or build a payment gateway without separately approved scope.
 

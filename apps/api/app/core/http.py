@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import time
@@ -24,9 +25,12 @@ class Error(BaseModel):
 
 ERRORS = {
     400: ("bad_request", "Invalid request."),
+    403: ("unsupported_capability", "This option is unavailable."),
     404: ("not_found", "Resource unavailable."),
     405: ("method_not_allowed", "Method unavailable."),
+    408: ("request_timeout", "The request timed out."),
     413: ("payload_too_large", "Request body not accepted."),
+    415: ("unsupported_media_type", "Expected a JSON request."),
     422: ("invalid_input", "Check request parameters."),
     429: ("rate_limited", "Please try again later."),
     500: ("internal_error", "Unable to process request."),
@@ -56,16 +60,41 @@ async def invalid_input(request: Request, exc: Exception) -> JSONResponse:
     return failure(request, 422)
 
 
+async def _body_error(request: Request) -> int | None:
+    headers = request.headers
+    lengths = headers.getlist("content-length")
+    if "transfer-encoding" in headers or len(lengths) > 1:
+        return 413
+    if (request.method, request.scope["path"]) != ("POST", "/api/v1/flights/preview"):
+        return None if lengths in ([], ["0"]) else 413
+
+    # Only a small, fixed-length JSON message. Uvicorn enforces the declared framing.
+    size = headers.get("content-length", "")
+    if not (1 <= len(size) <= 4 and size.isascii() and size.isdigit() and 0 < int(size) <= 2048):
+        return 413
+    media = headers.get("content-type", "").lower().replace(" ", "")
+    if (
+        len(headers.getlist("content-type")) != 1
+        or media not in {"application/json", "application/json;charset=utf-8"}
+        or "content-encoding" in headers
+    ):
+        return 415
+    try:
+        async with asyncio.timeout(3):
+            # Starlette replays the cached body to FastAPI's typed JSON parser.
+            if len(await request.body()) != int(size):
+                return 413
+    except TimeoutError:
+        return 408
+    return None
+
+
 async def observe(request: Request, call_next: RequestResponseEndpoint) -> Response:
     request.state.request_id = uuid4().hex
     start = time.monotonic()
     try:
-        # The initial API only accepts bodyless requests.
-        if (
-            request.headers.get("content-length", "0") != "0"
-            or "transfer-encoding" in request.headers
-        ):
-            response: Response = failure(request, 413)
+        if status := await _body_error(request):
+            response: Response = failure(request, status)
         else:
             response = await call_next(request)
     except Exception:

@@ -22,7 +22,6 @@ The review covered public pages and [PRD §2](../PRD.md). No checkout, private a
 | Public source | Observed structure | Proposed use |
 | --- | --- | --- |
 | [Americco Holidays](https://americcoholidays.com/) and [destination directory](https://americcoholidays.com/destination.php) | Trip categories, destination and package navigation, duration and price displays, trip criteria, fare and visa links, company information, blog, gallery and contact | Lead with places and holiday ideas. Review every existing rate, image, claim, link and policy before reuse. |
-| [PayMyTravel](https://www.paymytravel.com/) | Service navigation, thematic and geographic discovery, shortlist, account, trips and support | Let guests start with either a place or a style. Keep the initial navigation short. No reference text, assets or layout were imported. |
 | [FastMyTrip](https://fastmytrip.com/) | Tours, guides, flight destinations, rail and hotel references, account and booking-related links | Request a written service matrix, exact permitted destinations, sandbox, price and status semantics, and operational responsibilities. Public links supply no allowlist. |
 
 | Service | Supported evidence and current state | Condition for enabling |
@@ -30,7 +29,7 @@ The review covered public pages and [PRD §2](../PRD.md). No checkout, private a
 | Destinations and holiday packages | Americco publishes these categories. Six original local examples demonstrate browsing only. | Owner-approved records, media, dates and terms. Require verified currency, unit, validity and source before showing a price. A booking action also needs a parent mapping. |
 | Flights and hotels | Flights is an in-memory planner only. Hotels are absent. The service-page study illustrates a future outage, not the homepage tab. | Require per-service approval and a documented link or session contract. Live fields, fare rules, occupancy and results require matching capabilities. |
 | Visa, rail and other assistance | Visa appears in Americco navigation. FastMyTrip mentions rail. No enabled service or supported data exchange is established. | Confirm business owner, scope and process. Keep hidden without an approved route or protected enquiry path. |
-| Cruise, forex, bus, cars, activities and other reference categories | A menu label or itinerary theme cannot establish a separately bookable product. | Require explicit scope, supplier, terms and approved mode for each. |
+| Cruise, forex, bus, cars, activities and other categories | A menu label or itinerary theme cannot establish a separately bookable product. | Require explicit scope, supplier, terms and approved mode for each. |
 | Contact, guides and enquiries | Local guide explains the preview. No contact data or enquiries are collected. | Verify contact details and support responsibility. Review purpose, consent, retention, encryption, access and abuse controls before capture. |
 | Payments, amendments, refunds, returns and status | Proposed parent responsibility for its reservations. No verified handoff or authenticated status source. | Confirm merchant, support, reconciliation and callback responsibilities. No confirmation from a browser return alone. |
 

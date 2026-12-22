@@ -6,7 +6,6 @@
 **Project type:** Ground-up rebuild of a travel storefront and booking gateway  
 **Primary domain:** https://americcoholidays.com/  
 **Parent booking platform:** https://fastmytrip.com/  
-**Functional reference:** https://www.paymytravel.com/  
 **Status:** Local homepage design approved. Discovery and production scope remain open. No production changes made.
 
 > This document is intended to be the implementation contract for designers, developers and coding assistants. Requirements marked MUST are launch blockers; SHOULD are recommended; MAY are optional. All targets and provisional architecture decisions require stakeholder approval. Where FastMyTrip's contract is unknown, use a mock adapter only in development and do not claim integration is live.
@@ -17,7 +16,7 @@ Americco Holidays will be rebuilt as a branded, responsive travel discovery and 
 
 FastMyTrip remains the authoritative booking engine for transactions, availability, price validation, payment, booking references, cancellation and refund processing for bookings it handles. Americco will not duplicate the reservation engine. It will manage its curated content, enquiries, analytics and approved booking handoffs.
 
-The new product should improve mobile browsing, discoverability, trust and conversion without copying PayMyTravel's interface, brand, content or assets. Its feature set will be guided by the business needs and by the services actually supported by FastMyTrip.
+The new product should improve mobile browsing, discoverability, trust and conversion with an original interface, brand and content. Its feature set will be guided by the business needs and by the services actually supported by FastMyTrip.
 
 ### 1.1 Business goals
 
@@ -48,7 +47,6 @@ Establish a baseline from the existing site if analytics are available. These ar
 
 ### 2.1 Public-facing assessment
 
-- **PayMyTravel:** presents broad service navigation and themed/destination holiday discovery, account options and support. Use the information architecture as inspiration, not as a UI template.
 - **Americco Holidays:** existing site includes destination and package listings, package prices/durations, fare and visa links, blog, gallery, contact and company information. Existing copy, images, pricing and claims must be inventoried and verified before reuse.
 - **FastMyTrip:** public pages show travel offers, customer login, booking lookup, enquiry and hotel/flight-related offerings. Public pages alone do not establish an integration API, exact booking URLs, inventory coverage, real-time prices, payment contract or webhook capability.
 - Verified company details may be migrated only after owner approval. Do not reproduce unverified reviews, certifications, offers, sale counters or affiliations.
@@ -63,8 +61,7 @@ Establish a baseline from the existing site if analytics are available. These ar
 6. Privacy/data-processing review and content retention decisions.
 7. Stakeholder sign-off on M0 feature scope and visual direction.
 
-**Critical assumption:** the team is authorized to integrate with FastMyTrip and use the Americco brand/content. Permission to copy PayMyTravel's proprietary interface or assets is not assumed.
-
+**Critical assumption:** the team is authorized to integrate with FastMyTrip and use the Americco brand/content.
 ## 3. User personas and roles
 
 | Role | Primary needs |
@@ -84,7 +81,7 @@ Launch without mandatory public accounts. Staff authentication and authorization
 
 - Original responsive home page; destination and holiday package listing/detail pages.
 - Search/filter curated local destinations and packages with shareable, validated search parameters.
-- Flight and hotel entry points (supported search handoff only after integration approval).
+- Flight, hotel and bus entry points (supported search handoff only after integration approval). Until then the homepage Hotels and Bus tabs are preview-only planning forms: they keep the city, dates and party on the page, show no rates, rooms or seats, and send nothing.
 - Configurable service cards for supported services: e.g. visa, cruises, transfers, corporate/group travel; unsupported services lead to approved enquiry flows or remain hidden.
 - Booking review and secure FastMyTrip redirect, with a failure/retry experience.
 - Contact/enquiry forms and accessible support channels.
@@ -114,7 +111,7 @@ Launch without mandatory public accounts. Staff authentication and authorization
 - Storing payment cards, CVV, payment credentials, passports, passport scans or identity documents.
 - Collecting payment or falsely displaying a confirmed booking before parent verification.
 - Screen scraping FastMyTrip or reverse-engineering undocumented checkout routes.
-- Copying PayMyTravel's protected assets, text or exact visual layout.
+- Copying third-party websites' protected assets, text or visual layouts.
 - Mandatory customer login or synchronized cross-domain account sessions.
 
 ## 5. Design and UX
@@ -127,17 +124,18 @@ The [working prototype and captures](design/REVIEW.md) are the homepage design r
 
 ### 5.2 Information architecture
 
-The table describes the target product. Only `/` and the development-only `/foundation` connection check run locally. The two homepage tabs are not standalone service pages.
+The table describes the target product. Only `/` and the development-only `/foundation` connection check run locally. The four homepage tabs (Flights, Hotels, Holidays and Bus) are not standalone service pages.
 
 | Route | Page/function | Priority |
 |---|---|---|
-| / | Photo header, Flights and Holidays panel, featured destinations, holiday packages, guide and footer | M0 |
+| / | Photo header, Flights, Hotels, Holidays and Bus panel, featured destinations, holiday packages, guide and footer | M0 |
 | /holidays | Filterable holiday packages | M0 |
 | /holidays/[slug] | Itinerary, duration, images, inclusions/exclusions, price basis, policies and CTA | M0 |
 | /destinations | Browse destinations | M0 |
 | /destinations/[slug] | Destination overview and relevant packages | M0 |
 | /flights | Flight search/entry or approved redirect/enquiry | Conditional M0 |
 | /hotels | Hotel search/entry or approved redirect/enquiry | Conditional M0 |
+| /buses | Bus search/entry or approved redirect/enquiry | Conditional M0 |
 | /services/[slug] | Approved visa, cruise, transfer, group or corporate service | M0 where supported |
 | /offers | Valid, dated, approved offers | M0 if content supplied |
 | /booking/review/[intentId] | Review selected item and disclose parent platform | M0 |
@@ -244,6 +242,10 @@ Each service can have a different mode. Start in development with a mock adapter
 ### 7.4 Handoff state model
 
 Local intent states = created → validated → handoff_issued, or expired / failed. Partner booking status is a separate field, initially unknown. Set booked/cancelled/failed only from a verified parent source; retain provenance and observed timestamp. Never infer payment success from a redirect or user-controlled return parameter.
+
+### 7.5 Flight discovery milestones
+
+Americco owns flight search, results, itinerary and fare review; FastMyTrip owns passengers, payment, ticketing and confirmation. [Flight discovery](FLIGHT-DISCOVERY.md) defines the journey, provider capabilities, internal contracts, data design, intent lifecycle and approval gates. Milestone 1 (WEB-05, in review) adds a development-only `/flights` search with one synthetic example per sample route. Results, filters, intents and the local handoff (milestones 2 and 3) need further approval; a real handoff (milestone 4) needs the DISC-01 contract.
 
 ## 8. Recommended technical stack
 
@@ -390,6 +392,7 @@ Use constraints for unique valid mappings, publication lifecycle, status transit
 | GET /api/v1/packages | Published packages, bounded pagination and validated filters |
 | GET /api/v1/packages/{slug} | Public package details |
 | GET /api/v1/services | Supported capabilities and service metadata |
+| GET /api/v1/flights/capabilities, GET /api/v1/airports/search, POST /api/v1/flights/preview | Implemented for development only (WEB-05). Search sessions, offers and revalidation are proposed in [flight discovery](FLIGHT-DISCOVERY.md#3-americco-internal-api) |
 | GET /api/v1/offers | Currently valid public offers |
 | GET /api/v1/blog | Published editorial list |
 | POST /api/v1/enquiries | Validate, spam-check, securely persist, queue acknowledgement |
@@ -650,7 +653,6 @@ Production release requires: approved branding/content; proven parent handoff wi
 ## 23. Reference material
 
 Public sites reviewed on 22 December 2026 (public indexed evidence; not an API audit):
-- https://www.paymytravel.com/
 - https://americcoholidays.com/
 - https://www.americcoholidays.com/contact.php
 - https://www.americcoholidays.com/terms-conditions.php

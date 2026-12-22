@@ -130,6 +130,8 @@ Use feature boundaries. Each backend module keeps schemas, service logic and rep
 
 The server renders the [approved homepage](DESIGN.md) and supplies the initial calendar day. `apps/web/features/home` keeps the Flights and Holidays drafts, local validation, sample filters, deck selection and Saved list in React state. The two tabs share one page. No trip data goes into URLs, persistent storage, API calls or partner requests. Production catalog search and booking review below are separate requirements.
 
+**Flight discovery milestone 1 (WEB-05, review).** `/flights` is a separate dynamic route with a capability-driven one-way and return form, an accessible airport combobox and shared date and traveller fields. A same-origin server action sends validated criteria to FastAPI through `lib/api/client.ts` and returns a display-only projection of one synthetic offer. Criteria stay out of URLs and storage. See [flight discovery](FLIGHT-DISCOVERY.md).
+
 - App Router route groups separate public and protected layouts. Public catalog, destination and blog pages render server-side or pre-render/revalidate when supported. Admin and booking routes are dynamic/private.
 - Feature modules own search filters, cards, review widgets, forms and domain UI. Shared UI components wrap accessible primitives with project tokens.
 - State: URL query parameters for public search/filter criteria; component state for transient UI; server state from typed API. Add TanStack Query only if repeated client-side server-state needs justify it; do not create unnecessary global store.
@@ -167,6 +169,8 @@ API conventions:
 | GET | /api/v1/destinations, /api/v1/destinations/{slug} | Published content |
 | GET | /api/v1/packages, /api/v1/packages/{slug} | Catalog and filters |
 | GET | /api/v1/services, /api/v1/offers, /api/v1/blog | Enabled/valid/published entries |
+| GET | /api/v1/flights/capabilities, /api/v1/airports/search | Implemented; development provider only, otherwise disabled |
+| POST | /api/v1/flights/preview | Implemented; stateless synthetic example; the only accepted request body (≤ 2048 bytes JSON) |
 | POST | /api/v1/enquiries | Spam controls, encrypted persist, job enqueue |
 | POST | /api/v1/booking-intents | Create an intent, not a reservation |
 | GET | /api/v1/booking-intents/{id} | Owner/session-authorized review (no-store) |
@@ -202,7 +206,7 @@ See PRD.md section 11 for proposed columns. Model blog_posts, offers, roles, out
 
 ## 7. FastMyTrip integration boundary
 
-**Most important dependency:** actual owner-provided documentation and staging access. Implement a provider interface with capability discovery (configured, not guessed), search only when supported, quote validation, handoff generation and optional verified event processing. Mock and link-only implementations do not imply access to live inventory.
+**Most important dependency:** actual owner-provided documentation and staging access. Implement a provider interface with capability discovery (configured, not guessed), search only when supported, quote validation, handoff generation and optional verified event processing. The flight `FlightProvider` protocol and development provider live in `apps/api/app/flights`; see [flight discovery](FLIGHT-DISCOVERY.md#2-provider-capabilities). Mock and link-only implementations do not imply access to live inventory.
 
 | Mode | Supported contract | Behavior |
 |---|---|---|

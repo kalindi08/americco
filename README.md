@@ -1,6 +1,6 @@
 # Americco Holidays
 
-The [approved homepage](docs/DESIGN.md) opens on **Flights**. Plan and review a trip locally, or switch to **Holidays** to filter sample itineraries. Browse the featured destinations and save ideas for this visit. Switching tabs preserves edits; refreshing clears the drafts and shortlist.
+The [approved homepage](docs/DESIGN.md) opens on **Flights**. Plan and review a trip locally, or switch to **Holidays** to filter sample itineraries. Browse the featured destinations and save ideas for this visit. Switching tabs preserves edits; refreshing clears the drafts and shortlist. The **Try flight search** link opens the development-only flight discovery preview at `/flights`, which returns one clearly labelled synthetic itinerary for sample routes. See [flight discovery](docs/FLIGHT-DISCOVERY.md).
 
 This is a local, noindex preview. It does not collect personal details, check live fares or availability, book trips, take payments or contact FastMyTrip. See the [screenshots and discovery notes](docs/design/REVIEW.md) and [desktop and mobile layouts](docs/design/layouts.html).
 
@@ -16,7 +16,7 @@ docker compose up --build --wait -d
 docker compose ps -a
 ```
 
-Open **[http://127.0.0.1:3100/](http://127.0.0.1:3100/)**. The [connection check](http://127.0.0.1:3100/foundation) shows **API connected** and the development mock disclosure. The API stays on port 8000: [liveness](http://127.0.0.1:8000/health/live), [readiness](http://127.0.0.1:8000/health/ready) and [versioned status](http://127.0.0.1:8000/api/v1/status). Both services bind to loopback. PostgreSQL and Redis have no published host ports.
+Open **[http://127.0.0.1:3100/](http://127.0.0.1:3100/)**. [Flight discovery](http://127.0.0.1:3100/flights) needs the default `development_mock` mode and otherwise shows that search is unavailable. The [connection check](http://127.0.0.1:3100/foundation) shows **API connected** and the development mock disclosure. The API stays on port 8000: [liveness](http://127.0.0.1:8000/health/live), [readiness](http://127.0.0.1:8000/health/ready) and [versioned status](http://127.0.0.1:8000/api/v1/status). The development flight routes are `GET /api/v1/flights/capabilities`, `GET /api/v1/airports/search` and `POST /api/v1/flights/preview`. Both services bind to loopback. PostgreSQL and Redis have no published host ports.
 
 If upgrading from the previous preview, remove any old `WEB_PORT` override from `.env` and your shell (`$env:WEB_PORT = $null` in PowerShell). Stop any separate preview using 3100, then rerun the startup command. Docker's `3100->3000` mapping is one website: 3100 is the browser port and 3000 is internal to the container.
 

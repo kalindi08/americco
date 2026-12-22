@@ -2,7 +2,7 @@
 
 **Version:** 1.2 | **Date:** 22 December 2026 | **Status:** Owner-approved homepage design, palette and typography. Logo and photography rights remain open.
 
-**Reference:** Use the [Flights-first homepage on port 3100](http://127.0.0.1:3100/) and its [responsive screenshots](design/REVIEW.md) for future work. This is the single approved UX-03 design. PayMyTravel is functional inspiration only.
+**Reference:** Use the [Flights-first homepage on port 3100](http://127.0.0.1:3100/) and its [responsive screenshots](design/REVIEW.md) for future work. This is the single approved UX-03 design.
 
 ## 1. Design objective
 
@@ -35,7 +35,7 @@ The owner approved this palette on 22 December 2026 after reviewing the UX-03 ho
 | --warning | #9A5300 | Indicative fares / expiry notices |
 | --error | #B42318 | Validation/errors |
 
-Homepage additions, defined in `apps/web/app/home.css`:
+Brand additions, defined in `apps/web/app/globals.css`:
 
 | Token | Value | Usage |
 |---|---|---|
@@ -45,7 +45,9 @@ Homepage additions, defined in `apps/web/app/home.css`:
 
 On a photograph or navy background, text, icons and focus rings are white. Search panels and dialogs are always white with the light tokens.
 
-Typography (approved): Inter Variable for interface text, and Newsreader Variable for the hero headline, section headings and destination names only. Both are self-hosted.
+Typography (approved): Inter Variable for interface text, and Newsreader Variable for the hero headline, section headings and destination names only. Both are self-hosted. Headlines are upright, with no italic emphasis. Use weights 400 and 500, and 600 only for values that need weight, such as dates and traveller counts. The logo lockup keeps its own weights and uppercase "HOLIDAYS". Headings, labels and buttons have no trailing period.
+
+Interface details (unslop polish, 22 December 2026): one Lucide icon set at 18 px (16 px inline) with a 1.5 stroke; one easing, `--ease`; neutral shadows; no hover scaling; tabular figures for times and prices. The signature is a dashed route line with a plane (`features/flights/route-line.tsx`), used between cities in the homepage trip review and in the `/flights` sample itinerary.
 
 Type scale as built (fluid, desktop / mobile):
 
@@ -105,7 +107,7 @@ Production header: original Americco logo (owner asset pending), primary links a
 ```text
 COVER PHOTO (arrows change the photo)
   Logo · Preview · Home  Destinations  Holiday packages  Travel guide · Saved · [Plan a trip]
-  See the world at your pace.                     Location  [←] [→]
+  See the world at your pace                      Location  [←] [→]
   ┌ white search panel ───────────────────────────────────────────
   │ [Flights] [Holidays]               Planning preview · nothing is booked
   │ ( ) One way  (•) Round trip  ( ) Multi-city
@@ -119,10 +121,13 @@ LIGHT SECTIONS
   Holiday packages · Travel guide · Footer
 ```
 
-- **Search panel:** Flights opens first with Round trip selected. Keep the active tab underlined, the planning notice visible and a single centred teal action overlapping the white panel. Arrow keys, Home and End switch tabs. Switching preserves both drafts.
+- **Search panel:** Flights opens first with Round trip selected. Keep the active tab underlined, the planning notice visible and a single centred teal action overlapping the white panel. Arrow keys, Home and End switch tabs. Switching preserves every draft.
 - **Flights:** Show cities prominently with airport details beneath. Support one way, round trip and up to four multi-city legs, dates, up to nine travellers and cabin class. **Review trip** focuses the first invalid field or opens an editable local summary. It never requests fares, inventory or reservations. This is distinct from booking review in section 6.
+- **Place fields (owner request, 22 December 2026):** From, To and Where to are type-to-search comboboxes on `/` and `/flights`. Nothing is listed until the visitor types. A city, airport code, state, country or common former name (Bombay, Madras, UAE, USA) suggests matching airports or places, India first. Each option shows the code or a pin, the city, then the airport name and region. Arrow keys, Enter and Escape work; an exact airport code may be typed directly. With no match, the list explains what to try. The list opens over the white panel without clipping its rounded corners.
+- **Hotels and Bus (preview, 22 December 2026):** Local planning forms with the same row, cell and action as Flights, and no trip-type radios. Hotels: Where to, Check-in, Check-out and Rooms & guests (up to five rooms, ten adults, six children, thirty nights). Bus: From and To Indian cities with a swap button, Travel date and Passengers (up to six). **Review stay** and **Review journey** focus the first invalid field or open an editable summary saying no rates, rooms or seats are shown and nothing is booked. On phones of 539 px or less, the four tabs become equal columns with the icon above the label.
 - **Holidays:** Filter six sample itineraries by destination, travel style and duration. On phones the destination spans both columns above style and duration. Provide a result count, reset, edit and no-match recovery.
 - **Featured destinations:** Arrows, position dots and side cards change the centre photo immediately. Open its itinerary, save it or choose **View all** for the six-card grid. No autoplay or deck animation; motion awaits the owner's reference and must follow section 8.
+- **Footer (proposed, 22 December 2026):** shared by `/` and `/flights` (`features/home/footer.tsx`). An invitation on the Matterhorn photo, "Plan your next journey", with one white "Plan a trip" action. Below, a navy band with the logo, a one-line description and Plan, Explore and Preview link columns that point only to existing sections and pages, fading into the Maya Bay photo with a translucent navy bar for the copyright and preview notice. Both photos load lazily. No ratings, social icons or legal links until the owner supplies verified content and pages.
 - **Saved:** Hearts share a shortlist across the deck, grids and itinerary dialog. Selections live in memory for this page only. The guide and footer explain the preview.
 
 ## 6. Page requirements
@@ -150,6 +155,10 @@ These requirements describe future production flows. Homepage approval does not 
 - Mode B+: show only documented fields and supported criteria. Flight form may use origin/destination, date type, passengers/cabin; hotel form may use destination, dates, room/pax. Client/server validation.
 - Actual search results only for Mode D or appropriate documented discovery capability; no fabricated seats, fares, hotel inventory or countdowns.
 - Search result availability/price conditions and stale/outage feedback. Use support/enquiry fallback where approved.
+
+**Flight discovery preview (`/flights`, WEB-05, review).** Uses the D-08 header, panel, tokens and type. A shorter photo banner reads "Find a flight" with a development notice. The white panel has One way and Round trip radios, Direct flights only, From and To comboboxes with a swap button, Departure, Return when needed, and Travellers & class (adults, children, infants, four cabins). Multi-city and nearby airports are hidden. Errors list under the form and focus the first invalid field. The result is a single "Sample itinerary" card: per leg, local times, airports, duration, stops and connection airports; a "Test total · not a fare" amount in INR with party and cabin; and "Booking and payment are disabled". No continue button. Empty, invalid, disabled, rate-limited, timeout, unavailable and expired states are announced in the same live region, with retry where useful. Sample routes fill the form only. Verified at 320–1440 px with axe; see [flight discovery](FLIGHT-DISCOVERY.md).
+
+**Holiday and destination pages (`/holidays`, `/holidays/[slug]`, `/destinations`, `/destinations/[slug]`, WEB-03 and WEB-04, review).** Server-rendered from the catalogue API. Inner pages share a header with Destinations, Holiday packages and Flight search (a disclosure menu on phones), a navy title band, the homepage cards and the shared footer. `/holidays` raises the homepage filter panel over the band; destination, style and length live in the URL and the form works without JavaScript. Detail pages set the title, meta and sample notice beside a 4:3 photo. Holiday detail lists the route as stops on the dashed route line, then photos, with a side card for price, inclusions and the notice that booking and payment are disabled. No price is shown unless it is complete and still valid. Drafts and unknown pages use the shared not-found page. On the homepage, Destinations and Holiday packages in the header and phone menu open these pages, and the itinerary dialog adds "View full itinerary" and "About {place}" links; the cards, deck, filters and shortlist still use the local samples. Verified at 320–1440 px with axe.
 
 ### Booking review and handoff
 1. Selected service/package, dates and traveler criteria if supplied.

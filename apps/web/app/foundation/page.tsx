@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import "@fontsource-variable/newsreader/standard.css";
 import { Button } from "@/components/ui/button";
 import { Coast } from "@/components/coast";
+import { Brand } from "@/features/home/brand";
 import { readStatus } from "@/lib/api/status";
 
 async function ConnectionStatus() {
@@ -10,7 +12,7 @@ async function ConnectionStatus() {
     <>
       <div role="status" className="min-h-28">
         <p
-          className={`flex items-center gap-2 font-semibold ${status ? "text-success" : "text-error"}`}
+          className={`flex items-center gap-2 font-medium ${status ? "text-success" : "text-error"}`}
         >
           <span
             className="size-2.5 rounded-full bg-current"
@@ -34,7 +36,7 @@ async function ConnectionStatus() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
@@ -53,29 +55,14 @@ export default async function Preview() {
   return (
     <div className="container-page flex min-h-svh flex-col">
       <header className="flex items-center justify-between gap-3 border-b border-border py-5 sm:py-7">
-        <div className="flex items-center gap-2 text-primary">
-          <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="35" cy="11" r="6" fill="#e3a461" />
-            <path fill="var(--accent)" d="M2 41 21 5l5 10-14 26z" />
-            <path
-              fill="currentColor"
-              d="M17 41Q26 27 46 39L29 20l-5 9 7 4q-10-1-14 8"
-            />
-          </svg>
-          <span className="text-xl leading-none font-bold tracking-tight sm:text-2xl">
-            Americco
-            <span className="mt-1 block text-xs leading-none font-semibold uppercase tracking-[.26em] text-accent">
-              Holidays
-            </span>
-          </span>
-        </div>
+        <Brand />
         <span className="text-right text-sm font-medium text-muted-foreground">
           Local build
         </span>
       </header>
       <main className="my-auto grid items-center gap-8 py-8 md:grid-cols-[.9fr_1.1fr] md:gap-10 md:py-16 lg:gap-16">
         <div className="lg:pl-6">
-          <h1 className="mb-6 text-hero leading-[1.07] font-semibold tracking-[-.05em] text-balance text-primary md:mb-8">
+          <h1 className="mb-6 font-editorial text-hero leading-[1.07] font-normal tracking-[-.02em] text-balance text-primary md:mb-8">
             Storefront preview
           </h1>
           <Suspense

@@ -1,9 +1,9 @@
 import { connection } from "next/server";
-import Link from "next/link";
 import { Plus } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource-variable/newsreader/standard-italic.css";
+import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
+import { SiteFooter } from "@/features/home/footer";
 import "./home.css";
 
 export const metadata = {
@@ -11,24 +11,6 @@ export const metadata = {
   description:
     "Review a flight plan or explore sample holidays in the local Americco Holidays preview. No live fares or bookings.",
 };
-
-function Brand() {
-  return (
-    <span className="wordmark">
-      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="35" cy="11" r="6" fill="var(--sun)" />
-        <path fill="var(--accent)" d="M2 41 21 5l5 10-14 26z" />
-        <path
-          fill="currentColor"
-          d="M17 41Q26 27 46 39L29 20l-5 9 7 4q-10-1-14 8"
-        />
-      </svg>
-      <span>
-        Americco <span>Holidays</span>
-      </span>
-    </span>
-  );
-}
 
 const guide = [
   [
@@ -61,7 +43,7 @@ export default async function Home() {
               <details key={question}>
                 <summary>
                   {question}
-                  <Plus size={19} />
+                  <Plus size={18} />
                 </summary>
                 <p>{answer}</p>
               </details>
@@ -69,13 +51,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
-      <footer className="container-page home-footer">
-        <Brand />
-        <p>Local design preview · Sample itineraries only · Booking disabled</p>
-        <Link prefetch={false} href="/foundation">
-          Connection check
-        </Link>
-      </footer>
+      <SiteFooter home />
     </div>
   );
 }

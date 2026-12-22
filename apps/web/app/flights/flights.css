@@ -1,0 +1,292 @@
+/* WEB-05 uses the same photograph, type, form and dialog system as the planner. */
+.discovery-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--background);
+}
+.discovery-page main {
+  flex: 1;
+}
+.discovery-banner {
+  isolation: isolate;
+  position: relative;
+  padding-block: clamp(7rem, 10vw, 10rem) 8rem;
+  background: var(--navy);
+  color: var(--surface);
+}
+.discovery-banner .cover-photo:after {
+  background:
+    linear-gradient(115deg, #0c2133cc, #0c21334d),
+    linear-gradient(#0c213373, transparent 70%, #0c2133a6);
+}
+.discovery-banner .hero-top {
+  margin-bottom: 0;
+}
+.discovery-banner .hero-copy p {
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+.discovery-body {
+  position: relative;
+  margin-top: -6rem;
+  padding-bottom: clamp(3rem, 5vw, 5rem);
+}
+.discovery-body .search-panel,
+.flight-notice {
+  box-shadow: var(--shadow);
+}
+.flight-notice {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  text-align: center;
+}
+.discovery-tools,
+.direct-choice {
+  display: flex;
+  align-items: center;
+}
+.discovery-tools {
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+  padding-block: 0.75rem;
+}
+.discovery-tools .trip-kind {
+  margin: 0;
+}
+.direct-choice {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.direct-choice input {
+  accent-color: var(--accent);
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.discovery-body fieldset {
+  min-width: 0;
+}
+/* Visible overflow lets the airport list escape the row, so the outer cells
+   round their own corners for each layout. */
+.discovery-body .trip-row {
+  --corner: calc(0.75rem - 1px);
+  overflow: visible;
+}
+.discovery-body .trip-cell,
+.discovery-body .trip-route {
+  min-width: 0;
+}
+.discovery-body .trip-cell > label,
+.discovery-body .trip-label {
+  font-size: 0.875rem;
+}
+.discovery-body .panel-action {
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  padding-inline: 1rem;
+}
+.discovery-body .swap:disabled {
+  cursor: default;
+  color: var(--muted-foreground);
+}
+.flight-feedback {
+  margin-top: clamp(4rem, 6vw, 5.5rem);
+  scroll-margin-top: 2rem;
+}
+.flight-feedback h2 {
+  font: 400 clamp(1.8rem, 3vw, 2.625rem)/1.15 var(--editorial);
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.flight-feedback p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.flight-feedback .flight-message {
+  border-left: 3px solid var(--warning);
+  padding: 0.75rem 1rem;
+  color: var(--foreground);
+}
+.flight-message + .flight-shortcuts {
+  margin-top: 2rem;
+}
+.flight-shortcuts > div,
+.example-card {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flight-shortcuts button,
+.example-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.flight-shortcuts button {
+  text-align: left;
+  padding: 1.25rem;
+}
+.flight-shortcuts button {
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+.flight-shortcuts button:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.flight-shortcuts button > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--brand);
+  font-weight: 500;
+}
+.flight-shortcuts svg {
+  color: var(--accent);
+}
+.flight-shortcuts small {
+  display: block;
+  margin-top: 0.25rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+.example-card {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.example-journey + .example-journey {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.example-journey h3 {
+  font-size: 0.875rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+.example-times {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.example-times div:last-child {
+  text-align: right;
+}
+.example-times time,
+.example-price strong {
+  display: block;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.example-times small,
+.example-duration {
+  color: var(--muted-foreground);
+}
+.example-duration {
+  text-align: center;
+  font-size: 0.875rem;
+}
+.example-duration .route-line {
+  margin: 0.25rem 0;
+}
+.example-price {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  border-left: 1px solid var(--border);
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+}
+.example-price b {
+  color: var(--warning);
+}
+@media (min-width: 1024px) {
+  .discovery-body .trip-row {
+    grid-template-columns:
+      minmax(0, 2.75fr) minmax(0, 1fr) minmax(0, 1fr)
+      minmax(0, 1.2fr);
+  }
+  .discovery-body .outbound-only {
+    grid-template-columns: minmax(0, 2.75fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .discovery-body .trip-route > .trip-cell:first-child {
+    border-radius: var(--corner) 0 0 var(--corner);
+  }
+  .discovery-body .trip-row > .trip-cell:last-child {
+    border-radius: 0 var(--corner) var(--corner) 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .discovery-body .outbound-only > .trip-cell {
+    grid-column: span 3;
+  }
+  .discovery-body .trip-route > .trip-cell:first-child {
+    border-radius: var(--corner) 0 0 0;
+  }
+  .discovery-body .trip-route > .trip-cell:last-child {
+    border-radius: 0 var(--corner) 0 0;
+  }
+  .discovery-body .trip-route + .trip-cell {
+    border-radius: 0 0 0 var(--corner);
+  }
+  .discovery-body .trip-row > .trip-cell:last-child {
+    border-radius: 0 0 var(--corner) 0;
+  }
+  .flight-shortcuts button {
+    padding: 1rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 767px) {
+  .discovery-banner {
+    padding-block: 6rem 7.25rem;
+  }
+  .discovery-banner .location {
+    display: none;
+  }
+  .discovery-page .saved-link {
+    font-size: 0.8125rem;
+    gap: 0.25rem;
+  }
+  .discovery-body .trip-route > .trip-cell:first-child {
+    border-radius: var(--corner) var(--corner) 0 0;
+  }
+  .discovery-body .trip-row > .trip-cell:last-child {
+    border-radius: 0 0 var(--corner) var(--corner);
+  }
+  .discovery-tools {
+    padding-block: 0.5rem;
+  }
+  .discovery-tools .direct-choice {
+    font-size: 0.875rem;
+  }
+  .discovery-body .outbound-only > .trip-date {
+    grid-column: 1 / -1;
+  }
+  .flight-shortcuts > div,
+  .example-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flight-shortcuts button {
+    padding: 1rem;
+  }
+  .example-price {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 1rem 0 0;
+  }
+}

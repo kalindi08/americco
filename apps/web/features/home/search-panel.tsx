@@ -1,24 +1,25 @@
 "use client";
 
 import type { KeyboardEvent, ReactNode } from "react";
-import { Palmtree, Plane } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BedDouble, Bus, Palmtree, Plane } from "lucide-react";
 
-export type Tab = "flights" | "holidays";
-const tabs = [
+export const tabs = [
   ["flights", "Flights", Plane],
+  ["hotels", "Hotels", BedDouble],
   ["holidays", "Holidays", Palmtree],
+  ["buses", "Bus", Bus],
 ] as const;
+export type Tab = (typeof tabs)[number][0];
 
 export function SearchPanel({
   tab,
   select,
-  flights,
-  holidays,
+  panels,
 }: {
   tab: Tab;
   select: (tab: Tab) => void;
-  flights: ReactNode;
-  holidays: ReactNode;
+  panels: Record<Tab, ReactNode>;
 }) {
   function keys(event: KeyboardEvent) {
     const index = tabs.findIndex(([id]) => id === tab);
@@ -53,29 +54,35 @@ export function SearchPanel({
               tabIndex={tab === id ? 0 : -1}
               onClick={() => select(id)}
             >
-              <Icon size={20} strokeWidth={1.8} />
+              <Icon size={18} />
               {name}
             </button>
           ))}
         </div>
-        <p>Planning preview · nothing is booked</p>
+        <div className="flex flex-wrap items-center gap-x-5">
+          <p>Planning preview · nothing is booked</p>
+          {tab === "flights" && (
+            <Link
+              href="/flights"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline"
+            >
+              Try flight search <ArrowRight size={16} />
+            </Link>
+          )}
+        </div>
       </div>
-      <div
-        id="panel-flights"
-        role="tabpanel"
-        aria-labelledby="tab-flights"
-        hidden={tab !== "flights"}
-      >
-        {flights}
-      </div>
-      <div
-        id="panel-holidays"
-        role="tabpanel"
-        aria-labelledby="tab-holidays"
-        hidden={tab !== "holidays"}
-      >
-        {holidays}
-      </div>
+      {tabs.map(([id]) => (
+        <div
+          key={id}
+          id={`panel-${id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${id}`}
+          hidden={tab !== id}
+        >
+          {panels[id]}
+        </div>
+      ))}
     </div>
   );
 }

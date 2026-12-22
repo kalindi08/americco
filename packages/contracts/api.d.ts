@@ -17,6 +17,128 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/flights/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Flight Capabilities */
+        get: operations["flight_capabilities_api_v1_flights_capabilities_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/airports/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Airports */
+        get: operations["airports_api_v1_airports_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/flights/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Flight Preview
+         * @description Stateless development example only. Does not create a search session or a booking.
+         */
+        post: operations["flight_preview_api_v1_flights_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Destination List */
+        get: operations["destination_list_api_v1_destinations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/destinations/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Destination Detail */
+        get: operations["destination_detail_api_v1_destinations__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Package List */
+        get: operations["package_list_api_v1_packages_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/packages/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Package Detail */
+        get: operations["package_detail_api_v1_packages__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -55,6 +177,37 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Airline */
+        Airline: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+        };
+        /** Airport */
+        Airport: {
+            /** Code */
+            code: string;
+            /** City */
+            city: string;
+            /** Name */
+            name: string;
+            /** State */
+            state: string | null;
+            /** Country */
+            country: string;
+            /** Timezone */
+            timezone: string;
+        };
+        /** AirportPage */
+        AirportPage: {
+            /** Items */
+            items: components["schemas"]["Airport"][];
+            /** Total */
+            total: number;
+            /** Offset */
+            offset: number;
+        };
         /** Capabilities */
         Capabilities: {
             /**
@@ -81,6 +234,72 @@ export interface components {
              */
             status_verification: false;
         };
+        /** DestinationDetail */
+        DestinationDetail: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Country */
+            country: string;
+            /** Region */
+            region: string;
+            /** Summary */
+            summary: string;
+            photo: components["schemas"]["Photo"] | null;
+            /** Package Count */
+            package_count: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "sample" | "owner" | "fastmytrip";
+            /** Description */
+            description: string;
+            /** Packages */
+            packages: components["schemas"]["PackageSummary"][];
+        };
+        /** DestinationPage */
+        DestinationPage: {
+            /** Items */
+            items: components["schemas"]["DestinationSummary"][];
+            /** Total */
+            total: number;
+            /** Offset */
+            offset: number;
+            /** Limit */
+            limit: number;
+        };
+        /** DestinationRef */
+        DestinationRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Country */
+            country: string;
+        };
+        /** DestinationSummary */
+        DestinationSummary: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Country */
+            country: string;
+            /** Region */
+            region: string;
+            /** Summary */
+            summary: string;
+            photo: components["schemas"]["Photo"] | null;
+            /** Package Count */
+            package_count: number;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "sample" | "owner" | "fastmytrip";
+        };
         /** Error */
         Error: {
             /** Code */
@@ -90,6 +309,197 @@ export interface components {
             /** Request Id */
             request_id: string;
         };
+        /** FlightCapabilities */
+        FlightCapabilities: {
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "disabled" | "development_mock";
+            /**
+             * Journeys
+             * @default []
+             */
+            journeys: ("one_way" | "round_trip")[];
+            /**
+             * Cabins
+             * @default []
+             */
+            cabins: ("economy" | "premium_economy" | "business" | "first")[];
+            /**
+             * Children
+             * @default false
+             */
+            children: boolean;
+            /**
+             * Infants
+             * @default false
+             */
+            infants: boolean;
+            /**
+             * Max Travellers
+             * @default 0
+             */
+            max_travellers: number;
+            /**
+             * Direct Only
+             * @default false
+             */
+            direct_only: boolean;
+            /**
+             * Nearby Airports
+             * @default false
+             * @constant
+             */
+            nearby_airports: false;
+            /**
+             * Live Inventory
+             * @default false
+             * @constant
+             */
+            live_inventory: false;
+            /**
+             * Revalidation
+             * @default false
+             * @constant
+             */
+            revalidation: false;
+            /**
+             * Handoff
+             * @default false
+             * @constant
+             */
+            handoff: false;
+            /** Earliest Date */
+            earliest_date?: string | null;
+            /** Latest Date */
+            latest_date?: string | null;
+        };
+        /** FlightLeg */
+        FlightLeg: {
+            /** Segments */
+            segments: components["schemas"]["FlightSegment"][];
+            /** Self Transfer */
+            self_transfer: boolean | null;
+            /** Duration Minutes */
+            readonly duration_minutes: number;
+            /** Stops */
+            readonly stops: number;
+            /** Connections */
+            readonly connections: string[];
+        };
+        /** FlightOffer */
+        FlightOffer: {
+            /**
+             * Offer Id
+             * Format: uuid
+             */
+            offer_id: string;
+            /**
+             * Source
+             * @constant
+             */
+            source: "development_mock";
+            /**
+             * Price Status
+             * @constant
+             */
+            price_status: "synthetic";
+            outbound: components["schemas"]["FlightLeg"];
+            inbound: components["schemas"]["FlightLeg"] | null;
+            /**
+             * Cabin
+             * @enum {string}
+             */
+            cabin: "economy" | "premium_economy" | "business" | "first";
+            /** Fare Class */
+            fare_class?: string | null;
+            /** Baggage Allowance */
+            baggage_allowance?: string | null;
+            /** Fare Conditions */
+            fare_conditions?: string | null;
+            /** Taxes Included */
+            taxes_included?: boolean | null;
+            /** Fees Included */
+            fees_included?: boolean | null;
+            /**
+             * Currency
+             * @constant
+             */
+            currency: "INR";
+            /**
+             * Price Basis
+             * @constant
+             */
+            price_basis: "party_total";
+            /** Price Minor */
+            price_minor: number;
+            /**
+             * Quoted At
+             * Format: date-time
+             */
+            quoted_at: string;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** FlightPreview */
+        FlightPreview: {
+            /**
+             * Source
+             * @constant
+             */
+            source: "development_mock";
+            offer: components["schemas"]["FlightOffer"] | null;
+        };
+        /** FlightSearch */
+        FlightSearch: {
+            /**
+             * Journey
+             * @enum {string}
+             */
+            journey: "one_way" | "round_trip";
+            /** Origin */
+            origin: string;
+            /** Destination */
+            destination: string;
+            /**
+             * Departure Date
+             * Format: date
+             */
+            departure_date: string;
+            /** Return Date */
+            return_date?: string | null;
+            passengers: components["schemas"]["Passengers"];
+            /**
+             * Cabin
+             * @enum {string}
+             */
+            cabin: "economy" | "premium_economy" | "business" | "first";
+            /** Direct Only */
+            direct_only: boolean;
+        };
+        /** FlightSegment */
+        FlightSegment: {
+            origin: components["schemas"]["Airport"];
+            destination: components["schemas"]["Airport"];
+            /**
+             * Departure
+             * Format: date-time
+             */
+            departure: string;
+            /**
+             * Arrival
+             * Format: date-time
+             */
+            arrival: string;
+            /** Flight Number */
+            flight_number?: string | null;
+            marketing_carrier?: components["schemas"]["Airline"] | null;
+            operating_carrier?: components["schemas"]["Airline"] | null;
+        };
         /** Health */
         Health: {
             /**
@@ -98,6 +508,125 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** ItineraryStop */
+        ItineraryStop: {
+            /** Day */
+            day: number;
+            /** Title */
+            title: string;
+            /** Description */
+            description: string | null;
+        };
+        /** PackageDetail */
+        PackageDetail: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            destination: components["schemas"]["DestinationRef"];
+            /** Duration Days */
+            duration_days: number;
+            /**
+             * Style
+             * @enum {string}
+             */
+            style: "beach" | "mountains" | "culture" | "city";
+            /** Stops */
+            stops: string[];
+            photo: components["schemas"]["Photo"] | null;
+            price: components["schemas"]["Price"] | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "sample" | "owner" | "fastmytrip";
+            /** Overview */
+            overview: string;
+            /** Itinerary */
+            itinerary: components["schemas"]["ItineraryStop"][];
+            /** Photos */
+            photos: components["schemas"]["Photo"][];
+            /** Inclusions */
+            inclusions: string[];
+            /** Exclusions */
+            exclusions: string[];
+        };
+        /** PackagePage */
+        PackagePage: {
+            /** Items */
+            items: components["schemas"]["PackageSummary"][];
+            /** Total */
+            total: number;
+            /** Offset */
+            offset: number;
+            /** Limit */
+            limit: number;
+        };
+        /** PackageSummary */
+        PackageSummary: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            destination: components["schemas"]["DestinationRef"];
+            /** Duration Days */
+            duration_days: number;
+            /**
+             * Style
+             * @enum {string}
+             */
+            style: "beach" | "mountains" | "culture" | "city";
+            /** Stops */
+            stops: string[];
+            photo: components["schemas"]["Photo"] | null;
+            price: components["schemas"]["Price"] | null;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "sample" | "owner" | "fastmytrip";
+        };
+        /** Passengers */
+        Passengers: {
+            /** Adults */
+            adults: number;
+            /** Children */
+            children: number;
+            /** Infants */
+            infants: number;
+        };
+        /** Photo */
+        Photo: {
+            /** Key */
+            key: string;
+            /** Alt */
+            alt: string;
+        };
+        /**
+         * Price
+         * @description Indicative starting price. Only returned while it is within its validity date.
+         */
+        Price: {
+            /** Amount Minor */
+            amount_minor: number;
+            /** Currency */
+            currency: string;
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "per_person" | "per_room" | "package_total";
+            /**
+             * Valid Until
+             * Format: date-time
+             */
+            valid_until: string;
+            /**
+             * Verified At
+             * Format: date-time
+             */
+            verified_at: string;
         };
         /** Status */
         Status: {
@@ -139,6 +668,510 @@ export interface operations {
             };
             /** @description Content Too Large */
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    flight_capabilities_api_v1_flights_capabilities_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlightCapabilities"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    airports_api_v1_airports_search_get: {
+        parameters: {
+            query?: {
+                q?: string;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AirportPage"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    flight_preview_api_v1_flights_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FlightSearch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FlightPreview"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    destination_list_api_v1_destinations_get: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DestinationPage"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    destination_detail_api_v1_destinations__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DestinationDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    package_list_api_v1_packages_get: {
+        parameters: {
+            query?: {
+                destination?: string | null;
+                style?: ("beach" | "mountains" | "culture" | "city") | null;
+                min_days?: number | null;
+                max_days?: number | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackagePage"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    package_detail_api_v1_packages__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PackageDetail"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

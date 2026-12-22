@@ -13,7 +13,7 @@ This file is designed for developers and AI coding agents. Follow PRD.md, ARCHIT
 - No production DNS edits, external bookings, charge/payment tests or deployment with real credentials without explicit authorization.
 - Never call undocumented FastMyTrip endpoints, scrape checkout pages, bypass login or reverse-engineer reservation flows. Use approved links or a local mock until provided an authorized integration contract.
 - Keep external service actions within approved sandbox. Don't send private real customer data to development, AI or external test tools.
-- Use original Americco design and licensed/owned content. PayMyTravel serves as functional inspiration only.
+- Use original Americco design and licensed/owned content.
 
 ## 2. Task execution protocol
 

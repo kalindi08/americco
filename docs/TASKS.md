@@ -78,7 +78,7 @@ Exit: clean clone, stable baseline CI and staging skeleton; partner POC evidence
 | API-01 | P0 | TODO | Typed published destinations/packages/services/offers/blog read endpoints and bounded filters/pagination; draft visibility and expired-offer tests (FR-02/03/05/19). |
 | WEB-03 | P0 | TODO | Destination listing/detail, holiday filters/cards and accessible state; URL search params and empty state (FR-02/03). |
 | WEB-04 | P0 | TODO | Holiday detail: itinerary, verified indicative price basis, inclusions/exclusions/terms, supported CTA, mobile layout (FR-04). |
-| WEB-05 | P0 | TODO | Service entry pages and search UI only for approved capability. Valid date/pax fields server validated when applicable; unsupported services hidden/enquiry-only (FR-05/06). |
+| WEB-05 | P0 | REVIEW (flight milestone 1) | Flight discovery milestones in [FLIGHT-DISCOVERY](FLIGHT-DISCOVERY.md); M1 local development preview is in review, M2–M4 TODO or blocked. Service entry pages and search UI only for approved capability. Valid date/pax fields server validated when applicable; unsupported services hidden/enquiry-only (FR-05/06). |
 | WEB-06 | P0 | TODO | Blog/articles, about, FAQ, contact and owner-approved legal/support content. |
 | WEB-07 | P0 | TODO | Page metadata/canonical/structured data baseline, image optimization and public/private route behavior (FR-13). |
 
@@ -191,5 +191,8 @@ Exit: test evidence and release gates documented; no unresolved critical/high fi
 | 22 Dec 2026 | UX-03 / UX-04 / UX-05 · homepage only | DONE | Owner selected [Flights first on 3100](http://127.0.0.1:3100/), Holidays second, D-08 colors and type, photo header and manual deck. Replaced the previous homepage and five [reference captures](design/REVIEW.md). Only local planning and sample itineraries; no live booking. |
 | 22 Dec 2026 | FR-01 / FR-15 / FR-20 · homepage verification | DONE (local checks) | `npm run test:e2e`: 11 homepage and 6 foundation checks passed. Seven widths, 320–1920 px; keyboard, tab drafts, validation, Saved, axe and no trip submissions. All 12 layout frames fit five widths. [Local measurements](design/REVIEW.md) are not field or device QA. |
 | 22 Dec 2026 | INF-02 / UX-03 · default preview | DONE (port change only) | Compose, Next.js scripts and Playwright use 3100. API default remains 8000. `/` and `/foundation` returned 200; no host listener on 3000. Format, lint, typecheck, build, contracts, 24 web and 18 API unit tests, one local integration test and Alembic check passed. [Handoff](handoffs/cursor.md). |
+
+| 22 Dec 2026 | WEB-05 · flight discovery milestone 1 | REVIEW (uncommitted) | `/flights` development preview with one-way and return search, airport combobox, travellers and cabin, direct only and one synthetic itinerary; three disabled-by-default API routes; regenerated contracts; [design and gates](FLIGHT-DISCOVERY.md). 59 web and 52 API unit tests, 2 Compose integration tests, build, lint, strict typing and contracts passed. 25 Chromium checks (8 new at six widths with axe, 11 homepage, 6 foundation). [Handoff](handoffs/cursor.md). |
+| 22 Dec 2026 | PARTNER-POC / DATA-01 · flight design | BLOCKED / design only | `FlightProvider` protocol and development provider only; no partner contract, request, link or handoff. Flight tables, Redis sessions and intents documented without a migration. M4 waits on DISC-01. |
 
 When working on a task, add exact PR/commit/test references and update status. Never mark entire phase done because a scaffold or mock exists.

@@ -23,10 +23,8 @@ export function Spotlight({ children }: { children: ReactNode }) {
       <div className="container-page hero-content">
         <div className="hero-top">
           <div className="hero-copy">
-            <h1 id="hero-title">
-              See the world <em>at your pace.</em>
-            </h1>
-            <p>Handpicked holidays across India and beyond.</p>
+            <h1 id="hero-title">See the world at your pace</h1>
+            <p>Handpicked holidays across India and beyond</p>
           </div>
           <div
             className="hero-controls"

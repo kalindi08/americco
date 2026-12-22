@@ -1,90 +1,7 @@
 // UX-05 local trip planner. Nothing here searches fares or reaches the booking platform.
-export const airports = [
-  {
-    code: "DEL",
-    city: "New Delhi",
-    name: "Indira Gandhi International",
-    region: "India",
-  },
-  {
-    code: "BOM",
-    city: "Mumbai",
-    name: "Chhatrapati Shivaji Maharaj International",
-    region: "India",
-  },
-  {
-    code: "BLR",
-    city: "Bengaluru",
-    name: "Kempegowda International",
-    region: "India",
-  },
-  {
-    code: "CCU",
-    city: "Kolkata",
-    name: "Netaji Subhas Chandra Bose International",
-    region: "India",
-  },
-  {
-    code: "MAA",
-    city: "Chennai",
-    name: "Chennai International",
-    region: "India",
-  },
-  {
-    code: "HYD",
-    city: "Hyderabad",
-    name: "Rajiv Gandhi International",
-    region: "India",
-  },
-  { code: "COK", city: "Kochi", name: "Cochin International", region: "India" },
-  {
-    code: "JAI",
-    city: "Jaipur",
-    name: "Jaipur International",
-    region: "India",
-    place: "Rajasthan",
-  },
-  {
-    code: "DXB",
-    city: "Dubai",
-    name: "Dubai International",
-    region: "Abroad",
-    place: "Dubai",
-  },
-  {
-    code: "DPS",
-    city: "Bali",
-    name: "I Gusti Ngurah Rai International",
-    region: "Abroad",
-    place: "Bali",
-  },
-  { code: "BKK", city: "Bangkok", name: "Suvarnabhumi", region: "Abroad" },
-  {
-    code: "KBV",
-    city: "Krabi",
-    name: "Krabi International",
-    region: "Abroad",
-    place: "Thailand",
-  },
-  { code: "SIN", city: "Singapore", name: "Changi", region: "Abroad" },
-  {
-    code: "ZRH",
-    city: "Zurich",
-    name: "Zurich Airport",
-    region: "Abroad",
-    place: "Switzerland",
-  },
-  {
-    code: "NAV",
-    city: "Cappadocia",
-    name: "Nevşehir Kapadokya",
-    region: "Abroad",
-    place: "Cappadocia",
-  },
-  { code: "LHR", city: "London", name: "Heathrow", region: "Abroad" },
-] as const;
-export type Airport = (typeof airports)[number];
-export type Code = Airport["code"];
+import { airports, type Airport, type Code } from "./airports";
+
+export { airports, type Airport, type Code };
 
 export const cabins = [
   "Economy",
@@ -100,7 +17,9 @@ export const kinds = [
 ] as const;
 export type Kind = (typeof kinds)[number][0];
 
-export type Leg = { from: Code; to: Code; date: string };
+/** An empty code means the traveller is still typing a place. */
+export type Spot = Code | "";
+export type Leg = { from: Spot; to: Spot; date: string };
 export type Party = { adults: number; children: number; infants: number };
 export type Trip = {
   kind: Kind;
@@ -112,8 +31,8 @@ export type Trip = {
 
 export const limits = { travellers: 9, legs: 4 };
 
-export function airport(code: Code): Airport {
-  return airports.find((item) => item.code === code) ?? airports[0];
+export function airport(code: string): Airport | undefined {
+  return airports.find((item) => item.code === code);
 }
 
 // Dates are ISO calendar days (YYYY-MM-DD), handled in UTC so server and browser agree.
@@ -217,7 +136,12 @@ export function check(trip: Trip, today: string): Problems {
   const problems: Problems = {};
   legsFor(trip).forEach((leg, i) => {
     const name = trip.kind === "multi" ? `flight ${i + 1}` : "your flight";
-    if (leg.from === leg.to)
+    if (!leg.from)
+      problems[`leg-${i}-from`] =
+        `Type and choose a departure city for ${name}.`;
+    if (!leg.to)
+      problems[`leg-${i}-to`] = `Type and choose an arrival city for ${name}.`;
+    else if (leg.from === leg.to)
       problems[`leg-${i}-to`] = `Choose a different arrival city for ${name}.`;
     if (!leg.date)
       problems[`leg-${i}-date`] = `Add a departure date for ${name}.`;

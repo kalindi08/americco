@@ -3,7 +3,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   ChevronRight,
   Heart,
   Menu,
@@ -19,6 +18,8 @@ import { Spotlight } from "./spotlight";
 import { Photo } from "./photography";
 import { Finder } from "./finder";
 import { FlightFinder } from "./flight-finder";
+import { StayFinder } from "./stay-finder";
+import { BusFinder } from "./bus-finder";
 import { SearchPanel, type Tab } from "./search-panel";
 import { Cards } from "./cards";
 import { Deck } from "./deck";
@@ -33,10 +34,10 @@ import {
 } from "./ideas";
 
 const navigation = [
-  ["Home", "home"],
-  ["Destinations", "destinations"],
-  ["Holiday packages", "holidays"],
-  ["Travel guide", "guide"],
+  ["Home", "#home"],
+  ["Destinations", "/destinations"],
+  ["Holiday packages", "/holidays"],
+  ["Travel guide", "#guide"],
 ] as const;
 const styleIcons = {
   Beach: Palmtree,
@@ -45,6 +46,12 @@ const styleIcons = {
   City: Building2,
 };
 type Panel = "menu" | "saved" | "plan" | "preview" | Idea;
+const skipTargets: Record<Tab, string> = {
+  flights: "#flight-search",
+  hotels: "#stay-search",
+  holidays: "#finder",
+  buses: "#bus-search",
+};
 const preview =
   "Local design preview. All itineraries are examples. Booking and payment are disabled.";
 
@@ -105,14 +112,14 @@ export function Explorer({
     navigate("holidays");
   }
 
-  const links = navigation.map(([name, id]) => (
+  const links = navigation.map(([name, href]) => (
     <a
-      key={id}
-      href={`#${id}`}
+      key={href}
+      href={href}
       onClick={(event) => {
-        if (panel === "menu") {
+        if (panel === "menu" && href.startsWith("#")) {
           event.preventDefault();
-          navigate(id);
+          navigate(href.slice(1));
         }
       }}
     >
@@ -122,10 +129,7 @@ export function Explorer({
   const cardActions = { open, saved, toggle };
   return (
     <>
-      <a
-        className="skip-link"
-        href={tab === "flights" ? "#flight-search" : "#finder"}
-      >
+      <a className="skip-link" href={skipTargets[tab]}>
         Skip to trip search
       </a>
       <header className="site-header">
@@ -150,12 +154,12 @@ export function Explorer({
               aria-label={`Saved ${saved.length} ${saved.length === 1 ? "holiday" : "holidays"}`}
               onClick={() => open("saved")}
             >
-              <Heart size={20} fill={saved.length ? "currentColor" : "none"} />
+              <Heart size={18} fill={saved.length ? "currentColor" : "none"} />
               <span>Saved</span>
               {saved.length > 0 && <b>{saved.length}</b>}
             </button>
             <Button className="plan-action" onClick={() => open("plan")}>
-              Plan a trip <ArrowUpRight size={17} />
+              Plan a trip <ArrowRight size={18} />
             </Button>
             <button
               className="icon-control open-menu"
@@ -163,7 +167,7 @@ export function Explorer({
               aria-label="Open menu"
               onClick={() => open("menu")}
             >
-              <Menu size={25} />
+              <Menu size={18} />
             </button>
           </div>
         </div>
@@ -173,22 +177,26 @@ export function Explorer({
           <SearchPanel
             tab={tab}
             select={setTab}
-            flights={
-              <FlightFinder
-                today={today}
-                explore={(place) => {
-                  setTab("holidays");
-                  search({ ...filters, place });
-                }}
-              />
-            }
-            holidays={
-              <Finder
-                value={draft}
-                change={setDraft}
-                search={() => search(draft)}
-              />
-            }
+            panels={{
+              flights: (
+                <FlightFinder
+                  today={today}
+                  explore={(place) => {
+                    setTab("holidays");
+                    search({ ...filters, place });
+                  }}
+                />
+              ),
+              hotels: <StayFinder today={today} />,
+              holidays: (
+                <Finder
+                  value={draft}
+                  change={setDraft}
+                  search={() => search(draft)}
+                />
+              ),
+              buses: <BusFinder today={today} />,
+            }}
           />
         </Spotlight>
         <section className="destinations-band" aria-labelledby="destinations">
@@ -198,7 +206,7 @@ export function Explorer({
                 <h2 id="destinations" tabIndex={-1}>
                   Featured destinations
                 </h2>
-                <p>Six sample journeys, from island coves to alpine valleys.</p>
+                <p>Six sample journeys, from island coves to alpine valleys</p>
               </div>
               <button
                 className="text-action"
@@ -243,7 +251,7 @@ export function Explorer({
                   navigate("holidays");
                 }}
               >
-                Reset <X size={17} />
+                Reset <X size={18} />
               </button>
             ) : (
               <button className="text-action" onClick={() => search(filters)}>
@@ -261,7 +269,7 @@ export function Explorer({
             <Cards list={results} {...cardActions} />
           ) : (
             <div className="no-results">
-              <h3>No sample holidays match these filters.</h3>
+              <h3>No sample holidays match these filters</h3>
               <Button variant="outline" onClick={() => search(filters)}>
                 Show all holidays
               </Button>
@@ -318,7 +326,7 @@ export function Explorer({
                 {links}
               </nav>
               <Button className="mt-6 w-full" onClick={() => open("plan")}>
-                Plan a trip <ArrowUpRight size={17} />
+                Plan a trip <ArrowRight size={18} />
               </Button>
             </>
           )}
@@ -337,7 +345,7 @@ export function Explorer({
                     key={style}
                     onClick={() => search({ ...filters, style })}
                   >
-                    <Icon size={22} />
+                    <Icon size={18} />
                     {style}
                     <ChevronRight size={18} />
                   </button>
@@ -382,7 +390,7 @@ export function Explorer({
           {typeof panel === "object" && (
             <div className="idea-detail">
               <Photo name={panel.cover} detail />
-              <p className="font-semibold text-accent">
+              <p className="font-medium text-accent">
                 {panel.stops.join("  ·  ")}
               </p>
               <p>{panel.notes}</p>
@@ -401,6 +409,18 @@ export function Explorer({
                   ? "Saved to shortlist"
                   : "Save this holiday"}
               </Button>
+              <div className="idea-links">
+                <a className="text-action" href={`/holidays/${panel.slug}`}>
+                  View full itinerary
+                  <ArrowRight size={18} />
+                </a>
+                <a
+                  className="text-action"
+                  href={`/destinations/${panel.placeSlug}`}
+                >
+                  About {panel.place}
+                </a>
+              </div>
             </div>
           )}
         </Dialog>

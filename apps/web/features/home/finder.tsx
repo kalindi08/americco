@@ -28,7 +28,7 @@ function Choice({
 }) {
   return (
     <label className="finder-choice">
-      <Icon className="choice-symbol" size={24} strokeWidth={1.7} />
+      <Icon className="choice-symbol" size={18} />
       <span>{label}</span>
       <span className="choice-value" aria-hidden="true">
         {value || placeholder}
@@ -43,7 +43,7 @@ function Choice({
           <option key={option}>{option}</option>
         ))}
       </select>
-      <ChevronDown className="choice-arrow" size={17} />
+      <ChevronDown className="choice-arrow" size={18} />
     </label>
   );
 }
@@ -92,7 +92,7 @@ export function Finder({
         onChange={(length) => change({ ...value, length })}
       />
       <Button type="submit" className="panel-action">
-        <Search size={20} />
+        <Search size={18} />
         Search holidays
       </Button>
     </form>

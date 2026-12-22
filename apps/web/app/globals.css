@@ -13,9 +13,15 @@
   --success: #17643d;
   --warning: #9a5300;
   --error: #b42318;
+  --sun: #e3a461;
+  --navy: #0c2133;
+  --editorial: "Newsreader Variable", Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @theme inline {
   --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-editorial: var(--editorial);
+  --default-transition-timing-function: var(--ease);
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
@@ -43,6 +49,13 @@
     outline: 3px solid var(--focus);
     outline-offset: 4px;
   }
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+  b,
+  strong {
+    font-weight: 600;
+  }
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -56,4 +69,30 @@
 @utility container-page {
   width: min(100% - 2 * clamp(1rem, 4vw, 4rem), 78rem);
   margin-inline: auto;
+}
+
+/* Approved logo lockup. The weights and tracking belong to the mark. */
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--brand);
+  line-height: 1;
+}
+.wordmark svg {
+  flex: none;
+}
+.wordmark > span {
+  font-weight: 740;
+  letter-spacing: -0.045em;
+  font-size: 1.5rem;
+}
+.wordmark > span > span {
+  display: block;
+  color: var(--accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-weight: 660;
+  margin: 0.25rem 0 0 0.085rem;
 }
