@@ -79,7 +79,7 @@ The local repository and preview are available. They provide no evidence of part
 | UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Five other layout pairs remain proposals. |
 | Tasks | See TASKS.md for current local review and open gates |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs), `aabadae` (LEAD-01) and GEO-01 Milestone A are merged into local `main` and not pushed. |
+| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs), `aabadae` (LEAD-01) and `37ef10d` (GEO-01 Milestone A) are on GitHub `main`. INF-04 is pushed only with the owner's approval for each push. |
 | Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
 | Deployment | Not performed |
 | Tests | See the dated local evidence below. Hosted checks pending |
@@ -217,3 +217,11 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Delivered.** Country, city and attraction hierarchy under `/destinations`; 46 countries as drafts in `review`; FastMyTrip branch countries (IN, US, GB, SG, KE) on `/our-offices`, separate from destinations; one credited Wikimedia Commons photo per country, owner review pending ([DESTINATIONS](DESTINATIONS.md) section 10). [Handoff](handoffs/cursor.md).
 
 **Limits.** No editor can publish until CMS-01 (after AUTH-01), so production shows no destinations yet. Facts, official sources, city photos and office contact details still need the owner. The web process caches public catalogue reads for 60 seconds until CACHE-01.
+
+## 18. Production mode and VPS setup accepted — 2026-12-23
+
+**Decision (INF-04, D-15).** The owner approved the production stack after a local test and chose verified content only: destination and holiday pages stay empty until an editor publishes. The homepage keeps its six sample itineraries, labelled as samples and without prices or links to unpublished pages.
+
+**Delivered.** `APP_ENV=production` and an `ENQUIRIES` switch (off unless set; local Compose turns it on). `compose.prod.yaml` runs Caddy with automatic TLS in front of the web app; the API, PostgreSQL and Redis have no published ports. Daily backups kept 14 days plus one before each deploy. Steps in [DEPLOY](DEPLOY.md). [Handoff](handoffs/cursor.md).
+
+**Limits.** One host with backups on the same disk, no monitoring, local key instead of KMS (SEC-KEY-01). Enquiries stay off until DISC-05.

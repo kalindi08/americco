@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { EnquiryAvailability } from "../enquiry/availability";
 import { Spotlight } from "./spotlight";
 import { Photo } from "./photography";
 import { Finder } from "./finder";
@@ -53,7 +54,7 @@ const skipTargets: Record<Tab, string> = {
   buses: "#bus-search",
 };
 const preview =
-  "Local design preview. All itineraries are examples. Booking and payment are disabled.";
+  "Design preview. All itineraries are examples. Booking and payment are disabled.";
 
 function focusSection(id: string) {
   const section = document.getElementById(id);
@@ -64,9 +65,13 @@ function focusSection(id: string) {
 export function Explorer({
   brand,
   today,
+  enquiries,
+  details,
 }: {
   brand: ReactNode;
   today: string;
+  enquiries: boolean;
+  details: boolean;
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
@@ -128,7 +133,7 @@ export function Explorer({
   ));
   const cardActions = { open, saved, toggle };
   return (
-    <>
+    <EnquiryAvailability value={enquiries}>
       <a className="skip-link" href={skipTargets[tab]}>
         Skip to trip search
       </a>
@@ -409,22 +414,24 @@ export function Explorer({
                   ? "Saved to shortlist"
                   : "Save this holiday"}
               </Button>
-              <div className="idea-links">
-                <a className="text-action" href={`/holidays/${panel.slug}`}>
-                  View full itinerary
-                  <ArrowRight size={18} />
-                </a>
-                <a
-                  className="text-action"
-                  href={`/destinations/${panel.placeSlug}`}
-                >
-                  About {panel.place}
-                </a>
-              </div>
+              {details && (
+                <div className="idea-links">
+                  <a className="text-action" href={`/holidays/${panel.slug}`}>
+                    View full itinerary
+                    <ArrowRight size={18} />
+                  </a>
+                  <a
+                    className="text-action"
+                    href={`/destinations/${panel.placeSlug}`}
+                  >
+                    About {panel.place}
+                  </a>
+                </div>
+              )}
             </div>
           )}
         </Dialog>
       )}
-    </>
+    </EnquiryAvailability>
   );
 }

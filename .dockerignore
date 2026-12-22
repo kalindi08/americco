@@ -17,6 +17,9 @@
 !packages/
 !packages/contracts/
 !packages/contracts/api.d.ts
+!infra/
+!infra/caddy/
+!infra/caddy/Caddyfile
 **/__pycache__
 **/node_modules
 **/.next

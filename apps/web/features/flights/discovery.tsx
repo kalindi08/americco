@@ -176,7 +176,7 @@ export function Discovery({
       />
       <div className="flight-feedback" ref={feedback} tabIndex={-1}>
         {busy ? (
-          <p role="status">Checking the local sample routes…</p>
+          <p role="status">Checking sample routes…</p>
         ) : preview?.state === "sample" ? (
           <Example search={search} sample={preview.sample} />
         ) : (

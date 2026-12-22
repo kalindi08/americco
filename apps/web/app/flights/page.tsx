@@ -14,20 +14,32 @@ import "../home.css";
 import "./flights.css";
 
 export const metadata = {
-  title: "Flight search | Americco Holidays — Development preview",
-  description:
-    "Explore sample flight routes locally. No live fares, availability or bookings.",
+  title: "Flight search | Americco Holidays",
+  description: "Plan a flight route. No live fares, availability or bookings.",
 };
 
 async function SearchPanel({ to }: { to?: string }) {
   const options = await flightOptions();
-  if (!options || options === "disabled")
+  if (options === "disabled")
     return (
       <div className="flight-notice">
         <p role="status">
-          {options === "disabled"
-            ? "Sample flight search is disabled. You can still plan a trip on the homepage."
-            : "Flight search is temporarily unavailable. Please check your connection and try again."}
+          Flight search isn&apos;t available yet. You can still plan a trip on
+          the homepage.
+        </p>
+        <Button asChild className="mt-5">
+          <Link href="/" prefetch={false}>
+            Plan a trip
+          </Link>
+        </Button>
+      </div>
+    );
+  if (!options)
+    return (
+      <div className="flight-notice">
+        <p role="status">
+          Flight search is temporarily unavailable. Please check your connection
+          and try again.
         </p>
         <form action="/flights" method="get">
           <Button type="submit" className="mt-5">
@@ -71,11 +83,15 @@ export default async function Flights({
           <div className="container-page hero-top">
             <div className="hero-copy">
               <h1>Find a flight</h1>
-              <p>
-                Development preview
-                <br />
-                Sample routes only. No live fares or bookings.
-              </p>
+              {process.env.APP_ENV === "production" ? (
+                <p>No live fares or bookings yet.</p>
+              ) : (
+                <p>
+                  Development preview
+                  <br />
+                  Sample routes only. No live fares or bookings.
+                </p>
+              )}
             </div>
             <p className="location">
               <MapPin size={16} /> Cappadocia, Türkiye

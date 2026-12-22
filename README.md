@@ -69,6 +69,10 @@ uvx pip-audit==2.10.1 --require-hashes --disable-pip -r .local/requirements.txt
 
 Run `npm.cmd run contracts` after changing FastAPI schemas. Review the generated TypeScript diff and test incompatible runtime responses. Review migrations before startup. The initial registry migration refuses destructive downgrade. Later schema changes require reviewed recovery steps.
 
+## Production
+
+The public site runs from `compose.prod.yaml` on one VPS with enquiries off and no samples, drafts or mock fares. Setup, deploys, rollback and backups are in [DEPLOY](docs/DEPLOY.md). Deploys and pushes need the owner's approval.
+
 ## Keeping secrets safe
 
 - Run `python infra/init_local.py` to generate local credentials. They stay in `.local/`, which Git and Docker both ignore. Never move them elsewhere in the repository.

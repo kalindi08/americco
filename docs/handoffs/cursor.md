@@ -4,6 +4,24 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### INF-04 · Production mode and Hostinger VPS setup · 23 Dec 2026
+
+- **Agent / status:** Cursor, ACCEPTED by the owner on 23 Dec 2026 (commit, fast-forward into `main` and one push approved). Branch `feat/INF-04-production` from `main` `37ef10d`. Tested only on this machine; the server and DNS are untouched.
+- **Owner scope (23 Dec 2026):** Hostinger KVM VPS, public production site on a subdomain, GitHub pull per approved push, enquiries off, verified content only (destination and holiday pages empty until an editor publishes). Decision recorded as MEMORY D-15.
+- **Files:**
+  - API: `core/config.py` (`APP_ENV=production`, `ENQUIRIES` switch defaulting to `disabled`), `api/v1/enquiries.py` (404 when off), `seed.py` (photos and the destination import run in every environment; the local test service and sample holidays only in development). Tests in `test_foundation.py` and `test_enquiries.py`. Contracts regenerated for the new 404 response.
+  - Web: `features/enquiry/availability.tsx` hides "Ask an expert" when enquiries are off. In production: `/foundation` returns 404, the footer drops the preview column, the homepage dialog drops links to unpublished itinerary and destination pages, and `/flights` explains search isn't available yet. Empty directory pages say entries are being reviewed instead of "No … match these filters"; "0 sample holidays" now reads "0 holidays". Wording no longer says "local".
+  - Infrastructure: `compose.prod.yaml`, `infra/caddy/Caddyfile`, `infra/docker/edge.Dockerfile` (pinned Caddy 2.11.9), `infra/docker/backup.sh`, `infra/deploy.sh`, `infra/server-setup.sh`, `.dockerignore` (Caddyfile), `compose.yaml` (`ENQUIRIES: enabled` so local stacks keep the form). Runbook: new `docs/DEPLOY.md`.
+- **Verification (23 Dec 2026):**
+  - API pytest 150 passed, ruff, format and strict mypy clean. Web unit 94 passed; lint, typecheck, format and `contracts:check` clean.
+  - Production stack on this machine (`-p americco-prodtest`, `SITE_HOST=localhost`, ports 8080 and 8443), started from empty volumes: every service healthy and the one-shot jobs exited cleanly. `/`, `/destinations`, `/our-offices`, `/flights` and `/holidays` returned 200; `/foundation`, a draft country and a sample holiday 404. HTTP redirects to HTTPS (308). Responses carry HSTS, the CSP and `X-Robots-Tag: noindex, nofollow`. API status reports FastMyTrip `disabled`. No "Ask an expert" button and no console errors on any page at 1440 and 390 px.
+  - Backups: the first scheduled dump ran before migrations and was empty, so `backup` now waits for the worker. After a rebuild from empty volumes the first dump holds all 24 tables. The restore steps in DEPLOY section 4 were run on the test stack and the site came back with its offices.
+  - Development stack on 3200 rebuilt with enquiries on: Playwright 53 of 54. The one failure, the LEAD-01 focus check seen before, passed 12 of 12 on repeat.
+  - Unslop review of production captures: fixed dead links, the misleading empty states, the "Development preview" and "Try again" copy on `/flights`, and "0 sample holidays".
+- **Not verified:** Real certificate issuance (needs DNS), the setup script on a real Ubuntu 24.04 VPS, the hPanel firewall, a private-repository clone.
+- **Owner decisions:** Keep the six labelled sample itineraries on the homepage in production. Still open: off-site backups and uptime monitoring.
+- **Proposed updates after review:** TASKS: INF-04 done locally with this evidence. ARCHITECTURE: production topology (Caddy on the edge network, web on edge and front, API on front and data). README: link to DEPLOY. MEMORY: public catalogue reads are cached in the web process for 60 seconds.
+
 ### GEO-01 · Global destination discovery, Milestone A · 22 Dec 2026
 
 - **Agent / status:** Cursor, ACCEPTED by the owner on 23 Dec 2026 and committed on branch `feat/GEO-01-destinations` (from `main` `aabadae`), fast-forwarded into local `main`. Not pushed. Stack `americco-cursor` on web 3200 and API 8100.

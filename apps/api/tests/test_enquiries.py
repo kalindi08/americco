@@ -81,6 +81,7 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
         monkeypatch.setenv(field, "x" * 40)
     monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
+    monkeypatch.setenv("ENQUIRIES", "enabled")
     with TestClient(app) as http:
         with patch.object(app.state.runtime.redis, "eval", AsyncMock(return_value=0)):
             yield http
@@ -221,6 +222,17 @@ def test_post_enquiry(client: TestClient) -> None:
     limit = app.state.runtime.redis.eval
     key, quota, _, span = limit.await_args.args[2:]
     assert key.startswith("read:enquiry:") and quota == 20 and span == 900_000
+
+
+def test_switched_off(client: TestClient) -> None:
+    store = AsyncMock()
+    with (
+        patch.object(app.state.runtime.settings, "enquiries", "disabled"),
+        patch("app.api.v1.enquiries.store", store),
+    ):
+        result = client.post("/api/v1/enquiries", json=body(stay()))
+    assert result.status_code == 404
+    store.assert_not_awaited()
 
 
 @pytest.mark.parametrize("change", [{"website": "https://spam.example"}, {"elapsed_ms": 1200}])

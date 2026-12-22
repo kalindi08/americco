@@ -2487,6 +2487,15 @@ export interface operations {
                     "application/json": components["schemas"]["EnquiryReceipt"];
                 };
             };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
             /** @description Request Timeout */
             408: {
                 headers: {

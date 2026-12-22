@@ -1,17 +1,21 @@
 """INF-01, FR-15/20 and PARTNER-POC (local contract only)."""
 
-from collections.abc import Iterator
-from unittest.mock import AsyncMock, patch
+import asyncio
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager
+from typing import Literal
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 from redis.exceptions import ConnectionError as RedisDown
 
-from app.core.config import Settings
+from app.core.config import DatabaseSettings, Settings
 from app.core.runtime import Runtime
 from app.integrations.fastmytrip import adapter
 from app.main import app
+from app.seed import seed
 
 
 @pytest.fixture
@@ -50,6 +54,42 @@ def test_invalid_config(
     with pytest.raises(ValidationError) as err:
         Settings()
     assert "too-short" not in str(err.value)
+
+
+def test_production(local: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("FASTMYTRIP_MODE", "disabled")
+    settings = Settings()
+    assert settings.enquiries == "disabled"
+    assert adapter(settings).capabilities().source == "disabled"
+
+
+@pytest.mark.parametrize(("env", "samples"), [("development", True), ("production", False)])
+def test_seed_samples_only_in_development(
+    env: Literal["development", "production"], samples: bool
+) -> None:
+    conn = AsyncMock()
+
+    @asynccontextmanager
+    async def begin() -> AsyncIterator[AsyncMock]:
+        yield conn
+
+    engine = MagicMock(begin=begin, dispose=AsyncMock())
+    settings = DatabaseSettings(
+        app_env=env, db_user="americco_seed", db_password=SecretStr("x" * 40)
+    )
+    with (
+        patch("app.seed.create_async_engine", return_value=engine),
+        patch("app.seed.catalog_import.load_photos", AsyncMock()) as photos,
+        patch("app.seed.destination_import.load", AsyncMock()) as places,
+        patch("app.seed.catalog_import.load_packages", AsyncMock()) as packages,
+    ):
+        asyncio.run(seed(settings))
+    assert photos.called and places.called
+    assert packages.called is samples
+    assert conn.execute.await_count == (2 if samples else 1)
+    with pytest.raises(RuntimeError):
+        asyncio.run(seed(settings.model_copy(update={"db_user": "americco_reader"})))
 
 
 def test_default_disabled(local: None, monkeypatch: pytest.MonkeyPatch) -> None:

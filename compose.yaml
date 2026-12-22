@@ -18,6 +18,7 @@ x-runtime: &runtime
   environment:
     APP_ENV: development
     FASTMYTRIP_MODE: ${FASTMYTRIP_MODE:-development_mock}
+    ENQUIRIES: enabled
   secrets:
     - source: reader
       target: db_password
@@ -125,6 +126,7 @@ services:
       dockerfile: infra/docker/web.Dockerfile
     environment:
       API_BASE_URL: http://api:8000
+      ENQUIRIES: enabled
     networks: [front]
     ports: ["127.0.0.1:${WEB_PORT:-3100}:3000"]
     depends_on:

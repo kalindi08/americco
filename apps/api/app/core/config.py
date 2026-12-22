@@ -9,7 +9,7 @@ Password = Annotated[SecretStr, Field(min_length=32)]
 
 class DatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(hide_input_in_errors=True, extra="forbid")
-    app_env: Literal["development", "test"]
+    app_env: Literal["development", "test", "production"]
     db_host: Literal["postgres", "127.0.0.1"] = "postgres"
     db_user: Literal["americco_reader", "americco_migrator", "americco_seed"] = "americco_reader"
     db_password: Password
@@ -32,6 +32,8 @@ class Settings(DatabaseSettings):
     intake_password: Password
     enquiry_key: Password
     fastmytrip_mode: Literal["disabled", "development_mock"] = "disabled"
+    # Off unless set: real enquiries wait on the privacy notice and key management (DISC-05).
+    enquiries: Literal["disabled", "enabled"] = "disabled"
 
     @property
     def intake_url(self) -> URL:

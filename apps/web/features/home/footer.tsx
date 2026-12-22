@@ -21,8 +21,12 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         ["Travel guide", `${page}#guide`],
       ],
     },
-    { title: "Preview", links: [["Connection check", "/foundation"]] },
   ];
+  if (process.env.APP_ENV !== "production")
+    columns.push({
+      title: "Preview",
+      links: [["Connection check", "/foundation"]],
+    });
   return (
     <footer className="site-footer">
       <section className="footer-invite" aria-labelledby="footer-invite">
@@ -74,9 +78,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         </div>
         <div className="container-page footer-bar">
           <p>© {new Date().getFullYear()} Americco Holidays</p>
-          <p>
-            Local preview · Booking disabled · Nothing is sent to FastMyTrip
-          </p>
+          <p>Preview · Booking disabled · Nothing is sent to FastMyTrip</p>
         </div>
       </div>
     </footer>

@@ -79,7 +79,8 @@ export default async function Holidays({
                   <h2 id="results-title" aria-live="polite">
                     {plural(
                       result.data.total,
-                      result.data.items.every((i) => i.source === "sample")
+                      result.data.items.length > 0 &&
+                        result.data.items.every((i) => i.source === "sample")
                         ? "sample holiday"
                         : "holiday",
                     )}
@@ -102,6 +103,13 @@ export default async function Holidays({
                 )}
                 {result.data.items.length ? (
                   <PackageCards list={result.data.items} />
+                ) : !filtered ? (
+                  <div className="catalog-notice">
+                    <p>
+                      Holiday packages are being reviewed and will appear here
+                      once published.
+                    </p>
+                  </div>
                 ) : (
                   <div className="catalog-notice">
                     <p>No holidays match these filters</p>

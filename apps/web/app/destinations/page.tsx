@@ -126,6 +126,13 @@ export default async function Destinations({
               )}
               {result.data.items.length ? (
                 <PlaceCards list={result.data.items} names={names} />
+              ) : !filtered ? (
+                <div className="catalog-notice">
+                  <p>
+                    Destination guides are being reviewed and will appear here
+                    once published.
+                  </p>
+                </div>
               ) : (
                 <div className="catalog-notice">
                   <p>No destinations match these filters</p>

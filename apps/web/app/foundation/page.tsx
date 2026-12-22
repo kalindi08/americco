@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import "@fontsource-variable/newsreader/standard.css";
 import { Button } from "@/components/ui/button";
@@ -52,6 +53,7 @@ async function ConnectionStatus() {
 
 export default async function Preview() {
   await connection();
+  if (process.env.APP_ENV === "production") notFound();
   return (
     <div className="container-page flex min-h-svh flex-col">
       <header className="flex items-center justify-between gap-3 border-b border-border py-5 sm:py-7">

@@ -15,7 +15,7 @@ from app.enquiries.service import is_automated, store
 router = APIRouter(
     prefix="/api/v1",
     tags=["Enquiries"],
-    responses={code: {"model": Error} for code in (408, 413, 415, 422, 429, 500, 503)},
+    responses={code: {"model": Error} for code in (404, 408, 413, 415, 422, 429, 500, 503)},
 )
 
 
@@ -31,6 +31,8 @@ async def create_enquiry(
     resources: Annotated[Runtime, Depends(runtime)],
 ) -> EnquiryReceipt:
     """Store a planner enquiry with sealed contact details. Sends nothing and books nothing."""
+    if resources.settings.enquiries != "enabled":
+        raise HTTPException(404)
     await check_read_limit(request, resources, "enquiry")
     # Automated submissions get the same answer so the checks are not revealed.
     if not is_automated(enquiry):

@@ -4,7 +4,7 @@ import "@fontsource-variable/inter";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Local preview | Americco Holidays",
+  title: "Preview | Americco Holidays",
   description: "Development connection check for Americco Holidays.",
   robots: { index: false, follow: false },
 };

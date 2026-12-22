@@ -12,7 +12,7 @@ import "./destinations.css";
 export const metadata = {
   title: "Plan flights and holidays | Americco Holidays — Design preview",
   description:
-    "Review a flight plan or explore sample holidays in the local Americco Holidays preview. No live fares or bookings.",
+    "Review a flight plan or explore sample holidays in the Americco Holidays preview. No live fares or bookings.",
 };
 
 const guide = [
@@ -35,7 +35,12 @@ export default async function Home() {
   const today = new Date().toISOString().slice(0, 10);
   return (
     <div id="home" className="homepage" tabIndex={-1}>
-      <Explorer brand={<Brand />} today={today} />
+      <Explorer
+        brand={<Brand />}
+        today={today}
+        enquiries={process.env.ENQUIRIES === "enabled"}
+        details={process.env.APP_ENV !== "production"}
+      />
       <Suspense fallback={null}>
         <DestinationSections />
       </Suspense>
