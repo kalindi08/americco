@@ -4,6 +4,15 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### INF-04 · Live on americcoholidays.com · 23 Dec 2026
+
+- **Status:** Cursor. The new site is live at `https://americcoholidays.com`. `www` redirects to the apex. Code on the server is `a13413e`. Doc updates below are uncommitted pending owner review.
+- **DNS:** GoDaddy nameservers `ns19`/`ns20.domaincontrol.com`. `@` A `62.72.13.125`. Previous Host2Go records for mail, webmail, ftp, MX, SPF and DMARC were recreated. Old website host `190.92.174.194` was left running.
+- **TLS:** Let's Encrypt certificates issued for `americcoholidays.com` and `www.americcoholidays.com`, valid until 22 Mar 2027.
+- **Checks:** `/`, `/destinations`, `/our-offices`, `/flights`, `/holidays` and `/sitemap.xml` return 200. `/foundation` and draft pages return 404. HTTP redirects to HTTPS. Headers include HSTS, CSP and `noindex`. Offices page lists the five FastMyTrip branch countries from the database. No "Ask an expert" button. No mixed content. Manual backup listed 24 tables. Restart returned healthy and `/` still 200.
+- **Rollback:** set GoDaddy `@` A back to `190.92.174.194`.
+- **Still open:** some resolvers may cache the old address for a while. Search engines stay noindex until SEO-01. Enquiries stay off. Off-site backups and monitoring are not set up.
+
 ### INF-04 · Production mode and Hostinger VPS setup · 23 Dec 2026
 
 - **Agent / status:** Cursor, ACCEPTED by the owner on 23 Dec 2026 (commit, fast-forward into `main` and one push approved). Branch `feat/INF-04-production` from `main` `37ef10d`. Tested only on this machine; the server and DNS are untouched.

@@ -39,10 +39,13 @@ Production differs from local Compose:
   upgrades: run `pacman -Syu` regularly.
 - Checkout: `/home/komal/projects/americco`, with `.env` setting `SITE_HOST=americcoholidays.com`.
   `www.americcoholidays.com` redirects to the main domain.
-- DNS is served by the old hosting provider (`ns1`–`ns4.mysecurecloudhost.com`), not GoDaddy, so records are
-  edited in that panel. Only the `@` A record points at the VPS. `www` stays a CNAME to `@`. `mail`, MX and SPF
-  stay on the old Plesk host (`190.92.174.194`), which still holds the domain's email. Do not add an AAAA record.
-- **Back to the old website:** set the `@` A record back to `190.92.174.194`. The TTL is 24 hours.
+- DNS is managed in GoDaddy (`ns19.domaincontrol.com`, `ns20.domaincontrol.com`) as of 23 Dec 2026. `@` A is
+  `62.72.13.125` (TTL 600). `www` and `ftp` are CNAMEs to `@`. `mail` and `webmail` stay `190.92.174.194`. MX is
+  `mail.americcoholidays.com`. SPF and DMARC were copied from the previous Host2Go zone. Do not add an AAAA record.
+- Previous nameservers were `ns1`–`ns4.mysecurecloudhost.com`. The previous website A record was `190.92.174.194`.
+  That host is left running.
+- **Back to the old website:** in GoDaddy DNS, set `@` A back to `190.92.174.194`. With the 600-second TTL this
+  takes a few minutes. A full nameserver rollback to Host2Go can take up to 48 hours.
 
 ## 2. Get the code (once)
 

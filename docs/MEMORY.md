@@ -45,7 +45,7 @@
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
 | D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
 | D-14 | Flight discovery uses a configured `FlightProvider` with explicit capability flags. Milestone 1 adds a separate `/flights` preview with a stateless synthetic example; multi-city and nearby airports stay out of discovery | Owner approved milestone 1 scope and shared schema, limit and contract changes on 22 Dec 2026; later milestones need separate approval ([flight discovery](FLIGHT-DISCOVERY.md)) |
-| D-15 | **Approved 23 Dec 2026.** First hosting on the owner's Hostinger VPS: one Docker Compose stack (web, API, PostgreSQL, Redis) behind Caddy with automatic TLS on an owner-chosen subdomain. Public production mode: only published content, no samples, drafts or mock fares; enquiry form off; `noindex` until SEO-01. Code reaches the server through GitHub, each push approved by the owner; the owner adds the DNS record | Single host is a single point of failure (PRD 18.1 option B). Off-site backups, monitoring and HA still need decisions |
+| D-15 | **Approved 23 Dec 2026.** Hosting on the owner's Hostinger VPS: one Docker Compose stack (web, API, PostgreSQL, Redis) behind Caddy with automatic TLS. The owner later chose the primary domain `americcoholidays.com` (and `www`) rather than a subdomain. Public production mode: only published content, no drafts or mock fares; homepage sample itineraries stay, labelled; enquiry form off; `noindex` until SEO-01. Code reaches the server through GitHub, each push approved by the owner. DNS is managed in GoDaddy | Single host is a single point of failure (PRD 18.1 option B). Off-site backups, monitoring and HA still need decisions |
 | D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
 
 Unless explicitly approved, these directions remain proposals. Record the owner, date and scope of approval below and update related docs.
@@ -225,3 +225,9 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Delivered.** `APP_ENV=production` and an `ENQUIRIES` switch (off unless set; local Compose turns it on). `compose.prod.yaml` runs Caddy with automatic TLS in front of the web app; the API, PostgreSQL and Redis have no published ports. Daily backups kept 14 days plus one before each deploy. Steps in [DEPLOY](DEPLOY.md). [Handoff](handoffs/cursor.md).
 
 **Limits.** One host with backups on the same disk, no monitoring, local key instead of KMS (SEC-KEY-01). Enquiries stay off until DISC-05.
+
+## 19. Primary domain cutover — 2026-12-23
+
+**Decision.** The owner replaced the existing `americcoholidays.com` website with the new project on the Hostinger VPS, keeping Caddy rather than nginx, and keeping `noindex`.
+
+**Delivered.** GoDaddy DNS points `@` at `62.72.13.125`. Let's Encrypt certificates cover the apex and `www`. The previous Plesk host remains available for rollback. [Handoff](handoffs/cursor.md), [DEPLOY](DEPLOY.md).
