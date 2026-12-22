@@ -12,8 +12,10 @@ for name in (
     "reader",
     "migrator",
     "seed",
+    "intake",
     "redis_password",
     "rate_key",
+    "enquiry_key",
 ):
     path = folder / name
     if not path.exists():

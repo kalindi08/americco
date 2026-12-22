@@ -200,3 +200,11 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Accepted.** Flight milestone 1 (section 14). Catalogue migration `0002` with six labelled samples and published-only read routes. `/holidays`, `/holidays/[slug]`, `/destinations` and `/destinations/[slug]` with no price or booking action. Homepage Hotels and Bus tabs as preview-only planners that send nothing, recorded in PRD section 4. Type-to-search place fields on `/` and `/flights`: nothing listed until typing; city, state, country or alias suggests airports; 68 airports; the airport API returns `state` and `country` with a limit of 100.
 
 **Limits.** Homepage cards still use local samples, and sample slugs exist only in development. Airport data and aliases are duplicated between the API and the web app. Hotel and bus cities are planning places, not inventory. Price basis, inclusions and booking CTA wait on verified FastMyTrip or owner content. DISC-01 still blocks real search and handoff.
+
+## 16. Enquiry form milestone 1 accepted — 2026-12-22
+
+**Decision (LEAD-01).** The owner approved the full first milestone: migration `0003`, `cryptography` in the Python lockfile, an insert-only database role and `POST /api/v1/enquiries`. Entry is only from the Flights, Hotels and Bus review summaries. Retention is 180 days as a placeholder. Local and test data only; committed and merged into local `main`, not pushed.
+
+**Delivered.** Contact details are sealed per record with AES-256-GCM under a local key-encryption key (`local-v1`); trip details stay readable. The API stores with `americco_intake` (INSERT only) and the worker purges expired rows. Automated submissions are dropped with the same response. [Handoff](handoffs/cursor.md#lead-01--enquiry-form-milestone-1--22-dec-2026).
+
+**Limits.** No per-visitor limit until RATE-01, purge only at worker start (JOB-01), local key instead of KMS (SEC-KEY-01), no notification or staff view (LEAD-02, AUTH-01). Consent text and retention need owner and legal review (DISC-05) before real enquiries. Existing checkouts must rerun `python infra/init_local.py` once.

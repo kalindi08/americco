@@ -4,6 +4,29 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### LEAD-01 · Enquiry form milestone 1 · 22 Dec 2026
+
+- **Agent / status:** Cursor, ACCEPTED (local). Owner reviewed on 3200 and approved a commit on `feat/LEAD-01-enquiry` from `main` `13635e5`, merged into local `main`. Not pushed.
+- **Owner scope (22 Dec 2026):** Full milestone 1, all four approved shared changes: migration `0003` enquiries table, `cryptography` in the Python lockfile, an insert-only database login and `POST /api/v1/enquiries`. Launched only from the Flights, Hotels and Bus review summaries. Retention 180 days (placeholder). Local and test data only. No email, no staff view.
+- **Files:**
+  - API, new: `alembic/versions/0003_enquiries.py`, `app/core/crypto.py` (AES-256-GCM envelope encryption with the `cryptography` library), `app/enquiries/{contracts,service}.py`, `app/api/v1/enquiries.py`, `tests/test_enquiries.py`. Changed: `app/core/{config,http,limits,runtime}.py`, `app/db/models.py`, `app/main.py`, `app/seed.py` (deletes expired enquiries), `pyproject.toml`, `uv.lock` (`cryptography` 51.0.1 with `cffi` and `pycparser`), test fixtures and `tests/test_integration.py`.
+  - Infra: new `infra/docker/roles.sh` and a `roles` Compose job that creates `americco_intake` on new and existing volumes and can be rerun safely. `migrate` waits for it. `infra/init_local.py` adds the `intake` and `enquiry_key` secrets.
+  - Contracts: regenerated `packages/contracts/api.d.ts`.
+  - Web, new: `features/enquiry/{model.ts,actions.ts,enquiry-form.tsx,ask-expert.tsx}`, `lib/api/enquiries.ts`, `tests/unit/enquiry.test.ts`, `tests/e2e/enquiry.spec.ts`. Changed: `features/home/{flight,stay,bus}-finder.tsx` (one dialog switches between review and enquiry), `app/home.css`.
+  - Docs: README (what the preview stores, the `roles` job, rerun `init_local.py` after pulling).
+- **Data handling:** Name, email, phone, preferred contact and message are sealed in one encrypted field. Each record has its own data key, wrapped by a local key-encryption key (`local-v1`), and the record id is bound as associated data. Trip details stay readable as JSON for planning. The browser posts to its own origin through a server action, so no details appear in URLs. The API logs no contact details and never echoes input in errors.
+- **Least privilege:** The API reads with `americco_reader` and stores with `americco_intake`, which has INSERT on `enquiries` only (no RETURNING, no SELECT). The worker role has DELETE plus SELECT on `retention_until` for the purge. The reader has no rights on `enquiries`.
+- **Abuse limits:** A hidden honeypot field and a 3-second minimum fill time silently drop automated submissions with the same 202. Request bodies are capped at 4 KB. The Redis limit is 20 enquiries per 15 minutes overall, kept within `read:*`.
+- **Verification (22 Dec 2026, final tree):**
+  - API: `ruff format --check`, `ruff check`, strict `mypy` (41 files), pytest 120 passed with `-m "not integration"` (cipher round trip and tamper, trip and contact validation, sealed storage, no contact details in logs, honeypot, 422/413/415/405/429/503 without echo). `pip-audit` found no known vulnerabilities.
+  - Isolated stack: `roles`, `migrate` and `worker` exited 0. `alembic current` `0003 (head)`, `alembic check` clean. `checks` 4 integration tests passed, including insert-only intake and no reader access. A stored row held 125 bytes of ciphertext with no name or email substrings and a retention date 180 days out.
+  - Web: `contracts:check`, `format:check`, `lint`, `typecheck`, `npm test` (81 passed) and `npm run build` passed.
+  - Playwright on 3200: 42 of 42 passed, 3 new. They cover the stay enquiry (errors and focus, Back focus, honeypot hidden, one same-origin POST, no details in the URL, axe, focus returns to "Review stay"), a phone-only bus enquiry at 320 px (44 px buttons, no overflow) and the flight summary text with Escape sending nothing.
+  - Reviewed desktop and phone captures of the review dialog, the form, errors and the success state. The unslop audit found one copy issue: the dialog description still asked for contact details after sending. It now reads correctly in both states. Captures were temporary.
+- **Not verified:** Screen readers, physical devices, other browser engines, hosted CI and Trivy image scans.
+- **Limits and follow-ups:** No per-visitor limit until RATE-01, because the API only sees the web server's address. Expired enquiries are purged only when the worker starts (JOB-01). The local key file stands in for KMS. No notification or staff view (LEAD-02, AUTH-01). The consent text and 180-day retention are drafts for owner and legal review. Real enquiries wait for DISC-05, hosting and KMS. The primary checkout must run `python infra/init_local.py` after merging, before `docker compose up`.
+- **Proposed shared-doc updates (need owner approval):** ARCHITECTURE (intake role, envelope encryption, roles job), DESIGN (Ask an expert entry point and form), TASKS and MEMORY (LEAD-01 milestone 1 evidence and the limits above).
+
 ### WEB-05 · Flight discovery milestone 1 · 22 Dec 2026
 
 - **Agent / status:** Cursor, ACCEPTED (`4f2ff10`, merged into local `main`, not pushed) on `feat/WEB-05-flight-discovery` in `americco-cursor` from `6bff045`. The owner's accepted UX-03 preview remains on `main` (3100/8000); use 3200/8100 for isolated checks. No Codex handoff or competing task worktree at preflight.

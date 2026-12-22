@@ -29,7 +29,20 @@ class Settings(DatabaseSettings):
     redis_host: Literal["redis", "127.0.0.1"] = "redis"
     redis_password: Password
     rate_key: Password
+    intake_password: Password
+    enquiry_key: Password
     fastmytrip_mode: Literal["disabled", "development_mock"] = "disabled"
+
+    @property
+    def intake_url(self) -> URL:
+        """Insert-only role for enquiries. It cannot read them back."""
+        return self.url.set(
+            username="americco_intake", password=self.intake_password.get_secret_value()
+        )
+
+    @property
+    def enquiry_key_bytes(self) -> bytes:
+        return bytes.fromhex(self.enquiry_key.get_secret_value())
 
     @model_validator(mode="after")
     def restrict_runtime(self) -> Self:
@@ -37,4 +50,10 @@ class Settings(DatabaseSettings):
             raise ValueError("API requires a read-only role")
         if self.fastmytrip_mode == "development_mock" and self.app_env != "development":
             raise ValueError("Mock requires the development environment")
+        try:
+            key = self.enquiry_key_bytes
+        except ValueError:
+            key = b""
+        if len(key) != 32:
+            raise ValueError("Enquiry key must be 64 hexadecimal characters")
         return self

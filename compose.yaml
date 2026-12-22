@@ -21,8 +21,11 @@ x-runtime: &runtime
   secrets:
     - source: reader
       target: db_password
+    - source: intake
+      target: intake_password
     - redis_password
     - rate_key
+    - enquiry_key
 
 services:
   postgres:
@@ -56,6 +59,21 @@ services:
       <<: *health
       test: ["CMD-SHELL", 'REDISCLI_AUTH=$$(cat /run/secrets/redis_password) redis-cli ping | grep -qx PONG']
 
+  roles:
+    build:
+      context: .
+      dockerfile: infra/docker/data.Dockerfile
+      target: postgres
+    entrypoint: ["sh", "/srv/roles.sh"]
+    user: postgres
+    networks: [data]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./infra/docker/roles.sh:/srv/roles.sh:ro
+    secrets: [postgres_admin, intake]
+    depends_on:
+      postgres: { condition: service_healthy }
+
   migrate:
     <<: *backend
     command: ["alembic", "upgrade", "head"]
@@ -66,7 +84,7 @@ services:
       - source: migrator
         target: db_password
     depends_on:
-      postgres: { condition: service_healthy }
+      roles: { condition: service_completed_successfully }
 
   worker:
     <<: *backend
@@ -127,6 +145,8 @@ secrets:
   reader: { file: ./.local/reader }
   migrator: { file: ./.local/migrator }
   seed: { file: ./.local/seed }
+  intake: { file: ./.local/intake }
+  enquiry_key: { file: ./.local/enquiry_key }
   redis_password: { file: ./.local/redis_password }
   redis_acl: { file: ./.local/redis_acl }
   rate_key: { file: ./.local/rate_key }

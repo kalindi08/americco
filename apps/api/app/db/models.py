@@ -7,6 +7,7 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Index,
+    LargeBinary,
     SmallInteger,
     String,
     Text,
@@ -15,7 +16,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 SLUG = "^[a-z0-9]+(-[a-z0-9]+)*$"
@@ -147,3 +148,30 @@ class PackageMedia(Base):
     )
     sort_order: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
     media_id: Mapped[UUID] = mapped_column(ForeignKey("media_assets.id"), index=True)
+
+
+ENQUIRY_KINDS = "('flight', 'stay', 'bus')"
+ENQUIRY_STATUSES = "('new', 'contacted', 'in_progress', 'resolved', 'closed')"
+
+
+class Enquiry(Base):
+    """Trip details stay readable for triage; name, contact and message are sealed."""
+
+    __tablename__ = "enquiries"
+    __table_args__ = (
+        CheckConstraint(f"kind IN {ENQUIRY_KINDS}", name="enquiry_kind"),
+        CheckConstraint(f"status IN {ENQUIRY_STATUSES}", name="enquiry_status"),
+        CheckConstraint("retention_until > created_at", name="enquiry_retention"),
+        Index("enquiries_retention", "retention_until"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(16))
+    trip: Mapped[dict[str, object]] = mapped_column(JSONB)
+    contact: Mapped[bytes] = mapped_column(LargeBinary)
+    wrapped_key: Mapped[bytes] = mapped_column(LargeBinary)
+    key_id: Mapped[str] = mapped_column(String(32))
+    consent_version: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(16), server_default="new")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    retention_until: Mapped[datetime] = mapped_column(DateTime(timezone=True))

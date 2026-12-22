@@ -4,6 +4,9 @@ import { useRef, useState } from "react";
 import { ArrowLeftRight, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { AskExpert, askDescription, askTitle } from "../enquiry/ask-expert";
+import { EnquiryForm } from "../enquiry/enquiry-form";
+import { flightEnquiry } from "../enquiry/model";
 import { DateField, TravellerField } from "../flights/fields";
 import { RouteLine } from "../flights/route-line";
 import { PlaceField } from "../search/place-field";
@@ -65,6 +68,7 @@ export function FlightFinder({
   const [trip, setTrip] = useState<Trip>(() => planned(today));
   const [checkedOn, setCheckedOn] = useState<string | null>(null);
   const [review, setReview] = useState(false);
+  const [ask, setAsk] = useState(false);
   const after = useRef<string | null>(null);
   const problems = checkedOn ? check(trip, checkedOn) : {};
   const shown = Object.entries(problems);
@@ -88,6 +92,10 @@ export function FlightFinder({
     setCheckedOn(day);
     if (found[0]) focus(found[0]);
     else setReview(true);
+  }
+  function close() {
+    setReview(false);
+    setAsk(false);
   }
   function restore() {
     const target = after.current;
@@ -268,69 +276,93 @@ export function FlightFinder({
 
       {review && (
         <Dialog
-          title="Review your trip"
-          description="This is a planning preview. Fares and seats aren’t shown, and nothing has been booked."
-          onDismiss={() => setReview(false)}
+          title={ask ? askTitle : "Review your trip"}
+          description={
+            ask
+              ? askDescription
+              : "This is a planning preview. Fares and seats aren’t shown, and nothing has been booked."
+          }
+          onDismiss={close}
           onRestore={restore}
         >
-          <ol className="trip-summary">
-            {legs.map((item, i) => (
-              <li key={i}>
-                <b>
-                  {airport(item.from)?.city}
-                  <RouteLine />
-                  <span className="sr-only"> to </span>
-                  {airport(item.to)?.city}
-                </b>
-                <span>
-                  {item.from} to {item.to} · {describe(item.date).full}
-                </span>
-              </li>
-            ))}
-            {trip.kind === "round" && (
-              <li>
-                <b>
-                  {airport(first.to)?.city}
-                  <RouteLine />
-                  <span className="sr-only"> to </span>
-                  {airport(first.from)?.city}
-                </b>
-                <span>
-                  {first.to} to {first.from} · {describe(trip.back).full}
-                </span>
-              </li>
-            )}
-          </ol>
-          <p className="trip-who">
-            {partyLabel(trip.party)} · {trip.cabin}
-          </p>
-          {place && (
-            <button
-              type="button"
-              className="text-action"
-              onClick={() => {
-                after.current = "explore";
-                setReview(false);
+          {ask ? (
+            <EnquiryForm
+              trip={flightEnquiry(trip)}
+              summary={[
+                `${airport(first.from)?.city} to ${airport(last.to)?.city}${trip.kind === "round" ? " and back" : ""}`,
+                describe(first.date).full,
+                partyLabel(trip.party),
+                trip.cabin,
+              ].join(" · ")}
+              onBack={() => {
+                setAsk(false);
+                focus("ask-expert");
               }}
-            >
-              See sample holidays in {place}
-            </button>
+              onClose={close}
+            />
+          ) : (
+            <>
+              <ol className="trip-summary">
+                {legs.map((item, i) => (
+                  <li key={i}>
+                    <b>
+                      {airport(item.from)?.city}
+                      <RouteLine />
+                      <span className="sr-only"> to </span>
+                      {airport(item.to)?.city}
+                    </b>
+                    <span>
+                      {item.from} to {item.to} · {describe(item.date).full}
+                    </span>
+                  </li>
+                ))}
+                {trip.kind === "round" && (
+                  <li>
+                    <b>
+                      {airport(first.to)?.city}
+                      <RouteLine />
+                      <span className="sr-only"> to </span>
+                      {airport(first.from)?.city}
+                    </b>
+                    <span>
+                      {first.to} to {first.from} · {describe(trip.back).full}
+                    </span>
+                  </li>
+                )}
+              </ol>
+              <p className="trip-who">
+                {partyLabel(trip.party)} · {trip.cabin}
+              </p>
+              {place && (
+                <button
+                  type="button"
+                  className="text-action"
+                  onClick={() => {
+                    after.current = "explore";
+                    setReview(false);
+                  }}
+                >
+                  See sample holidays in {place}
+                </button>
+              )}
+              <AskExpert onAsk={() => setAsk(true)} />
+              <div className="dialog-actions">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    after.current = "edit";
+                    setReview(false);
+                  }}
+                >
+                  Edit trip
+                </Button>
+                <Button type="button" onClick={() => setReview(false)}>
+                  Done
+                </Button>
+              </div>
+            </>
           )}
-          <div className="dialog-actions">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                after.current = "edit";
-                setReview(false);
-              }}
-            >
-              Edit trip
-            </Button>
-            <Button type="button" onClick={() => setReview(false)}>
-              Done
-            </Button>
-          </div>
         </Dialog>
       )}
     </form>

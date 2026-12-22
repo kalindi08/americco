@@ -25,8 +25,9 @@ async def no_database(resources: object) -> AsyncIterator[object]:
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
+    monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
     with TestClient(app) as http:
         with (

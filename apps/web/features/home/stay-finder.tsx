@@ -3,6 +3,9 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
+import { AskExpert, askDescription, askTitle } from "../enquiry/ask-expert";
+import { EnquiryForm } from "../enquiry/enquiry-form";
+import { stayEnquiry } from "../enquiry/model";
 import { DateField } from "../flights/fields";
 import { CountField } from "../search/count-field";
 import { PlaceField } from "../search/place-field";
@@ -26,6 +29,7 @@ export function StayFinder({ today }: { today: string }) {
   const [stay, setStay] = useState<Stay>(() => plannedStay(today));
   const [checkedOn, setCheckedOn] = useState<string | null>(null);
   const [review, setReview] = useState(false);
+  const [ask, setAsk] = useState(false);
   const edit = useRef(false);
   const problems = checkedOn ? checkStay(stay, checkedOn) : {};
   const shown = Object.entries(problems);
@@ -34,6 +38,10 @@ export function StayFinder({ today }: { today: string }) {
   const update = (change: Partial<Stay>) =>
     setStay((current) => ({ ...current, ...change }));
 
+  function close() {
+    setReview(false);
+    setAsk(false);
+  }
   function submit() {
     const day = localToday();
     const found = Object.keys(checkStay(stay, day));
@@ -140,44 +148,68 @@ export function StayFinder({ today }: { today: string }) {
 
       {review && place && (
         <Dialog
-          title="Review your stay"
-          description="This is a planning preview. Rates and rooms aren’t shown, and nothing has been booked."
-          onDismiss={() => setReview(false)}
+          title={ask ? askTitle : "Review your stay"}
+          description={
+            ask
+              ? askDescription
+              : "This is a planning preview. Rates and rooms aren’t shown, and nothing has been booked."
+          }
+          onDismiss={close}
           onRestore={() => {
             focus(edit.current ? "stay-city" : "review-stay");
             edit.current = false;
           }}
         >
-          <ol className="trip-summary">
-            <li>
-              <b>{place.city}</b>
-              <span>{region(place)}</span>
-            </li>
-            <li>
-              <b>
-                {length} {length === 1 ? "night" : "nights"}
-              </b>
-              <span>
-                {describe(stay.checkIn).full} to {describe(stay.checkOut).full}
-              </span>
-            </li>
-          </ol>
-          <p className="trip-who">{guestLabel(stay)}</p>
-          <div className="dialog-actions">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => {
-                edit.current = true;
-                setReview(false);
+          {ask ? (
+            <EnquiryForm
+              trip={stayEnquiry(stay)}
+              summary={[
+                place.city,
+                `${length} ${length === 1 ? "night" : "nights"} from ${describe(stay.checkIn).full}`,
+                guestLabel(stay),
+              ].join(" · ")}
+              onBack={() => {
+                setAsk(false);
+                focus("ask-expert");
               }}
-            >
-              Edit stay
-            </Button>
-            <Button type="button" onClick={() => setReview(false)}>
-              Done
-            </Button>
-          </div>
+              onClose={close}
+            />
+          ) : (
+            <>
+              <ol className="trip-summary">
+                <li>
+                  <b>{place.city}</b>
+                  <span>{region(place)}</span>
+                </li>
+                <li>
+                  <b>
+                    {length} {length === 1 ? "night" : "nights"}
+                  </b>
+                  <span>
+                    {describe(stay.checkIn).full} to{" "}
+                    {describe(stay.checkOut).full}
+                  </span>
+                </li>
+              </ol>
+              <p className="trip-who">{guestLabel(stay)}</p>
+              <AskExpert onAsk={() => setAsk(true)} />
+              <div className="dialog-actions">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    edit.current = true;
+                    setReview(false);
+                  }}
+                >
+                  Edit stay
+                </Button>
+                <Button type="button" onClick={() => setReview(false)}>
+                  Done
+                </Button>
+              </div>
+            </>
+          )}
         </Dialog>
       )}
     </form>

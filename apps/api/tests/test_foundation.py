@@ -16,8 +16,9 @@ from app.main import app
 
 @pytest.fixture
 def local(monkeypatch: pytest.MonkeyPatch) -> None:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
+    monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
     monkeypatch.setenv("FASTMYTRIP_MODE", "development_mock")
 
@@ -37,6 +38,9 @@ def client(local: None) -> Iterator[TestClient]:
         ("DB_USER", "americco_migrator"),
         ("FASTMYTRIP_MODE", "live"),
         ("REDIS_HOST", "unapproved.invalid"),
+        ("ENQUIRY_KEY", "zz" * 32),
+        ("ENQUIRY_KEY", "ab" * 16),
+        ("INTAKE_PASSWORD", "too-short"),
     ],
 )
 def test_invalid_config(

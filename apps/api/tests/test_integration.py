@@ -85,6 +85,48 @@ async def check_catalog() -> None:
 
 
 @pytest.mark.integration
+def test_enquiry_stack() -> None:
+    asyncio.run(check_enquiry())
+
+
+async def check_enquiry() -> None:
+    day = (datetime.now(UTC).date() + timedelta(days=7)).isoformat()
+    payload = {
+        "trip": {
+            "kind": "bus",
+            "origin": "jaipur",
+            "destination": "udaipur",
+            "travel_date": day,
+            "seats": 1,
+        },
+        "name": "Stack Test",
+        "email": "stack@example.test",
+        "contact_by": "email",
+        "consent": True,
+        "elapsed_ms": 5000,
+    }
+    async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
+        result = await client.post("/api/v1/enquiries", json=payload)
+        assert result.status_code == 202 and result.json() == {"status": "received"}
+    privilege = "SELECT has_table_privilege(current_user, 'enquiries', :p)"
+    async with lifespan(app):
+        runtime: Runtime = app.state.runtime
+        async with runtime.engine.connect() as conn:
+            for right in ("SELECT", "INSERT", "UPDATE", "DELETE"):
+                assert await conn.scalar(text(privilege), {"p": right}) is False
+        async with runtime.intake.connect() as conn:
+            assert await conn.scalar(text(privilege), {"p": "INSERT"}) is True
+            for right in ("SELECT", "UPDATE", "DELETE"):
+                assert await conn.scalar(text(privilege), {"p": right}) is False
+            for table in ("services", "packages"):
+                writable = await conn.scalar(
+                    text("SELECT has_table_privilege(current_user, :t, 'SELECT,INSERT')"),
+                    {"t": table},
+                )
+                assert writable is False
+
+
+@pytest.mark.integration
 def test_flight_preview_stack() -> None:
     asyncio.run(check_flight_preview())
 

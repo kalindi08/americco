@@ -1371,6 +1371,151 @@ html:has(.review-dialog) {
   flex: 1;
 }
 
+/* Enquiry from a planner summary */
+.expert-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.expert-ask p {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+}
+#enquiry-form {
+  display: grid;
+  gap: 1rem;
+}
+#enquiry-form .dialog-actions {
+  margin-top: 0.25rem;
+}
+.enquiry-trip {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--background);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.enquiry-note {
+  font-size: 0.875rem;
+  color: var(--warning);
+}
+.enquiry-field {
+  display: grid;
+  gap: 0.5rem;
+}
+.enquiry-field label,
+.enquiry-choice legend {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.enquiry-field input,
+.enquiry-field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  font-size: 1rem;
+  transition: border-color 0.15s var(--ease);
+}
+.enquiry-field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+.enquiry-field input:hover,
+.enquiry-field textarea:hover {
+  border-color: #b9c7cd;
+}
+.enquiry-field input:focus-visible,
+.enquiry-field textarea:focus-visible {
+  outline-offset: 2px;
+  border-color: var(--focus);
+}
+.enquiry-field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+.enquiry-field p {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.enquiry-field .enquiry-problem,
+.enquiry-problem,
+.enquiry-failure {
+  font-size: 0.8125rem;
+  color: var(--error);
+}
+.enquiry-failure:empty {
+  display: none;
+}
+.enquiry-choice {
+  margin-top: 0;
+}
+.enquiry-choice legend {
+  margin-bottom: 0.5rem;
+}
+.enquiry-consent {
+  display: grid;
+  gap: 0.5rem;
+}
+.enquiry-consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.enquiry-consent input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  accent-color: var(--accent);
+}
+.enquiry-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.enquiry-done {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--background);
+}
+.enquiry-done:focus-visible {
+  outline-offset: 2px;
+}
+.enquiry-done svg {
+  margin-top: 0.125rem;
+  color: var(--success);
+}
+.enquiry-done p {
+  display: grid;
+  gap: 0.25rem;
+}
+.enquiry-done b {
+  font-weight: 500;
+}
+.enquiry-done span {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
 @media (max-width: 1120px) {
   .desktop-nav {
     gap: 1.25rem;

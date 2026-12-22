@@ -1,14 +1,15 @@
-"""One-shot development worker. No customer data or production jobs."""
+"""One-shot development worker: seeds samples and removes expired enquiries."""
 
 import asyncio
 from uuid import UUID
 
+from sqlalchemy import delete, func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.catalog.importer import load, read
 from app.core.config import DatabaseSettings
-from app.db.models import Service
+from app.db.models import Enquiry, Service
 
 
 async def seed(settings: DatabaseSettings) -> None:
@@ -21,6 +22,8 @@ async def seed(settings: DatabaseSettings) -> None:
                 insert(Service).values(id=UUID(int=1), slug="local-test").on_conflict_do_nothing()
             )
             await load(conn, read())
+            # Retention runs on each start until a scheduled worker exists (JOB-01).
+            await conn.execute(delete(Enquiry).where(Enquiry.retention_until <= func.now()))
     finally:
         await engine.dispose()
 

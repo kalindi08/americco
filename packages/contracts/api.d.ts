@@ -139,6 +139,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/enquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create Enquiry
+         * @description Store a planner enquiry with sealed contact details. Sends nothing and books nothing.
+         */
+        post: operations["create_enquiry_api_v1_enquiries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -207,6 +227,25 @@ export interface components {
             total: number;
             /** Offset */
             offset: number;
+        };
+        /** BusEnquiry */
+        BusEnquiry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "bus";
+            /** Origin */
+            origin: string;
+            /** Destination */
+            destination: string;
+            /**
+             * Travel Date
+             * Format: date
+             */
+            travel_date: string;
+            /** Seats */
+            seats: number;
         };
         /** Capabilities */
         Capabilities: {
@@ -300,6 +339,69 @@ export interface components {
              */
             source: "sample" | "owner" | "fastmytrip";
         };
+        /** EnquiryLeg */
+        EnquiryLeg: {
+            /** Origin */
+            origin: string;
+            /** Destination */
+            destination: string;
+            /**
+             * Departure Date
+             * Format: date
+             */
+            departure_date: string;
+        };
+        /** EnquiryParty */
+        EnquiryParty: {
+            /** Adults */
+            adults: number;
+            /** Children */
+            children: number;
+            /** Infants */
+            infants: number;
+        };
+        /** EnquiryReceipt */
+        EnquiryReceipt: {
+            /**
+             * Status
+             * @default received
+             * @constant
+             */
+            status: "received";
+        };
+        /** EnquiryRequest */
+        EnquiryRequest: {
+            /** Trip */
+            trip: components["schemas"]["FlightEnquiry"] | components["schemas"]["StayEnquiry"] | components["schemas"]["BusEnquiry"];
+            /** Name */
+            name: string;
+            /** Email */
+            email?: string | null;
+            /** Phone */
+            phone?: string | null;
+            /**
+             * Contact By
+             * @enum {string}
+             */
+            contact_by: "email" | "phone";
+            /**
+             * Message
+             * @default
+             */
+            message: string;
+            /**
+             * Consent
+             * @constant
+             */
+            consent: true;
+            /**
+             * Website
+             * @default
+             */
+            website: string;
+            /** Elapsed Ms */
+            elapsed_ms: number;
+        };
         /** Error */
         Error: {
             /** Code */
@@ -374,6 +476,29 @@ export interface components {
             earliest_date?: string | null;
             /** Latest Date */
             latest_date?: string | null;
+        };
+        /** FlightEnquiry */
+        FlightEnquiry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "flight";
+            /**
+             * Journey
+             * @enum {string}
+             */
+            journey: "one_way" | "round_trip" | "multi_city";
+            /** Legs */
+            legs: components["schemas"]["EnquiryLeg"][];
+            /** Return Date */
+            return_date?: string | null;
+            passengers: components["schemas"]["EnquiryParty"];
+            /**
+             * Cabin
+             * @enum {string}
+             */
+            cabin: "economy" | "premium_economy" | "business" | "first";
         };
         /** FlightLeg */
         FlightLeg: {
@@ -636,6 +761,32 @@ export interface components {
              */
             version: "1";
             partner: components["schemas"]["Capabilities"];
+        };
+        /** StayEnquiry */
+        StayEnquiry: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "stay";
+            /** City */
+            city: string;
+            /**
+             * Check In
+             * Format: date
+             */
+            check_in: string;
+            /**
+             * Check Out
+             * Format: date
+             */
+            check_out: string;
+            /** Rooms */
+            rooms: number;
+            /** Adults */
+            adults: number;
+            /** Children */
+            children: number;
         };
     };
     responses: never;
@@ -1172,6 +1323,93 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    create_enquiry_api_v1_enquiries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnquiryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnquiryReceipt"];
+                };
+            };
+            /** @description Request Timeout */
+            408: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Content Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
                 headers: {
                     [name: string]: unknown;
                 };

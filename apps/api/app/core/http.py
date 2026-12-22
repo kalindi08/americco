@@ -60,17 +60,22 @@ async def invalid_input(request: Request, exc: Exception) -> JSONResponse:
     return failure(request, 422)
 
 
+# The only routes that accept a body, with their largest accepted size in bytes.
+BODIES = {"/api/v1/flights/preview": 2048, "/api/v1/enquiries": 4096}
+
+
 async def _body_error(request: Request) -> int | None:
     headers = request.headers
     lengths = headers.getlist("content-length")
     if "transfer-encoding" in headers or len(lengths) > 1:
         return 413
-    if (request.method, request.scope["path"]) != ("POST", "/api/v1/flights/preview"):
+    limit = BODIES.get(request.scope["path"]) if request.method == "POST" else None
+    if limit is None:
         return None if lengths in ([], ["0"]) else 413
 
     # Only a small, fixed-length JSON message. Uvicorn enforces the declared framing.
     size = headers.get("content-length", "")
-    if not (1 <= len(size) <= 4 and size.isascii() and size.isdigit() and 0 < int(size) <= 2048):
+    if not (1 <= len(size) <= 4 and size.isascii() and size.isdigit() and 0 < int(size) <= limit):
         return 413
     media = headers.get("content-type", "").lower().replace(" ", "")
     if (
