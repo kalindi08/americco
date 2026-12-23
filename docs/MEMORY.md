@@ -1,6 +1,6 @@
 # Americco Holidays — Persistent Project Memory
 
-**Version:** 1.1 | **Last updated:** 22 December 2026
+**Version:** 1.2 | **Last updated:** 23 December 2026
 
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
@@ -10,7 +10,7 @@
 - Main website: https://americcoholidays.com/
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
-- Current phase: **discovery and remaining UX design**. The [Flights-first homepage](http://127.0.0.1:3100/) is the approved reference. No production deployment, DNS changes or real partner integration.
+- Current phase: **live noindex preview** at https://americcoholidays.com/. The [Flights-first homepage](http://127.0.0.1:3100/) remains the local reference. Booking, enquiries and FastMyTrip stay disabled. Destination drafts stay unpublished.
 
 ## 2. Explicitly supplied by the user
 
@@ -39,7 +39,7 @@
 | D-05 | Redis shared cache/rate limiter, background queue, object storage, managed KMS/secrets, Cloudflare-equivalent edge | Security/scale; exact providers/budget pending |
 | D-06 | Staff MFA/RBAC at MVP; optional local customer Google OIDC later, no presumed parent SSO | Protect admin/enquiries without mandatory signup |
 | D-07 | AES-256-GCM envelope encryption for necessary sensitive fields, minimum collection, no payment/passport data at MVP | Strong data protection; detailed ownership/retention and KMS pending |
-| D-08 | **Approved for the homepage, 22 Dec 2026.** Photo header, white Flights/Holidays panel, navy destination deck, warm neutrals, teal accents, Inter and Newsreader. | Owner selected [UX-03](DESIGN.md) as the design reference. Logo, publication rights, content voice, motion and other screens still require review. |
+| D-08 | **Approved for the homepage, 22 Dec 2026.** Photo header, white Flights/Holidays panel, navy destination deck, warm neutrals, teal accents, Inter and Newsreader. Later owner requests on 23 Dec 2026 added the four-service dock, CardSwap stack, AccordionGallery cover and pictured country cards in local review. | Owner selected [UX-03](DESIGN.md) as the design reference. Logo, publication rights, content voice and other screens still require review. |
 | D-09 | Managed frontend/API + data services preferred; VPS alternative; true HA requires multiple failure domains | Budget, traffic, region, availability targets pending |
 | D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback | Requires verified legacy access |
 | D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
@@ -76,12 +76,12 @@ The local repository and preview are available. They provide no evidence of part
 | Product PRD | Draft; homepage design approved, broader launch scope pending |
 | Technical architecture | Proposed specification prepared |
 | Engineering rules | Draft prepared |
-| UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Five other layout pairs remain proposals. |
-| Tasks | See TASKS.md for current local review and open gates |
+| UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Live homepage uses the dock, CardSwap and 18-photo cover. Five other layout pairs remain proposals. |
+| Tasks | See TASKS.md. Publishing, AUTH-01, off-site backups and monitoring remain open. |
 | FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | `main` is the primary checkout. `a6b12ad` is the initial snapshot; `6c72489` includes the protocol and repository policies. `4f2ff10` (flight sample, catalogue, holiday pages and homepage tabs), `aabadae` (LEAD-01) and `37ef10d` (GEO-01 Milestone A) are on GitHub `main`. INF-04 is pushed only with the owner's approval for each push. |
-| Database, Redis, KMS, admin | Local PostgreSQL and Redis in Compose. KMS and admin deferred |
-| Deployment | Not performed |
+| Source repository | `main` is the primary checkout. GitHub `main` and the VPS checkout are `b10271f`. Later homepage CSS for 320 px holiday filters is local and uncommitted. |
+| Database, Redis, KMS, admin | Local and production PostgreSQL and Redis in Compose. KMS and staff admin deferred. AUTH-01 remains assigned to Codex. |
+| Deployment | Live at https://americcoholidays.com/ behind Caddy. `noindex`. Off-site backups and monitoring still open. |
 | Tests | See the dated local evidence below. Hosted checks pending |
 
 ## 7. Documentation roles and maintenance
@@ -231,3 +231,13 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Decision.** The owner replaced the existing `americcoholidays.com` website with the new project on the Hostinger VPS, keeping Caddy rather than nginx, and keeping `noindex`.
 
 **Delivered.** GoDaddy DNS points `@` at `62.72.13.125`. Let's Encrypt certificates cover the apex and `www`. The previous Plesk host remains available for rollback. [Handoff](handoffs/cursor.md), [DEPLOY](DEPLOY.md).
+
+## 20. Live homepage review — 2026-12-23
+
+**Review.** Production is `b10271f`. The live homepage shows the service dock, Review trip, Holidays Search holidays, 18 cover photographs and six sample featured journeys. `/destinations` lists 0 published countries. Draft country pages stay 404.
+
+**Publishing gate.** Production holds 46 countries and 85 cities in `review`, with no `published_at` or `last_verified_at`. Country cards cannot appear on the live homepage until an editor verifies facts and photography, AUTH-01 exists, and CMS-01 can publish.
+
+**Ops gate.** Same-disk dumps exist, including `americco-20261223T135021Z.dump`. No off-site copy, uptime monitor or alert is configured. Those still need an owner provider decision. No paid service was provisioned.
+
+**Local follow-up.** At 320 px the live Holidays values “Any style” and “Any length” were clipped. A local CSS stack for `#home .finder` below 360 px is rebuilt on 3100 and not deployed.

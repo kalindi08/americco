@@ -4,14 +4,32 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### Live homepage review, docs and remaining gates · 23 Dec 2026
+
+- **Status:** Cursor. Owner asked to continue all five tracks. No commit, push or deploy.
+- **Live review:** `https://americcoholidays.com/` on `b10271f`. Desktop 1440: dock, Review trip, Holidays Search holidays (teal fill, white label), cover Next to Zermatt, View all showing six samples, Search holidays returning six sample matches. Phone 390 and 320: dock labels visible, Search holidays full width. `/destinations` 200 with 0 destinations. `/destinations/maldives` 404. Public `/`, `/holidays`, `/flights`, `/our-offices` 200. Headers include CSP, HSTS and `noindex`.
+- **Fix, local only:** at 320 px live Holidays clipped “Any style” and “Any length”. `#home .finder` now stacks below 360 px. Rebuilt Compose web on 3100: stacked labels fully visible, 390 px stays two columns with no clip, `/holidays` finder unchanged. `npm run format:check` passed. Playwright `UX-03 homepage at 320px` passed. Not deployed.
+- **Docs:** DESIGN, TASKS and MEMORY now describe the live dock, CardSwap, AccordionGallery cover, production sample stack and remaining gates.
+- **Publishing:** production DB has 46 countries and 85 cities in `review`, 0 with `published_at` or `last_verified_at`. Drafts stay unpublished. CMS-01 waits on AUTH-01.
+- **AUTH-01:** still assigned to Codex in DESTINATIONS. `docs/handoffs/codex.md` is absent. No staff login, MFA or admin routes exist. Cursor did not start AUTH-01.
+- **INF-04 ops:** backup volume holds same-disk dumps through `americco-20261223T135021Z.dump`. No root or komal crontab, no uptime timer. Off-site copies and monitoring still need an owner provider decision. Nothing paid was provisioned.
+- **Unslop:** live homepage keeps the approved teal, warm canvas, Newsreader headline and photography. No slop signs required a redesign. The 320 px stack is a readability fix only.
+- **Not verified:** screen readers, physical devices, other browsers. The 320 px CSS is not on the live site.
+
+### VPS deploy of b10271f · 23 Dec 2026
+
+- **Status:** Cursor. Owner committed and pushed `b10271f` and asked to deploy. Live at `https://americcoholidays.com`.
+- **Local check:** working tree clean. `main` and `origin/main` are both `b10271f`. Nothing left uncommitted.
+- **Server:** checkout was `dac80cc`, clean, detached. Fetch saw `origin/main` `b10271f`. Deploy ran as `komal` with `bash infra/deploy.sh` because `scripts/production_deploy.sh` was not on the server until this release. Pre-deploy backup `americco-20261223T135021Z.dump` was written. Web image rebuilt. Smoke tests: `/`, `/destinations`, `/our-offices`, `/flights` 200, `/foundation` 404, `www` 301. Public checks matched. Homepage HTML includes the service dock. Browser on the live site shows the dock, Review trip, and Holidays Search holidays. Featured destinations stays at six sample journeys because production hides draft country pages.
+- **Access:** SSH used the existing key. No password was used or recorded.
+- **Next deploys:** `bash /home/komal/projects/americco/scripts/production_deploy.sh`
+
 ### VPS one-command deploy script · 23 Dec 2026
 
-- **Status:** Cursor, local only, awaiting owner review. Not committed, pushed or deployed.
+- **Status:** Cursor. Included in `b10271f` and now on the server after the deploy above.
 - **Owner request:** say whether the project is ready to go on the VPS, and add a one-command VPS pull/deploy script like the ETE Digital and JobsRow `production_deploy.sh` scripts.
-- **Ready?** The live site is already on the VPS at `https://americcoholidays.com` (`a13413e`). GitHub `main` is `dac80cc`. The current local homepage work is uncommitted and not on GitHub, so it is not ready to push or deploy. Commit, push and production deploy still need owner approval.
 - **Files:** `scripts/production_deploy.sh`, `docs/DEPLOY.md`.
 - **Behaviour:** after an approved push, on the VPS run `bash /home/komal/projects/americco/scripts/production_deploy.sh`. The script fetches `origin/main` and then runs the existing `infra/deploy.sh` backup, rebuild and smoke tests. A commit argument rolls back. `SKIP_PULL=1` rebuilds the current checkout.
-- **Not done:** the script was not copied to the server and was not run against production.
 
 ### Homepage floating dock booking widget · 23 Dec 2026
 

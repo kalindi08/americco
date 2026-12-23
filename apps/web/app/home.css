@@ -1982,6 +1982,9 @@ html:has(.review-dialog) {
   }
 }
 @media (max-width: 359px) {
+  #home .finder {
+    grid-template-columns: 1fr;
+  }
   .preview-link {
     font-size: 0.6875rem;
   }

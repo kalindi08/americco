@@ -1,6 +1,6 @@
 # Americco Holidays — Implementation Roadmap and Task Tracker
 
-**Version:** 1.1 | **Date:** 22 December 2026 | **Current phase:** Discovery and remaining UX design
+**Version:** 1.2 | **Date:** 23 December 2026 | **Current phase:** Live noindex preview on americcoholidays.com; remaining launch gates open
 
 **Source:** PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md; record decisions and blockers in MEMORY.md.
 
@@ -62,7 +62,7 @@ Exit: approved design notes and prototype covering MVP. No interface replica; no
 | INF-01 | P0 | REVIEW | Initialize monorepo, README, AGENTS.md entrypoint pointing to docs, .gitignore, .env.example, frontend (Next.js/TS/Tailwind), backend (FastAPI/Pydantic/Uvicorn), supported pinned dependencies. Clean clone builds and runs per README. |
 | INF-02 | P0 | REVIEW | Compose PostgreSQL, Redis, api, web, worker; configure local non-PII seed, service health, environment schema. One documented startup command works. |
 | INF-03 | P0 | IN_PROGRESS | Baseline CI: lint/typecheck/tests/build, secret/dependency scans, OpenAPI type generation and protected branch. Deliberate failing test blocks CI. |
-| INF-04 | P0 | IN_PROGRESS (live at americcoholidays.com; off-site backups and monitoring still open) | Hostinger VPS per MEMORY D-15: Compose behind Caddy, production mode, enquiries off, noindex, backups, deploy and rollback per [DEPLOY](DEPLOY.md). KMS, object storage, off-site backups and monitoring still need decisions. |
+| INF-04 | P0 | IN_PROGRESS (live at americcoholidays.com on `b10271f`; off-site backups and monitoring still open) | Hostinger VPS per MEMORY D-15: Compose behind Caddy, production mode, enquiries off, noindex, backups, deploy and rollback per [DEPLOY](DEPLOY.md). One-command pull: `scripts/production_deploy.sh`. KMS, object storage, off-site backups and monitoring still need decisions. |
 | PARTNER-POC | P0 | BLOCKED | Dep: DISC-01. Create capability flags + adapter interface and dev mock regardless; verify one owner-approved real link/session in sandbox only when contract available. Document status and fallback. |
 | DATA-01 | P0 | IN_PROGRESS | Initial migrations: destination/package/itinerary, media, services, partner mapping, enquiries, content/audit/intent entities. Verify up migration and reviewed restore strategy on test DB. |
 | COORD-01 | P0 | REVIEW | Multi-agent protocol: local Git baseline, owner-assigned tasks, per-agent handoff files, one branch per task and one worktree per agent, coordination list for shared contracts, migrations, lockfiles, infrastructure and docs. Owner accepts the AGENTS.md changes. |
@@ -74,7 +74,7 @@ Exit: clean clone, stable baseline CI and staging skeleton; partner POC evidence
 | ID | Priority | Status | Task and acceptance |
 |---|---|---|---|
 | WEB-01 | P0 | TODO | Build approved token system, shared shadcn/Radix components, navigation/footer and responsive shell. Check touch, focus, reduced-motion, 320px no overflow (FR-01). |
-| WEB-02 | P0 | TODO | Home: hero, supported service discovery, destinations, packages, real approved info. No filler/fake reviews; responsive image sizing. |
+| WEB-02 | P0 | IN_PROGRESS (homepage live with labelled samples; published destination cards wait on CMS-01) | Home: hero, supported service discovery, destinations, packages, real approved info. No filler/fake reviews; responsive image sizing. |
 | API-01 | P0 | IN_PROGRESS (destinations and packages accepted) | Typed published destinations/packages/services/offers/blog read endpoints and bounded filters/pagination; draft visibility and expired-offer tests (FR-02/03/05/19). |
 | WEB-03 | P0 | DONE (local, sample content) | Destination listing/detail, holiday filters/cards and accessible state; URL search params and empty state (FR-02/03). |
 | WEB-04 | P0 | IN_PROGRESS (itinerary page accepted; price basis and CTA wait on verified data) | Holiday detail: itinerary, verified indicative price basis, inclusions/exclusions/terms, supported CTA, mobile layout (FR-04). |
@@ -170,7 +170,7 @@ Exit: test evidence and release gates documented; no unresolved critical/high fi
 2. DISC-02, DISC-03 and DISC-06: review the [service matrix](design/REVIEW.md), reconcile the [draft migration map](migration-map.csv) with an authorized inventory, and confirm content rights, service scope, pricing and support ownership.
 3. DISC-04 and DISC-05: hosting/data governance decisions.
 4. UX-01 through UX-05: use the approved homepage to review the [remaining layout studies](design/layouts.html), enquiry and staff designs and authorized handoff states. Confirm final assets, physical device and screen-reader coverage before release.
-5. Review INF-01 and INF-02. Verify INF-03 on GitHub and configure required checks when authorized. Leave INF-04 for approved staging decisions.
+5. Review INF-01 and INF-02. Verify INF-03 on GitHub and configure required checks when authorized. INF-04 is live; off-site backups and monitoring still need owner decisions. AUTH-01 remains assigned to Codex before CMS-01 can publish destinations.
 
 ## 5. Progress and acceptance log
 
@@ -203,5 +203,6 @@ Exit: test evidence and release gates documented; no unresolved critical/high fi
 | 23 Dec 2026 | GEO-01 · destination discovery Milestone A | ACCEPTED (local, drafts only) | Migration `0004`, read-only `/api/v1/destinations/...` and `/api/v1/offices`, 46 countries, 85 cities and 3 attractions in `review` (0 published), 5 owner-confirmed FastMyTrip branch countries, 126 airports, country/city/attraction/region pages, directory filters, homepage sections, `/our-offices`, sitemap, `/flights?to=IATA`. One Wikimedia Commons photo per country with credits (owner review pending). Web reads of public catalogue routes cached 60 s in production to stay within the per-peer API limit. 146 API and 94 web unit tests, 5 Compose integration tests, 53 of 54 Chromium checks (one enquiry focus flake, then 12 of 12). [Design](DESTINATIONS.md), [handoff](handoffs/cursor.md). |
 | 23 Dec 2026 | INF-04 · production mode and VPS setup | ACCEPTED (local, not yet on the server) | `APP_ENV=production` hides drafts, samples and mock fares; `ENQUIRIES` switch (off in production); `/foundation` 404; `compose.prod.yaml` with Caddy TLS, internal networks, daily `pg_dump` kept 14 days; `infra/server-setup.sh`, `infra/deploy.sh` with pre-deploy backup and smoke tests; [DEPLOY](DEPLOY.md) runbook. Production stack from empty volumes on this machine: all routes as expected over HTTPS, headers present, backup and restore tested. 150 API and 94 web unit tests, 53 of 54 Chromium checks (same enquiry focus flake, then 12 of 12). Homepage keeps labelled sample itineraries (owner decision). [Handoff](handoffs/cursor.md). |
 | 23 Dec 2026 | INF-04 · live cutover | LIVE | `https://americcoholidays.com` and `www` served from the Hostinger VPS `62.72.13.125` behind Caddy with Let's Encrypt. GoDaddy DNS. Apex and main routes 200, drafts and `/foundation` 404, backup and restart checked. [DEPLOY](DEPLOY.md), [handoff](handoffs/cursor.md). |
+| 23 Dec 2026 | WEB-02 / INF-04 · live homepage `b10271f` | LIVE (preview) | Production checkout `b10271f`. Live homepage shows the four-service dock, Review trip, Holidays Search holidays, 18 cover photographs and six sample featured journeys. `/destinations` lists 0 published countries; Maldives 404. Stack healthy. Daily dumps remain on the same disk. [Handoff](handoffs/cursor.md). |
 
 When working on a task, add exact PR/commit/test references and update status. Never mark entire phase done because a scaffold or mock exists.

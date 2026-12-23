@@ -1,8 +1,8 @@
 # Americco Holidays — UI/UX Design Specification
 
-**Version:** 1.2 | **Date:** 22 December 2026 | **Status:** Owner-approved homepage design, palette and typography. Logo and photography rights remain open.
+**Version:** 1.3 | **Date:** 23 December 2026 | **Status:** Owner-approved homepage design, palette and typography. Logo and photography rights remain open.
 
-**Reference:** Use the [Flights-first homepage on port 3100](http://127.0.0.1:3100/) and its [responsive screenshots](design/REVIEW.md) for future work. This is the single approved UX-03 design.
+**Reference:** Use the [Flights-first homepage on port 3100](http://127.0.0.1:3100/) and the live [americcoholidays.com](https://americcoholidays.com/) preview, plus the [responsive screenshots](design/REVIEW.md), for future work. This is the single approved UX-03 design.
 
 ## 1. Design objective
 
@@ -47,7 +47,7 @@ On a photograph or navy background, text, icons and focus rings are white. Searc
 
 Typography (approved): Inter Variable for interface text, and Newsreader Variable for the hero headline, section headings and destination names only. Both are self-hosted. Headlines are upright, with no italic emphasis. Use weights 400 and 500, and 600 only for values that need weight, such as dates and traveller counts. The logo lockup keeps its own weights and uppercase "HOLIDAYS". Headings, labels and buttons have no trailing period.
 
-Interface details (unslop polish, 22 December 2026): one Lucide icon set at 18 px (16 px inline) with a 1.5 stroke; one easing, `--ease`; neutral shadows; no hover scaling; tabular figures for times and prices. The signature is a dashed route line with a plane (`features/flights/route-line.tsx`), used between cities in the homepage trip review and in the `/flights` sample itinerary.
+Interface details (unslop polish, 22 December 2026): one Lucide icon set at 18 px (16 px inline) with a 1.5 stroke; one easing, `--ease`; neutral shadows; tabular figures for times and prices. Hover scaling stays off except the homepage service dock, which magnifies the nearest item on pointer proximity (owner request, 23 December 2026). The signature is a dashed route line with a plane (`features/flights/route-line.tsx`), used between cities in the homepage trip review and in the `/flights` sample itinerary.
 
 Type scale as built (fluid, desktop / mobile):
 
@@ -77,7 +77,7 @@ Imagery: owned or licensed real photographs (no unverified asset scraping, inacc
 | 1024–1439 px | Full navigation, one row per flight and three-column holiday and destination grids. |
 | 1440+ px | Same layouts within the 1248 px content width; controlled hero crop. |
 
-On the homepage, the featured destinations deck shows five cards from 768 px up, and one card with the edges of its neighbours below that.
+On the homepage, Featured destinations is a CardSwap stack. From 768 px it shows the front card with neighbouring cards fanned behind it; below that it shows one card with the edges of its neighbours.
 
 Use CSS responsive layouts and modern image sizing; avoid fixed-width grids that cause overflow. Main content remains reachable with browser zoom and text resize. Avoid blocking overlays. Sticky booking CTA optional on mobile with safe-area and unobstructed content; no stacking competing fixed widgets.
 
@@ -103,31 +103,34 @@ Production header: original Americco logo (owner asset pending), primary links a
 
 ## 5. Home page blueprint
 
-### Approved homepage (UX-03, 22 December 2026)
+### Approved homepage (UX-03, 22 December 2026; dock, CardSwap and cover motion 23 December 2026)
 
 ```text
-COVER PHOTO (arrows change the photo)
+COVER PHOTO (18 photographs; arrows change the photo)
   Logo · Preview · Home  Destinations  Holiday packages  Travel guide · Saved · [Plan a trip]
   See the world at your pace                      Location  [←] [→]
-  ┌ white search panel ───────────────────────────────────────────
-  │ [Flights] [Holidays]               Planning preview · nothing is booked
+  ┌ forest-teal service dock ─────────────────────────────────────
+  │ [Flights] [Hotels] [Holidays] [Bus]
+  └ white search panel ───────────────────────────────────────────
+  │ Planning preview · nothing is booked
   │ ( ) One way  (•) Round trip  ( ) Multi-city
   │ From ⇄ To │ Departure │ Return │ Travellers & class
-  └──────────────────────── (Review trip) ────────────────────────
+  │                                      [ Review trip ]
 NAVY BAND
   Featured destinations                                   View all →
-    [small] [medium] [ LARGE CENTRE CARD ] [medium] [small]
-                    [←]  • • • • • •  [→]
+    CardSwap stack of sample journeys
+    [←]  • • • • • •  [→]
 LIGHT SECTIONS
-  Holiday packages · Travel guide · Footer
+  Holiday packages · Our global presence · Travel guide · Footer
 ```
 
-- **Search panel:** Flights opens first with Round trip selected. Keep the active tab underlined, the planning notice visible and a single centred teal action overlapping the white panel. Arrow keys, Home and End switch tabs. Switching preserves every draft.
+- **Search panel:** Flights opens first with Round trip selected. The four services sit in a forest-teal dock attached to the warm panel, each with a permanent icon and label. The selected service uses the accent fill. Keep the planning notice visible. The teal action sits in the panel, aligned to the end of the form. Arrow keys, Home and End switch services. Switching preserves every draft. Hover never changes the selected service. On pointer devices with motion allowed, moving across the dock magnifies the nearest item to 1.15 and lifts it 12 px, with a smaller neighbour response. Reduced motion and coarse pointers turn that magnification off.
 - **Flights:** Show cities prominently with airport details beneath. Support one way, round trip and up to four multi-city legs, dates, up to nine travellers and cabin class. **Review trip** focuses the first invalid field or opens an editable local summary. It never requests fares, inventory or reservations. This is distinct from booking review in section 6.
 - **Place fields (owner request, 22 December 2026):** From, To and Where to are type-to-search comboboxes on `/` and `/flights`. Nothing is listed until the visitor types. A city, airport code, state, country or common former name (Bombay, Madras, UAE, USA) suggests matching airports or places, India first. Each option shows the code or a pin, the city, then the airport name and region. Arrow keys, Enter and Escape work; an exact airport code may be typed directly. With no match, the list explains what to try. The list opens over the white panel without clipping its rounded corners.
 - **Hotels and Bus (preview, 22 December 2026):** Local planning forms with the same row, cell and action as Flights, and no trip-type radios. Hotels: Where to, Check-in, Check-out and Rooms & guests (up to five rooms, ten adults, six children, thirty nights). Bus: From and To Indian cities with a swap button, Travel date and Passengers (up to six). **Review stay** and **Review journey** focus the first invalid field or open an editable summary saying no rates, rooms or seats are shown and nothing is booked. On phones of 539 px or less, the four tabs become equal columns with the icon above the label.
-- **Holidays:** Filter six sample itineraries by destination, travel style and duration. On phones the destination spans both columns above style and duration. Provide a result count, reset, edit and no-match recovery.
-- **Featured destinations:** Arrows, position dots and side cards change the centre photo immediately. Open its itinerary, save it or choose **View all** for the six-card grid. No autoplay or deck animation; motion awaits the owner's reference and must follow section 8.
+- **Holidays:** Filter six sample itineraries by destination, travel style and duration. On phones the destination spans both columns above style and duration. Below 360 px those three filters stack so the values stay readable. **Search holidays** sits in its own warm row. Provide a result count, reset, edit and no-match recovery.
+- **Cover photograph:** Previous and Next cycle 18 local photographs. During a change the cover opens as AccordionGallery strips for 0.6 s, then the new photograph fills the cover. Reduced motion makes the change instant.
+- **Featured destinations:** The CardSwap stack holds the six sample journeys. In local development it also holds pictured draft country cards that open destination pages. Production hides those drafts, so the live stack stays at six samples until an editor publishes countries. The stack autoplays every 4.5 s unless the visitor prefers reduced motion, and pauses on hover, off-screen and in a background tab. Arrows, dots, side cards and a cursor swipe change the front card. Open a sample itinerary, save it, or choose **View all** for the sample grid. A swipe must not follow a country link.
 - **Footer (proposed, 22 December 2026):** shared by `/` and `/flights` (`features/home/footer.tsx`). An invitation on the Matterhorn photo, "Plan your next journey", with one white "Plan a trip" action. Below, a navy band with the logo, a one-line description and Plan, Explore and Preview link columns that point only to existing sections and pages, fading into the Maya Bay photo with a translucent navy bar for the copyright and preview notice. Both photos load lazily. No ratings, social icons or legal links until the owner supplies verified content and pages.
 - **Saved:** Hearts share a shortlist across the deck, grids and itinerary dialog. Selections live in memory for this page only. The guide and footer explain the preview.
 
@@ -206,7 +209,7 @@ Compose trusted primitives; maintain one component per role in apps/web/componen
 
 - Button/focus/hover response: ~120–180 ms; dialogs/drawers 180–240 ms; meaningful section reveals ~220–350 ms max as design starting values.
 - Animate opacity and transform rather than layout. Prefer native CSS or one selected motion solution; only animate when useful.
-- Disable parallax/heavy effects, elaborate pointer tracking, forced scroll-jacking and continuous backgrounds on mobile; honor prefers-reduced-motion and avoid hiding essential content before animation.
+- Disable parallax/heavy effects, elaborate pointer tracking, forced scroll-jacking and continuous backgrounds on mobile; honor prefers-reduced-motion and avoid hiding essential content before animation. The homepage dock magnification, CardSwap autoplay and AccordionGallery expand follow that rule.
 - No auto-playing video by default. No indefinite animations on background tab. Visual transitions must not block interaction.
 - Test actual low/modest-end Android with slow network, rapid menu scrolling and date picker interactions, not only powerful desktop.
 
