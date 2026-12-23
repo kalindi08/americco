@@ -4,6 +4,15 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### JobsRow-style VPS deploy script · 23 Dec 2026
+
+- **Status:** Cursor. Owner asked for a JobsRow-like numbered deploy script for this VPS. Local only. Not committed, pushed or deployed.
+- **Owner request:** replace the thin pull wrapper with a visible pull, backup, build, migrate, restart and health-check script.
+- **Files:** `scripts/production_deploy.sh`, `infra/deploy.sh`, `docs/DEPLOY.md`.
+- **Behaviour:** on the VPS, as root or `komal`, run `bash /home/komal/projects/americco/scripts/production_deploy.sh`. Root switches to `komal` before Git. Steps print `[1/6]` through `[6/6]`, then `=== Deploy complete ===`. Compose still owns Alembic and seed. `infra/deploy.sh` now calls the same script. A commit argument or `DEPLOY_REF` rolls back. `SKIP_PULL=1` rebuilds the current checkout.
+- **Verification:** Git Bash `bash -n` on both scripts. Not run on the VPS.
+- **Live note:** GitHub `main` is `5268c97`. The VPS still needs an approved deploy to pick up that commit and this script.
+
 ### Live homepage review, docs and remaining gates · 23 Dec 2026
 
 - **Status:** Cursor. Owner asked to continue all five tracks. No commit, push or deploy.

@@ -63,20 +63,22 @@ clone with `git@github.com:kalindi08/americco.git` instead.
 
 ## 3. Deploy
 
-Push the approved commit to GitHub `main` first. Then on the VPS, as `komal`:
+Push the approved commit to GitHub `main` first. Then on the VPS, as root or `komal`:
 
 ```sh
 bash /home/komal/projects/americco/scripts/production_deploy.sh
 ```
 
-That one command fetches `origin/main`, rebuilds the stack and smoke-tests the live site. The script refuses to run if tracked files were edited on the server. It then:
+If the command is started as root, it switches to `komal` before Git runs. That avoids Git's dubious-ownership refusal. The JobsRow-style output is numbered:
 
-1. Checks out `origin/main` detached.
-2. Creates missing secrets in `.local/`. Existing ones are kept.
-3. Takes a database backup if Postgres is running.
-4. Builds the images and starts them. Migrations and the insert-only content import run first.
-5. Smoke-tests `/`, `/destinations`, `/our-offices` and `/flights` (200), `/foundation` (404) and the `www`
-   redirect (301) over HTTPS.
+1. Git sync: fetch `origin/main` and check it out detached. Tracked server edits stop the deploy.
+2. Pre-deploy backup, and create any missing `.local/` secrets.
+3. Build the Compose images.
+4. Start the stack. Alembic and the insert-only content import run before api and web.
+5. Confirm postgres, redis, api, web and caddy are running.
+6. Smoke-test `/`, `/destinations`, `/our-offices`, `/flights` and `/holidays` (200), `/foundation` (404) and the `www` redirect (301) over HTTPS.
+
+The script then prints `=== Deploy complete ===`.
 
 The first deploy can take a minute longer while the certificate is issued.
 
@@ -91,7 +93,7 @@ schema. If a release needs a destructive migration, restore the pre-deploy backu
 ## 4. Backups
 
 The `backup` service writes a `pg_dump` custom-format file to the `backups` volume every 24 hours, keeps 14 days,
-and `deploy.sh` adds one before every release. Take one by hand with
+and `scripts/production_deploy.sh` adds one before every release. Take one by hand with
 `docker compose -f compose.prod.yaml run --rm --no-deps backup once`.
 
 Restore (stops the site briefly):
