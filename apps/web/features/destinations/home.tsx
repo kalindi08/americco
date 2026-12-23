@@ -1,25 +1,91 @@
+import { cache } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   listCategories,
   listContinents,
+  listCountries,
   listFeatured,
   listOffices,
 } from "@/lib/api/destinations";
+import { ideas } from "@/features/home/ideas";
 import { PlaceCards } from "./cards";
+import { readDirectory, type Card, type FeaturedCountry } from "./model";
+
+const samplePaths = new Set(
+  ideas.map((idea) => `/destinations/${idea.placeSlug}`),
+);
 
 function sentence(names: string[]) {
   if (names.length < 2) return names.join("");
   return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
+function picturedCountry(item: Card): FeaturedCountry | null {
+  if (item.kind !== "country" || !item.photo || samplePaths.has(item.path))
+    return null;
+  return {
+    name: item.name,
+    path: item.path,
+    context: item.context,
+    photo: item.photo.key,
+    review: item.review,
+  };
+}
+
+const loadHomepageCatalogue = cache(async () => {
+  const [featured, countries] = await Promise.all([
+    listFeatured(),
+    listCountries(readDirectory({})),
+  ]);
+  return { featured, countries };
+});
+
+// Extra pictured countries for Featured destinations. Sample journey paths stay out.
+export const loadFeaturedCountries = cache(
+  async (): Promise<FeaturedCountry[]> => {
+    const { featured, countries } = await loadHomepageCatalogue();
+    const featuredItems = featured.state === "ok" ? featured.data : [];
+    const countryItems = countries.state === "ok" ? countries.data.items : [];
+    const seen = new Set<string>();
+    const list: FeaturedCountry[] = [];
+    for (const item of [...featuredItems, ...countryItems]) {
+      const country = picturedCountry(item);
+      if (!country || seen.has(country.path)) continue;
+      seen.add(country.path);
+      list.push(country);
+      if (list.length >= 12) break;
+    }
+    return list;
+  },
+);
+
+async function picturedHomepagePlaces() {
+  const { featured, countries } = await loadHomepageCatalogue();
+  const all = featured.state === "ok" ? featured.data : [];
+  const pictured = all.filter((item) => item.photo);
+  const picturedCountries =
+    countries.state === "ok"
+      ? countries.data.items.filter((item) => item.photo)
+      : [];
+  const seen = new Set<string>();
+  const picturedPlaces: Card[] = [];
+  for (const item of [...pictured, ...picturedCountries]) {
+    if (!item.photo || seen.has(item.path)) continue;
+    seen.add(item.path);
+    picturedPlaces.push(item);
+    if (picturedPlaces.length >= 18) break;
+  }
+  return { all, picturedPlaces };
+}
+
 // Each part hides itself when its data is missing, so the homepage never shows a broken block.
 export async function DestinationSections() {
-  const [continents, categories, featured, offices] = await Promise.all([
+  const [continents, categories, offices, pictured] = await Promise.all([
     listContinents(),
     listCategories(),
-    listFeatured(),
     listOffices(),
+    picturedHomepagePlaces(),
   ]);
   const groups =
     continents.state === "ok"
@@ -29,12 +95,9 @@ export async function DestinationSections() {
     categories.state === "ok"
       ? categories.data.filter((item) => item.count > 0)
       : [];
-  const all = featured.state === "ok" ? featured.data : [];
-  const pictured = all.filter((item) => item.photo);
-  const picks =
-    pictured.length >= 3
-      ? pictured.slice(0, pictured.length >= 6 ? 6 : 3)
-      : all.slice(0, 6);
+  const all = pictured.all;
+  const picturedPlaces = pictured.picturedPlaces;
+  const picks = picturedPlaces.length >= 3 ? picturedPlaces : all.slice(0, 6);
   const branches = offices.state === "ok" ? offices.data : [];
   const names = Object.fromEntries(
     interests.map((item) => [item.slug, item.name]),

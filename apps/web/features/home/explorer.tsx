@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -24,6 +25,7 @@ import { BusFinder } from "./bus-finder";
 import { SearchPanel, type Tab } from "./search-panel";
 import { Cards } from "./cards";
 import { Deck } from "./deck";
+import type { FeaturedCountry } from "../destinations/model";
 import {
   filters,
   ideas,
@@ -67,11 +69,13 @@ export function Explorer({
   today,
   enquiries,
   details,
+  featuredCountries = [],
 }: {
   brand: ReactNode;
   today: string;
   enquiries: boolean;
   details: boolean;
+  featuredCountries?: FeaturedCountry[];
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
@@ -83,7 +87,7 @@ export function Explorer({
   const destination = useRef<string | null>(null);
   const results = selection
     ? itineraries.filter((idea) => matches(idea, selection))
-    : itineraries.slice(0, 3);
+    : itineraries;
 
   function toggle(idea: Idea) {
     setSaved((previous) =>
@@ -211,7 +215,11 @@ export function Explorer({
                 <h2 id="destinations" tabIndex={-1}>
                   Featured destinations
                 </h2>
-                <p>Six sample journeys, from island coves to alpine valleys</p>
+                <p>
+                  {featuredCountries.length
+                    ? "Sample journeys and pictured countries"
+                    : "Six sample journeys, from island coves to alpine valleys"}
+                </p>
               </div>
               <button
                 className="text-action"
@@ -234,7 +242,46 @@ export function Explorer({
               {expanded ? (
                 <Cards places list={ideas} {...cardActions} />
               ) : (
-                <Deck {...cardActions} />
+                <>
+                  <Deck {...cardActions} countries={featuredCountries} />
+                  {featuredCountries.some((place) => place.review) && (
+                    <p className="featured-note">
+                      Destination pages are drafts for review. Facts have not
+                      been checked by an editor yet.
+                    </p>
+                  )}
+                </>
+              )}
+              {expanded && featuredCountries.length > 0 && (
+                <div className="featured-countries">
+                  <h3>More countries</h3>
+                  <ul className="destination-grid">
+                    {featuredCountries.map((place) => (
+                      <li key={place.path} className="trip-card">
+                        <Link
+                          href={place.path}
+                          prefetch={false}
+                          className="card-action"
+                          aria-label={place.name}
+                        >
+                          <span className="card-photo">
+                            <Photo name={place.photo} lazy />
+                          </span>
+                          <span className="place-title">
+                            {place.name}
+                            <ArrowRight size={18} aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {featuredCountries.some((place) => place.review) && (
+                    <p className="featured-note">
+                      Destination pages are drafts for review. Facts have not
+                      been checked by an editor yet.
+                    </p>
+                  )}
+                </div>
               )}
             </div>
           </div>

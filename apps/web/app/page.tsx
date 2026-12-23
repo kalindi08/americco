@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { Plus } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
-import { DestinationSections } from "@/features/destinations/home";
+import {
+  DestinationSections,
+  loadFeaturedCountries,
+} from "@/features/destinations/home";
 import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
 import { SiteFooter } from "@/features/home/footer";
@@ -33,6 +36,7 @@ const guide = [
 export default async function Home() {
   await connection();
   const today = new Date().toISOString().slice(0, 10);
+  const featuredCountries = await loadFeaturedCountries();
   return (
     <div id="home" className="homepage" tabIndex={-1}>
       <Explorer
@@ -40,6 +44,7 @@ export default async function Home() {
         today={today}
         enquiries={process.env.ENQUIRIES === "enabled"}
         details={process.env.APP_ENV !== "production"}
+        featuredCountries={featuredCountries}
       />
       <Suspense fallback={null}>
         <DestinationSections />

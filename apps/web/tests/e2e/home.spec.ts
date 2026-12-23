@@ -28,8 +28,9 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await expect(flights).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("#finder")).toBeHidden();
     await page.evaluate(() => document.fonts.ready);
-    const hero = page.locator(".spotlight img");
+    const hero = page.locator(".spotlight img").first();
     await expect(hero).toHaveAttribute("fetchpriority", "high");
+    await expect(page.locator(".ag-panel")).toHaveCount(18);
     const image = await hero.evaluate(async (img) => {
       if (!(img instanceof HTMLImageElement)) throw new Error("Expected image");
       await img.decode();
@@ -95,8 +96,14 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     await expect(skip).toHaveAttribute("href", "#finder");
     await page.getByRole("button", { name: "Next photograph" }).click();
     await expect(page.locator(".location")).toContainText("Zermatt");
+    await page.getByRole("button", { name: "Next photograph" }).click();
+    await expect(page.locator(".location")).toContainText("Cappadocia");
+    await expect(page.locator(".ag-panel--active img")).toHaveAttribute(
+      "alt",
+      "Balloons over Cappadocia at sunrise",
+    );
     await page.getByRole("button", { name: "Previous photograph" }).click();
-    await expect(page.locator(".location")).toContainText("Thailand");
+    await expect(page.locator(".location")).toContainText("Zermatt");
     expect(
       requests.every(
         (url) => new URL(url).origin === new URL(page.url()).origin,
@@ -282,7 +289,7 @@ test("UX-05 filters combine and recover from no matches without sending data", a
   await page.getByRole("button", { name: "Edit search" }).click();
   await expect(page.getByLabel("Destination", { exact: true })).toBeFocused();
   await page.getByRole("button", { name: "Reset", exact: true }).click();
-  await expect(page.locator(".holiday-grid li")).toHaveCount(3);
+  await expect(page.locator(".holiday-grid li")).toHaveCount(6);
   expect(new URL(page.url()).search).toBe("");
   expect(submissions).toEqual([]);
 });
@@ -296,8 +303,12 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
   });
   await page.goto("/");
   const deck = page.locator(".deck");
-  await expect(deck.locator(".deck-card")).toHaveCount(5);
+  await expect(deck.locator(".card-swap-slot")).toHaveCount(18);
   await expect(deck.getByRole("button")).toHaveCount(2);
+  await expect(deck.locator(".deck-action img").first()).toHaveJSProperty(
+    "draggable",
+    false,
+  );
   await expect(
     page.getByRole("button", { name: "Explore Bali" }),
   ).toBeVisible();
@@ -306,19 +317,46 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
     page.getByRole("button", { name: "Explore Dubai" }),
   ).toBeVisible();
   await expect(page.locator(".deck-wrap [aria-live]")).toHaveText(
-    "2 of 6: Dubai, United Arab Emirates",
+    "2 of 18: Dubai, United Arab Emirates",
   );
   await page.getByRole("button", { name: "Show Cappadocia" }).click();
   await expect(
     page.getByRole("button", { name: "Show Cappadocia" }),
   ).toHaveAttribute("aria-current", "true");
   await page.getByRole("button", { name: "Next destination" }).click();
+  await expect(deck.getByRole("link", { name: "Maldives" })).toBeVisible();
+  await expect(deck.getByRole("link", { name: "Maldives" })).toHaveAttribute(
+    "href",
+    "/destinations/maldives",
+  );
+  await expect(page.locator(".deck-wrap [aria-live]")).toHaveText(
+    "7 of 18: Maldives, South Asia",
+  );
+  await expect(deck.getByRole("link", { name: "Maldives" })).toHaveJSProperty(
+    "draggable",
+    false,
+  );
+  await deck.getByRole("link", { name: "Maldives" }).click();
+  await expect(page).toHaveURL(/\/destinations\/maldives$/);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Show Malaysia" }).click();
+  await page.getByRole("button", { name: "Next destination" }).click();
   await expect(
     page.getByRole("button", { name: "Explore Bali" }),
   ).toBeVisible();
+  await expect(page.locator(".featured-countries")).toHaveCount(0);
   await page.getByRole("button", { name: "View all destinations" }).click();
   await expect(deck).toHaveCount(0);
-  await expect(page.locator(".destination-grid li")).toHaveCount(6);
+  await expect(
+    page.locator("#destination-list > .destination-grid li"),
+  ).toHaveCount(6);
+  await expect(page.locator(".featured-countries li")).toHaveCount(12);
+  await expect(
+    page.locator(".featured-countries").getByRole("link", { name: "Maldives" }),
+  ).toHaveAttribute("href", "/destinations/maldives");
+  await expect(
+    page.locator(".featured-countries").getByRole("link", { name: "Thailand" }),
+  ).toHaveCount(0);
   const bali = page.getByRole("button", { name: "Explore Bali" });
   await bali.click();
   const dialog = page.getByRole("dialog");
@@ -337,6 +375,7 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
     page.getByRole("button", { name: "Saved 1 holiday" }),
   ).toBeFocused();
   await page.reload();
+
   await page.getByRole("button", { name: "Saved 0 holidays" }).click();
   await expect(dialog).toContainText("Select the heart");
   await page.keyboard.press("Escape");
@@ -344,6 +383,83 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
   await dialog.getByRole("button", { name: "Beach" }).click();
   await expect(page.locator(".holiday-grid")).toContainText("Krabi");
   expect(errors).toEqual([]);
+});
+
+test("hovering the service dock does not switch the booking form", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    reducedMotion: "no-preference",
+    viewport: { width: 1280, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  const flights = page.getByRole("tab", { name: "Flights" });
+  const hotels = page.getByRole("tab", { name: "Hotels" });
+  await hotels.hover();
+  await expect(flights).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("combobox", { name: "From" })).toBeVisible();
+  await expect
+    .poll(async () =>
+      hotels.evaluate((el) => {
+        const value = getComputedStyle(el).transform;
+        if (value === "none") return 1;
+        return new DOMMatrix(value).a;
+      }),
+    )
+    .toBeGreaterThan(1.04);
+  await page.mouse.move(8, 8);
+  await expect
+    .poll(async () =>
+      hotels.evaluate((el) => {
+        const value = getComputedStyle(el).transform;
+        if (value === "none") return 1;
+        return new DOMMatrix(value).a;
+      }),
+    )
+    .toBeLessThan(1.02);
+  await hotels.click();
+  await expect(hotels).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.getByRole("combobox", { name: "Where to", exact: true }),
+  ).toBeVisible();
+  await context.close();
+});
+
+test("UX-04 pointer drag changes a country card without leaving the homepage", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    reducedMotion: "no-preference",
+    viewport: { width: 1280, height: 900 },
+  });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.goto("/");
+  const deck = page.locator(".deck");
+  await page.getByRole("button", { name: "Show Maldives" }).click();
+  await expect(page.locator(".deck-wrap [aria-live]")).toHaveText(
+    "7 of 18: Maldives, South Asia",
+  );
+  const card = deck.locator(".card-swap-slot[data-front]");
+  await card.hover();
+  const box = await card.boundingBox();
+  expect(box).toBeTruthy();
+  const startX = box!.x + box!.width / 2;
+  const startY = box!.y + box!.height / 2;
+  await page.mouse.move(startX, startY);
+  await page.mouse.down();
+  await page.mouse.move(startX - 40, startY + 150, { steps: 12 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".deck-wrap [aria-live]")).toHaveText(
+    "8 of 18: Vietnam, Southeast Asia",
+  );
+  expect(errors).toEqual([]);
+  await context.close();
 });
 
 test("WEB-03 homepage links to the holiday and destination pages", async ({

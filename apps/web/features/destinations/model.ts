@@ -12,6 +12,13 @@ export type Card = {
   categories: string[];
   review: boolean;
 };
+export type FeaturedCountry = {
+  name: string;
+  path: string;
+  context: string;
+  photo: Photo["key"];
+  review: boolean;
+};
 export type Link = { slug: string; name: string; path: string };
 export type Category = { slug: string; name: string; summary: string };
 export type CategoryCount = Category & { count: number };

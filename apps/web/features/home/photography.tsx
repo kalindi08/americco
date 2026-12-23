@@ -114,15 +114,18 @@ export function Photo({
   name,
   detail = false,
   lazy = false,
+  priority,
   sizes = "(max-width:479px) 92vw, (max-width:1023px) 46vw, (max-width:1440px) 31vw, 408px",
 }: {
   name: Photograph;
   detail?: boolean;
   lazy?: boolean;
+  priority?: boolean;
   sizes?: string;
 }) {
   const { main, compact, wide, alt }: Photo = photos[name];
-  const eager = !lazy && (wide || detail);
+  const eager = priority ?? (!lazy && Boolean(wide || detail));
+  const loadingEager = priority === false || eager;
   return (
     <picture>
       {wide ? (
@@ -142,10 +145,11 @@ export function Photo({
         src={main.src}
         width={main.width}
         height={main.height}
-        loading={eager ? "eager" : "lazy"}
+        loading={loadingEager ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={eager ? "high" : "low"}
         alt={alt}
+        draggable={false}
       />
     </picture>
   );

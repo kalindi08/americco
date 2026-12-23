@@ -63,11 +63,13 @@ clone with `git@github.com:kalindi08/americco.git` instead.
 
 ## 3. Deploy
 
+Push the approved commit to GitHub `main` first. Then on the VPS, as `komal`:
+
 ```sh
-cd ~/americco && bash infra/deploy.sh
+bash /home/komal/projects/americco/scripts/production_deploy.sh
 ```
 
-The script refuses to run if tracked files were edited on the server. It then:
+That one command fetches `origin/main`, rebuilds the stack and smoke-tests the live site. The script refuses to run if tracked files were edited on the server. It then:
 
 1. Checks out `origin/main` detached.
 2. Creates missing secrets in `.local/`. Existing ones are kept.
@@ -78,8 +80,10 @@ The script refuses to run if tracked files were edited on the server. It then:
 
 The first deploy can take a minute longer while the certificate is issued.
 
-**Roll back:** `bash infra/deploy.sh <commit>`. Migrations are additive (RULES), so older code runs on the newer
+**Roll back:** `bash /home/komal/projects/americco/scripts/production_deploy.sh <commit>`. Migrations are additive (RULES), so older code runs on the newer
 schema. If a release needs a destructive migration, restore the pre-deploy backup instead (below).
+
+`SKIP_PULL=1 bash /home/komal/projects/americco/scripts/production_deploy.sh` rebuilds the current checkout without fetching.
 
 **Logs and status:** `docker compose -f compose.prod.yaml ps` and
 `docker compose -f compose.prod.yaml logs --tail 100 caddy web api`.

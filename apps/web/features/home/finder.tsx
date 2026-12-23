@@ -91,10 +91,12 @@ export function Finder({
         options={lengths}
         onChange={(length) => change({ ...value, length })}
       />
-      <Button type="submit" className="panel-action">
-        <Search size={18} />
-        Search holidays
-      </Button>
+      <div className="finder-submit">
+        <Button type="submit" className="panel-action">
+          <Search size={18} />
+          Search holidays
+        </Button>
+      </div>
     </form>
   );
 }
