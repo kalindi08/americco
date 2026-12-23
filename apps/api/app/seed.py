@@ -1,4 +1,4 @@
-"""One-shot worker: imports reviewed content, seeds development samples, purges enquiries."""
+"""One-shot worker: imports reviewed content, seeds labelled sample holidays, purges enquiries."""
 
 import asyncio
 from uuid import UUID
@@ -31,7 +31,8 @@ async def seed(settings: DatabaseSettings) -> None:
                     .values(id=UUID(int=1), slug="local-test")
                     .on_conflict_do_nothing()
                 )
-                await catalog_import.load_packages(conn, catalog)
+            # Labelled sample holidays have no prices and now appear on the live preview.
+            await catalog_import.load_packages(conn, catalog)
             # Retention runs on each start until a scheduled worker exists (JOB-01).
             await conn.execute(delete(Enquiry).where(Enquiry.retention_until <= func.now()))
     finally:

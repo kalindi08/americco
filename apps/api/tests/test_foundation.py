@@ -36,7 +36,6 @@ def client(local: None) -> Iterator[TestClient]:
 @pytest.mark.parametrize(
     ("field", "value"),
     [
-        ("APP_ENV", "production"),
         ("APP_ENV", "test"),
         ("DB_PASSWORD", "too-short"),
         ("DB_USER", "americco_migrator"),
@@ -58,15 +57,16 @@ def test_invalid_config(
 
 def test_production(local: None, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APP_ENV", "production")
-    monkeypatch.setenv("FASTMYTRIP_MODE", "disabled")
+    monkeypatch.setenv("FASTMYTRIP_MODE", "development_mock")
     settings = Settings()
     assert settings.enquiries == "disabled"
-    assert adapter(settings).capabilities().source == "disabled"
+    assert settings.preview_catalog and settings.preview_flights
+    assert adapter(settings).capabilities().source == "development_mock"
 
 
-@pytest.mark.parametrize(("env", "samples"), [("development", True), ("production", False)])
-def test_seed_samples_only_in_development(
-    env: Literal["development", "production"], samples: bool
+@pytest.mark.parametrize(("env", "local_service"), [("development", True), ("production", False)])
+def test_seed_loads_sample_holidays_in_every_preview(
+    env: Literal["development", "production"], local_service: bool
 ) -> None:
     conn = AsyncMock()
 
@@ -85,9 +85,8 @@ def test_seed_samples_only_in_development(
         patch("app.seed.catalog_import.load_packages", AsyncMock()) as packages,
     ):
         asyncio.run(seed(settings))
-    assert photos.called and places.called
-    assert packages.called is samples
-    assert conn.execute.await_count == (2 if samples else 1)
+    assert photos.called and places.called and packages.called
+    assert conn.execute.await_count == (2 if local_service else 1)
     with pytest.raises(RuntimeError):
         asyncio.run(seed(settings.model_copy(update={"db_user": "americco_reader"})))
 

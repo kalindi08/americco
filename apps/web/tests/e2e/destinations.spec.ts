@@ -228,11 +228,11 @@ test("GEO-01 homepage curates destinations without fake numbers", async ({
   await expect(world).not.toContainText(/₹|\$|rating|reviews|% off/i);
 });
 
-test("GEO-01 sitemap lists published pages only", async ({ request }) => {
+test("GEO-01 sitemap lists public destination pages", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.status()).toBe(200);
   const body = await response.text();
   expect(body).toContain("/destinations</loc>");
   expect(body).toContain("/our-offices</loc>");
-  expect(body).not.toContain("/destinations/thailand");
+  expect(body).toContain("/destinations/thailand");
 });

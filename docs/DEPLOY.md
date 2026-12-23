@@ -5,10 +5,12 @@ The public site runs on one Hostinger KVM VPS (Ubuntu 24.04) with Docker Compose
 
 Production differs from local Compose:
 
-- `APP_ENV=production`: drafts, samples and mock fares are hidden; `/foundation` returns 404.
-- FastMyTrip stays `disabled`. Enquiries are off (`ENQUIRIES=disabled`) until the privacy notice and key
+- `APP_ENV=production`: `/foundation` returns 404. Destination drafts in `review`, labelled sample holidays
+  and the labelled sample flight search are public until the client supplies replacement docs.
+- FastMyTrip stays a labelled sample preview (`FASTMYTRIP_MODE=development_mock`). No live fares, booking
+  or partner calls. Enquiries are off (`ENQUIRIES=disabled`) until the privacy notice and key
   management are reviewed (DISC-05).
-- Destination and holiday pages stay empty until an editor publishes entries. Owner-confirmed offices are shown.
+- Owner-confirmed offices are shown. Content can be updated later through the import files.
 - Every response carries `X-Robots-Tag: noindex, nofollow` until SEO-01.
 - Only Caddy publishes ports (80 and 443). The API, Postgres and Redis sit on internal networks.
 

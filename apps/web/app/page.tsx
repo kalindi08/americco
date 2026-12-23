@@ -43,7 +43,7 @@ export default async function Home() {
         brand={<Brand />}
         today={today}
         enquiries={process.env.ENQUIRIES === "enabled"}
-        details={process.env.APP_ENV !== "production"}
+        details
         featuredCountries={featuredCountries}
       />
       <Suspense fallback={null}>

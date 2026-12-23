@@ -39,8 +39,8 @@ async def read[T](
     request: Request, resources: Runtime, work: Callable[[AsyncConnection, bool], Awaitable[T]]
 ) -> T:
     await check_read_limit(request, resources, "catalog")
-    # Samples and content in review are development-only and never served anywhere else.
-    samples = resources.settings.app_env == "development"
+    # Review rows and labelled samples are public on the preview until the client supplies docs.
+    samples = resources.settings.preview_catalog
     try:
         async with asyncio.timeout(3):
             async with connection(resources) as conn:

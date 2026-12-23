@@ -89,7 +89,7 @@ Dependency: UX approval, content inventory, API schema. Mock public catalog duri
 
 | ID | Priority | Status | Task and acceptance |
 |---|---|---|---|
-| AUTH-01 | P0 | TODO | Staff identity + MFA, secure sessions, RBAC/resource-level policies. Verify unauthenticated/unauthorized/disabled account access rejected (FR-16). |
+| AUTH-01 | P0 | TODO (Cursor; Codex is no longer used) | Staff identity + MFA, secure sessions, RBAC/resource-level policies. Verify unauthenticated/unauthorized/disabled account access rejected (FR-16). |
 | CMS-01 | P0 | TODO | Admin catalog and destination CRUD, draft/publish, content/media/SEO validation, audit. Drafts hidden; changes invalidate appropriate public reads (FR-11/19). |
 | CMS-02 | P0 | TODO | Blog and offer editor, expiry handling; image upload signed authorization, type/size/licence metadata and quarantine policy. |
 | LEAD-01 | P0 | IN_PROGRESS (milestone 1 accepted locally; notification, staff view and real data wait on LEAD-02, AUTH-01, DISC-05 and KMS) | Enquiry UI/API, validation, abuse controls, minimized encrypted contact fields, retention; test persistent storage and response states (FR-10/15). |

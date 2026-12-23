@@ -120,6 +120,6 @@ class DevelopmentFlights:
 
 
 def provider_for(settings: Settings) -> FlightProvider | None:
-    if settings.app_env == "development" and settings.fastmytrip_mode == "development_mock":
+    if settings.preview_flights:
         return DevelopmentFlights()
     return None

@@ -8,7 +8,7 @@ from app.destinations.models import Reviewed
 
 
 def visible(model: type[Reviewed], preview: bool) -> ColumnElement[bool]:
-    """Published rows; in local development also rows in review and labelled samples."""
+    """Published rows; on the public preview also rows in review and labelled samples."""
     published = and_(model.status == "published", model.published_at <= func.now())
     if preview:
         return or_(published, model.status == "review")

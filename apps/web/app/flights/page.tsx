@@ -83,15 +83,11 @@ export default async function Flights({
           <div className="container-page hero-top">
             <div className="hero-copy">
               <h1>Find a flight</h1>
-              {process.env.APP_ENV === "production" ? (
-                <p>No live fares or bookings yet.</p>
-              ) : (
-                <p>
-                  Development preview
-                  <br />
-                  Sample routes only. No live fares or bookings.
-                </p>
-              )}
+              <p>
+                Sample routes only
+                <br />
+                No live fares or bookings.
+              </p>
             </div>
             <p className="location">
               <MapPin size={16} /> Cappadocia, Türkiye

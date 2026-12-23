@@ -4,6 +4,14 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### Public preview catalog and Codex handover · 23 Dec 2026
+
+- **Status:** Cursor. Owner asked to put the local catalog on the live website without waiting for verification, and to take over Codex's work.
+- **Owner request:** show destination drafts, sample holidays and the labelled sample flight search on americcoholidays.com. Client docs will update the content later. AUTH-01 is now Cursor's. Codex is no longer used.
+- **Kept off:** enquiries (`ENQUIRIES=disabled`), `/foundation` 404, FastMyTrip booking/handoff, live fares.
+- **Files:** API visibility and seed, `compose.prod.yaml` mock mode, homepage itinerary links, `/flights` copy, sitemap, tests, DEPLOY, DESTINATIONS, MEMORY, TASKS, README.
+- **Verification:** pending local checks, then commit, push and VPS deploy.
+
 ### JobsRow-style VPS deploy script · 23 Dec 2026
 
 - **Status:** Cursor. Owner asked for a JobsRow-like numbered deploy script for this VPS. Local only. Not committed, pushed or deployed.

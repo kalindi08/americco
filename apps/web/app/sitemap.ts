@@ -4,7 +4,7 @@ import { absolute } from "@/features/destinations/seo";
 import { readDirectory, type Card } from "@/features/destinations/model";
 import { listContinents, listCountries } from "@/lib/api/destinations";
 
-// Published pages only. Drafts and entries in review never appear, even in development.
+// Public preview pages, including entries still in review. The site stays noindex until SEO-01.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const pages = ["/", "/destinations", "/holidays", "/flights", "/our-offices"];
@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (let page = 1; page <= 11; page++) {
     const result = await listCountries({ ...readDirectory({}), page });
     if (result.state !== "ok") break;
-    countries.push(...result.data.items.filter((item) => !item.review));
+    countries.push(...result.data.items);
     if (result.data.offset + result.data.limit >= result.data.total) break;
   }
   const continents = await listContinents();

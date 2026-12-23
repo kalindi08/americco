@@ -71,7 +71,7 @@ Run `npm.cmd run contracts` after changing FastAPI schemas. Review the generated
 
 ## Production
 
-The public site runs from `compose.prod.yaml` on one VPS with enquiries off and no samples, drafts or mock fares. Setup, deploys, rollback and backups are in [DEPLOY](docs/DEPLOY.md). Deploys and pushes need the owner's approval.
+The public site runs from `compose.prod.yaml` on one VPS with enquiries off. Destination drafts, labelled sample holidays and the labelled sample flight search are shown until the client supplies replacement docs. Setup, deploys, rollback and backups are in [DEPLOY](docs/DEPLOY.md). Deploys and pushes need the owner's approval.
 
 ## Keeping secrets safe
 

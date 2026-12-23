@@ -46,12 +46,25 @@ class Settings(DatabaseSettings):
     def enquiry_key_bytes(self) -> bytes:
         return bytes.fromhex(self.enquiry_key.get_secret_value())
 
+    @property
+    def preview_catalog(self) -> bool:
+        """Show review rows and labelled samples on the public preview, including production."""
+        return self.app_env in ("development", "production")
+
+    @property
+    def preview_flights(self) -> bool:
+        """Labelled sample flight search. Test stays disabled unless a case enables it."""
+        return self.fastmytrip_mode == "development_mock" and self.app_env in (
+            "development",
+            "production",
+        )
+
     @model_validator(mode="after")
     def restrict_runtime(self) -> Self:
         if self.db_user != "americco_reader":
             raise ValueError("API requires a read-only role")
-        if self.fastmytrip_mode == "development_mock" and self.app_env != "development":
-            raise ValueError("Mock requires the development environment")
+        if self.fastmytrip_mode == "development_mock" and self.app_env == "test":
+            raise ValueError("Mock is not used in the test environment")
         try:
             key = self.enquiry_key_bytes
         except ValueError:

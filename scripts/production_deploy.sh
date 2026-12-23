@@ -125,6 +125,12 @@ echo "/foundation $code"
 	echo "/foundation must not be public (got $code)" >&2
 	exit 1
 }
+code="$(status /destinations/maldives)"
+echo "/destinations/maldives $code"
+[ "$code" = 200 ] || {
+	echo "Smoke test failed for /destinations/maldives (got $code)" >&2
+	exit 1
+}
 code="$(curl -sS -o /dev/null -w '%{http_code}' --resolve "www.$SITE_HOST:443:127.0.0.1" "https://www.$SITE_HOST/" || true)"
 echo "www $code"
 [ "$code" = 301 ] || {

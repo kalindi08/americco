@@ -122,13 +122,15 @@ def test_database_outage(client: TestClient, failure: Exception) -> None:
     assert "private-value" not in result.text
 
 
-def test_samples_only_in_development(client: TestClient) -> None:
+def test_samples_on_preview_and_hidden_in_test(client: TestClient) -> None:
     page = PackagePage(items=[], total=0, offset=0, limit=12)
     with patch.object(queries, "packages", AsyncMock(return_value=page)) as listing:
         client.get("/api/v1/packages")
+        with patch.object(app.state.runtime.settings, "app_env", "production"):
+            client.get("/api/v1/packages")
         with patch.object(app.state.runtime.settings, "app_env", "test"):
             client.get("/api/v1/packages")
-    assert [call.args[2] for call in listing.await_args_list] == [True, False]
+    assert [call.args[2] for call in listing.await_args_list] == [True, True, False]
 
 
 def test_catalogue_has_its_own_rate_limit(client: TestClient) -> None:

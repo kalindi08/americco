@@ -30,6 +30,6 @@ class DevelopmentMock:
 
 
 def adapter(settings: Settings) -> FastMyTrip:
-    if settings.app_env == "development" and settings.fastmytrip_mode == "development_mock":
+    if settings.preview_flights:
         return DevelopmentMock()
     return Disabled()

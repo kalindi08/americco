@@ -9,7 +9,7 @@ This note is the contract for the destination directory, country, city and attra
 | Milestone             | Scope                                                                                                                                                 | Owner      | Status                              |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------- |
 | A · GEO-01            | Data model, read API, directory, region, country, city and attraction pages, homepage sections, `/our-offices`, flight pre-fill, metadata and sitemap | Cursor     | Built, in review                    |
-| B · AUTH-01, AUDIT-01 | Staff identity, MFA, sessions, roles, audit log                                                                                                       | Codex      | Assigned 22 Dec 2026                |
+| B · AUTH-01, AUDIT-01 | Staff identity, MFA, sessions, roles, audit log                                                                                                       | Cursor     | Taken over 23 Dec 2026; Codex is no longer used |
 | B · CMS-01            | Destination create, edit, review, publish and feature screens and admin API on top of AUTH-01                                                         | Unassigned | Waits on AUTH-01                    |
 | C · CMS-02, CACHE-01  | Media upload and variants, managed storage, Redis cache and page revalidation after publishing                                                        | Unassigned | Waits on INF-04 storage choice      |
 | D                     | Security review, measured performance, staging documentation                                                                                          | Unassigned | Staging waits on DISC-04 and INF-04 |
@@ -20,7 +20,7 @@ Until CMS-01 exists, content changes go through the validated JSON import, the s
 
 - Status is `draft`, `review`, `published` or `archived`. Public endpoints return `published` rows whose `published_at` has passed.
 - A row can only be `published` with `published_at` and `last_verified_at` set. The database enforces this.
-- Local review: in the `development` environment only, rows in `review` are also returned, flagged `review: true`, and pages label them **Draft for review**. `draft` rows are never returned. Labelled `sample` rows stay development-only, as in the holiday catalogue.
+- Public preview: in `development` and `production`, rows in `review` are also returned, flagged `review: true`, and pages label them **Draft for review**. `draft` rows are never returned. The owner asked on 23 Dec 2026 to put the current catalog on the live site without waiting for verification; client docs will replace it later.
 - Sections render only when they have content. Visa and entry guidance needs a stated audience (for example "Indian passport holders"), at least one official source and a verification date. Pages say to confirm with the official source and never guarantee eligibility.
 - Opening hours and entry fees need their own verification date. Official websites must be `https`.
 - Photography must be owned or licensed, with creator, licence and alt text. AI-generated pictures of real places are not used as travel photography. Entries without a usable photo use the text layout instead of a stock image.

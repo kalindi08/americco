@@ -199,17 +199,19 @@ CARD = Card(
 )
 
 
-def test_country_filters_and_review_only_in_development(client: TestClient) -> None:
+def test_country_filters_and_review_on_the_public_preview(client: TestClient) -> None:
     page = CardPage(items=[CARD], total=1, offset=0, limit=24)
     with patch.object(queries, "countries", AsyncMock(return_value=page)) as listing:
         result = client.get("/api/v1/destinations/countries?q=thai&category=beach&holidays=true")
+        with patch.object(app.state.runtime.settings, "app_env", "production"):
+            client.get("/api/v1/destinations/countries")
         with patch.object(app.state.runtime.settings, "app_env", "test"):
             client.get("/api/v1/destinations/countries")
     assert result.status_code == 200 and result.json()["items"][0]["review"] is True
     assert result.headers["cache-control"] == "no-store"
     query = listing.await_args_list[0].args[1]
     assert (query.q, query.category, query.holidays) == ("thai", "beach", True)
-    assert [call.args[2] for call in listing.await_args_list] == [True, False]
+    assert [call.args[2] for call in listing.await_args_list] == [True, True, False]
 
 
 def test_destination_reads_share_the_catalogue_limit(client: TestClient) -> None:

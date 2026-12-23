@@ -23,7 +23,7 @@ x-runtime: &runtime
   <<: *backend
   environment:
     APP_ENV: production
-    FASTMYTRIP_MODE: disabled
+    FASTMYTRIP_MODE: development_mock
     ENQUIRIES: disabled
   secrets:
     - source: reader
