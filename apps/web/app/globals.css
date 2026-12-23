@@ -96,3 +96,92 @@
   font-weight: 660;
   margin: 0.25rem 0 0 0.085rem;
 }
+
+/* Page-switch skeletons stay in globals so every route can show them. */
+.skeleton {
+  display: block;
+  border-radius: 0.5rem;
+  background: #dce6e7;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.skeleton-card,
+.skeleton-hero {
+  display: grid;
+  gap: 0.75rem;
+}
+.skeleton-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding-block: clamp(7rem, 10vw, 8.5rem) 2rem;
+}
+.skeleton-photo {
+  aspect-ratio: 3 / 2;
+}
+.skeleton-photo.detail {
+  aspect-ratio: 4 / 3;
+}
+.skeleton-title {
+  height: 3rem;
+  width: min(18rem, 80%);
+}
+.skeleton-line {
+  height: 0.9rem;
+  width: 100%;
+}
+.skeleton-line.short {
+  width: 40%;
+}
+.skeleton-line.medium {
+  width: 70%;
+}
+.route-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: auto;
+  background: var(--background);
+}
+.route-loading .catalog-body {
+  padding-block: 2.5rem 4rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    background: linear-gradient(90deg, #dce6e7 0%, #eef4f4 46%, #dce6e7 92%);
+    background-size: 220% 100%;
+    animation: skeleton-shift 1.15s var(--ease) infinite;
+  }
+  .route-loading {
+    animation: route-loading-in 0.16s var(--ease);
+  }
+}
+@keyframes skeleton-shift {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes route-loading-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 1023px) {
+  .skeleton-grid,
+  .skeleton-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .skeleton-grid,
+  .skeleton-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

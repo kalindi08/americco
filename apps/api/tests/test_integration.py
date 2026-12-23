@@ -95,7 +95,7 @@ async def check_destinations() -> None:
     root = "/api/v1/destinations"
     async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
         listing = (await client.get(f"{root}/countries", params={"limit": 24})).json()
-        assert listing["total"] == 46 and all(item["review"] for item in listing["items"])
+        assert listing["total"] == 192 and all(item["review"] for item in listing["items"])
         holidays = await client.get(f"{root}/countries", params={"holidays": True})
         assert {item["slug"] for item in holidays.json()["items"]} == {
             "india",

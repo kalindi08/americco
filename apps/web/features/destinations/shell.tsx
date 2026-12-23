@@ -6,7 +6,7 @@ import { SiteFooter } from "../home/footer";
 export function Shell({
   children,
   skip = "Skip to details",
-  current = "/destinations",
+  current,
 }: {
   children: ReactNode;
   skip?: string;
@@ -27,12 +27,14 @@ export function Shell({
 export function UnavailablePage({
   title,
   retry,
+  bare = false,
 }: {
   title: string;
   retry: string;
+  bare?: boolean;
 }) {
-  return (
-    <Shell>
+  const body = (
+    <>
       <div className="page-band">
         <div className="container-page">
           <h1>{title}</h1>
@@ -41,6 +43,7 @@ export function UnavailablePage({
       <div id="details" tabIndex={-1} className="container-page catalog-body">
         <Unavailable retry={retry} />
       </div>
-    </Shell>
+    </>
   );
+  return bare ? body : <Shell>{body}</Shell>;
 }

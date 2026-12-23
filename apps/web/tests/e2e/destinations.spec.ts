@@ -56,7 +56,7 @@ test("GEO-01 directory filters live in the URL and can be cleared", async ({
 }) => {
   await page.goto("/destinations");
   await expect(
-    page.getByRole("heading", { name: "46 destinations" }),
+    page.getByRole("heading", { name: "192 destinations" }),
   ).toBeVisible();
   const region = page.getByLabel("Region", { exact: true });
   await page.getByLabel("Continent").selectOption("europe");
@@ -98,7 +98,7 @@ test("GEO-01 ignores unknown or unsafe directory values", async ({ page }) => {
   );
   expect(response?.status()).toBe(200);
   await expect(
-    page.getByRole("heading", { name: "46 destinations" }),
+    page.getByRole("heading", { name: "192 destinations" }),
   ).toBeVisible();
   await expect(page.getByLabel("Search")).toHaveValue("");
   await expect(page.locator('a[href^="https://example.com"]')).toHaveCount(0);
@@ -191,13 +191,9 @@ test("GEO-01 offices are FastMyTrip branches, kept apart from destinations", asy
   page,
 }) => {
   await page.goto("/our-offices");
-  await expect(page.locator(".office-code")).toHaveText([
-    "IN",
-    "US",
-    "GB",
-    "SG",
-    "KE",
-  ]);
+  await expect(page.getByRole("link", { name: /Explore office/ })).toHaveCount(
+    5,
+  );
   await expect(page.getByText(/not office locations/)).toBeVisible();
   await expect(page.locator('a[href^="tel:"], a[href^="mailto:"]')).toHaveCount(
     0,
@@ -205,11 +201,18 @@ test("GEO-01 offices are FastMyTrip branches, kept apart from destinations", asy
   await expect(
     page.getByText("Address and contact details to be confirmed"),
   ).toHaveCount(5);
+  await page
+    .getByRole("link", { name: /Explore office/ })
+    .nth(2)
+    .click();
+  await expect(page).toHaveURL(/\/our-offices\/united-kingdom$/);
 
   await page.goto("/");
-  const presence = page.getByRole("region", { name: "Our global presence" });
+  const presence = page.getByRole("region", {
+    name: "Global reach, local expertise",
+  });
   await expect(presence).toContainText("FastMyTrip");
-  await presence.getByRole("link", { name: "Branch countries" }).click();
+  await presence.getByRole("link", { name: "Explore offices" }).click();
   await expect(page).toHaveURL(/\/our-offices$/);
 });
 
@@ -224,7 +227,7 @@ test("GEO-01 homepage curates destinations without fake numbers", async ({
   await expect(
     world.getByRole("link", { name: "Beach holidays", exact: true }),
   ).toHaveAttribute("href", "/destinations?interest=beach");
-  await expect(world.locator(".place-card").first()).toBeVisible();
+  await expect(world.locator(".continent-card").first()).toBeVisible();
   await expect(world).not.toContainText(/₹|\$|rating|reviews|% off/i);
 });
 
@@ -234,5 +237,7 @@ test("GEO-01 sitemap lists public destination pages", async ({ request }) => {
   const body = await response.text();
   expect(body).toContain("/destinations</loc>");
   expect(body).toContain("/our-offices</loc>");
+  expect(body).toContain("/about</loc>");
   expect(body).toContain("/destinations/thailand");
+  expect(body).toContain("/destinations/ghana");
 });

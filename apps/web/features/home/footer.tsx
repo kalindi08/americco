@@ -18,7 +18,17 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
       links: [
         ["Destinations", "/destinations"],
         ["Holiday packages", "/holidays"],
+        ["Our offices", "/our-offices"],
         ["Travel guide", `${page}#guide`],
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        ["About", "/about"],
+        ["Contact", "/contact"],
+        ["Help", "/help"],
+        ["Customize a holiday", "/customize"],
       ],
     },
   ];

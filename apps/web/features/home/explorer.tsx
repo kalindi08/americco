@@ -25,7 +25,9 @@ import { BusFinder } from "./bus-finder";
 import { SearchPanel, type Tab } from "./search-panel";
 import { Cards } from "./cards";
 import { Deck } from "./deck";
+import { PromoMarquees } from "./promo-marquees";
 import type { FeaturedCountry } from "../destinations/model";
+import type { PackageSummary } from "../catalog/model";
 import {
   filters,
   ideas,
@@ -70,12 +72,14 @@ export function Explorer({
   enquiries,
   details,
   featuredCountries = [],
+  israelPackages = [],
 }: {
   brand: ReactNode;
   today: string;
   enquiries: boolean;
   details: boolean;
   featuredCountries?: FeaturedCountry[];
+  israelPackages?: PackageSummary[];
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
@@ -208,6 +212,7 @@ export function Explorer({
             }}
           />
         </Spotlight>
+        <PromoMarquees packages={israelPackages} />
         <section className="destinations-band" aria-labelledby="destinations">
           <div className="container-page">
             <div className="section-heading">

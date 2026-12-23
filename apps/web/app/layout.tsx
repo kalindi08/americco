@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { RouteLoading } from "@/features/catalog/route-loading";
 import "@fontsource-variable/inter";
 import "./globals.css";
 
@@ -11,7 +12,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Suspense fallback={null}>
+          <RouteLoading />
+        </Suspense>
+      </body>
     </html>
   );
 }

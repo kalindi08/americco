@@ -1,0 +1,4394 @@
+{
+  "checked_on": "2026-12-23",
+  "iso_source": "mledoze/countries, derived from ISO 3166 and UN membership",
+  "zone_source": "IANA tz database zone.tab",
+  "countries": [
+    {
+      "iso2": "AF",
+      "name": "Afghanistan",
+      "official": "Islamic Republic of Afghanistan",
+      "capital": "Kabul",
+      "currencies": [
+        "AFN"
+      ],
+      "languages": [
+        "Dari",
+        "Pashto",
+        "Turkmen"
+      ],
+      "time_zones": [
+        "Asia/Kabul"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AL",
+      "name": "Albania",
+      "official": "Republic of Albania",
+      "capital": "Tirana",
+      "currencies": [
+        "ALL"
+      ],
+      "languages": [
+        "Albanian"
+      ],
+      "time_zones": [
+        "Europe/Tirane"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DZ",
+      "name": "Algeria",
+      "official": "People's Democratic Republic of Algeria",
+      "capital": "Algiers",
+      "currencies": [
+        "DZD"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Africa/Algiers"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AD",
+      "name": "Andorra",
+      "official": "Principality of Andorra",
+      "capital": "Andorra la Vella",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Catalan"
+      ],
+      "time_zones": [
+        "Europe/Andorra"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AO",
+      "name": "Angola",
+      "official": "Republic of Angola",
+      "capital": "Luanda",
+      "currencies": [
+        "AOA"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "Africa/Luanda"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AG",
+      "name": "Antigua and Barbuda",
+      "official": "Antigua and Barbuda",
+      "capital": "Saint John's",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Antigua"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AR",
+      "name": "Argentina",
+      "official": "Argentine Republic",
+      "capital": "Buenos Aires",
+      "currencies": [
+        "ARS"
+      ],
+      "languages": [
+        "Guaraní",
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Argentina/Buenos_Aires",
+        "America/Argentina/Cordoba",
+        "America/Argentina/Salta",
+        "America/Argentina/Jujuy",
+        "America/Argentina/Tucuman",
+        "America/Argentina/Catamarca",
+        "America/Argentina/La_Rioja",
+        "America/Argentina/San_Juan",
+        "America/Argentina/Mendoza",
+        "America/Argentina/San_Luis",
+        "America/Argentina/Rio_Gallegos",
+        "America/Argentina/Ushuaia"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AM",
+      "name": "Armenia",
+      "official": "Republic of Armenia",
+      "capital": "Yerevan",
+      "currencies": [
+        "AMD"
+      ],
+      "languages": [
+        "Armenian"
+      ],
+      "time_zones": [
+        "Asia/Yerevan"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AU",
+      "name": "Australia",
+      "official": "Commonwealth of Australia",
+      "capital": "Canberra",
+      "currencies": [
+        "AUD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Australia/Lord_Howe",
+        "Antarctica/Macquarie",
+        "Australia/Hobart",
+        "Australia/Melbourne",
+        "Australia/Sydney",
+        "Australia/Broken_Hill",
+        "Australia/Brisbane",
+        "Australia/Lindeman",
+        "Australia/Adelaide",
+        "Australia/Darwin",
+        "Australia/Perth",
+        "Australia/Eucla"
+      ],
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AT",
+      "name": "Austria",
+      "official": "Republic of Austria",
+      "capital": "Vienna",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Austro-Bavarian German"
+      ],
+      "time_zones": [
+        "Europe/Vienna"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AZ",
+      "name": "Azerbaijan",
+      "official": "Republic of Azerbaijan",
+      "capital": "Baku",
+      "currencies": [
+        "AZN"
+      ],
+      "languages": [
+        "Azerbaijani",
+        "Russian"
+      ],
+      "time_zones": [
+        "Asia/Baku"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BS",
+      "name": "Bahamas",
+      "official": "Commonwealth of the Bahamas",
+      "capital": "Nassau",
+      "currencies": [
+        "BSD",
+        "USD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Nassau"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BH",
+      "name": "Bahrain",
+      "official": "Kingdom of Bahrain",
+      "capital": "Manama",
+      "currencies": [
+        "BHD"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Bahrain"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BD",
+      "name": "Bangladesh",
+      "official": "People's Republic of Bangladesh",
+      "capital": "Dhaka",
+      "currencies": [
+        "BDT"
+      ],
+      "languages": [
+        "Bengali"
+      ],
+      "time_zones": [
+        "Asia/Dhaka"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BB",
+      "name": "Barbados",
+      "official": "Barbados",
+      "capital": "Bridgetown",
+      "currencies": [
+        "BBD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Barbados"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BY",
+      "name": "Belarus",
+      "official": "Republic of Belarus",
+      "capital": "Minsk",
+      "currencies": [
+        "BYN"
+      ],
+      "languages": [
+        "Belarusian",
+        "Russian"
+      ],
+      "time_zones": [
+        "Europe/Minsk"
+      ],
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BE",
+      "name": "Belgium",
+      "official": "Kingdom of Belgium",
+      "capital": "Brussels",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "German",
+        "French",
+        "Dutch"
+      ],
+      "time_zones": [
+        "Europe/Brussels"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BZ",
+      "name": "Belize",
+      "official": "Belize",
+      "capital": "Belmopan",
+      "currencies": [
+        "BZD"
+      ],
+      "languages": [
+        "Belizean Creole",
+        "English",
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Belize"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BJ",
+      "name": "Benin",
+      "official": "Republic of Benin",
+      "capital": "Porto-Novo",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Porto-Novo"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BT",
+      "name": "Bhutan",
+      "official": "Kingdom of Bhutan",
+      "capital": "Thimphu",
+      "currencies": [
+        "BTN",
+        "INR"
+      ],
+      "languages": [
+        "Dzongkha"
+      ],
+      "time_zones": [
+        "Asia/Thimphu"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BO",
+      "name": "Bolivia",
+      "official": "Plurinational State of Bolivia",
+      "capital": "Sucre",
+      "currencies": [
+        "BOB"
+      ],
+      "languages": [
+        "Aymara",
+        "Guaraní",
+        "Quechua",
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/La_Paz"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BA",
+      "name": "Bosnia and Herzegovina",
+      "official": "Bosnia and Herzegovina",
+      "capital": "Sarajevo",
+      "currencies": [
+        "BAM"
+      ],
+      "languages": [
+        "Bosnian",
+        "Croatian",
+        "Serbian"
+      ],
+      "time_zones": [
+        "Europe/Sarajevo"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BW",
+      "name": "Botswana",
+      "official": "Republic of Botswana",
+      "capital": "Gaborone",
+      "currencies": [
+        "BWP"
+      ],
+      "languages": [
+        "English",
+        "Tswana"
+      ],
+      "time_zones": [
+        "Africa/Gaborone"
+      ],
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BR",
+      "name": "Brazil",
+      "official": "Federative Republic of Brazil",
+      "capital": "Brasília",
+      "currencies": [
+        "BRL"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "America/Noronha",
+        "America/Belem",
+        "America/Fortaleza",
+        "America/Recife",
+        "America/Araguaina",
+        "America/Maceio",
+        "America/Bahia",
+        "America/Sao_Paulo",
+        "America/Campo_Grande",
+        "America/Cuiaba",
+        "America/Santarem",
+        "America/Porto_Velho",
+        "America/Boa_Vista",
+        "America/Manaus",
+        "America/Eirunepe",
+        "America/Rio_Branco"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BN",
+      "name": "Brunei",
+      "official": "Nation of Brunei, Abode of Peace",
+      "capital": "Bandar Seri Begawan",
+      "currencies": [
+        "BND",
+        "SGD"
+      ],
+      "languages": [
+        "Malay"
+      ],
+      "time_zones": [
+        "Asia/Brunei"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BG",
+      "name": "Bulgaria",
+      "official": "Republic of Bulgaria",
+      "capital": "Sofia",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Bulgarian"
+      ],
+      "time_zones": [
+        "Europe/Sofia"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BF",
+      "name": "Burkina Faso",
+      "official": "Burkina Faso",
+      "capital": "Ouagadougou",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Ouagadougou"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "BI",
+      "name": "Burundi",
+      "official": "Republic of Burundi",
+      "capital": "Gitega",
+      "currencies": [
+        "BIF"
+      ],
+      "languages": [
+        "French",
+        "Kirundi"
+      ],
+      "time_zones": [
+        "Africa/Bujumbura"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KH",
+      "name": "Cambodia",
+      "official": "Kingdom of Cambodia",
+      "capital": "Phnom Penh",
+      "currencies": [
+        "KHR",
+        "USD"
+      ],
+      "languages": [
+        "Khmer"
+      ],
+      "time_zones": [
+        "Asia/Phnom_Penh"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CM",
+      "name": "Cameroon",
+      "official": "Republic of Cameroon",
+      "capital": "Yaoundé",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "English",
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Douala"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CA",
+      "name": "Canada",
+      "official": "Canada",
+      "capital": "Ottawa",
+      "currencies": [
+        "CAD"
+      ],
+      "languages": [
+        "English",
+        "French"
+      ],
+      "time_zones": [
+        "America/St_Johns",
+        "America/Halifax",
+        "America/Glace_Bay",
+        "America/Moncton",
+        "America/Goose_Bay",
+        "America/Blanc-Sablon",
+        "America/Toronto",
+        "America/Iqaluit",
+        "America/Atikokan",
+        "America/Winnipeg",
+        "America/Resolute",
+        "America/Rankin_Inlet",
+        "America/Regina",
+        "America/Swift_Current",
+        "America/Edmonton",
+        "America/Cambridge_Bay",
+        "America/Inuvik",
+        "America/Vancouver",
+        "America/Creston",
+        "America/Dawson_Creek",
+        "America/Fort_Nelson",
+        "America/Whitehorse",
+        "America/Dawson"
+      ],
+      "region": "Americas",
+      "subregion": "North America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CV",
+      "name": "Cape Verde",
+      "official": "Republic of Cabo Verde",
+      "capital": "Praia",
+      "currencies": [
+        "CVE"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "Atlantic/Cape_Verde"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CF",
+      "name": "Central African Republic",
+      "official": "Central African Republic",
+      "capital": "Bangui",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "French",
+        "Sango"
+      ],
+      "time_zones": [
+        "Africa/Bangui"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TD",
+      "name": "Chad",
+      "official": "Republic of Chad",
+      "capital": "N'Djamena",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "Arabic",
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Ndjamena"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CL",
+      "name": "Chile",
+      "official": "Republic of Chile",
+      "capital": "Santiago",
+      "currencies": [
+        "CLP"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Santiago",
+        "America/Coyhaique",
+        "America/Punta_Arenas",
+        "Pacific/Easter"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CN",
+      "name": "China",
+      "official": "People's Republic of China",
+      "capital": "Beijing",
+      "currencies": [
+        "CNY"
+      ],
+      "languages": [
+        "Chinese"
+      ],
+      "time_zones": [
+        "Asia/Shanghai",
+        "Asia/Urumqi"
+      ],
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CO",
+      "name": "Colombia",
+      "official": "Republic of Colombia",
+      "capital": "Bogotá",
+      "currencies": [
+        "COP"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Bogota"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KM",
+      "name": "Comoros",
+      "official": "Union of the Comoros",
+      "capital": "Moroni",
+      "currencies": [
+        "KMF"
+      ],
+      "languages": [
+        "Arabic",
+        "French",
+        "Comorian"
+      ],
+      "time_zones": [
+        "Indian/Comoro"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CG",
+      "name": "Congo",
+      "official": "Republic of the Congo",
+      "capital": "Brazzaville",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "French",
+        "Kikongo",
+        "Lingala"
+      ],
+      "time_zones": [
+        "Africa/Brazzaville"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CR",
+      "name": "Costa Rica",
+      "official": "Republic of Costa Rica",
+      "capital": "San José",
+      "currencies": [
+        "CRC"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Costa_Rica"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "HR",
+      "name": "Croatia",
+      "official": "Republic of Croatia",
+      "capital": "Zagreb",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Croatian"
+      ],
+      "time_zones": [
+        "Europe/Zagreb"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CU",
+      "name": "Cuba",
+      "official": "Republic of Cuba",
+      "capital": "Havana",
+      "currencies": [
+        "CUP"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Havana"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CY",
+      "name": "Cyprus",
+      "official": "Republic of Cyprus",
+      "capital": "Nicosia",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Greek",
+        "Turkish"
+      ],
+      "time_zones": [
+        "Asia/Nicosia",
+        "Asia/Famagusta"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CZ",
+      "name": "Czechia",
+      "official": "Czech Republic",
+      "capital": "Prague",
+      "currencies": [
+        "CZK"
+      ],
+      "languages": [
+        "Czech",
+        "Slovak"
+      ],
+      "time_zones": [
+        "Europe/Prague"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CD",
+      "name": "DR Congo",
+      "official": "Democratic Republic of the Congo",
+      "capital": "Kinshasa",
+      "currencies": [
+        "CDF"
+      ],
+      "languages": [
+        "French",
+        "Kikongo",
+        "Lingala",
+        "Tshiluba",
+        "Swahili"
+      ],
+      "time_zones": [
+        "Africa/Kinshasa",
+        "Africa/Lubumbashi"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DK",
+      "name": "Denmark",
+      "official": "Kingdom of Denmark",
+      "capital": "Copenhagen",
+      "currencies": [
+        "DKK"
+      ],
+      "languages": [
+        "Danish"
+      ],
+      "time_zones": [
+        "Europe/Copenhagen"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DJ",
+      "name": "Djibouti",
+      "official": "Republic of Djibouti",
+      "capital": "Djibouti",
+      "currencies": [
+        "DJF"
+      ],
+      "languages": [
+        "Arabic",
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Djibouti"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DM",
+      "name": "Dominica",
+      "official": "Commonwealth of Dominica",
+      "capital": "Roseau",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Dominica"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DO",
+      "name": "Dominican Republic",
+      "official": "Dominican Republic",
+      "capital": "Santo Domingo",
+      "currencies": [
+        "DOP"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Santo_Domingo"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "EC",
+      "name": "Ecuador",
+      "official": "Republic of Ecuador",
+      "capital": "Quito",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Guayaquil",
+        "Pacific/Galapagos"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "EG",
+      "name": "Egypt",
+      "official": "Arab Republic of Egypt",
+      "capital": "Cairo",
+      "currencies": [
+        "EGP"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Africa/Cairo"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SV",
+      "name": "El Salvador",
+      "official": "Republic of El Salvador",
+      "capital": "San Salvador",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/El_Salvador"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GQ",
+      "name": "Equatorial Guinea",
+      "official": "Republic of Equatorial Guinea",
+      "capital": "Ciudad de la Paz",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "French",
+        "Portuguese",
+        "Spanish"
+      ],
+      "time_zones": [
+        "Africa/Malabo"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ER",
+      "name": "Eritrea",
+      "official": "State of Eritrea",
+      "capital": "Asmara",
+      "currencies": [
+        "ERN"
+      ],
+      "languages": [
+        "Arabic",
+        "English",
+        "Tigrinya"
+      ],
+      "time_zones": [
+        "Africa/Asmara"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "EE",
+      "name": "Estonia",
+      "official": "Republic of Estonia",
+      "capital": "Tallinn",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Estonian"
+      ],
+      "time_zones": [
+        "Europe/Tallinn"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SZ",
+      "name": "Eswatini",
+      "official": "Kingdom of Eswatini",
+      "capital": "Lobamba",
+      "currencies": [
+        "SZL",
+        "ZAR"
+      ],
+      "languages": [
+        "English",
+        "Swazi"
+      ],
+      "time_zones": [
+        "Africa/Mbabane"
+      ],
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ET",
+      "name": "Ethiopia",
+      "official": "Federal Democratic Republic of Ethiopia",
+      "capital": "Addis Ababa",
+      "currencies": [
+        "ETB"
+      ],
+      "languages": [
+        "Amharic"
+      ],
+      "time_zones": [
+        "Africa/Addis_Ababa"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "FJ",
+      "name": "Fiji",
+      "official": "Republic of Fiji",
+      "capital": "Suva",
+      "currencies": [
+        "FJD"
+      ],
+      "languages": [
+        "English",
+        "Fijian",
+        "Fiji Hindi"
+      ],
+      "time_zones": [
+        "Pacific/Fiji"
+      ],
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "FI",
+      "name": "Finland",
+      "official": "Republic of Finland",
+      "capital": "Helsinki",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Finnish",
+        "Swedish"
+      ],
+      "time_zones": [
+        "Europe/Helsinki"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "FR",
+      "name": "France",
+      "official": "French Republic",
+      "capital": "Paris",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Europe/Paris"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GA",
+      "name": "Gabon",
+      "official": "Gabonese Republic",
+      "capital": "Libreville",
+      "currencies": [
+        "XAF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Libreville"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GM",
+      "name": "Gambia",
+      "official": "Republic of the Gambia",
+      "capital": "Banjul",
+      "currencies": [
+        "GMD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Banjul"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GE",
+      "name": "Georgia",
+      "official": "Georgia",
+      "capital": "Tbilisi",
+      "currencies": [
+        "GEL"
+      ],
+      "languages": [
+        "Georgian"
+      ],
+      "time_zones": [
+        "Asia/Tbilisi"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "DE",
+      "name": "Germany",
+      "official": "Federal Republic of Germany",
+      "capital": "Berlin",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "German"
+      ],
+      "time_zones": [
+        "Europe/Berlin",
+        "Europe/Busingen"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GH",
+      "name": "Ghana",
+      "official": "Republic of Ghana",
+      "capital": "Accra",
+      "currencies": [
+        "GHS"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Accra"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GR",
+      "name": "Greece",
+      "official": "Hellenic Republic",
+      "capital": "Athens",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Greek"
+      ],
+      "time_zones": [
+        "Europe/Athens"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GD",
+      "name": "Grenada",
+      "official": "Grenada",
+      "capital": "St. George's",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Grenada"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GT",
+      "name": "Guatemala",
+      "official": "Republic of Guatemala",
+      "capital": "Guatemala City",
+      "currencies": [
+        "GTQ"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Guatemala"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GN",
+      "name": "Guinea",
+      "official": "Republic of Guinea",
+      "capital": "Conakry",
+      "currencies": [
+        "GNF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Conakry"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GW",
+      "name": "Guinea-Bissau",
+      "official": "Republic of Guinea-Bissau",
+      "capital": "Bissau",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "Portuguese",
+        "Upper Guinea Creole"
+      ],
+      "time_zones": [
+        "Africa/Bissau"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GY",
+      "name": "Guyana",
+      "official": "Co-operative Republic of Guyana",
+      "capital": "Georgetown",
+      "currencies": [
+        "GYD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Guyana"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "HT",
+      "name": "Haiti",
+      "official": "Republic of Haiti",
+      "capital": "Port-au-Prince",
+      "currencies": [
+        "HTG"
+      ],
+      "languages": [
+        "French",
+        "Haitian Creole"
+      ],
+      "time_zones": [
+        "America/Port-au-Prince"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "HN",
+      "name": "Honduras",
+      "official": "Republic of Honduras",
+      "capital": "Tegucigalpa",
+      "currencies": [
+        "HNL"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Tegucigalpa"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "HU",
+      "name": "Hungary",
+      "official": "Hungary",
+      "capital": "Budapest",
+      "currencies": [
+        "HUF"
+      ],
+      "languages": [
+        "Hungarian"
+      ],
+      "time_zones": [
+        "Europe/Budapest"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IS",
+      "name": "Iceland",
+      "official": "Iceland",
+      "capital": "Reykjavik",
+      "currencies": [
+        "ISK"
+      ],
+      "languages": [
+        "Icelandic"
+      ],
+      "time_zones": [
+        "Atlantic/Reykjavik"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IN",
+      "name": "India",
+      "official": "Republic of India",
+      "capital": "New Delhi",
+      "currencies": [
+        "INR"
+      ],
+      "languages": [
+        "English",
+        "Hindi",
+        "Tamil"
+      ],
+      "time_zones": [
+        "Asia/Kolkata"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ID",
+      "name": "Indonesia",
+      "official": "Republic of Indonesia",
+      "capital": "Jakarta",
+      "currencies": [
+        "IDR"
+      ],
+      "languages": [
+        "Indonesian"
+      ],
+      "time_zones": [
+        "Asia/Jakarta",
+        "Asia/Pontianak",
+        "Asia/Makassar",
+        "Asia/Jayapura"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IR",
+      "name": "Iran",
+      "official": "Islamic Republic of Iran",
+      "capital": "Tehran",
+      "currencies": [
+        "IRR"
+      ],
+      "languages": [
+        "Persian (Farsi)"
+      ],
+      "time_zones": [
+        "Asia/Tehran"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IQ",
+      "name": "Iraq",
+      "official": "Republic of Iraq",
+      "capital": "Baghdad",
+      "currencies": [
+        "IQD"
+      ],
+      "languages": [
+        "Arabic",
+        "Aramaic",
+        "Sorani"
+      ],
+      "time_zones": [
+        "Asia/Baghdad"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IE",
+      "name": "Ireland",
+      "official": "Republic of Ireland",
+      "capital": "Dublin",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "English",
+        "Irish"
+      ],
+      "time_zones": [
+        "Europe/Dublin"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IL",
+      "name": "Israel",
+      "official": "State of Israel",
+      "capital": "Jerusalem",
+      "currencies": [
+        "ILS"
+      ],
+      "languages": [
+        "Arabic",
+        "Hebrew"
+      ],
+      "time_zones": [
+        "Asia/Jerusalem"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "IT",
+      "name": "Italy",
+      "official": "Italian Republic",
+      "capital": "Rome",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Italian"
+      ],
+      "time_zones": [
+        "Europe/Rome"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CI",
+      "name": "Ivory Coast",
+      "official": "Republic of Côte d'Ivoire",
+      "capital": "Yamoussoukro",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Abidjan"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "JM",
+      "name": "Jamaica",
+      "official": "Jamaica",
+      "capital": "Kingston",
+      "currencies": [
+        "JMD"
+      ],
+      "languages": [
+        "English",
+        "Jamaican Patois"
+      ],
+      "time_zones": [
+        "America/Jamaica"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "JP",
+      "name": "Japan",
+      "official": "Japan",
+      "capital": "Tokyo",
+      "currencies": [
+        "JPY"
+      ],
+      "languages": [
+        "Japanese"
+      ],
+      "time_zones": [
+        "Asia/Tokyo"
+      ],
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "JO",
+      "name": "Jordan",
+      "official": "Hashemite Kingdom of Jordan",
+      "capital": "Amman",
+      "currencies": [
+        "JOD"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Amman"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KZ",
+      "name": "Kazakhstan",
+      "official": "Republic of Kazakhstan",
+      "capital": "Astana",
+      "currencies": [
+        "KZT"
+      ],
+      "languages": [
+        "Kazakh",
+        "Russian"
+      ],
+      "time_zones": [
+        "Asia/Almaty",
+        "Asia/Qyzylorda",
+        "Asia/Qostanay",
+        "Asia/Aqtobe",
+        "Asia/Aqtau",
+        "Asia/Atyrau",
+        "Asia/Oral"
+      ],
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KE",
+      "name": "Kenya",
+      "official": "Republic of Kenya",
+      "capital": "Nairobi",
+      "currencies": [
+        "KES"
+      ],
+      "languages": [
+        "English",
+        "Swahili"
+      ],
+      "time_zones": [
+        "Africa/Nairobi"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KI",
+      "name": "Kiribati",
+      "official": "Independent and Sovereign Republic of Kiribati",
+      "capital": "South Tarawa",
+      "currencies": [
+        "AUD",
+        "KID"
+      ],
+      "languages": [
+        "English",
+        "Gilbertese"
+      ],
+      "time_zones": [
+        "Pacific/Tarawa",
+        "Pacific/Kanton",
+        "Pacific/Kiritimati"
+      ],
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KW",
+      "name": "Kuwait",
+      "official": "State of Kuwait",
+      "capital": "Kuwait City",
+      "currencies": [
+        "KWD"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Kuwait"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KG",
+      "name": "Kyrgyzstan",
+      "official": "Kyrgyz Republic",
+      "capital": "Bishkek",
+      "currencies": [
+        "KGS"
+      ],
+      "languages": [
+        "Kyrgyz",
+        "Russian"
+      ],
+      "time_zones": [
+        "Asia/Bishkek"
+      ],
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LA",
+      "name": "Laos",
+      "official": "Lao People's Democratic Republic",
+      "capital": "Vientiane",
+      "currencies": [
+        "LAK"
+      ],
+      "languages": [
+        "Lao"
+      ],
+      "time_zones": [
+        "Asia/Vientiane"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LV",
+      "name": "Latvia",
+      "official": "Republic of Latvia",
+      "capital": "Riga",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Latvian"
+      ],
+      "time_zones": [
+        "Europe/Riga"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LB",
+      "name": "Lebanon",
+      "official": "Lebanese Republic",
+      "capital": "Beirut",
+      "currencies": [
+        "LBP"
+      ],
+      "languages": [
+        "Arabic",
+        "French"
+      ],
+      "time_zones": [
+        "Asia/Beirut"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LS",
+      "name": "Lesotho",
+      "official": "Kingdom of Lesotho",
+      "capital": "Maseru",
+      "currencies": [
+        "LSL",
+        "ZAR"
+      ],
+      "languages": [
+        "English",
+        "Sotho"
+      ],
+      "time_zones": [
+        "Africa/Maseru"
+      ],
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LR",
+      "name": "Liberia",
+      "official": "Republic of Liberia",
+      "capital": "Monrovia",
+      "currencies": [
+        "LRD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Monrovia"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LY",
+      "name": "Libya",
+      "official": "State of Libya",
+      "capital": "Tripoli",
+      "currencies": [
+        "LYD"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Africa/Tripoli"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LI",
+      "name": "Liechtenstein",
+      "official": "Principality of Liechtenstein",
+      "capital": "Vaduz",
+      "currencies": [
+        "CHF"
+      ],
+      "languages": [
+        "German"
+      ],
+      "time_zones": [
+        "Europe/Vaduz"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LT",
+      "name": "Lithuania",
+      "official": "Republic of Lithuania",
+      "capital": "Vilnius",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Lithuanian"
+      ],
+      "time_zones": [
+        "Europe/Vilnius"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LU",
+      "name": "Luxembourg",
+      "official": "Grand Duchy of Luxembourg",
+      "capital": "Luxembourg",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "German",
+        "French",
+        "Luxembourgish"
+      ],
+      "time_zones": [
+        "Europe/Luxembourg"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MG",
+      "name": "Madagascar",
+      "official": "Republic of Madagascar",
+      "capital": "Antananarivo",
+      "currencies": [
+        "MGA"
+      ],
+      "languages": [
+        "French",
+        "Malagasy"
+      ],
+      "time_zones": [
+        "Indian/Antananarivo"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MW",
+      "name": "Malawi",
+      "official": "Republic of Malawi",
+      "capital": "Lilongwe",
+      "currencies": [
+        "MWK"
+      ],
+      "languages": [
+        "English",
+        "Chewa"
+      ],
+      "time_zones": [
+        "Africa/Blantyre"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MY",
+      "name": "Malaysia",
+      "official": "Malaysia",
+      "capital": "Kuala Lumpur",
+      "currencies": [
+        "MYR"
+      ],
+      "languages": [
+        "English",
+        "Malay"
+      ],
+      "time_zones": [
+        "Asia/Kuala_Lumpur",
+        "Asia/Kuching"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MV",
+      "name": "Maldives",
+      "official": "Republic of the Maldives",
+      "capital": "Malé",
+      "currencies": [
+        "MVR"
+      ],
+      "languages": [
+        "Maldivian"
+      ],
+      "time_zones": [
+        "Indian/Maldives"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ML",
+      "name": "Mali",
+      "official": "Republic of Mali",
+      "capital": "Bamako",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Bamako"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MT",
+      "name": "Malta",
+      "official": "Republic of Malta",
+      "capital": "Valletta",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "English",
+        "Maltese"
+      ],
+      "time_zones": [
+        "Europe/Malta"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MH",
+      "name": "Marshall Islands",
+      "official": "Republic of the Marshall Islands",
+      "capital": "Majuro",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "English",
+        "Marshallese"
+      ],
+      "time_zones": [
+        "Pacific/Majuro",
+        "Pacific/Kwajalein"
+      ],
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MR",
+      "name": "Mauritania",
+      "official": "Islamic Republic of Mauritania",
+      "capital": "Nouakchott",
+      "currencies": [
+        "MRU"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Africa/Nouakchott"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MU",
+      "name": "Mauritius",
+      "official": "Republic of Mauritius",
+      "capital": "Port Louis",
+      "currencies": [
+        "MUR"
+      ],
+      "languages": [
+        "English",
+        "French",
+        "Mauritian Creole"
+      ],
+      "time_zones": [
+        "Indian/Mauritius"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MX",
+      "name": "Mexico",
+      "official": "United Mexican States",
+      "capital": "Mexico City",
+      "currencies": [
+        "MXN"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Mexico_City",
+        "America/Cancun",
+        "America/Merida",
+        "America/Monterrey",
+        "America/Matamoros",
+        "America/Chihuahua",
+        "America/Ciudad_Juarez",
+        "America/Ojinaga",
+        "America/Mazatlan",
+        "America/Bahia_Banderas",
+        "America/Hermosillo",
+        "America/Tijuana"
+      ],
+      "region": "Americas",
+      "subregion": "North America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "FM",
+      "name": "Micronesia",
+      "official": "Federated States of Micronesia",
+      "capital": "Palikir",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Pacific/Chuuk",
+        "Pacific/Pohnpei",
+        "Pacific/Kosrae"
+      ],
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MD",
+      "name": "Moldova",
+      "official": "Republic of Moldova",
+      "capital": "Chișinău",
+      "currencies": [
+        "MDL"
+      ],
+      "languages": [
+        "Moldavian"
+      ],
+      "time_zones": [
+        "Europe/Chisinau"
+      ],
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MC",
+      "name": "Monaco",
+      "official": "Principality of Monaco",
+      "capital": "Monaco",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Europe/Monaco"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MN",
+      "name": "Mongolia",
+      "official": "Mongolia",
+      "capital": "Ulan Bator",
+      "currencies": [
+        "MNT"
+      ],
+      "languages": [
+        "Mongolian"
+      ],
+      "time_zones": [
+        "Asia/Ulaanbaatar",
+        "Asia/Hovd"
+      ],
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ME",
+      "name": "Montenegro",
+      "official": "Montenegro",
+      "capital": "Podgorica",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Montenegrin"
+      ],
+      "time_zones": [
+        "Europe/Podgorica"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MA",
+      "name": "Morocco",
+      "official": "Kingdom of Morocco",
+      "capital": "Rabat",
+      "currencies": [
+        "MAD"
+      ],
+      "languages": [
+        "Arabic",
+        "Berber"
+      ],
+      "time_zones": [
+        "Africa/Casablanca"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MZ",
+      "name": "Mozambique",
+      "official": "Republic of Mozambique",
+      "capital": "Maputo",
+      "currencies": [
+        "MZN"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "Africa/Maputo"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MM",
+      "name": "Myanmar",
+      "official": "Republic of the Union of Myanmar",
+      "capital": "Naypyidaw",
+      "currencies": [
+        "MMK"
+      ],
+      "languages": [
+        "Burmese"
+      ],
+      "time_zones": [
+        "Asia/Yangon"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NA",
+      "name": "Namibia",
+      "official": "Republic of Namibia",
+      "capital": "Windhoek",
+      "currencies": [
+        "NAD",
+        "ZAR"
+      ],
+      "languages": [
+        "Afrikaans",
+        "German",
+        "English",
+        "Herero",
+        "Khoekhoe",
+        "Kwangali",
+        "Lozi",
+        "Ndonga",
+        "Tswana"
+      ],
+      "time_zones": [
+        "Africa/Windhoek"
+      ],
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NR",
+      "name": "Nauru",
+      "official": "Republic of Nauru",
+      "capital": "Yaren",
+      "currencies": [
+        "AUD"
+      ],
+      "languages": [
+        "English",
+        "Nauru"
+      ],
+      "time_zones": [
+        "Pacific/Nauru"
+      ],
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NP",
+      "name": "Nepal",
+      "official": "Federal Democratic Republic of Nepal",
+      "capital": "Kathmandu",
+      "currencies": [
+        "NPR"
+      ],
+      "languages": [
+        "Nepali"
+      ],
+      "time_zones": [
+        "Asia/Kathmandu"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NL",
+      "name": "Netherlands",
+      "official": "Kingdom of the Netherlands",
+      "capital": "Amsterdam",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Dutch"
+      ],
+      "time_zones": [
+        "Europe/Amsterdam"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NZ",
+      "name": "New Zealand",
+      "official": "New Zealand",
+      "capital": "Wellington",
+      "currencies": [
+        "NZD"
+      ],
+      "languages": [
+        "English",
+        "Māori",
+        "New Zealand Sign Language"
+      ],
+      "time_zones": [
+        "Pacific/Auckland",
+        "Pacific/Chatham"
+      ],
+      "region": "Oceania",
+      "subregion": "Australia and New Zealand",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NI",
+      "name": "Nicaragua",
+      "official": "Republic of Nicaragua",
+      "capital": "Managua",
+      "currencies": [
+        "NIO"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Managua"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NE",
+      "name": "Niger",
+      "official": "Republic of Niger",
+      "capital": "Niamey",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Niamey"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NG",
+      "name": "Nigeria",
+      "official": "Federal Republic of Nigeria",
+      "capital": "Abuja",
+      "currencies": [
+        "NGN"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Lagos"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KP",
+      "name": "North Korea",
+      "official": "Democratic People's Republic of Korea",
+      "capital": "Pyongyang",
+      "currencies": [
+        "KPW"
+      ],
+      "languages": [
+        "Korean"
+      ],
+      "time_zones": [
+        "Asia/Pyongyang"
+      ],
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "MK",
+      "name": "North Macedonia",
+      "official": "Republic of North Macedonia",
+      "capital": "Skopje",
+      "currencies": [
+        "MKD"
+      ],
+      "languages": [
+        "Macedonian"
+      ],
+      "time_zones": [
+        "Europe/Skopje"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "NO",
+      "name": "Norway",
+      "official": "Kingdom of Norway",
+      "capital": "Oslo",
+      "currencies": [
+        "NOK"
+      ],
+      "languages": [
+        "Norwegian Nynorsk",
+        "Norwegian Bokmål",
+        "Sami"
+      ],
+      "time_zones": [
+        "Europe/Oslo"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "OM",
+      "name": "Oman",
+      "official": "Sultanate of Oman",
+      "capital": "Muscat",
+      "currencies": [
+        "OMR"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Muscat"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PK",
+      "name": "Pakistan",
+      "official": "Islamic Republic of Pakistan",
+      "capital": "Islamabad",
+      "currencies": [
+        "PKR"
+      ],
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "time_zones": [
+        "Asia/Karachi"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PW",
+      "name": "Palau",
+      "official": "Republic of Palau",
+      "capital": "Ngerulmud",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "English",
+        "Palauan"
+      ],
+      "time_zones": [
+        "Pacific/Palau"
+      ],
+      "region": "Oceania",
+      "subregion": "Micronesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PA",
+      "name": "Panama",
+      "official": "Republic of Panama",
+      "capital": "Panama City",
+      "currencies": [
+        "PAB",
+        "USD"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Panama"
+      ],
+      "region": "Americas",
+      "subregion": "Central America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PG",
+      "name": "Papua New Guinea",
+      "official": "Independent State of Papua New Guinea",
+      "capital": "Port Moresby",
+      "currencies": [
+        "PGK"
+      ],
+      "languages": [
+        "English",
+        "Hiri Motu",
+        "Tok Pisin"
+      ],
+      "time_zones": [
+        "Pacific/Port_Moresby",
+        "Pacific/Bougainville"
+      ],
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PY",
+      "name": "Paraguay",
+      "official": "Republic of Paraguay",
+      "capital": "Asunción",
+      "currencies": [
+        "PYG"
+      ],
+      "languages": [
+        "Guaraní",
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Asuncion"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PE",
+      "name": "Peru",
+      "official": "Republic of Peru",
+      "capital": "Lima",
+      "currencies": [
+        "PEN"
+      ],
+      "languages": [
+        "Aymara",
+        "Quechua",
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Lima"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PH",
+      "name": "Philippines",
+      "official": "Republic of the Philippines",
+      "capital": "Manila",
+      "currencies": [
+        "PHP"
+      ],
+      "languages": [
+        "English",
+        "Filipino"
+      ],
+      "time_zones": [
+        "Asia/Manila"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PL",
+      "name": "Poland",
+      "official": "Republic of Poland",
+      "capital": "Warsaw",
+      "currencies": [
+        "PLN"
+      ],
+      "languages": [
+        "Polish"
+      ],
+      "time_zones": [
+        "Europe/Warsaw"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "PT",
+      "name": "Portugal",
+      "official": "Portuguese Republic",
+      "capital": "Lisbon",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "Europe/Lisbon",
+        "Atlantic/Madeira",
+        "Atlantic/Azores"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "QA",
+      "name": "Qatar",
+      "official": "State of Qatar",
+      "capital": "Doha",
+      "currencies": [
+        "QAR"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Qatar"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "RO",
+      "name": "Romania",
+      "official": "Romania",
+      "capital": "Bucharest",
+      "currencies": [
+        "RON"
+      ],
+      "languages": [
+        "Romanian"
+      ],
+      "time_zones": [
+        "Europe/Bucharest"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "RU",
+      "name": "Russia",
+      "official": "Russian Federation",
+      "capital": "Moscow",
+      "currencies": [
+        "RUB"
+      ],
+      "languages": [
+        "Russian"
+      ],
+      "time_zones": [
+        "Europe/Kaliningrad",
+        "Europe/Moscow",
+        "Europe/Kirov",
+        "Europe/Volgograd",
+        "Europe/Astrakhan",
+        "Europe/Saratov",
+        "Europe/Ulyanovsk",
+        "Europe/Samara",
+        "Asia/Yekaterinburg",
+        "Asia/Omsk",
+        "Asia/Novosibirsk",
+        "Asia/Barnaul",
+        "Asia/Tomsk",
+        "Asia/Novokuznetsk",
+        "Asia/Krasnoyarsk",
+        "Asia/Irkutsk",
+        "Asia/Chita",
+        "Asia/Yakutsk",
+        "Asia/Khandyga",
+        "Asia/Vladivostok",
+        "Asia/Ust-Nera",
+        "Asia/Magadan",
+        "Asia/Sakhalin",
+        "Asia/Srednekolymsk",
+        "Asia/Kamchatka",
+        "Asia/Anadyr"
+      ],
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "RW",
+      "name": "Rwanda",
+      "official": "Republic of Rwanda",
+      "capital": "Kigali",
+      "currencies": [
+        "RWF"
+      ],
+      "languages": [
+        "English",
+        "French",
+        "Kinyarwanda"
+      ],
+      "time_zones": [
+        "Africa/Kigali"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KN",
+      "name": "Saint Kitts and Nevis",
+      "official": "Federation of Saint Christopher and Nevis",
+      "capital": "Basseterre",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/St_Kitts"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LC",
+      "name": "Saint Lucia",
+      "official": "Saint Lucia",
+      "capital": "Castries",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/St_Lucia"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "VC",
+      "name": "Saint Vincent and the Grenadines",
+      "official": "Saint Vincent and the Grenadines",
+      "capital": "Kingstown",
+      "currencies": [
+        "XCD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/St_Vincent"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "WS",
+      "name": "Samoa",
+      "official": "Independent State of Samoa",
+      "capital": "Apia",
+      "currencies": [
+        "WST"
+      ],
+      "languages": [
+        "English",
+        "Samoan"
+      ],
+      "time_zones": [
+        "Pacific/Apia"
+      ],
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SM",
+      "name": "San Marino",
+      "official": "Most Serene Republic of San Marino",
+      "capital": "City of San Marino",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Italian"
+      ],
+      "time_zones": [
+        "Europe/San_Marino"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SA",
+      "name": "Saudi Arabia",
+      "official": "Kingdom of Saudi Arabia",
+      "capital": "Riyadh",
+      "currencies": [
+        "SAR"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Riyadh"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SN",
+      "name": "Senegal",
+      "official": "Republic of Senegal",
+      "capital": "Dakar",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Dakar"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "RS",
+      "name": "Serbia",
+      "official": "Republic of Serbia",
+      "capital": "Belgrade",
+      "currencies": [
+        "RSD"
+      ],
+      "languages": [
+        "Serbian"
+      ],
+      "time_zones": [
+        "Europe/Belgrade"
+      ],
+      "region": "Europe",
+      "subregion": "Southeast Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SC",
+      "name": "Seychelles",
+      "official": "Republic of Seychelles",
+      "capital": "Victoria",
+      "currencies": [
+        "SCR"
+      ],
+      "languages": [
+        "Seychellois Creole",
+        "English",
+        "French"
+      ],
+      "time_zones": [
+        "Indian/Mahe"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SL",
+      "name": "Sierra Leone",
+      "official": "Republic of Sierra Leone",
+      "capital": "Freetown",
+      "currencies": [
+        "SLE"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Freetown"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SG",
+      "name": "Singapore",
+      "official": "Republic of Singapore",
+      "capital": "Singapore",
+      "currencies": [
+        "SGD"
+      ],
+      "languages": [
+        "English",
+        "Malay",
+        "Tamil",
+        "Chinese"
+      ],
+      "time_zones": [
+        "Asia/Singapore"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SK",
+      "name": "Slovakia",
+      "official": "Slovak Republic",
+      "capital": "Bratislava",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Slovak"
+      ],
+      "time_zones": [
+        "Europe/Bratislava"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SI",
+      "name": "Slovenia",
+      "official": "Republic of Slovenia",
+      "capital": "Ljubljana",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Slovene"
+      ],
+      "time_zones": [
+        "Europe/Ljubljana"
+      ],
+      "region": "Europe",
+      "subregion": "Central Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SB",
+      "name": "Solomon Islands",
+      "official": "Solomon Islands",
+      "capital": "Honiara",
+      "currencies": [
+        "SBD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Pacific/Guadalcanal"
+      ],
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SO",
+      "name": "Somalia",
+      "official": "Federal Republic of Somalia",
+      "capital": "Mogadishu",
+      "currencies": [
+        "SOS"
+      ],
+      "languages": [
+        "Arabic",
+        "Somali"
+      ],
+      "time_zones": [
+        "Africa/Mogadishu"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ZA",
+      "name": "South Africa",
+      "official": "Republic of South Africa",
+      "capital": "Pretoria",
+      "currencies": [
+        "ZAR"
+      ],
+      "languages": [
+        "Afrikaans",
+        "English",
+        "Southern Ndebele",
+        "Northern Sotho",
+        "Southern Sotho",
+        "Swazi",
+        "Tswana",
+        "Tsonga",
+        "Venda",
+        "Xhosa",
+        "Zulu"
+      ],
+      "time_zones": [
+        "Africa/Johannesburg"
+      ],
+      "region": "Africa",
+      "subregion": "Southern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "KR",
+      "name": "South Korea",
+      "official": "Republic of Korea",
+      "capital": "Seoul",
+      "currencies": [
+        "KRW"
+      ],
+      "languages": [
+        "Korean"
+      ],
+      "time_zones": [
+        "Asia/Seoul"
+      ],
+      "region": "Asia",
+      "subregion": "Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SS",
+      "name": "South Sudan",
+      "official": "Republic of South Sudan",
+      "capital": "Juba",
+      "currencies": [
+        "SSP"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Juba"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ES",
+      "name": "Spain",
+      "official": "Kingdom of Spain",
+      "capital": "Madrid",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "Europe/Madrid",
+        "Africa/Ceuta",
+        "Atlantic/Canary"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "LK",
+      "name": "Sri Lanka",
+      "official": "Democratic Socialist Republic of Sri Lanka",
+      "capital": "Colombo",
+      "currencies": [
+        "LKR"
+      ],
+      "languages": [
+        "Sinhala",
+        "Tamil"
+      ],
+      "time_zones": [
+        "Asia/Colombo"
+      ],
+      "region": "Asia",
+      "subregion": "Southern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SD",
+      "name": "Sudan",
+      "official": "Republic of the Sudan",
+      "capital": "Khartoum",
+      "currencies": [
+        "SDG"
+      ],
+      "languages": [
+        "Arabic",
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Khartoum"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SR",
+      "name": "Suriname",
+      "official": "Republic of Suriname",
+      "capital": "Paramaribo",
+      "currencies": [
+        "SRD"
+      ],
+      "languages": [
+        "Dutch"
+      ],
+      "time_zones": [
+        "America/Paramaribo"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SE",
+      "name": "Sweden",
+      "official": "Kingdom of Sweden",
+      "capital": "Stockholm",
+      "currencies": [
+        "SEK"
+      ],
+      "languages": [
+        "Swedish"
+      ],
+      "time_zones": [
+        "Europe/Stockholm"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "CH",
+      "name": "Switzerland",
+      "official": "Swiss Confederation",
+      "capital": "Bern",
+      "currencies": [
+        "CHF"
+      ],
+      "languages": [
+        "French",
+        "Swiss German",
+        "Italian",
+        "Romansh"
+      ],
+      "time_zones": [
+        "Europe/Zurich"
+      ],
+      "region": "Europe",
+      "subregion": "Western Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "SY",
+      "name": "Syria",
+      "official": "Syrian Arab Republic",
+      "capital": "Damascus",
+      "currencies": [
+        "SYP"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Damascus"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ST",
+      "name": "São Tomé and Príncipe",
+      "official": "Democratic Republic of São Tomé and Príncipe",
+      "capital": "São Tomé",
+      "currencies": [
+        "STN"
+      ],
+      "languages": [
+        "Portuguese"
+      ],
+      "time_zones": [
+        "Africa/Sao_Tome"
+      ],
+      "region": "Africa",
+      "subregion": "Middle Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TJ",
+      "name": "Tajikistan",
+      "official": "Republic of Tajikistan",
+      "capital": "Dushanbe",
+      "currencies": [
+        "TJS"
+      ],
+      "languages": [
+        "Russian",
+        "Tajik"
+      ],
+      "time_zones": [
+        "Asia/Dushanbe"
+      ],
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TZ",
+      "name": "Tanzania",
+      "official": "United Republic of Tanzania",
+      "capital": "Dodoma",
+      "currencies": [
+        "TZS"
+      ],
+      "languages": [
+        "English",
+        "Swahili"
+      ],
+      "time_zones": [
+        "Africa/Dar_es_Salaam"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TH",
+      "name": "Thailand",
+      "official": "Kingdom of Thailand",
+      "capital": "Bangkok",
+      "currencies": [
+        "THB"
+      ],
+      "languages": [
+        "Thai"
+      ],
+      "time_zones": [
+        "Asia/Bangkok"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TL",
+      "name": "Timor-Leste",
+      "official": "Democratic Republic of Timor-Leste",
+      "capital": "Dili",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "Portuguese",
+        "Tetum"
+      ],
+      "time_zones": [
+        "Asia/Dili"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TG",
+      "name": "Togo",
+      "official": "Togolese Republic",
+      "capital": "Lomé",
+      "currencies": [
+        "XOF"
+      ],
+      "languages": [
+        "French"
+      ],
+      "time_zones": [
+        "Africa/Lome"
+      ],
+      "region": "Africa",
+      "subregion": "Western Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TO",
+      "name": "Tonga",
+      "official": "Kingdom of Tonga",
+      "capital": "Nuku'alofa",
+      "currencies": [
+        "TOP"
+      ],
+      "languages": [
+        "English",
+        "Tongan"
+      ],
+      "time_zones": [
+        "Pacific/Tongatapu"
+      ],
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TT",
+      "name": "Trinidad and Tobago",
+      "official": "Republic of Trinidad and Tobago",
+      "capital": "Port of Spain",
+      "currencies": [
+        "TTD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/Port_of_Spain"
+      ],
+      "region": "Americas",
+      "subregion": "Caribbean",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TN",
+      "name": "Tunisia",
+      "official": "Tunisian Republic",
+      "capital": "Tunis",
+      "currencies": [
+        "TND"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Africa/Tunis"
+      ],
+      "region": "Africa",
+      "subregion": "Northern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TM",
+      "name": "Turkmenistan",
+      "official": "Turkmenistan",
+      "capital": "Ashgabat",
+      "currencies": [
+        "TMT"
+      ],
+      "languages": [
+        "Russian",
+        "Turkmen"
+      ],
+      "time_zones": [
+        "Asia/Ashgabat"
+      ],
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TV",
+      "name": "Tuvalu",
+      "official": "Tuvalu",
+      "capital": "Funafuti",
+      "currencies": [
+        "AUD",
+        "TVD"
+      ],
+      "languages": [
+        "English",
+        "Tuvaluan"
+      ],
+      "time_zones": [
+        "Pacific/Funafuti"
+      ],
+      "region": "Oceania",
+      "subregion": "Polynesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "TR",
+      "name": "Türkiye",
+      "official": "Republic of Türkiye",
+      "capital": "Ankara",
+      "currencies": [
+        "TRY"
+      ],
+      "languages": [
+        "Turkish"
+      ],
+      "time_zones": [
+        "Europe/Istanbul"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "UG",
+      "name": "Uganda",
+      "official": "Republic of Uganda",
+      "capital": "Kampala",
+      "currencies": [
+        "UGX"
+      ],
+      "languages": [
+        "English",
+        "Swahili"
+      ],
+      "time_zones": [
+        "Africa/Kampala"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "UA",
+      "name": "Ukraine",
+      "official": "Ukraine",
+      "capital": "Kyiv",
+      "currencies": [
+        "UAH"
+      ],
+      "languages": [
+        "Ukrainian"
+      ],
+      "time_zones": [
+        "Europe/Simferopol",
+        "Europe/Kyiv"
+      ],
+      "region": "Europe",
+      "subregion": "Eastern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "AE",
+      "name": "United Arab Emirates",
+      "official": "United Arab Emirates",
+      "capital": "Abu Dhabi",
+      "currencies": [
+        "AED"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Dubai"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "GB",
+      "name": "United Kingdom",
+      "official": "United Kingdom of Great Britain and Northern Ireland",
+      "capital": "London",
+      "currencies": [
+        "GBP"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Europe/London"
+      ],
+      "region": "Europe",
+      "subregion": "Northern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "US",
+      "name": "United States",
+      "official": "United States of America",
+      "capital": "Washington D.C.",
+      "currencies": [
+        "USD"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "America/New_York",
+        "America/Detroit",
+        "America/Kentucky/Louisville",
+        "America/Kentucky/Monticello",
+        "America/Indiana/Indianapolis",
+        "America/Indiana/Vincennes",
+        "America/Indiana/Winamac",
+        "America/Indiana/Marengo",
+        "America/Indiana/Petersburg",
+        "America/Indiana/Vevay",
+        "America/Chicago",
+        "America/Indiana/Tell_City",
+        "America/Indiana/Knox",
+        "America/Menominee",
+        "America/North_Dakota/Center",
+        "America/North_Dakota/New_Salem",
+        "America/North_Dakota/Beulah",
+        "America/Denver",
+        "America/Boise",
+        "America/Phoenix",
+        "America/Los_Angeles",
+        "America/Anchorage",
+        "America/Juneau",
+        "America/Sitka",
+        "America/Metlakatla",
+        "America/Yakutat",
+        "America/Nome",
+        "America/Adak",
+        "Pacific/Honolulu"
+      ],
+      "region": "Americas",
+      "subregion": "North America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "UY",
+      "name": "Uruguay",
+      "official": "Oriental Republic of Uruguay",
+      "capital": "Montevideo",
+      "currencies": [
+        "UYU"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Montevideo"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "UZ",
+      "name": "Uzbekistan",
+      "official": "Republic of Uzbekistan",
+      "capital": "Tashkent",
+      "currencies": [
+        "UZS"
+      ],
+      "languages": [
+        "Russian",
+        "Uzbek"
+      ],
+      "time_zones": [
+        "Asia/Samarkand",
+        "Asia/Tashkent"
+      ],
+      "region": "Asia",
+      "subregion": "Central Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "VU",
+      "name": "Vanuatu",
+      "official": "Republic of Vanuatu",
+      "capital": "Port Vila",
+      "currencies": [
+        "VUV"
+      ],
+      "languages": [
+        "Bislama",
+        "English",
+        "French"
+      ],
+      "time_zones": [
+        "Pacific/Efate"
+      ],
+      "region": "Oceania",
+      "subregion": "Melanesia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "VA",
+      "name": "Vatican City",
+      "official": "Vatican City State",
+      "capital": "Vatican City",
+      "currencies": [
+        "EUR"
+      ],
+      "languages": [
+        "Italian",
+        "Latin"
+      ],
+      "time_zones": [
+        "Europe/Vatican"
+      ],
+      "region": "Europe",
+      "subregion": "Southern Europe",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "VE",
+      "name": "Venezuela",
+      "official": "Bolivarian Republic of Venezuela",
+      "capital": "Caracas",
+      "currencies": [
+        "VES"
+      ],
+      "languages": [
+        "Spanish"
+      ],
+      "time_zones": [
+        "America/Caracas"
+      ],
+      "region": "Americas",
+      "subregion": "South America",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "VN",
+      "name": "Vietnam",
+      "official": "Socialist Republic of Vietnam",
+      "capital": "Hanoi",
+      "currencies": [
+        "VND"
+      ],
+      "languages": [
+        "Vietnamese"
+      ],
+      "time_zones": [
+        "Asia/Ho_Chi_Minh"
+      ],
+      "region": "Asia",
+      "subregion": "South-Eastern Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "YE",
+      "name": "Yemen",
+      "official": "Republic of Yemen",
+      "capital": "Sana'a",
+      "currencies": [
+        "YER"
+      ],
+      "languages": [
+        "Arabic"
+      ],
+      "time_zones": [
+        "Asia/Aden"
+      ],
+      "region": "Asia",
+      "subregion": "Western Asia",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ZM",
+      "name": "Zambia",
+      "official": "Republic of Zambia",
+      "capital": "Lusaka",
+      "currencies": [
+        "ZMW"
+      ],
+      "languages": [
+        "English"
+      ],
+      "time_zones": [
+        "Africa/Lusaka"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    },
+    {
+      "iso2": "ZW",
+      "name": "Zimbabwe",
+      "official": "Republic of Zimbabwe",
+      "capital": "Harare",
+      "currencies": [
+        "BWP",
+        "CNY",
+        "EUR",
+        "GBP",
+        "INR",
+        "JPY",
+        "USD",
+        "ZAR",
+        "ZWG"
+      ],
+      "languages": [
+        "Chibarwe",
+        "English",
+        "Kalanga",
+        "Khoisan",
+        "Ndau",
+        "Northern Ndebele",
+        "Chewa",
+        "Shona",
+        "Sotho",
+        "Tonga",
+        "Tswana",
+        "Tsonga",
+        "Venda",
+        "Xhosa",
+        "Zimbabwean Sign Language"
+      ],
+      "time_zones": [
+        "Africa/Harare"
+      ],
+      "region": "Africa",
+      "subregion": "Eastern Africa",
+      "independent": true,
+      "un_member": true
+    }
+  ],
+  "territories": [
+    {
+      "iso2": "AS",
+      "name": "American Samoa",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "AI",
+      "name": "Anguilla",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "AQ",
+      "name": "Antarctica",
+      "independent": false,
+      "un_member": false,
+      "region": "Antarctic"
+    },
+    {
+      "iso2": "AW",
+      "name": "Aruba",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "BM",
+      "name": "Bermuda",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "BV",
+      "name": "Bouvet Island",
+      "independent": false,
+      "un_member": false,
+      "region": "Antarctic"
+    },
+    {
+      "iso2": "IO",
+      "name": "British Indian Ocean Territory",
+      "independent": false,
+      "un_member": false,
+      "region": "Africa"
+    },
+    {
+      "iso2": "VG",
+      "name": "British Virgin Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "BQ",
+      "name": "Caribbean Netherlands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "KY",
+      "name": "Cayman Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "CX",
+      "name": "Christmas Island",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "CC",
+      "name": "Cocos (Keeling) Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "CK",
+      "name": "Cook Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "CW",
+      "name": "Curaçao",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "FK",
+      "name": "Falkland Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "FO",
+      "name": "Faroe Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "GF",
+      "name": "French Guiana",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "PF",
+      "name": "French Polynesia",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "TF",
+      "name": "French Southern and Antarctic Lands",
+      "independent": false,
+      "un_member": false,
+      "region": "Antarctic"
+    },
+    {
+      "iso2": "GI",
+      "name": "Gibraltar",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "GL",
+      "name": "Greenland",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "GP",
+      "name": "Guadeloupe",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "GU",
+      "name": "Guam",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "GG",
+      "name": "Guernsey",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "HM",
+      "name": "Heard Island and McDonald Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Antarctic"
+    },
+    {
+      "iso2": "HK",
+      "name": "Hong Kong",
+      "independent": false,
+      "un_member": false,
+      "region": "Asia"
+    },
+    {
+      "iso2": "IM",
+      "name": "Isle of Man",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "JE",
+      "name": "Jersey",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "XK",
+      "name": "Kosovo",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "MO",
+      "name": "Macau",
+      "independent": false,
+      "un_member": false,
+      "region": "Asia"
+    },
+    {
+      "iso2": "MQ",
+      "name": "Martinique",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "YT",
+      "name": "Mayotte",
+      "independent": false,
+      "un_member": false,
+      "region": "Africa"
+    },
+    {
+      "iso2": "MS",
+      "name": "Montserrat",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "NC",
+      "name": "New Caledonia",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "NU",
+      "name": "Niue",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "NF",
+      "name": "Norfolk Island",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "MP",
+      "name": "Northern Mariana Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "PS",
+      "name": "Palestine",
+      "independent": false,
+      "un_member": false,
+      "region": "Asia"
+    },
+    {
+      "iso2": "PN",
+      "name": "Pitcairn Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "PR",
+      "name": "Puerto Rico",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "RE",
+      "name": "Réunion",
+      "independent": false,
+      "un_member": false,
+      "region": "Africa"
+    },
+    {
+      "iso2": "BL",
+      "name": "Saint Barthélemy",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "SH",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "independent": false,
+      "un_member": false,
+      "region": "Africa"
+    },
+    {
+      "iso2": "MF",
+      "name": "Saint Martin",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "PM",
+      "name": "Saint Pierre and Miquelon",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "SX",
+      "name": "Sint Maarten",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "GS",
+      "name": "South Georgia",
+      "independent": false,
+      "un_member": false,
+      "region": "Antarctic"
+    },
+    {
+      "iso2": "SJ",
+      "name": "Svalbard and Jan Mayen",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    },
+    {
+      "iso2": "TW",
+      "name": "Taiwan",
+      "independent": false,
+      "un_member": false,
+      "region": "Asia"
+    },
+    {
+      "iso2": "TK",
+      "name": "Tokelau",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "TC",
+      "name": "Turks and Caicos Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "UM",
+      "name": "United States Minor Outlying Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "VI",
+      "name": "United States Virgin Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Americas"
+    },
+    {
+      "iso2": "WF",
+      "name": "Wallis and Futuna",
+      "independent": false,
+      "un_member": false,
+      "region": "Oceania"
+    },
+    {
+      "iso2": "EH",
+      "name": "Western Sahara",
+      "independent": false,
+      "un_member": false,
+      "region": "Africa"
+    },
+    {
+      "iso2": "AX",
+      "name": "Åland Islands",
+      "independent": false,
+      "un_member": false,
+      "region": "Europe"
+    }
+  ]
+}

@@ -51,29 +51,32 @@ export function PlaceHero({
   gallery: GalleryPhoto[];
 }) {
   const credit = gallery.find((item) => item.role === "hero");
-  return (
-    <div className="page-band">
-      <div className={photo ? "container-page detail-hero" : "container-page"}>
-        <div>
-          <Breadcrumbs trail={trail} />
-          <h1>{title}</h1>
-          <p className="lede">{summary}</p>
-          {meta}
-          <ReviewNote review={review} />
-        </div>
-        {photo && (
-          <figure className="detail-figure">
-            <div className="detail-photo">
-              <Photo name={photo.key} detail />
-            </div>
-            {credit && (
-              <figcaption>
-                <PhotoCredit photo={credit} className="photo-credit" />
-              </figcaption>
-            )}
-          </figure>
-        )}
+  const copy = (
+    <>
+      <Breadcrumbs trail={trail} />
+      <h1>{title}</h1>
+      <p className="lede">{summary}</p>
+      {meta}
+      <ReviewNote review={review} />
+      {photo && credit && (
+        <p className="place-hero-credit">
+          <PhotoCredit photo={credit} className="photo-credit" />
+        </p>
+      )}
+    </>
+  );
+  if (!photo)
+    return (
+      <div className="page-band">
+        <div className="container-page">{copy}</div>
       </div>
+    );
+  return (
+    <div className="company-hero place-hero">
+      <div className="company-hero-photo">
+        <Photo name={photo.key} priority sizes="100vw" />
+      </div>
+      <div className="container-page company-hero-copy">{copy}</div>
     </div>
   );
 }

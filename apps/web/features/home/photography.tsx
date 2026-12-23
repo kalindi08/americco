@@ -27,6 +27,7 @@ import templeCompact from "./photos/temple-card.webp";
 import alpine from "./photos/alpine.webp";
 import alpineCompact from "./photos/alpine-card.webp";
 import { countryPhotos } from "./country-photos";
+import { israelPhotos } from "./israel-photos";
 
 // The CDN renditions are bundled locally. No image proxy, remote URLs or inline CSS.
 type Photo = {
@@ -100,6 +101,7 @@ const photos = {
     alt: "Sunlight on the cliffs of Lauterbrunnen",
   },
   ...countryPhotos,
+  ...israelPhotos,
 } satisfies Record<string, Photo>;
 export type Photograph = keyof typeof photos;
 export function isPhotograph(key: string): key is Photograph {
@@ -115,12 +117,14 @@ export function Photo({
   detail = false,
   lazy = false,
   priority,
+  decorative = false,
   sizes = "(max-width:479px) 92vw, (max-width:1023px) 46vw, (max-width:1440px) 31vw, 408px",
 }: {
   name: Photograph;
   detail?: boolean;
   lazy?: boolean;
   priority?: boolean;
+  decorative?: boolean;
   sizes?: string;
 }) {
   const { main, compact, wide, alt }: Photo = photos[name];
@@ -148,7 +152,7 @@ export function Photo({
         loading={loadingEager ? "eager" : "lazy"}
         decoding="async"
         fetchPriority={eager ? "high" : "low"}
-        alt={alt}
+        alt={decorative ? "" : alt}
         draggable={false}
       />
     </picture>

@@ -323,6 +323,19 @@ export async function listCountries(filters: Directory) {
   return result(status === 404 ? 503 : status, page(data, card));
 }
 
+export async function listCities(country: string, offset = 0) {
+  const query = new URLSearchParams({
+    offset: String(offset),
+    limit: "24",
+  });
+  const { status, data } = await localApi(
+    "/api/v1/destinations/countries/{country}/cities",
+    undefined,
+    { params: { country }, query },
+  );
+  return result(status === 404 ? 404 : status, page(data, card));
+}
+
 export async function listHolidayCountries() {
   const query = new URLSearchParams({ holidays: "true", limit: "24" });
   const { status, data } = await localApi(

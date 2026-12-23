@@ -51,10 +51,12 @@ def content(**changes: Any) -> dict[str, Any]:
 def test_content_is_unpublished_editorial_draft() -> None:
     data = importer.read()
     assert (data.source, data.status) == ("editorial", "review")
-    assert len(data.countries) == 46 and len(data.continents) == 6
+    assert len(data.countries) == 192 and len(data.continents) == 6
     assert {office.country for office in data.offices} == {"IN", "US", "GB", "SG", "KE"}
     assert data.office_confirmation is not None
     assert all(reference.kind == "open_data" for reference in data.references)
+    codes = {country.iso2 for country in data.countries}
+    assert "PK" not in codes and "KP" not in codes
 
 
 def test_content_references_resolve() -> None:
@@ -105,6 +107,9 @@ def test_content_rejects_unsafe_or_inconsistent_data() -> None:
         importer.Content.model_validate(content(office_confirmation=None))
     with pytest.raises(ValidationError):
         importer.Content.model_validate(content(offices=[{"country": "ZZ"}]))
+    blocked = {**country, "iso2": "PK", "slug": "pakistan", "name": "Pakistan"}
+    with pytest.raises(ValidationError):
+        importer.Content.model_validate(content(countries=[blocked]))
     photo = data["photos"][0]
     for photos in (
         [photo, photo],

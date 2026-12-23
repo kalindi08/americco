@@ -4,6 +4,7 @@ import { MapPin } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
 import { PackageCards } from "@/features/catalog/cards";
 import { PlaceCards } from "@/features/destinations/cards";
+import { QuoteInvite } from "@/features/destinations/quote";
 import { Gallery } from "@/features/destinations/gallery";
 import { PlaceHero, type Crumb } from "@/features/destinations/hero";
 import {
@@ -23,7 +24,8 @@ import {
   breadcrumbData,
   placeMetadata,
 } from "@/features/destinations/seo";
-import { Shell, UnavailablePage } from "@/features/destinations/shell";
+import { UnavailablePage } from "@/features/destinations/shell";
+import { countrySummary } from "@/features/destinations/model";
 import { getCountry } from "@/lib/api/destinations";
 import "../../home.css";
 import "../../catalog.css";
@@ -39,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
   const place = result.data;
   return placeMetadata({
     title: place.seo_title ?? place.name,
-    description: place.seo_description ?? place.summary,
+    description: place.seo_description ?? countrySummary(place),
     path: place.path,
     photo: place.photo,
   });
@@ -52,10 +54,15 @@ export default async function CountryPage({ params }: Props) {
   if (result.state === "missing") notFound();
   if (result.state !== "ok")
     return (
-      <UnavailablePage title="Destinations" retry={`/destinations/${slug}`} />
+      <UnavailablePage
+        title="Destinations"
+        retry={`/destinations/${slug}`}
+        bare
+      />
     );
   const place = result.data;
   const group = place.region ?? place.continent;
+  const summary = countrySummary(place);
   const trail: Crumb[] = [
     { name: "Destinations", path: "/destinations" },
     { name: group.name, path: group.path },
@@ -65,13 +72,13 @@ export default async function CountryPage({ params }: Props) {
     place.offices.length > 0 ||
     !!place.facts.capital;
   return (
-    <Shell>
+    <>
       <JsonLd
         data={[
           {
             "@type": "TouristDestination",
             name: place.name,
-            description: place.summary,
+            description: summary,
             url: absolute(place.path),
             containedInPlace: { "@type": "Place", name: group.name },
           },
@@ -81,7 +88,7 @@ export default async function CountryPage({ params }: Props) {
       <PlaceHero
         trail={trail}
         title={place.name}
-        summary={place.summary}
+        summary={summary}
         review={place.review}
         photo={place.photo}
         gallery={place.gallery}
@@ -91,6 +98,12 @@ export default async function CountryPage({ params }: Props) {
               <MapPin size={16} aria-hidden="true" />
               {[place.facts.capital, group.name].filter(Boolean).join(" · ")}
             </li>
+            {place.facts.currencies.length > 0 && (
+              <li>{place.facts.currencies.join(", ")}</li>
+            )}
+            {place.facts.languages.length > 0 && (
+              <li>{place.facts.languages.slice(0, 3).join(", ")}</li>
+            )}
           </ul>
         }
       />
@@ -112,11 +125,13 @@ export default async function CountryPage({ params }: Props) {
               </section>
             )}
             <Itineraries list={place.itineraries} />
-            {place.packages.length > 0 && (
+            {place.packages.length > 0 ? (
               <section className="detail-section" aria-labelledby="holidays">
                 <h2 id="holidays">Holidays in {place.name}</h2>
                 <PackageCards list={place.packages} />
               </section>
+            ) : (
+              <QuoteInvite place={place.name} destination={place.slug} />
             )}
             {place.gallery.some((item) => item.role === "gallery") && (
               <section className="detail-section" aria-labelledby="photos">
@@ -155,6 +170,6 @@ export default async function CountryPage({ params }: Props) {
           </section>
         )}
       </div>
-    </Shell>
+    </>
   );
 }

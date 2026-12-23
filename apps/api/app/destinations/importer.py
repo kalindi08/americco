@@ -16,6 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from app.catalog.importer import ident
 from app.db.base import SLUG
 from app.db.models import Media
+from app.destinations.coverage import HOLIDAY_EXCLUSIONS
 from app.destinations.models import (
     Airport,
     Attraction,
@@ -202,6 +203,9 @@ class Content(Strict):
             values = [getattr(country, field) for country in self.countries]
             if len(set(values)) != len(values):
                 raise ValueError(f"Duplicate country {field}")
+        blocked = {country.iso2 for country in self.countries} & HOLIDAY_EXCLUSIONS
+        if blocked:
+            raise ValueError("Holiday-package exclusions cannot be listed")
         codes: list[str] = []
         for country in self.countries:
             if country.continent not in continents:

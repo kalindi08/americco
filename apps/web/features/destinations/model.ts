@@ -213,6 +213,48 @@ export function flightHref(iata: string) {
   return `/flights?to=${iata}`;
 }
 
+const placeholderSummary = /^ISO reference facts for /;
+
+function joinFacts(items: string[]) {
+  if (items.length === 1) return items[0];
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+function clipSummary(text: string) {
+  if (text.length <= 200) return text;
+  return `${text.slice(0, 197).replace(/\s+\S*$/, "")}.`;
+}
+
+function inPlace(name: string) {
+  return name === "Middle East" ? "the Middle East" : name;
+}
+
+// Local seed is insert-only, so older draft rows can still carry the first
+// placeholder. Public pages show sourced facts instead of that internal note.
+export function cardSummary(card: Pick<Card, "name" | "context" | "summary">) {
+  if (!placeholderSummary.test(card.summary)) return card.summary;
+  return clipSummary(
+    `${card.name} is in ${inPlace(card.context)}. Travel notes remain in draft.`,
+  );
+}
+
+export function countrySummary(place: Country) {
+  if (!placeholderSummary.test(place.summary)) return place.summary;
+  const region = place.region?.name ?? place.continent.name;
+  const parts = [`${place.name} is in ${inPlace(region)}.`];
+  if (place.facts.capital) parts.push(`The capital is ${place.facts.capital}.`);
+  const languages = place.facts.languages.slice(0, 3);
+  if (languages.length) {
+    const label = languages.length === 1 ? "language" : "languages";
+    parts.push(`Listed ${label}: ${joinFacts(languages)}.`);
+  }
+  const currencies = place.facts.currencies.slice(0, 2);
+  if (currencies.length) parts.push(`Currency code: ${currencies.join(", ")}.`);
+  parts.push("Travel notes remain in draft.");
+  return clipSummary(parts.join(" "));
+}
+
 export function checkedOn(value: string) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",

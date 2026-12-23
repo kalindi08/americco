@@ -2063,3 +2063,196 @@ html:has(.review-dialog) {
     font-size: 0.875rem;
   }
 }
+
+/* Homepage promotional marquees */
+.promo-marquees {
+  background: var(--background);
+}
+.promo-row {
+  display: flex;
+  align-items: stretch;
+  height: 3rem;
+  overflow: hidden;
+}
+.promo-offers {
+  background: var(--background);
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+}
+.promo-israel {
+  background: var(--brand);
+  color: var(--background);
+}
+.promo-label,
+.logo-loop-pause {
+  position: relative;
+  z-index: 2;
+  background: inherit;
+}
+.promo-label {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin: 0;
+  padding-inline: clamp(1rem, 4vw, 2.5rem) 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.logo-loop {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.promo-row .logoloop {
+  --logoloop-gap: 0px;
+  --logoloop-logoHeight: 1em;
+  min-width: 0;
+  flex: 1;
+  height: 3rem;
+}
+.promo-row .logoloop__item {
+  margin-right: 0;
+  font-size: inherit;
+}
+.promo-row .logoloop__content {
+  border-radius: 0;
+}
+.promo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.promo-item:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.promo-item span {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.promo-israel .promo-item span {
+  color: #f8f8f5b0;
+}
+.logo-loop-pause {
+  flex: none;
+  min-width: 2.75rem;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.promo-offers :focus-visible,
+.promo-israel :focus-visible {
+  outline-offset: -3px;
+}
+.promo-israel :focus-visible {
+  outline-color: white;
+}
+.promo-dialog {
+  width: min(40rem, 100% - 2rem);
+  padding: 0;
+  overflow: auto;
+}
+.fade-content {
+  animation: fade-content-in 0.28s var(--ease);
+}
+.promo-dialog > div:first-child,
+.promo-dialog > p {
+  padding-inline: clamp(1.25rem, 4vw, 1.75rem);
+}
+.promo-dialog > div:first-child {
+  padding-top: clamp(1.25rem, 4vw, 1.75rem);
+}
+.promo-banner-photo {
+  margin: 0 0 1rem;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--brand);
+}
+.promo-banner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promo-credit,
+.promo-notes,
+.promo-empty,
+.promo-packages,
+.promo-cta {
+  padding-inline: clamp(1.25rem, 4vw, 1.75rem);
+}
+.promo-credit,
+.promo-notes,
+.promo-empty {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.promo-notes p + p,
+.promo-credit {
+  margin-top: 0.75rem;
+}
+.promo-packages {
+  margin: 1rem 0 0;
+  padding-bottom: 0;
+  list-style: none;
+}
+.promo-packages li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.promo-cta {
+  padding-block: 1.25rem 1.5rem;
+}
+.promo-cta a {
+  display: inline-flex;
+}
+@keyframes fade-content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-row .logoloop {
+    overflow-x: auto;
+  }
+  .promo-row .logoloop__list[aria-hidden="true"] {
+    display: none;
+  }
+  .logo-loop-pause {
+    display: none;
+  }
+  .fade-content {
+    animation: none;
+  }
+}
+@media (max-width: 479px) {
+  .promo-label {
+    padding-inline: 0.75rem 0.5rem;
+    font-size: 0.8125rem;
+  }
+  .promo-item {
+    padding-inline: 0.75rem;
+  }
+}

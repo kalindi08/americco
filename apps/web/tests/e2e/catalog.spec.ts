@@ -157,7 +157,7 @@ test("GEO-01 destination cards link to their detail pages", async ({
 }) => {
   await page.goto("/destinations");
   await expect(
-    page.getByRole("heading", { name: "46 destinations" }),
+    page.getByRole("heading", { name: "192 destinations" }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Switzerland/ }).click();
   await expect(page).toHaveURL(/\/destinations\/switzerland$/);

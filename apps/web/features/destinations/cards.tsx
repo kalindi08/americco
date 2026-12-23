@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "../home/photography";
-import type { Card } from "./model";
+import { cardSummary, type Card } from "./model";
 
 // Places without a reviewed photograph use the text layout, never a stand-in image.
-// A list uses photos only when every place has one, so rows keep one height.
 export function PlaceCards({
   list,
   names = {},
@@ -15,7 +14,6 @@ export function PlaceCards({
   heading?: "h2" | "h3";
 }) {
   const Title = heading;
-  const photos = list.every((place) => place.photo);
   return (
     <ul className="place-grid">
       {list.map((place) => {
@@ -26,10 +24,10 @@ export function PlaceCards({
           <li
             key={place.path}
             className="place-card"
-            data-photo={photos ? "" : undefined}
+            data-photo={place.photo ? "" : undefined}
           >
             <Link href={place.path} prefetch={false} className="place-link">
-              {photos && place.photo && (
+              {place.photo && (
                 <span className="place-photo">
                   <Photo name={place.photo.key} lazy />
                 </span>
@@ -47,7 +45,7 @@ export function PlaceCards({
                   {place.name}
                   <ArrowRight size={18} aria-hidden="true" />
                 </Title>
-                <span className="place-summary">{place.summary}</span>
+                <span className="place-summary">{cardSummary(place)}</span>
                 {interests.length > 0 && (
                   <span className="place-interests">
                     {interests.join(" · ")}

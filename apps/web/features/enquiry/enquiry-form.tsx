@@ -79,6 +79,10 @@ export function EnquiryForm({
     focus("enquiry-name");
   }, []);
 
+  useEffect(() => {
+    if (state === "received") focus("enquiry-done");
+  }, [state]);
+
   async function send() {
     setChecked(true);
     const found = Object.keys(checkContact(contact));
@@ -91,7 +95,6 @@ export function EnquiryForm({
       trap.current?.value ?? "",
     ).catch((): Outcome => "unavailable");
     setState(outcome);
-    if (outcome === "received") focus("enquiry-done");
   }
 
   if (state === "received")

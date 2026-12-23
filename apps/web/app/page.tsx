@@ -9,6 +9,7 @@ import {
 import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
 import { SiteFooter } from "@/features/home/footer";
+import { listPackages } from "@/lib/api/catalog";
 import "./home.css";
 import "./destinations.css";
 
@@ -37,6 +38,10 @@ export default async function Home() {
   await connection();
   const today = new Date().toISOString().slice(0, 10);
   const featuredCountries = await loadFeaturedCountries();
+  const israelPackages = await listPackages(
+    { country: "israel", style: "", length: "", page: 1 },
+    6,
+  );
   return (
     <div id="home" className="homepage" tabIndex={-1}>
       <Explorer
@@ -45,6 +50,9 @@ export default async function Home() {
         enquiries={process.env.ENQUIRIES === "enabled"}
         details
         featuredCountries={featuredCountries}
+        israelPackages={
+          israelPackages.state === "ok" ? israelPackages.data.items : []
+        }
       />
       <Suspense fallback={null}>
         <DestinationSections />

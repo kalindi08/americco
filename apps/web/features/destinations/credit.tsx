@@ -1,4 +1,10 @@
+import { countryCredits } from "./country-credits";
 import type { GalleryPhoto } from "./model";
+
+function credited(photo: GalleryPhoto): GalleryPhoto {
+  const local = countryCredits[photo.key];
+  return local ? { ...photo, ...local } : photo;
+}
 
 export function PhotoCredit({
   photo,
@@ -7,15 +13,16 @@ export function PhotoCredit({
   photo: GalleryPhoto;
   className: string;
 }) {
-  const text = [photo.creator, photo.licence].filter(Boolean).join(", ");
-  const link = photo.source.startsWith("https://");
+  const shown = credited(photo);
+  const text = [shown.creator, shown.licence].filter(Boolean).join(", ");
+  const link = shown.source.startsWith("https://");
   if (!text && !link) return null;
   return (
     <span className={className}>
       {text && `Photo: ${text}`}
       {text && link && ". "}
       {link && (
-        <a href={photo.source} rel="noopener noreferrer" target="_blank">
+        <a href={shown.source} rel="noopener noreferrer" target="_blank">
           Photo source
           <span className="sr-only"> (opens in a new tab)</span>
         </a>

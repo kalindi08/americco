@@ -1,6 +1,14 @@
 import { cache } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Gem,
+  Heart,
+  Landmark,
+  Mountain,
+  PawPrint,
+  Umbrella,
+} from "lucide-react";
 import {
   listCategories,
   listContinents,
@@ -9,17 +17,36 @@ import {
   listOffices,
 } from "@/lib/api/destinations";
 import { ideas } from "@/features/home/ideas";
-import { PlaceCards } from "./cards";
+import {
+  isPhotograph,
+  Photo,
+  type Photograph,
+} from "@/features/home/photography";
+import { OfficeMap } from "@/features/offices/map";
+import { officeSlug } from "@/features/offices/paths";
 import { readDirectory, type Card, type FeaturedCountry } from "./model";
 
 const samplePaths = new Set(
   ideas.map((idea) => `/destinations/${idea.placeSlug}`),
 );
 
-function sentence(names: string[]) {
-  if (names.length < 2) return names.join("");
-  return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
-}
+const continentPhotos: Record<string, Photograph> = {
+  asia: "japan",
+  europe: "france",
+  africa: "kenya",
+  "north-america": "canada",
+  "south-america": "peru",
+  oceania: "new-zealand",
+};
+
+const interestIcons = {
+  beach: Umbrella,
+  luxury: Gem,
+  adventure: Mountain,
+  "culture-heritage": Landmark,
+  honeymoon: Heart,
+  "safari-wildlife": PawPrint,
+} as const;
 
 function picturedCountry(item: Card): FeaturedCountry | null {
   if (item.kind !== "country" || !item.photo || samplePaths.has(item.path))
@@ -41,7 +68,6 @@ const loadHomepageCatalogue = cache(async () => {
   return { featured, countries };
 });
 
-// Extra pictured countries for Featured destinations. Sample journey paths stay out.
 export const loadFeaturedCountries = cache(
   async (): Promise<FeaturedCountry[]> => {
     const { featured, countries } = await loadHomepageCatalogue();
@@ -60,32 +86,11 @@ export const loadFeaturedCountries = cache(
   },
 );
 
-async function picturedHomepagePlaces() {
-  const { featured, countries } = await loadHomepageCatalogue();
-  const all = featured.state === "ok" ? featured.data : [];
-  const pictured = all.filter((item) => item.photo);
-  const picturedCountries =
-    countries.state === "ok"
-      ? countries.data.items.filter((item) => item.photo)
-      : [];
-  const seen = new Set<string>();
-  const picturedPlaces: Card[] = [];
-  for (const item of [...pictured, ...picturedCountries]) {
-    if (!item.photo || seen.has(item.path)) continue;
-    seen.add(item.path);
-    picturedPlaces.push(item);
-    if (picturedPlaces.length >= 18) break;
-  }
-  return { all, picturedPlaces };
-}
-
-// Each part hides itself when its data is missing, so the homepage never shows a broken block.
 export async function DestinationSections() {
-  const [continents, categories, offices, pictured] = await Promise.all([
+  const [continents, categories, offices] = await Promise.all([
     listContinents(),
     listCategories(),
     listOffices(),
-    picturedHomepagePlaces(),
   ]);
   const groups =
     continents.state === "ok"
@@ -95,16 +100,10 @@ export async function DestinationSections() {
     categories.state === "ok"
       ? categories.data.filter((item) => item.count > 0)
       : [];
-  const all = pictured.all;
-  const picturedPlaces = pictured.picturedPlaces;
-  const picks = picturedPlaces.length >= 3 ? picturedPlaces : all.slice(0, 6);
   const branches = offices.state === "ok" ? offices.data : [];
-  const names = Object.fromEntries(
-    interests.map((item) => [item.slug, item.name]),
-  );
   return (
     <>
-      {(groups.length > 0 || picks.length > 0) && (
+      {(groups.length > 0 || interests.length > 0) && (
         <section className="home-section world" aria-labelledby="world">
           <div className="container-page">
             <div className="section-heading">
@@ -118,71 +117,115 @@ export async function DestinationSections() {
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
-            {(groups.length > 0 || interests.length > 0) && (
-              <nav className="world-browse" aria-label="Browse destinations">
-                {groups.length > 0 && (
-                  <div>
-                    <h3>By continent</h3>
-                    <ul>
-                      {groups.map((item) => (
-                        <li key={item.slug}>
-                          <Link href={item.path} prefetch={false}>
+            {groups.length > 0 && (
+              <nav aria-label="Browse destinations by continent">
+                <ul className="continent-grid">
+                  {groups.map((item) => {
+                    const photo = continentPhotos[item.slug];
+                    return (
+                      <li key={item.slug}>
+                        <Link
+                          href={item.path}
+                          prefetch={false}
+                          className="continent-card"
+                        >
+                          {photo && isPhotograph(photo) && (
+                            <span className="continent-photo">
+                              <Photo name={photo} lazy decorative />
+                            </span>
+                          )}
+                          <span className="continent-name">
                             {item.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {interests.length > 0 && (
-                  <div>
-                    <h3>By interest</h3>
-                    <ul>
-                      {interests.map((item) => (
-                        <li key={item.slug}>
-                          <Link
-                            href={`/destinations?interest=${item.slug}`}
-                            prefetch={false}
-                          >
-                            {item.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                            <ArrowRight size={18} aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
               </nav>
             )}
-            {picks.length > 0 && <PlaceCards list={picks} names={names} />}
-            {picks.some((item) => item.review) && (
-              <p className="world-note">
-                Destination pages are drafts for review. Facts have not been
-                checked by an editor yet.
-              </p>
+            {interests.length > 0 && (
+              <nav
+                className="interest-nav"
+                aria-label="Browse destinations by interest"
+              >
+                <ul>
+                  {interests.map((item) => {
+                    const Icon =
+                      interestIcons[item.slug as keyof typeof interestIcons] ??
+                      ArrowRight;
+                    return (
+                      <li key={item.slug}>
+                        <Link
+                          href={`/destinations?interest=${item.slug}`}
+                          prefetch={false}
+                          className="interest-card"
+                        >
+                          <Icon size={18} aria-hidden="true" />
+                          <span>{item.name}</span>
+                          <ArrowRight size={18} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
             )}
           </div>
         </section>
       )}
       {branches.length > 0 && (
         <section className="presence" aria-labelledby="presence">
-          <div className="container-page presence-inner">
-            <h2 id="presence">Our global presence</h2>
-            <div>
-              <p>
-                Americco Holidays plans trips to destinations around the world.
-                Booking and payment will be handled by FastMyTrip, which has
-                branches in{" "}
-                {sentence([...new Set(branches.map((item) => item.country))])}.
-              </p>
+          <div className="container-page">
+            <div className="presence-head">
+              <div>
+                <p className="presence-kicker">Our global presence</p>
+                <h2 id="presence">Global reach, local expertise</h2>
+                <p>
+                  Americco Holidays plans trips around the world. Booking and
+                  payment stay with FastMyTrip, which has branches in India, the
+                  United States, the United Kingdom, Singapore and Kenya.
+                </p>
+              </div>
               <Link
                 href="/our-offices"
                 prefetch={false}
-                className="text-action"
+                className="presence-link"
               >
-                Branch countries
+                Explore offices
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
+            <OfficeMap />
+            <ul className="branch-grid">
+              {branches.map((office) => {
+                const slug = officeSlug(office.path);
+                const photo = slug && isPhotograph(slug) ? slug : null;
+                return (
+                  <li key={office.iso2}>
+                    <Link
+                      href={slug ? `/our-offices/${slug}` : "/our-offices"}
+                      prefetch={false}
+                      className="branch-card"
+                    >
+                      {photo && (
+                        <span className="branch-photo">
+                          <Photo name={photo} lazy decorative />
+                        </span>
+                      )}
+                      <span className="branch-copy">
+                        <span>{office.country}</span>
+                        <span>
+                          Explore office
+                          <ArrowRight size={16} aria-hidden="true" />
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
       )}

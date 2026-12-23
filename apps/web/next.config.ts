@@ -9,15 +9,29 @@ const config: NextConfig = {
   // Earlier flat sample paths now live under their country (GEO-01).
   async redirects() {
     return [
-      ["bali", "indonesia/bali"],
-      ["rajasthan", "india/rajasthan"],
-      ["dubai", "united-arab-emirates/dubai"],
-      ["cappadocia", "turkiye/cappadocia"],
-    ].map(([from, to]) => ({
-      source: `/destinations/${from}`,
-      destination: `/destinations/${to}`,
-      permanent: true,
-    }));
+      ...[
+        ["bali", "indonesia/bali"],
+        ["rajasthan", "india/rajasthan"],
+        ["dubai", "united-arab-emirates/dubai"],
+        ["cappadocia", "turkiye/cappadocia"],
+      ].map(([from, to]) => ({
+        source: `/destinations/${from}`,
+        destination: `/destinations/${to}`,
+        permanent: true,
+      })),
+      { source: "/about.php", destination: "/about", permanent: true },
+      { source: "/contact.php", destination: "/contact", permanent: true },
+      {
+        source: "/destination.php",
+        destination: "/destinations",
+        permanent: true,
+      },
+      {
+        source: "/package-details.php",
+        destination: "/holidays",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

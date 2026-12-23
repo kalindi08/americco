@@ -6,6 +6,7 @@ import { PlaceCards } from "@/features/destinations/cards";
 import { Gallery } from "@/features/destinations/gallery";
 import { PlaceHero, type Crumb } from "@/features/destinations/hero";
 import { checkedOn } from "@/features/destinations/model";
+import { QuoteInvite } from "@/features/destinations/quote";
 import {
   Faqs,
   Guides,
@@ -19,7 +20,7 @@ import {
   breadcrumbData,
   placeMetadata,
 } from "@/features/destinations/seo";
-import { Shell, UnavailablePage } from "@/features/destinations/shell";
+import { UnavailablePage } from "@/features/destinations/shell";
 import { getAttraction } from "@/lib/api/destinations";
 import "../../../../home.css";
 import "../../../../catalog.css";
@@ -53,6 +54,7 @@ export default async function AttractionPage({ params }: Props) {
       <UnavailablePage
         title="Destinations"
         retry={`/destinations/${country}/${city}/${attraction}`}
+        bare
       />
     );
   const place = result.data;
@@ -69,7 +71,7 @@ export default async function AttractionPage({ params }: Props) {
     !place.faqs.length &&
     !place.sources.length;
   return (
-    <Shell>
+    <>
       <JsonLd
         data={[
           {
@@ -121,6 +123,7 @@ export default async function AttractionPage({ params }: Props) {
                 <Gallery place={place.name} photos={place.gallery} />
               </section>
             )}
+            <QuoteInvite place={place.name} destination={place.country.slug} />
             <Faqs list={place.faqs} />
             <Sources list={place.sources} />
           </div>
@@ -175,6 +178,6 @@ export default async function AttractionPage({ params }: Props) {
           </section>
         )}
       </div>
-    </Shell>
+    </>
   );
 }

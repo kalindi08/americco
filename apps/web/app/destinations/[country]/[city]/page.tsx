@@ -4,6 +4,7 @@ import { MapPin } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
 import { PackageCards } from "@/features/catalog/cards";
 import { PlaceCards } from "@/features/destinations/cards";
+import { QuoteInvite } from "@/features/destinations/quote";
 import { Gallery } from "@/features/destinations/gallery";
 import { PlaceHero, type Crumb } from "@/features/destinations/hero";
 import {
@@ -21,7 +22,7 @@ import {
   breadcrumbData,
   placeMetadata,
 } from "@/features/destinations/seo";
-import { Shell, UnavailablePage } from "@/features/destinations/shell";
+import { UnavailablePage } from "@/features/destinations/shell";
 import { getCity } from "@/lib/api/destinations";
 import "../../../home.css";
 import "../../../catalog.css";
@@ -53,6 +54,7 @@ export default async function CityPage({ params }: Props) {
       <UnavailablePage
         title="Destinations"
         retry={`/destinations/${country}/${city}`}
+        bare
       />
     );
   const place = result.data;
@@ -70,7 +72,7 @@ export default async function CityPage({ params }: Props) {
     !place.faqs.length &&
     !place.sources.length;
   return (
-    <Shell>
+    <>
       <JsonLd
         data={[
           {
@@ -117,11 +119,16 @@ export default async function CityPage({ params }: Props) {
               </section>
             )}
             <Itineraries list={place.itineraries} />
-            {place.packages.length > 0 && (
+            {place.packages.length > 0 ? (
               <section className="detail-section" aria-labelledby="holidays">
                 <h2 id="holidays">Holidays in {place.name}</h2>
                 <PackageCards list={place.packages} />
               </section>
+            ) : (
+              <QuoteInvite
+                place={place.name}
+                destination={place.country.slug}
+              />
             )}
             {place.gallery.some((item) => item.role === "gallery") && (
               <section className="detail-section" aria-labelledby="photos">
@@ -150,6 +157,6 @@ export default async function CityPage({ params }: Props) {
           </section>
         )}
       </div>
-    </Shell>
+    </>
   );
 }

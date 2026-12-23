@@ -167,6 +167,180 @@
   margin-top: 2rem;
 }
 
+.company-hero {
+  position: relative;
+  min-height: clamp(22rem, 48vw, 32rem);
+  display: grid;
+  align-items: end;
+  color: white;
+  background: var(--navy);
+}
+.company-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 9rem;
+  pointer-events: none;
+  background: linear-gradient(rgb(12 33 51 / 0.78), transparent);
+}
+.company-hero-photo,
+.company-hero-photo :is(picture, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.company-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(7rem, 12vw, 9rem) clamp(2.5rem, 5vw, 4rem);
+  background: linear-gradient(transparent, rgb(12 33 51 / 0.78));
+}
+.place-hero-credit {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.78);
+}
+.place-hero-credit a {
+  color: inherit;
+}
+.company-hero h1 {
+  font: 400 clamp(2.5rem, 4.2vw, 3.75rem) / 1.05 var(--editorial);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.company-hero .lede {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.88);
+}
+.company-hero :focus-visible {
+  outline-color: white;
+}
+.help-layout,
+.customize-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.help-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-top: 1.25rem;
+  max-width: 36rem;
+}
+.help-search label {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+}
+.help-search input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: var(--radius-button);
+  background: rgb(255 255 255 / 0.12);
+  color: white;
+}
+.help-search input::placeholder {
+  color: rgb(255 255 255 / 0.72);
+}
+.category-list {
+  display: grid;
+  gap: 0.5rem;
+}
+.category-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.region-pick {
+  display: grid;
+  gap: 0.5rem;
+}
+.region-pick a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.quote-invite,
+.customize-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.quote-invite h2 {
+  font: 400 1.75rem / 1.15 var(--editorial);
+}
+.customize-form label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.customize-solo {
+  grid-template-columns: minmax(0, 36rem);
+}
+.help-layout h2,
+.contact-layout h2 {
+  font: 400 clamp(1.75rem, 2.6vw, 2.25rem) / 1.15 var(--editorial);
+  letter-spacing: -0.02em;
+}
+.story-layout .detail-card h2 {
+  margin-bottom: 0;
+  font: 400 1.5rem / 1.15 var(--editorial);
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+.quote-invite p {
+  max-width: 60ch;
+  color: var(--muted-foreground);
+}
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+.quote-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: white;
+  font-weight: 500;
+}
+.customize-form select {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+}
+/* Skeleton geometry and the page-switch overlay live in globals.css. */
+
 /* Detail pages: text beside the photograph */
 .detail-hero {
   display: grid;
@@ -203,6 +377,9 @@
 .breadcrumb a:hover {
   color: var(--accent);
 }
+.company-hero .breadcrumb a:hover {
+  color: white;
+}
 .detail-meta {
   display: flex;
   flex-wrap: wrap;
@@ -236,6 +413,9 @@
 .detail-section h2 {
   font: 400 clamp(1.75rem, 2.6vw, 2.25rem) / 1.15 var(--editorial);
   letter-spacing: -0.02em;
+}
+.detail-section h2:not(:first-child) {
+  margin-top: 2rem;
 }
 .detail-section > p,
 .destination-story {
@@ -299,6 +479,22 @@
   grid-column: 2;
   line-height: 1.6;
   color: var(--muted-foreground);
+}
+.itinerary-days li {
+  display: block;
+}
+.itinerary-days summary {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+.itinerary-days summary::-webkit-details-marker {
+  display: none;
+}
+.itinerary-days details p {
+  margin: 0.5rem 0 0 5.5rem;
 }
 .photo-strip {
   display: grid;
@@ -398,8 +594,16 @@
   .page-menu {
     display: block;
   }
+  .help-layout,
+  .customize-layout,
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 @media (max-width: 479px) {
+  .help-search {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .photo-strip {
     grid-template-columns: minmax(0, 1fr);
   }

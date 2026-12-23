@@ -264,6 +264,9 @@
 .faq-list details[open] summary svg {
   transform: rotate(45deg);
 }
+.faq-list.help-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
 .faq-list details p {
   max-width: 65ch;
   padding-bottom: 1.25rem;
@@ -542,54 +545,116 @@ html:has(.lightbox) {
 }
 
 /* Homepage: where to next, then the FastMyTrip branch band */
-.world-browse {
+.continent-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: 1rem clamp(2rem, 4vw, 4rem);
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.7vw, 1.5rem);
 }
-.world-browse h3 {
-  margin-bottom: 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
+.continent-card,
+.branch-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--navy);
+  color: white;
 }
-.world-browse ul {
+.continent-photo,
+.branch-photo {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.continent-photo :is(picture, img),
+.branch-photo :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.continent-name,
+.branch-copy {
+  position: absolute;
+  inset: auto 0 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 2.5rem 1rem 1rem;
+  font: 400 1.5rem / 1.15 var(--editorial);
+  background: linear-gradient(transparent, rgb(12 33 51 / 0.82));
 }
-.world-browse a {
+.branch-copy span:last-child {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
-  font-size: 1.0625rem;
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-color: var(--border);
-  text-underline-offset: 0.3em;
+  gap: 0.35rem;
+  font: 500 0.875rem / 1.2 var(--font-sans, inherit);
+}
+.continent-card,
+.branch-card {
+  transition: box-shadow 0.2s var(--ease);
+}
+.continent-card svg,
+.branch-card svg,
+.interest-card svg:last-child {
+  transition: transform 0.2s var(--ease);
+}
+.continent-card:hover,
+.branch-card:hover,
+.place-card[data-photo] .place-link:hover .place-photo {
+  box-shadow: 0 10px 28px rgb(12 33 51 / 0.12);
+}
+.interest-nav {
+  margin-top: 1.5rem;
+}
+.interest-nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.interest-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   transition:
-    color 0.15s var(--ease),
-    text-decoration-color 0.15s var(--ease);
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
 }
-.world-browse a:hover {
+.interest-card:hover,
+.interest-card:focus-visible {
+  border-color: var(--accent);
   color: var(--accent);
-  text-decoration-color: currentColor;
 }
-.world-note {
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
-  color: var(--muted-foreground);
+.interest-card:hover svg,
+.interest-card:focus-visible svg {
+  color: var(--accent);
 }
 .presence {
   margin-top: var(--section-space);
+  padding-block: clamp(3rem, 6vw, 5rem);
+  background: var(--navy);
+  color: white;
 }
-.presence-inner {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 1rem 2rem;
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--border);
+.presence-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+.presence-kicker {
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #8fd0c6;
 }
 .presence h2 {
   font: 400 clamp(2.1rem, 3.1vw, 2.875rem) / 1.1 var(--editorial);
@@ -598,19 +663,131 @@ html:has(.lightbox) {
 }
 .presence p {
   max-width: 60ch;
+  margin-top: 0.75rem;
   font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
   line-height: 1.6;
+  color: rgb(255 255 255 / 0.82);
 }
-.presence .text-action {
+.presence-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: #8fd0c6;
+}
+.presence :focus-visible,
+.continent-card:focus-visible,
+.branch-card:focus-visible {
+  outline-color: white;
+}
+.office-map {
+  margin: 0 0 1.5rem;
+  color: #8fd0c6;
+}
+.office-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.office-land path {
+  fill: rgb(143 208 198 / 0.28);
+}
+.office-branch-land path {
+  fill: #8fd0c6;
+}
+.office-map text {
+  fill: white;
+  font-size: 16px;
+}
+.office-marker {
+  fill: #8fd0c6;
+}
+.office-marker-core {
+  fill: var(--navy);
+}
+.office-map-note {
   margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(255 255 255 / 0.72);
+}
+.catalog-page .office-map-note {
+  color: var(--muted-foreground);
+}
+.catalog-page .office-land path {
+  fill: rgb(18 61 84 / 0.18);
+}
+.catalog-page .office-branch-land path {
+  fill: var(--accent);
+}
+.catalog-page .office-map text {
+  fill: var(--foreground);
+}
+.catalog-page .office-marker {
+  fill: var(--accent);
+}
+.catalog-page .office-marker-core {
+  fill: var(--navy);
+}
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.office-cards > li {
+  display: grid;
+  gap: 0.75rem;
+}
+.office-facts {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.office-facts dt {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.office-facts dd {
+  margin: 0.25rem 0 0;
+}
+.story-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+}
+.plain-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.plain-list a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .continent-card:hover svg,
+  .branch-card:hover svg,
+  .interest-card:hover svg:last-child {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 639px) {
+  .office-map text {
+    display: none;
+  }
 }
 
 @media (max-width: 1023px) {
-  .world-browse,
-  .presence-inner {
-    grid-template-columns: minmax(0, 1fr);
+  .continent-grid,
+  .interest-nav ul,
+  .branch-grid,
+  .story-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .presence-head {
+    display: grid;
   }
   .place-grid,
   .region-index > ul {
@@ -633,7 +810,11 @@ html:has(.lightbox) {
 }
 @media (max-width: 639px) {
   .place-grid,
-  .region-index > ul {
+  .region-index > ul,
+  .continent-grid,
+  .interest-nav ul,
+  .branch-grid,
+  .story-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .gallery-grid {

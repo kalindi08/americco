@@ -13,6 +13,7 @@ export function Dialog({
   onDismiss,
   onRestore,
   drawer = false,
+  banner = false,
 }: {
   title: string;
   description: string;
@@ -20,6 +21,7 @@ export function Dialog({
   onDismiss: () => void;
   onRestore: () => void;
   drawer?: boolean;
+  banner?: boolean;
 }) {
   return (
     <DialogPrimitive.Root
@@ -31,7 +33,11 @@ export function Dialog({
       <DialogPrimitive.Portal>
         <div className="dialog-shade" aria-hidden="true" />
         <DialogPrimitive.Content
-          className={cn("review-dialog", drawer && "menu-drawer")}
+          className={cn(
+            "review-dialog",
+            drawer && "menu-drawer",
+            banner && "promo-dialog",
+          )}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             onRestore();

@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  cardSummary,
+  countrySummary,
   directoryApiQuery,
   directoryHref,
   flightHref,
@@ -226,5 +228,51 @@ describe("destination API reads", () => {
     });
     respond(200, [{ ...office, operator: "Americco" }]);
     expect((await listOffices()).state).toBe("unavailable");
+  });
+});
+
+describe("draft destination summaries", () => {
+  it("replaces the insert-only ISO placeholder with sourced facts", () => {
+    expect(
+      cardSummary({
+        name: "Ghana",
+        context: "Africa",
+        summary:
+          "ISO reference facts for Ghana. Editorial overview, cities and photography still need review.",
+      }),
+    ).toBe("Ghana is in Africa. Travel notes remain in draft.");
+    expect(
+      cardSummary({
+        name: "Armenia",
+        context: "Middle East",
+        summary:
+          "ISO reference facts for Armenia. Editorial overview, cities and photography still need review.",
+      }),
+    ).toBe("Armenia is in the Middle East. Travel notes remain in draft.");
+    expect(
+      countrySummary({
+        ...country,
+        name: "Ghana",
+        slug: "ghana",
+        path: "/destinations/ghana",
+        iso2: "GH",
+        continent: {
+          slug: "africa",
+          name: "Africa",
+          path: "/destinations/region/africa",
+        },
+        summary:
+          "ISO reference facts for Ghana. Editorial overview, cities and photography still need review.",
+        facts: {
+          capital: "Accra",
+          currencies: ["GHS"],
+          languages: ["English"],
+          time_zones: ["Africa/Accra"],
+        },
+      } as typeof country),
+    ).toBe(
+      "Ghana is in Africa. The capital is Accra. Listed language: English. Currency code: GHS. Travel notes remain in draft.",
+    );
+    expect(cardSummary(card)).toBe(card.summary);
   });
 });

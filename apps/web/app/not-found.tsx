@@ -24,8 +24,17 @@ export default function NotFound() {
         </div>
         <div className="container-page catalog-body">
           <div className="catalog-notice">
+            <p>
+              Try a destination guide, a sample holiday, or a quote request.
+            </p>
+            <Link href="/destinations" prefetch={false} className="text-action">
+              Browse destinations <ArrowRight size={18} />
+            </Link>
             <Link href="/holidays" prefetch={false} className="text-action">
               Browse holiday packages <ArrowRight size={18} />
+            </Link>
+            <Link href="/customize" prefetch={false} className="text-action">
+              Customize a holiday <ArrowRight size={18} />
             </Link>
             <Link href="/" prefetch={false} className="text-action">
               Go to the homepage

@@ -4,6 +4,82 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ## Active work
 
+### Push and VPS deploy · 24 Dec 2026
+
+- **Status:** Owner approved push and VPS deploy of the current local preview. Branch `feat/secondary-pages`.
+- **Owner request:** push the changes and deploy on the VPS.
+- **Scope:** secondary pages, country photographs, homepage marquees with React Bits Logo Loop and Fade Content, and the labelled Live offers preview items. Temporary photo-lookup scripts and preview image dumps stay uncommitted.
+- **Proposed TASKS/MEMORY:** record the live preview after the deploy smoke tests. Do not treat the Live offers preview items as verified campaigns.
+
+### React Bits Logo Loop and Fade Content · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** use only React Bits Logo Loop for both homepage marquees, and React Bits Fade Content for the promotional banner. Scroll Velocity, Magic UI Marquee and Aceternity Infinite Moving Cards stay unused.
+- **Done locally:** both strips now render the vendored `@react-bits/LogoLoop-TS-CSS` component. Live offers moves right to left at speed 56. Discover Israel moves left to right at speed 36. Dialog bodies wrap in vendored Fade Content. Stock Logo Loop inline transforms and stock Fade Content GSAP were adapted the same way as CardSwap: adopted stylesheet motion, CSS mount fade, no lockfile change. Local preview offer items stay in place for review.
+- **Verification:** earlier lint and typecheck passed after the vendor pass. Compose rebuild succeeded. Marquee Playwright checks passed 12/12. Browser review saw both `.logoloop` tracks, opposite directions, Pause, hover pause, reduced-motion stop, Maldives and Jerusalem Fade Content dialogs with photographs, 375/768/1024/1440/1920 layout, and unchanged Featured destinations. Report: `docs/reports/homepage-marquees.md`.
+- **Not done:** commit, push or VPS deploy. Preview offer items are still local placeholders. Photograph owner review is pending. `docs/DESIGN.md` still describes the marquee behaviour and was not rewritten in this pass because shared docs need coordination.
+- **Proposed TASKS/MEMORY:** keep the homepage marquees in REVIEW after owner acceptance. Do not treat the preview items as published campaigns.
+- **Live note:** this pass is not on `https://americcoholidays.com`.
+
+### Live offers local preview items · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** put anything random on the Live offers marquee for now so the row is visible.
+- **Done locally:** six published preview items in `offers.ts` for Maldives, Indonesia, Japan, the United Arab Emirates, Singapore and Vietnam, dated 1 December 2026 to 31 December 2027. Each dialog uses the existing country photograph and credit, says it is a local preview item, and lists no price, discount or availability. The CTA opens the matching destination page. Draft, future and expired filtering is unchanged.
+- **Verification:** lint, typecheck and 101 unit tests passed. Prettier passed on the changed tests after a format fix. Compose rebuild succeeded. Marquee Playwright checks passed, including the visible Live offers row at 375, 768, 1024, 1440 and 1920 px and the Maldives dialog. Browser review saw the ivory Live offers strip above Discover Israel, Pause, the Maldives and Japan dialogs, photograph credits and Explore destination. All six destination URLs returned 200. Featured destinations stayed in place.
+- **Not done:** verified campaign copy. These items are local preview placeholders and should be replaced before any customer launch. Commit, push and VPS deploy stay unapproved. CMS-02 remains the later admin editor.
+- **Proposed TASKS/MEMORY:** keep Live offers in REVIEW. Do not treat the preview items as published campaigns.
+- **Live note:** this pass is not on `https://americcoholidays.com`.
+
+### Homepage promotional marquees · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** add Live offers and Discover Israel marquees between the homepage booking panel and Featured destinations, with click-through campaign dialogs, licensed Israel photographs and no invented prices.
+- **Done locally:** Discover Israel lists Jerusalem, Tel Aviv, Haifa, Eilat, Nazareth and the Dead Sea, opens a dialog with photograph, credit, FCDO notes checked on 23 December 2026, and Explore destination because no Israel package is published. Live offers is data-driven in `offers.ts` and hidden while no verified campaign is published. Stock React Bits Logo Loop and Fade Content were not used: nonce-only `style-src` blocks their inline styles, and Fade Content needs GSAP. CSS provides the opposite-direction loops, pause controls, reduced-motion stop and dialog fade. Photographs use the existing local `Photo` component.
+- **Also fixed during homepage verification:** the page-switch skeleton treated the local Review trip submit as navigation and blocked the next click. The overlay now ignores a submit that stays on the same page.
+- **Verification:** lint, typecheck and 100 unit tests passed. Compose rebuild succeeded. Marquee Playwright checks passed at 375, 768, 1024, 1440 and 1920 px, plus dialog, reduced motion, hover pause and keyboard pause. Homepage Playwright checks passed, including Review trip after Edit trip. Browser review saw the Israel strip, Pause, Jerusalem dialog and unchanged Featured destinations. Report: `docs/reports/homepage-marquees.md`.
+- **Not done:** commit, push or VPS deploy. No Live offers row is visible until a verified campaign is published. CMS-02 is still the later admin editor. Photograph owner review is pending.
+- **Proposed TASKS/MEMORY:** record the homepage marquees as REVIEW after owner acceptance. Do not mark Live offers complete while the campaign list is empty.
+- **Live note:** this pass is not on `https://americcoholidays.com`.
+
+### Public-domain country photographs · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** choose images with no copyrights and put them on the country pages, then use this local catalogue as the main website later. Pricing and FastMyTrip stay for later.
+- **Licence fact:** CC BY and CC BY-SA photographs still have copyright and still need visible credit. The usable no-copyright files are CC0 and public domain. A full swap of all 190 Commons photos was not possible without putting weak, historical or unrelated files on country pages. Landmark photos such as Angkor Wat, Tiger's Nest, Santorini and Perito Moreno were kept with their existing credits.
+- **Replaced locally:** Israel, Hungary, Monaco, Nigeria, Albania, Barbados, El Salvador, Lebanon, Madagascar, Romania and Senegal now use CC0 or public-domain Commons photographs. Country pages show the new pictures and matching credits. The seed remains insert-only, so the page credit is taken from the bundled credit map while the stored media row stays unchanged until a later approved seed refresh.
+- **Verification:** destination importer validation, web lint, typecheck and 98 unit tests passed. Compose rebuild succeeded. Local Israel, Hungary, Monaco, Nigeria, Romania and Albania returned 200. Pakistan still returns 404. Browser checks saw the new Israel, Hungary, Monaco, Nigeria and Romania heroes and credits, Ghana still credited, and the homepage hero and Featured Destinations unchanged.
+- **Not done:** commit, push or VPS deploy. 173 of the 190 Commons country photographs still carry copyright and need credit. City and attraction photography, editorial overviews, office contacts, prices and FastMyTrip remain open. This work is not on `https://americcoholidays.com`.
+- **Proposed later:** an owner-approved seed grant so replaced photograph credits can refresh in the database. AUTH-01 still holds migration `0005`.
+
+### Page-switch skeletons and remaining country photographs · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** show the skeleton loader when switching to any other page, restore animation, and add the missing country images.
+- **Done locally:** a client overlay now shows an animated skeleton on internal page switches, including the homepage, About and country pages. Detail-route `loading.tsx` files were not restored, so missing pages still return HTTP 404. Reduced motion still turns the shine off. All 192 catalogue countries now have a licensed local photograph. The 146 new files are Wikimedia Commons images, cropped to the existing 3:2 WebP pair, and credited on the country page. Owner review of each file is still pending.
+- **Verification:** destination importer validation, 28 destination API tests, web lint, typecheck and 98 unit tests passed. Compose rebuild succeeded. Local Ghana and Comoros pages show photos and credits. Africa lists 54 country cards, all with photographs. `/destinations/pakistan` still returns 404. Browser checks saw the animated overlay when switching from Africa to About and from Destinations back to the homepage.
+- **Not done:** commit, push or VPS deploy. A few Commons picks are weaker than the original 46, including Israel, Hungary, Monaco and Nigeria. City and attraction photography is still incomplete. Editorial overviews and office contacts remain drafts.
+- **Live note:** this pass is not on `https://americcoholidays.com`.
+
+### Secondary-page QA, unslop and local verification · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** recheck the secondary-page work against the original brief and boards, remove remaining bugs, and unslop only recently added UI before any GitHub or VPS step.
+- **Bugs fixed:** insert-only seed left draft countries with “ISO reference facts…” copy; public cards and country pages now show sourced facts. Customize no longer shows a mismatched Vietnam photo. About/office asides no longer inherit the tiny price-card heading. Interest hover no longer fills the whole control. Hover scale/lift is off, matching DESIGN. Loading skeletons no longer loop a shine. Map labels hide below 640 px so they do not collide. About and office side cards no longer stretch to the full column height. Attraction pages now offer the same quote and customize actions as country and city pages.
+- **Verification:** format, lint, typecheck, 98 web unit tests and 56 Playwright checks passed after the Compose rebuild. Browser checks covered homepage hero/Featured Destinations unchanged, Where to Next, Africa (54), Asia (44, no Pakistan), beach filter (21), Ghana sourced copy, Bali holiday accordion and customize link, About, Contact `?destination=ghana` and Kenya office contact, Help, Customize Kenya and Indonesia, offices, Angkor Wat quote invite, 404s for Pakistan/North Korea/missing holiday/missing office, and 390/320 overflow.
+- **Not done:** commit, push or VPS deploy. Editorial overviews, office contacts, licensed photos for 146 countries, Motion/Animate UI, attraction sitemap URLs, and privileged seed refresh of the stored summaries remain open. Public pages rewrite the placeholder at render time. Sitemap generation still lists cities for every country and can approach the 240/min catalogue quota.
+- **Live note:** this pass is not on `https://americcoholidays.com`.
+
+### Secondary-page experience, coverage and global presence · 23 Dec 2026
+
+- **Status:** Cursor, local only, awaiting owner review. Branch `feat/secondary-pages`. Not committed, pushed or deployed.
+- **Owner request:** improve secondary pages from the seven UI boards without replacing the approved logo, navigation, homepage hero or Featured Destinations. Expand holiday coverage to every country except Pakistan and North Korea. Keep unverified facts, office contacts and prices unpublished.
+- **Done locally:** 192 draft countries; PK/KP 404; Where to Next continent and interest navigation; Global Presence map and five branch pages with unpublished contacts; About, Contact, Help and Customize; directory skeletons; quote/customize entry points; local legacy redirects.
+- **Verification:** format, lint, typecheck, 97 web unit tests and 56 Playwright checks passed on the rebuilt Compose stack. Browser review covered homepage, destinations, Asia, Vietnam, Ghana, Cambodia, Siem Reap, Angkor Wat, holidays, About, Contact, Help, Customize, offices, flights and 404/empty states at desktop and mobile widths.
+- **Not done:** production deploy; editorial content for 192 countries; office addresses; Motion/Animate UI lockfile change; attraction URLs in the sitemap; detail-page loading files, which turned missing pages into HTTP 200 and were removed.
+- **Reports:** `docs/reports/`.
+- **Live note:** `https://americcoholidays.com/destinations` still lists 46 destinations. `/about` and legacy PHP URLs 404. The live preview remains `noindex`. Search engines can still show older PHP snippets.
+
 ### Public preview catalog and Codex handover · 23 Dec 2026
 
 - **Status:** Cursor. Owner asked to put the local catalog on the live website without waiting for verification, and to take over Codex's work.
