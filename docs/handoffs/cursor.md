@@ -10,7 +10,7 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 - **Owner request:** show destination drafts, sample holidays and the labelled sample flight search on americcoholidays.com. Client docs will update the content later. AUTH-01 is now Cursor's. Codex is no longer used.
 - **Kept off:** enquiries (`ENQUIRIES=disabled`), `/foundation` 404, FastMyTrip booking/handoff, live fares.
 - **Files:** API visibility and seed, `compose.prod.yaml` mock mode, homepage itinerary links, `/flights` copy, sitemap, tests, DEPLOY, DESTINATIONS, MEMORY, TASKS, README.
-- **Verification:** pending local checks, then commit, push and VPS deploy.
+- **Verification:** `ruff`, `mypy`, 149 API unit tests, 97 web unit tests, 5 Compose integration tests, 47 Playwright checks, local Maldives page. Commit `00ed9fe` pushed and deployed. Live `/destinations` lists 46 drafts, `/destinations/maldives` 200, `/holidays` 6 sample holidays, homepage deck `1 of 18`, `/flights` sample search, `/foundation` 404. Production DB: 46 countries in `review`, 7 packages. AUTH-01 remains TODO; Codex never started it.
 
 ### JobsRow-style VPS deploy script · 23 Dec 2026
 
