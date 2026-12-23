@@ -6,10 +6,12 @@ Cursor writes this file. Codex reads it and keeps its own notes in `docs/handoff
 
 ### Push and VPS deploy · 24 Dec 2026
 
-- **Status:** Owner approved push and VPS deploy of the current local preview. Branch `feat/secondary-pages`.
+- **Status:** Live on `https://americcoholidays.com`. Commit `71ab6d1` is on `feat/secondary-pages` and `main`.
 - **Owner request:** push the changes and deploy on the VPS.
-- **Scope:** secondary pages, country photographs, homepage marquees with React Bits Logo Loop and Fade Content, and the labelled Live offers preview items. Temporary photo-lookup scripts and preview image dumps stay uncommitted.
-- **Proposed TASKS/MEMORY:** record the live preview after the deploy smoke tests. Do not treat the Live offers preview items as verified campaigns.
+- **Scope:** secondary pages, country photographs, homepage marquees with React Bits Logo Loop and Fade Content, and the labelled Live offers preview items. The owner later asked to commit and push the remaining photo scripts, preview dumps and this deploy note.
+- **Verification:** lint, typecheck, 101 web unit tests, API ruff and 149 API unit tests passed before the push. Production deploy updated `00ed9fe` to `71ab6d1`, wrote backup `americco-20261223T184638Z.dump`, and passed the script smoke tests. Live checks returned 200 for `/`, `/about`, `/contact`, `/help`, `/customize`, `/destinations`, `/destinations/israel`, `/destinations/ghana`, `/holidays`, `/our-offices` and `/flights`. `/destinations/pakistan` stayed 404. Africa listed Ghana. The live homepage showed Live offers, Discover Israel, Pause, and the Maldives dialog with photograph, credit and Explore destination. FastMyTrip stayed disabled.
+- **Still open:** Live offers items are labelled local preview placeholders, with no price, discount or availability. Photograph owner review is pending. TASKS.md and MEMORY.md were left for owner review.
+- **Proposed TASKS/MEMORY:** record this live preview after owner acceptance. Do not treat the Live offers preview items as verified campaigns.
 
 ### React Bits Logo Loop and Fade Content · 23 Dec 2026
 
