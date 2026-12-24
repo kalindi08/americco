@@ -22,6 +22,11 @@ const config: NextConfig = {
       { source: "/about.php", destination: "/about", permanent: true },
       { source: "/contact.php", destination: "/contact", permanent: true },
       {
+        source: "/terms-conditions.php",
+        destination: "/terms",
+        permanent: true,
+      },
+      {
         source: "/destination.php",
         destination: "/destinations",
         permanent: true,

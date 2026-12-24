@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about",
     "/contact",
     "/help",
+    "/terms",
     "/customize",
   ];
   const countries: Card[] = [];

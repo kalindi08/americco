@@ -71,30 +71,32 @@
   margin-inline: auto;
 }
 
-/* Approved logo lockup. The weights and tracking belong to the mark. */
+/* Owner logo lockup. The mark already carries the company name. */
 .wordmark {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--brand);
   line-height: 1;
 }
-.wordmark svg {
+.wordmark picture,
+.wordmark img,
+.homepage .wordmark picture,
+.homepage .wordmark img {
   flex: none;
+  width: 4.75rem;
+  height: 4.75rem;
+  max-width: none;
+  object-fit: contain;
 }
-.wordmark > span {
-  font-weight: 740;
-  letter-spacing: -0.045em;
-  font-size: 1.5rem;
+.footer-brand .wordmark picture,
+.footer-brand .wordmark img,
+.homepage .footer-brand .wordmark picture,
+.homepage .footer-brand .wordmark img {
+  width: 5.5rem;
+  height: 5.5rem;
 }
-.wordmark > span > span {
+.wordmark img,
+.homepage .wordmark img {
   display: block;
-  color: var(--accent);
-  font-size: 0.6875rem;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  font-weight: 660;
-  margin: 0.25rem 0 0 0.085rem;
 }
 
 /* Page-switch skeletons stay in globals so every route can show them. */
@@ -180,6 +182,20 @@
   }
 }
 @media (max-width: 639px) {
+  .wordmark picture,
+  .wordmark img,
+  .homepage .wordmark picture,
+  .homepage .wordmark img {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+  .footer-brand .wordmark picture,
+  .footer-brand .wordmark img,
+  .homepage .footer-brand .wordmark picture,
+  .homepage .footer-brand .wordmark img {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
   .skeleton-grid,
   .skeleton-hero {
     grid-template-columns: minmax(0, 1fr);

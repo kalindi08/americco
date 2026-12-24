@@ -238,6 +238,7 @@ test("GEO-01 sitemap lists public destination pages", async ({ request }) => {
   expect(body).toContain("/destinations</loc>");
   expect(body).toContain("/our-offices</loc>");
   expect(body).toContain("/about</loc>");
+  expect(body).toContain("/terms</loc>");
   expect(body).toContain("/destinations/thailand");
   expect(body).toContain("/destinations/ghana");
 });

@@ -28,6 +28,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
         ["About", "/about"],
         ["Contact", "/contact"],
         ["Help", "/help"],
+        ["Terms and conditions", "/terms"],
         ["Customize a holiday", "/customize"],
       ],
     },
