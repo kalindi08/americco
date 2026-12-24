@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import AccordionGallery from "@/components/AccordionGallery";
 import { Photo, type Photograph } from "./photography";
@@ -27,13 +33,17 @@ const places: { photo: Photograph; label: string }[] = [
 ];
 
 const accordionMs = 600;
+const coverIntervalMs = 3500;
 
 export function Spotlight({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
   const [changing, setChanging] = useState(false);
+  const cover = useRef<HTMLDivElement>(null);
+  const [autoplay, setAutoplay] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const settle = useRef(0);
   const place = places[index] ?? places[0]!;
-  const move = (delta: number) => {
+  const move = useCallback((delta: number) => {
     setIndex((value) => (value + delta + places.length) % places.length);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setChanging(false);
@@ -42,11 +52,40 @@ export function Spotlight({ children }: { children: ReactNode }) {
     setChanging(true);
     window.clearTimeout(settle.current);
     settle.current = window.setTimeout(() => setChanging(false), accordionMs);
-  };
-  useEffect(() => () => window.clearTimeout(settle.current), []);
+  }, []);
+
+  useEffect(() => {
+    const element = cover.current;
+    if (!element) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () =>
+      setAutoplay(visible && !document.hidden && !motion.matches);
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false;
+      update();
+    });
+    observer.observe(element);
+    motion.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+      window.clearTimeout(settle.current);
+    };
+  }, []);
+
+  // Give each photograph a full interval after manual navigation.
+  useEffect(() => {
+    if (!autoplay || keyboardFocus) return;
+    const timer = window.setTimeout(() => move(1), coverIntervalMs);
+    return () => window.clearTimeout(timer);
+  }, [autoplay, index, keyboardFocus, move]);
+
   return (
     <section className="spotlight" aria-labelledby="hero-title">
-      <div className="cover-photo">
+      <div ref={cover} className="cover-photo">
         <AccordionGallery
           index={index}
           labels={places.map((item) => item.label)}
@@ -77,8 +116,16 @@ export function Spotlight({ children }: { children: ReactNode }) {
             className="hero-controls"
             role="group"
             aria-label="Background photograph"
+            onFocus={(event) =>
+              setKeyboardFocus(event.target.matches(":focus-visible"))
+            }
+            onBlur={() => setKeyboardFocus(false)}
           >
-            <p aria-live="polite" aria-atomic="true" className="location">
+            <p
+              aria-live={autoplay && !keyboardFocus ? "off" : "polite"}
+              aria-atomic="true"
+              className="location"
+            >
               <MapPin size={16} />
               <span className="sr-only">
                 Photo {index + 1} of {places.length}:{" "}

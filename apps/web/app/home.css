@@ -254,6 +254,13 @@
   gap: 0.5rem;
   flex: none;
 }
+/* Keep the headline and search form fixed as the location changes. */
+@media (min-width: 768px) {
+  .hero-controls .location {
+    width: 13.5rem;
+    justify-content: flex-end;
+  }
+}
 .hero-controls .icon-control {
   border: 1px solid #ffffffa6;
   color: white;
@@ -973,9 +980,52 @@
 /* Featured destinations deck */
 .destinations-band {
   --accent: #8fd0c6;
+  position: relative;
+  isolation: isolate;
+  /* Contain the stack before CardSwap measures the viewport. */
+  overflow-x: clip;
   background: var(--navy);
   color: white;
   padding-block: var(--section-space);
+}
+.deck-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Let the band's navy show through, especially behind text and controls. */
+  opacity: 0.4;
+  mask-image: linear-gradient(
+    transparent 8%,
+    #0003 18%,
+    black 40%,
+    black 55%,
+    #0002 78%,
+    transparent 90%
+  );
+}
+.deck-background > div {
+  position: absolute;
+  inset: -4px;
+  opacity: 0;
+}
+.deck-background .base,
+.deck-background .incoming {
+  opacity: 1;
+}
+.deck-background .incoming {
+  z-index: 1;
+}
+.deck-background .fade-content {
+  height: 100%;
+  animation: none;
+}
+.deck-background .incoming .fade-content {
+  animation: fade-content-in 900ms var(--ease);
+}
+.deck-background img {
+  filter: blur(1.5px);
 }
 .destinations-band h2 {
   color: white;

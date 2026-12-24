@@ -1,6 +1,6 @@
 # Americco Holidays — Persistent Project Memory
 
-**Version:** 1.2 | **Last updated:** 23 December 2026
+**Version:** 1.2 | **Last updated:** 24 December 2026
 
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
@@ -241,3 +241,11 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Ops gate.** Same-disk dumps exist, including `americco-20261223T135021Z.dump`. No off-site copy, uptime monitor or alert is configured. Those still need an owner provider decision. No paid service was provisioned.
 
 **Local follow-up.** At 320 px the live Holidays values “Any style” and “Any length” were clipped. A local CSS stack for `#home .finder` below 360 px is rebuilt on 3100 and not deployed.
+
+## 21. Featured destinations background · 2026-12-24
+
+**WEB-02 · local review.** The owner requested a photographic backdrop only for the homepage carousel. It follows CardSwap’s active index, reuses local journey covers and country WebPs, and loads adjacent photos. The existing navy shows through at the edges. The 900 ms fade waits for decoding and switches instantly under reduced motion. Failed loads keep the last good image or navy. The cards, controls and expanded grid are unchanged.
+
+**Evidence.** [Codex handoff](handoffs/codex.md) records 18 destinations, unchanged layout at six widths from 320 to 1920 px, throttled mobile emulation, image failures and rapid navigation. Physical-device testing and existing publication rights checks remain open. No deployment.
+
+**Autoplay follow-up · 24 Dec 2026.** The owner set the homepage cover interval to 3.5 seconds and kept Featured destinations at 2 seconds. Both use the existing animations and pause off-screen, in hidden tabs, under reduced motion and for keyboard interaction with the controls. The deck retains its hover pause. The owner approved a local merge into `main` and will push later. See [verification](handoffs/codex.md).
