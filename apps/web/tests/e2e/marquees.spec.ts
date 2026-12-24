@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+// Measure moving offers from their initial positions in a returning session.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("americco.intro", "seen"),
+  );
+});
+
 for (const width of [375, 768, 1024, 1440, 1920]) {
   test(`homepage marquees at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 960 });

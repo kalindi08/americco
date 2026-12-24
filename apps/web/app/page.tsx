@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { Plus } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
@@ -8,6 +9,7 @@ import {
 } from "@/features/destinations/home";
 import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
+import { HomeIntro } from "@/features/home/home-intro";
 import { SiteFooter } from "@/features/home/footer";
 import { listPackages } from "@/lib/api/catalog";
 import "./home.css";
@@ -36,6 +38,10 @@ const guide = [
 
 export default async function Home() {
   await connection();
+  const requestHeaders = await headers();
+  const nonce = requestHeaders
+    .get("content-security-policy")
+    ?.match(/'nonce-([^']+)'/)?.[1];
   const today = new Date().toISOString().slice(0, 10);
   const featuredCountries = await loadFeaturedCountries();
   const israelPackages = await listPackages(
@@ -44,6 +50,9 @@ export default async function Home() {
   );
   return (
     <div id="home" className="homepage" tabIndex={-1}>
+      {requestHeaders.get("sec-fetch-site") !== "same-origin" && (
+        <HomeIntro nonce={nonce} />
+      )}
       <Explorer
         brand={<Brand />}
         today={today}

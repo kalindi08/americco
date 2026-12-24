@@ -8,6 +8,7 @@ test("WEB-02 cover advances every 3.5 seconds and destination cards every 2 seco
   await page.clock.pauseAt(new Date("2026-12-24T09:00:01Z"));
   await page.setViewportSize({ width: 390, height: 650 });
   await page.goto("/");
+  await page.getByRole("button", { name: "Skip intro" }).press("Enter");
   const location = page.locator(".location");
   const front = page.locator(".deck-dots [aria-current]");
   await expect(location).toHaveAttribute("aria-live", "off");

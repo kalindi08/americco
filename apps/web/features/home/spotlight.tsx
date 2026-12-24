@@ -58,18 +58,25 @@ export function Spotlight({ children }: { children: ReactNode }) {
     const element = cover.current;
     if (!element) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Give the first photo its full interval once the curtain has lifted.
+    const intro =
+      document.querySelector<HTMLDialogElement>(".home-intro[open]");
     let visible = false;
     const update = () =>
-      setAutoplay(visible && !document.hidden && !motion.matches);
+      setAutoplay(
+        visible && !intro?.open && !document.hidden && !motion.matches,
+      );
     const observer = new IntersectionObserver((entries) => {
       visible = entries.at(-1)?.isIntersecting ?? false;
       update();
     });
     observer.observe(element);
+    intro?.addEventListener("close", update);
     motion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
+      intro?.removeEventListener("close", update);
       motion.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
       window.clearTimeout(settle.current);

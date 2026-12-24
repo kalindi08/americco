@@ -1,5 +1,27 @@
 # Codex handoff
 
+## WEB-02 · Branded homepage intro · 24 Dec 2026
+
+**DONE** · Codex · `feat/WEB-02-branded-intro` in `americco-codex`, based on `a4f18c7`. [Local preview](http://127.0.0.1:3300/) uses the isolated Compose project and mock API on 8200. Open the homepage directly in a fresh tab with motion enabled. The owner approved committing this change, merging to main and pushing to GitHub. No deployment.
+
+- `apps/web/app/page.tsx` uses the existing per-request nonce and omits the intro on same-origin navigation. The homepage still renders on the server. `apps/web/features/home/home-intro.tsx` and `home-intro.css` run the masked flight path, five localized greetings, editorial welcome and curved exit. The native dialog supports Escape and Skip intro before hydration. Reduced motion, a direct fragment, blocked storage or a seen session bypass the intro. The session flag is local to the tab. A stalled artwork request gets one second and the independent limit is four seconds.
+- `apps/web/features/home/americco-holidays.webp` is the owner's full artwork. Verified decoded pixel equality at 1536 × 1024. Lossless WebP is 742,984 bytes versus 1,212,829 for the supplied PNG. Header and favicon unchanged. `spotlight.tsx` starts its existing 3.5-second photo interval after the intro closes.
+- `apps/web/package.json` and `package-lock.json` add the owner-approved Motion 15.0.3 dependency. Only the intro imports `motion/mini`. No API, database, infrastructure, partner or environment changes. Cursor's worktree and handoff are unchanged. Coordinate overlaps in the homepage, package manifests or marquee tests before merging.
+- `apps/web/tests/e2e/intro.spec.ts` covers first entry, bypass, keyboard, failed assets, absent client scripts, motion preference changes and internal navigation. `home-autoplay.spec.ts` skips the intro before starting its clock checks. `marquees.spec.ts` starts in a returning session so its keyboard and moving target checks run at their original positions. See `docs/reports/animation-and-loading.md` for timings and references.
+
+### Local evidence
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test` (101 passed), `npm.cmd run build`, Docker production build and targeted Prettier passed. Repository-wide `npm.cmd run format:check` still reports only the unchanged `apps/web/components/LogoLoop.css`.
+- `WEB_PORT=3300 npm run test:e2e --workspace apps/web -- --workers=3` passed all 82 tests. The first run exposed three marquee timing assumptions and one connection lost to a preview rebuild. The final run used the stable preview. Additional Chromium checks covered a blocked session store, delayed artwork, forced animation exception, a hash link and repeat visits. No CSP violations in these checks. Axe reported no violations in the open intro. Tab reached “Skip to trip search” after dismissal.
+- Unslop visual review covered desktop, tablet and phone framing, type, direction, contrast, focus and the curved exit. In Chromium mobile emulation at 390 × 844 and 2× pixel density, the normal run took 3.38 s and the 4× CPU slowdown run took 3.53 s. Both showed all five greetings and the welcome with zero measured layout shift through the reveal. Throttling reduced frame cadence. Physical device and Safari review remain open.
+
+### Proposed shared updates after owner review
+
+- TASKS · WEB-02 · REVIEW · Branded first-visit intro on the homepage with skip, reduced motion, failure recovery and responsive coverage.
+- MEMORY · The approved `motion/mini` dependency drives the welcome and exit. Use the supplied lossless artwork only for the intro. Keep the permanent brand, route skeletons and gallery intervals intact. The intro plays once per tab session on direct entry.
+
+The primary worktree also contains separate branding and terms work. These edits are excluded from the intro commit.
+
 ## WEB-02 · Featured destinations background · 24 Dec 2026
 
 **REVIEW** · Codex · `feat/destination-background` in the separate `americco-codex` worktree, based on `db2e6e6`. Local preview on [3300](http://127.0.0.1:3300/#destinations) with Compose project `americco-codex` and mock API on 8200. The owner requested this background and the TASKS and MEMORY entries. No commit, merge, push or deployment.
