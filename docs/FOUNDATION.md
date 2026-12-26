@@ -8,7 +8,7 @@
 | Next.js to FastAPI      | Server-only fixed local origin, no redirect following, timeout, runtime validation and generated types       | Define routing, edge limits and trusted proxy configuration before serving customers                             |
 | API to data services    | Private Compose network, separate PostgreSQL roles, bounded pool, authenticated Redis, migration check       | Private TLS, managed secrets, encrypted volumes, least privilege per module, backup and recovery drill           |
 | FastMyTrip              | Disabled capability flags and explicit development mock only                                                 | DISC-01 requires owner-approved documentation, service matrix, responsibility split and sandbox or approved link |
-| Staff and personal data | No admin routes, writes from visitors, sessions, enquiry data or booking records                             | AUTH-01, SEC-KEY-01 and privacy review before exposing protected resources or storing customer data              |
+| Staff and personal data | `main` and the live site still have no admin routes. The Cursor worktree has local staff sessions, package admin and enquiry storage. Production enquiries stay off. | AUTH-01 review, SEC-KEY-01 and privacy review before exposing protected resources or storing real customer data |
 
 The [homepage](http://127.0.0.1:3100/) opens on Flights. Trip review, holiday filters and Saved use page memory only. The planner never sends selections to FastAPI or FastMyTrip. The [connection check](http://127.0.0.1:3100/foundation) is a development diagnostic on the same web server. Its server-side request uses the local API, published on loopback port 8000.
 

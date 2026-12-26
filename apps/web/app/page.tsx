@@ -7,6 +7,14 @@ import {
   DestinationSections,
   loadFeaturedCountries,
 } from "@/features/destinations/home";
+import {
+  HomeCollections,
+  HomeCollectionsSkeleton,
+} from "@/features/catalog/home-collections";
+import {
+  HomeExperiences,
+  HomeExperiencesSkeleton,
+} from "@/features/experiences/home";
 import { Brand } from "@/features/home/brand";
 import { Explorer } from "@/features/home/explorer";
 import { HomeIntro } from "@/features/home/home-intro";
@@ -14,6 +22,9 @@ import { SiteFooter } from "@/features/home/footer";
 import { listPackages } from "@/lib/api/catalog";
 import "./home.css";
 import "./destinations.css";
+import "./catalog.css";
+import "./collections.css";
+import "./experiences.css";
 
 export const metadata = {
   title: "Plan flights and holidays | Americco Holidays — Design preview",
@@ -61,6 +72,16 @@ export default async function Home() {
         featuredCountries={featuredCountries}
         israelPackages={
           israelPackages.state === "ok" ? israelPackages.data.items : []
+        }
+        collections={
+          <>
+            <Suspense fallback={<HomeCollectionsSkeleton />}>
+              <HomeCollections />
+            </Suspense>
+            <Suspense fallback={<HomeExperiencesSkeleton />}>
+              <HomeExperiences />
+            </Suspense>
+          </>
         }
       />
       <Suspense fallback={null}>

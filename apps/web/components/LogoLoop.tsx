@@ -35,6 +35,7 @@ export interface LogoLoopProps {
   renderItem?: (item: LogoItem, key: string) => ReactNode;
   ariaLabel?: string;
   className?: string;
+  tabIndex?: number;
 }
 
 const useIsomorphicLayoutEffect =
@@ -53,6 +54,7 @@ export const LogoLoop = memo(function LogoLoop({
   renderItem,
   ariaLabel = "Partner logos",
   className,
+  tabIndex,
 }: LogoLoopProps) {
   const reactId = useId().replace(/:/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -255,6 +257,7 @@ export const LogoLoop = memo(function LogoLoop({
       data-intro={intro ? "" : undefined}
       data-draggable={draggable ? "" : undefined}
       aria-label={ariaLabel}
+      tabIndex={tabIndex}
     >
       <div className="logoloop__track" ref={trackRef}>
         {lists}

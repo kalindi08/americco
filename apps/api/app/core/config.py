@@ -30,6 +30,7 @@ class Settings(DatabaseSettings):
     redis_password: Password
     rate_key: Password
     intake_password: Password
+    staff_password: Password
     enquiry_key: Password
     fastmytrip_mode: Literal["disabled", "development_mock"] = "disabled"
     # Off unless set: real enquiries wait on the privacy notice and key management (DISC-05).
@@ -40,6 +41,13 @@ class Settings(DatabaseSettings):
         """Insert-only role for enquiries. It cannot read them back."""
         return self.url.set(
             username="americco_intake", password=self.intake_password.get_secret_value()
+        )
+
+    @property
+    def staff_url(self) -> URL:
+        """Staff role for authentication, CMS writes and enquiry review."""
+        return self.url.set(
+            username="americco_staff", password=self.staff_password.get_secret_value()
         )
 
     @property

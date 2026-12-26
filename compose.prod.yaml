@@ -30,6 +30,8 @@ x-runtime: &runtime
       target: db_password
     - source: intake
       target: intake_password
+    - source: staff
+      target: staff_password
     - redis_password
     - rate_key
     - enquiry_key
@@ -82,7 +84,7 @@ services:
     security_opt: [no-new-privileges:true]
     volumes:
       - ./infra/docker/roles.sh:/srv/roles.sh:ro
-    secrets: [postgres_admin, intake]
+    secrets: [postgres_admin, intake, staff]
     depends_on:
       postgres: { condition: service_healthy }
 
@@ -198,6 +200,7 @@ secrets:
   migrator: { file: ./.local/migrator }
   seed: { file: ./.local/seed }
   intake: { file: ./.local/intake }
+  staff: { file: ./.local/staff }
   enquiry_key: { file: ./.local/enquiry_key }
   redis_password: { file: ./.local/redis_password }
   redis_acl: { file: ./.local/redis_acl }

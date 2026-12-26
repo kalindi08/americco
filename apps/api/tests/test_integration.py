@@ -58,6 +58,16 @@ async def check_catalog() -> None:
         assert listing["total"] == 6 and slugs[0] == "island-days-in-krabi"
         assert "forts-of-rajasthan-draft" not in slugs
         assert all(item["source"] == "sample" and not item["price"] for item in listing["items"])
+        assert all(item["photos"] and "inclusions" in item for item in listing["items"])
+        assert all(item["featured"] and item["categories"] for item in listing["items"])
+        india = await client.get("/api/v1/packages", params={"category": "india"})
+        assert [item["slug"] for item in india.json()["items"]] == ["rajasthan-in-colour"]
+        israel = await client.get("/api/v1/packages", params={"category": "israel"})
+        assert israel.json()["total"] == 0
+        featured = await client.get("/api/v1/packages", params={"featured": "true", "limit": 24})
+        assert featured.json()["total"] == 6
+        search = await client.get("/api/v1/packages", params={"q": "Bali"})
+        assert [item["slug"] for item in search.json()["items"]] == ["temples-and-terraces-of-bali"]
         draft = await client.get("/api/v1/packages/forts-of-rajasthan-draft")
         assert draft.status_code == 404
         culture = await client.get("/api/v1/packages", params={"style": "culture", "max_days": 6})
@@ -66,7 +76,14 @@ async def check_catalog() -> None:
             "the-valleys-of-cappadocia",
         ]
         bali = (await client.get("/api/v1/packages/temples-and-terraces-of-bali")).json()
-        assert [stop["day"] for stop in bali["itinerary"]] == [1, 3, 5]
+        assert [stop["day"] for stop in bali["itinerary"]] == [1, 2, 3, 4, 5, 6]
+        research = await client.get("/api/v1/packages/jerusalem-old-city-draft")
+        assert research.status_code == 404
+        mumbai = await client.get("/api/v1/packages/mumbai-coast-draft")
+        assert mumbai.status_code == 404
+        assert (await client.get("/api/v1/admin/packages")).status_code == 401
+        assert (await client.get("/api/v1/admin/destinations")).status_code == 401
+        assert (await client.get("/api/v1/admin/destinations/indonesia/cities")).status_code == 401
         assert [photo["key"] for photo in bali["photos"]] == ["temple", "bali"]
         assert bali["destination"] == {
             "name": "Bali",
@@ -84,6 +101,23 @@ async def check_catalog() -> None:
                     {"t": table},
                 )
                 assert writable is False
+            creator = await conn.scalar(
+                text("SELECT creator FROM media_assets WHERE storage_key = 'bali'")
+            )
+            assert creator
+            urls = await conn.scalar(
+                text(
+                    "SELECT cardinality(source_urls) FROM packages "
+                    "WHERE slug = 'holy-land-pilgrimage-draft'"
+                )
+            )
+            assert urls == 3
+            for table in ("staff_users", "staff_sessions", "audit_events"):
+                readable = await conn.scalar(
+                    text("SELECT has_table_privilege(current_user, :t, 'SELECT')"),
+                    {"t": table},
+                )
+                assert readable is False
 
 
 @pytest.mark.integration
@@ -165,7 +199,14 @@ async def check_enquiry() -> None:
     }
     async with AsyncClient(base_url="http://api:8000", trust_env=False, timeout=5) as client:
         result = await client.post("/api/v1/enquiries", json=payload)
-        assert result.status_code == 202 and result.json() == {"status": "received"}
+        body = result.json()
+        assert result.status_code == 202 and body["status"] == "received"
+        assert isinstance(body.get("reference"), str) and len(body["reference"]) == 36
+        assert "Stack" not in result.text and "example.test" not in result.text
+        keyed = payload | {"idempotency_key": "33333333-3333-4333-8333-333333333333"}
+        first = await client.post("/api/v1/enquiries", json=keyed)
+        second = await client.post("/api/v1/enquiries", json=keyed)
+        assert first.json()["reference"] == second.json()["reference"] == keyed["idempotency_key"]
     privilege = "SELECT has_table_privilege(current_user, 'enquiries', :p)"
     async with lifespan(app):
         runtime: Runtime = app.state.runtime

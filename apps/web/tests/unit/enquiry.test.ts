@@ -5,7 +5,9 @@ import {
   checkContact,
   emptyContact,
   enquiryBody,
+  checkHoliday,
   flightEnquiry,
+  holidayEnquiry,
   stayEnquiry,
   type Contact,
   type EnquiryTrip,
@@ -191,6 +193,49 @@ describe("sending", () => {
       await submitEnquiry({ kind: "flight" } as EnquiryTrip, contact, 5000, ""),
     ).toBe("invalid");
     expect(await submitEnquiry(ride, contact, Number.NaN, "")).toBe("invalid");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("accepts a local holiday enquiry and rejects a missing destination", async () => {
+    const fetch = respond(202, { status: "received" });
+    const trip = holidayEnquiry("holiday", "israel", "", {
+      adults: 2,
+      children: 0,
+      infants: 0,
+    });
+    expect(checkHoliday(trip)).toEqual({});
+    expect(await submitEnquiry(trip, contact, 5000, "")).toBe("received");
+    expect(
+      await submitEnquiry(
+        holidayEnquiry("holiday", "", "", {
+          adults: 2,
+          children: 0,
+          infants: 0,
+        }),
+        contact,
+        5000,
+        "",
+      ),
+    ).toBe("invalid");
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a package quote on the package enquiry kind", async () => {
+    const fetch = respond(202, { status: "received" });
+    const trip = holidayEnquiry(
+      "package",
+      "indonesia",
+      "temples-and-terraces-of-bali",
+      {
+        adults: 2,
+        children: 0,
+        infants: 0,
+      },
+    );
+    expect(checkHoliday(trip)).toEqual({});
+    expect(trip.kind).toBe("package");
+    expect(trip.package).toBe("temples-and-terraces-of-bali");
+    expect(await submitEnquiry(trip, contact, 5000, "")).toBe("received");
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

@@ -27,7 +27,48 @@ export type BusEnquiry = {
   travel_date: string;
   seats: number;
 };
-export type EnquiryTrip = FlightEnquiry | StayEnquiry | BusEnquiry;
+export const budgetBands = {
+  not_specified: "No preference yet",
+  under_50000: "Under ₹50,000",
+  "50000_100000": "₹50,000–₹1,00,000",
+  "100000_200000": "₹1,00,000–₹2,00,000",
+  over_200000: "Over ₹2,00,000",
+} as const;
+export type BudgetBand = keyof typeof budgetBands;
+export const holidayStyles = {
+  beach: "Beach",
+  mountains: "Mountains",
+  culture: "Culture",
+  city: "City",
+} as const;
+export type HolidayStyle = keyof typeof holidayStyles;
+export type HolidayEnquiry = {
+  kind: "holiday" | "package" | "customize";
+  destination: string | null;
+  package: string | null;
+  party: Passengers;
+  departure_city?: string | null;
+  travel_start?: string | null;
+  travel_end?: string | null;
+  flexible_dates?: boolean;
+  holiday_type?: HolidayStyle | null;
+  hotel_preference?: string | null;
+  transfer_preference?: string | null;
+  budget?: BudgetBand | null;
+};
+export const callbackWindows = {
+  morning: "Morning",
+  afternoon: "Afternoon",
+  evening: "Evening",
+} as const;
+export type CallbackWindow = keyof typeof callbackWindows;
+export type CallbackEnquiry = {
+  kind: "callback";
+  preferred_date: string | null;
+  preferred_window: CallbackWindow | null;
+};
+export type EnquiryTrip =
+  FlightEnquiry | StayEnquiry | BusEnquiry | HolidayEnquiry | CallbackEnquiry;
 
 export type Contact = {
   name: string;
@@ -130,11 +171,15 @@ export function checkContact(contact: Contact): Problems {
 }
 
 /** The request body. Only known fields are copied from what the browser sent. */
+const uuidPattern =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
 export function enquiryBody(
   trip: EnquiryTrip,
   contact: Contact,
   elapsedMs: number,
   website: string,
+  idempotencyKey = "",
 ) {
   return {
     trip: pickTrip(trip),
@@ -146,6 +191,9 @@ export function enquiryBody(
     consent: contact.consent,
     website,
     elapsed_ms: Math.max(0, Math.min(86_400_000, Math.round(elapsedMs))),
+    ...(uuidPattern.test(idempotencyKey)
+      ? { idempotency_key: idempotencyKey }
+      : {}),
   };
 }
 
@@ -184,5 +232,129 @@ function pickTrip(trip: EnquiryTrip): EnquiryTrip {
         date: trip.travel_date,
         seats: trip.seats,
       });
+    case "callback":
+      return {
+        kind: "callback",
+        preferred_date: trip.preferred_date || null,
+        preferred_window: trip.preferred_window || null,
+      };
+    case "holiday":
+    case "package":
+    case "customize":
+      return {
+        kind: trip.kind,
+        destination: trip.destination,
+        package: trip.package,
+        party: {
+          adults: trip.party.adults,
+          children: trip.party.children,
+          infants: trip.party.infants,
+        },
+        departure_city: trip.departure_city?.trim() || null,
+        travel_start: trip.flexible_dates ? null : trip.travel_start || null,
+        travel_end: trip.flexible_dates ? null : trip.travel_end || null,
+        flexible_dates: Boolean(trip.flexible_dates),
+        holiday_type: trip.holiday_type || null,
+        hotel_preference: trip.hotel_preference?.trim() || null,
+        transfer_preference: trip.transfer_preference?.trim() || null,
+        budget: trip.budget || null,
+      };
   }
+}
+
+const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export function holidayEnquiry(
+  kind: HolidayEnquiry["kind"],
+  destination: string,
+  packageSlug: string,
+  party: Passengers,
+  extras: Partial<HolidayEnquiry> = {},
+): HolidayEnquiry {
+  return {
+    kind,
+    destination: destination || null,
+    package: packageSlug || null,
+    party,
+    departure_city: extras.departure_city || null,
+    travel_start: extras.travel_start || null,
+    travel_end: extras.travel_end || null,
+    flexible_dates: Boolean(extras.flexible_dates),
+    holiday_type: extras.holiday_type || null,
+    hotel_preference: extras.hotel_preference || null,
+    transfer_preference: extras.transfer_preference || null,
+    budget: extras.budget || null,
+  };
+}
+
+export function checkHoliday(trip: HolidayEnquiry): Problems {
+  const problems: Problems = {};
+  if (
+    trip.destination &&
+    (!slugPattern.test(trip.destination) || trip.destination.length > 40)
+  )
+    problems["enquiry-destination"] = "Choose a destination from the list.";
+  if (
+    trip.package &&
+    (!slugPattern.test(trip.package) || trip.package.length > 64)
+  )
+    problems["enquiry-package"] = "Choose a holiday package from the list.";
+  if (trip.kind === "package" && !trip.package)
+    problems["enquiry-package"] = "Add the holiday package.";
+  if (trip.kind !== "package" && !trip.destination && !trip.package)
+    problems["enquiry-destination"] = "Add a destination.";
+  const { adults, children, infants } = trip.party;
+  if (
+    !Number.isInteger(adults) ||
+    !Number.isInteger(children) ||
+    !Number.isInteger(infants) ||
+    adults < 1 ||
+    adults > 9 ||
+    children < 0 ||
+    children > 8 ||
+    infants < 0 ||
+    infants > 4 ||
+    infants > adults ||
+    adults + children + infants > 9
+  )
+    problems["enquiry-adults"] = "Check the travelling party.";
+  const city = trip.departure_city?.trim() ?? "";
+  if (city && (city.length > 40 || controls.test(city)))
+    problems["enquiry-city"] = "Keep the departure city to 40 characters.";
+  const start = trip.travel_start ?? "";
+  const end = trip.travel_end ?? "";
+  if (!trip.flexible_dates && (start || end)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end))
+      problems["enquiry-start"] =
+        "Choose a start and end date, or mark dates as flexible.";
+    else if (end < start)
+      problems["enquiry-end"] =
+        "The return date must be on or after the departure date.";
+  }
+  if (trip.hotel_preference && trip.hotel_preference.length > 80)
+    problems["enquiry-hotel"] = "Keep the hotel preference to 80 characters.";
+  if (trip.transfer_preference && trip.transfer_preference.length > 80)
+    problems["enquiry-transfer"] =
+      "Keep the transfer preference to 80 characters.";
+  return problems;
+}
+
+export function checkCallback(
+  trip: CallbackEnquiry,
+  contact: Contact,
+): Problems {
+  const problems: Problems = { ...checkContact(contact) };
+  if (!contact.phone.trim())
+    problems["enquiry-phone"] = "Add a phone number for the callback.";
+  if (contact.contactBy !== "phone")
+    problems["enquiry-phone"] = "A callback uses your phone number.";
+  const day = trip.preferred_date ?? "";
+  if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day))
+    problems["callback-date"] = "Choose a valid callback date.";
+  if (
+    trip.preferred_window &&
+    !Object.hasOwn(callbackWindows, trip.preferred_window)
+  )
+    problems["callback-window"] = "Choose a callback window from the list.";
+  return problems;
 }

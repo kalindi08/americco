@@ -57,7 +57,7 @@ for (const [width, height] of [
     await expect(page.locator(".location")).toHaveAttribute("aria-live", "off");
     await expect(page.locator(".location")).toContainText("Phi Phi");
     await expect(
-      page.getByRole("button", { name: "Next photograph" }),
+      page.getByRole("button", { name: "Next photograph", exact: true }),
     ).toBeVisible();
   });
 }
@@ -87,7 +87,7 @@ test("WEB-02 reduced motion bypasses the artwork entirely", async ({
   await expect(page.locator(".home-intro")).toBeHidden();
   await expect(page.locator(".home-intro img")).not.toHaveAttribute("src");
   await expect(
-    page.getByRole("button", { name: "Next photograph" }),
+    page.getByRole("button", { name: "Next photograph", exact: true }),
   ).toBeVisible();
 });
 
@@ -95,7 +95,9 @@ test("WEB-02 a broken logo releases the homepage", async ({ page }) => {
   await page.route(art, (route) => route.abort());
   await page.goto("/");
   await expect(page.locator(".home-intro")).toBeHidden({ timeout: 1500 });
-  await page.getByRole("button", { name: "Next photograph" }).click();
+  await page
+    .getByRole("button", { name: "Next photograph", exact: true })
+    .click();
   await expect(page.locator(".location")).toContainText("Zermatt");
 });
 

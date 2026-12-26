@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   apiQuery,
   filterQuery,
+  durationLabel,
   formatPrice,
   readFilters,
 } from "../../features/catalog/model";
@@ -79,6 +80,11 @@ describe("catalogue filters", () => {
     expect(filterQuery(readFilters({})).size).toBe(0);
   });
 
+  it("shows nights from the stored day count", () => {
+    expect(durationLabel(5)).toBe("5 days · 4 nights");
+    expect(durationLabel(1)).toBe("1 day");
+  });
+
   it("formats a verified price with its basis", () => {
     expect(formatPrice({ ...price, basis: "per_person" })).toBe(
       "₹45,000 per person",
@@ -98,6 +104,11 @@ describe("catalogue API reads", () => {
       readFilters({ country: "thailand", style: "beach" }),
     );
     expect(result.state).toBe("ok");
+    expect(result).toMatchObject({
+      data: {
+        items: [{ photos: [summary.photo], inclusions: [], categories: [] }],
+      },
+    });
     expect(fetch).toHaveBeenCalledOnce();
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(
@@ -122,7 +133,9 @@ describe("catalogue API reads", () => {
     const result = await listPackages(readFilters({}));
     expect(result).toMatchObject({
       state: "ok",
-      data: { items: [{ photo: null, price: null }] },
+      data: {
+        items: [{ photo: null, photos: [], inclusions: [], price: null }],
+      },
     });
     for (const broken of [
       { ...summary, style: "desert" },

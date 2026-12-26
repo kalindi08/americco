@@ -37,7 +37,7 @@
   --accent: #8fd0c6;
   position: absolute;
   inset: 0 0 auto;
-  z-index: 3;
+  z-index: 5;
   color: white;
 }
 .site-header :focus-visible,
@@ -155,6 +155,7 @@
 /* Photo hero with the search panel */
 .spotlight {
   position: relative;
+  z-index: 4;
   background: var(--brand);
   color: white;
   isolation: isolate;
@@ -292,9 +293,10 @@
 }
 #home .search-panel {
   overflow: visible;
-  background: var(--background);
-  padding: 2.75rem clamp(1rem, 2.2vw, 1.75rem) 1.5rem;
-  margin-top: 1.75rem;
+  background: var(--surface);
+  padding: 2.5rem clamp(1rem, 2.2vw, 1.75rem) 1.25rem;
+  margin-top: 1.25rem;
+  box-shadow: 0 16px 40px rgb(12 33 51 / 0.16);
 }
 .search-panel :focus-visible {
   outline-color: var(--focus);
@@ -307,8 +309,8 @@
   border-bottom: 1px solid var(--border);
 }
 #home .panel-head {
-  min-height: 2.75rem;
-  margin-bottom: 0.75rem;
+  min-height: 2.5rem;
+  margin-bottom: 0.5rem;
   border-bottom: 0;
   justify-content: flex-end;
 }
@@ -416,13 +418,14 @@
   margin: 1rem 0 0 auto;
   translate: none;
   min-width: 12.5rem;
+  min-height: 3rem;
 }
 #home .finder-submit {
   grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
-  padding-top: 1rem;
-  background: var(--background);
+  padding-top: 0.75rem;
+  background: var(--surface);
 }
 #home .finder-submit .panel-action {
   margin-top: 0;
@@ -450,7 +453,7 @@
   display: inline-flex;
   flex-wrap: nowrap;
   gap: 0.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   padding: 0.25rem;
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--accent) 10%, var(--background));
@@ -680,7 +683,18 @@
   pointer-events: none;
 }
 #home .search-panel .trip-row:after {
-  box-shadow: 0 0 0 6px var(--background);
+  box-shadow: 0 0 0 6px var(--surface);
+}
+#home .trip-cell,
+#home .finder-choice {
+  min-height: 5.25rem;
+  padding: 0.75rem 1.25rem;
+}
+#home .trip-route .trip-cell:first-child {
+  padding-right: 2rem;
+}
+#home .trip-route .trip-cell:last-child {
+  padding-left: 2rem;
 }
 .airport-field > label:after {
   content: "";
@@ -981,6 +995,7 @@
 .destinations-band {
   --accent: #8fd0c6;
   position: relative;
+  z-index: 4;
   isolation: isolate;
   /* Contain the stack before CardSwap measures the viewport. */
   overflow-x: clip;
@@ -1255,170 +1270,7 @@
   color: var(--muted-foreground);
 }
 
-/* Footer: an invitation on the Matterhorn, then links over Maya Bay */
-.site-footer {
-  --accent: #8fd0c6;
-  background: var(--navy);
-  color: white;
-}
-.site-footer :focus-visible {
-  outline-color: white;
-}
-.footer-invite,
-.footer-body {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.footer-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.footer-photo :is(picture, img) {
-  width: 100%;
-  height: 100%;
-}
-.footer-photo img {
-  object-fit: cover;
-}
-.footer-photo:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.footer-invite .footer-photo img {
-  object-position: 70% 30%;
-}
-.footer-invite .footer-photo:after {
-  background: linear-gradient(
-    90deg,
-    rgb(12 33 51 / 0.88),
-    rgb(12 33 51 / 0.56) 45%,
-    rgb(12 33 51 / 0.12) 80%
-  );
-}
-.footer-invite-copy {
-  display: grid;
-  justify-items: start;
-  gap: 1rem;
-  padding-block: clamp(4rem, 8vw, 7rem);
-}
-.footer-invite h2 {
-  font: 400 clamp(2.25rem, 4vw, 3.25rem) / 1.05 var(--editorial);
-  letter-spacing: -0.02em;
-  color: white;
-}
-.footer-invite p {
-  max-width: 36ch;
-  line-height: 1.6;
-  color: rgb(255 255 255 / 0.86);
-}
-.footer-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  margin-top: 0.5rem;
-  padding-inline: 1.25rem;
-  border-radius: var(--radius-button);
-  background: white;
-  color: var(--navy);
-  font-weight: 500;
-  transition: background-color 0.2s var(--ease);
-}
-.footer-action:hover {
-  background: rgb(255 255 255 / 0.86);
-}
-.footer-body .footer-photo {
-  top: auto;
-  height: clamp(20rem, 36vw, 32rem);
-}
-.footer-body .footer-photo img {
-  object-position: 50% 75%;
-}
-.footer-body .footer-photo:after {
-  background: linear-gradient(
-    180deg,
-    var(--navy),
-    rgb(12 33 51 / 0.5) 45%,
-    rgb(12 33 51 / 0.2)
-  );
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
-  gap: 2.5rem;
-  padding-top: clamp(3.5rem, 6vw, 5rem);
-}
-.footer-brand {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 1rem;
-}
-.footer-brand .wordmark {
-  color: white;
-}
-.footer-brand p {
-  max-width: 26ch;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgb(255 255 255 / 0.72);
-}
-.footer-links {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-.footer-links h2 {
-  margin-bottom: 0.25rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: white;
-}
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  font-size: 0.9375rem;
-  color: rgb(255 255 255 / 0.76);
-  transition: color 0.2s var(--ease);
-}
-.footer-links a:hover {
-  color: var(--accent);
-}
-.footer-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-top: clamp(10rem, 22vw, 18rem);
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
-  padding: 1rem 1.25rem;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 0.75rem;
-  background: rgb(12 33 51 / 0.82);
-  font-size: 0.875rem;
-  color: rgb(255 255 255 / 0.8);
-}
-@media (max-width: 1023px) {
-  .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 639px) {
-  .footer-invite .footer-photo:after {
-    background: rgb(12 33 51 / 0.66);
-  }
-  .footer-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-  }
-  .footer-bar {
-    flex-direction: column;
-  }
-}
+/* Phase 6 footer styles live in features/footer/footer.css */
 
 /* Dialogs */
 html:has(.review-dialog) {
@@ -2040,6 +1892,10 @@ html:has(.review-dialog) {
   .trip-row.multi > .trip-cell {
     padding-inline: 0.75rem;
   }
+  #home .trip-cell,
+  #home .finder-choice {
+    padding-inline: 0.75rem;
+  }
   .trip-value {
     font-size: 1.25rem;
   }
@@ -2071,8 +1927,18 @@ html:has(.review-dialog) {
 }
 @media (max-width: 767px) {
   #home .search-panel {
-    margin-top: 2.25rem;
-    padding-top: 3.5rem;
+    margin-top: 1.75rem;
+    padding-top: 3.25rem;
+    padding-bottom: 1rem;
+  }
+  #home .trip-cell,
+  #home .finder-choice {
+    min-height: 4.5rem;
+    padding: 0.75rem 1rem;
+  }
+  #home .trip-route .trip-cell:first-child,
+  #home .trip-route .trip-cell:last-child {
+    padding: 0.75rem 4rem 0.75rem 1rem;
   }
   .service-dock {
     width: calc(100% - 1.5rem);

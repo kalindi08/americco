@@ -137,9 +137,22 @@ export default async function HelpPage({
                   ? "Use the quote page for a destination. Holiday quote storage is not a separate approved form yet."
                   : "Use the quote page for a destination. This preview does not collect contact details while enquiries are switched off."}
               </p>
-              <Link href="/contact" prefetch={false} className="quote-primary">
-                Contact <ArrowRight size={18} />
-              </Link>
+              <div className="quote-actions">
+                <Link
+                  href="/contact"
+                  prefetch={false}
+                  className="quote-primary"
+                >
+                  Contact <ArrowRight size={18} />
+                </Link>
+                <Link
+                  href="/customize"
+                  prefetch={false}
+                  className="text-action"
+                >
+                  Customize a holiday <ArrowRight size={18} />
+                </Link>
+              </div>
             </div>
           </section>
         </div>

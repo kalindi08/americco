@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { RouteLoading } from "@/features/catalog/route-loading";
+import { TravelDockHost } from "@/features/dock/host";
 import "@fontsource-variable/inter";
 import "./globals.css";
 
@@ -11,11 +12,19 @@ export const metadata: Metadata = {
 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-app-env={
+        process.env.APP_ENV === "production" ? "production" : "development"
+      }
+    >
       <body>
         {children}
         <Suspense fallback={null}>
           <RouteLoading />
+        </Suspense>
+        <Suspense fallback={null}>
+          <TravelDockHost />
         </Suspense>
       </body>
     </html>

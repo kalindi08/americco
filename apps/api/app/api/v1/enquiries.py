@@ -23,7 +23,7 @@ class NoQuery(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-@router.post("/enquiries", status_code=202)
+@router.post("/enquiries", status_code=202, response_model_exclude_none=True)
 async def create_enquiry(
     request: Request,
     enquiry: EnquiryRequest,
@@ -35,9 +35,10 @@ async def create_enquiry(
         raise HTTPException(404)
     await check_read_limit(request, resources, "enquiry")
     # Automated submissions get the same answer so the checks are not revealed.
-    if not is_automated(enquiry):
-        try:
-            await store(resources.intake, resources.cipher, enquiry, datetime.now(UTC))
-        except (SQLAlchemyError, OSError, TimeoutError) as exc:
-            raise HTTPException(503) from exc
-    return EnquiryReceipt()
+    if is_automated(enquiry):
+        return EnquiryReceipt()
+    try:
+        reference = await store(resources.intake, resources.cipher, enquiry, datetime.now(UTC))
+    except (SQLAlchemyError, OSError, TimeoutError) as exc:
+        raise HTTPException(503) from exc
+    return EnquiryReceipt(reference=str(reference))

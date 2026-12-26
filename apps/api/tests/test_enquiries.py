@@ -12,7 +12,7 @@ import pytest
 from cryptography.exceptions import InvalidTag
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import IntegrityError, OperationalError
 
 from app.core.crypto import FieldCipher, Sealed
 from app.enquiries import service
@@ -59,6 +59,23 @@ def ride() -> dict[str, Any]:
     }
 
 
+def holiday() -> dict[str, Any]:
+    return {
+        "kind": "holiday",
+        "destination": "israel",
+        "package": None,
+        "party": {"adults": 2, "children": 0, "infants": 0},
+    }
+
+
+def callback() -> dict[str, Any]:
+    return {
+        "kind": "callback",
+        "preferred_date": soon(3),
+        "preferred_window": "afternoon",
+    }
+
+
 def body(trip: dict[str, Any] | None = None, **change: Any) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "trip": trip or flight(),
@@ -77,7 +94,7 @@ def body(trip: dict[str, Any] | None = None, **change: Any) -> dict[str, Any]:
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD", "STAFF_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
     monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
@@ -110,9 +127,14 @@ def test_cipher_round_trip_and_tamper() -> None:
         FieldCipher(KEY[:16], "local-v1")
 
 
-@pytest.mark.parametrize("trip", [flight(), stay(), ride()])
+@pytest.mark.parametrize("trip", [flight(), stay(), ride(), holiday(), callback()])
 def test_valid_trips(trip: dict[str, Any]) -> None:
-    enquiry = EnquiryRequest.model_validate(body(trip))
+    payload = (
+        body(trip)
+        if trip["kind"] != "callback"
+        else body(trip, email=None, phone="+91 98765 43210", contact_by="phone")
+    )
+    enquiry = EnquiryRequest.model_validate(payload)
     assert enquiry.trip.kind == trip["kind"]
 
 
@@ -164,6 +186,26 @@ def test_multi_city() -> None:
         body(trip=ride() | {"travel_date": soon(400)}),
         body(trip=ride() | {"travel_date": 1767225600}),
         body(trip=ride() | {"seats": 7}),
+        body(trip=holiday() | {"destination": None}),
+        body(trip=holiday() | {"kind": "package", "package": None}),
+        body(trip=holiday() | {"flexible_dates": True, "travel_start": soon(10)}),
+        body(trip=holiday() | {"travel_start": soon(12), "travel_end": soon(10)}),
+        body(trip=holiday() | {"holiday_type": "safari"}),
+        body(trip=callback()),
+        body(
+            trip=callback() | {"preferred_window": "night"},
+            email=None,
+            phone="+91 98765 43210",
+            contact_by="phone",
+        ),
+        body(idempotency_key="not-a-uuid"),
+        body(
+            trip={
+                "kind": "holiday",
+                "destination": "Israel",
+                "party": {"adults": 2, "children": 0, "infants": 0},
+            }
+        ),
     ],
 )
 def test_rejects_invalid(payload: dict[str, Any]) -> None:
@@ -189,8 +231,10 @@ def test_store_seals_contact() -> None:
     cipher = FieldCipher(KEY, "local-v1")
     now = datetime(2027, 1, 1, tzinfo=UTC)
     enquiry = EnquiryRequest.model_validate(body())
-    asyncio.run(service.store(engine, cipher, enquiry, now))  # type: ignore[arg-type]
+    reference = asyncio.run(service.store(engine, cipher, enquiry, now))  # type: ignore[arg-type]
     values = engine.statements[0].compile().params
+    assert str(reference) == str(values["id"])
+    assert values["idempotency_key"] is None
     assert b"Asha" not in values["contact"] and b"example" not in values["contact"]
     assert values["kind"] == "flight" and values["trip"]["legs"][0]["origin"] == "DEL"
     assert "Asha" not in json.dumps(values["trip"])
@@ -207,15 +251,86 @@ def test_store_seals_contact() -> None:
     }
 
 
+def test_duplicate_idempotency_returns_the_same_reference() -> None:
+    class DuplicateEngine(FakeEngine):
+        async def execute(self, statement: Any) -> None:
+            raise IntegrityError("duplicate", {}, Exception())
+
+    key = "22222222-2222-4222-8222-222222222222"
+    enquiry = EnquiryRequest.model_validate(body(idempotency_key=key))
+    reference = asyncio.run(
+        service.store(DuplicateEngine(), FieldCipher(KEY, "local-v1"), enquiry, datetime.now(UTC))  # type: ignore[arg-type]
+    )
+    assert str(reference) == key
+
+
+def test_post_callback_enquiry(client: TestClient) -> None:
+    store = AsyncMock(return_value="11111111-1111-4111-8111-111111111111")
+    payload = body(
+        callback(),
+        email=None,
+        phone="+91 98765 43210",
+        contact_by="phone",
+        message="Please call after lunch",
+    )
+    with patch("app.api.v1.enquiries.store", store):
+        result = client.post("/api/v1/enquiries", json=payload)
+    assert result.status_code == 202
+    assert result.json()["reference"] == "11111111-1111-4111-8111-111111111111"
+    assert store.await_count == 1
+    assert store.await_args is not None
+    stored = store.await_args.args[2]
+    assert stored.trip.kind == "callback"
+    assert stored.trip.preferred_window == "afternoon"
+    assert "98765" not in result.text
+
+
+def test_post_holiday_enquiry(client: TestClient) -> None:
+    store = AsyncMock(return_value="11111111-1111-4111-8111-111111111111")
+    with patch("app.api.v1.enquiries.store", store):
+        result = client.post("/api/v1/enquiries", json=body(holiday()))
+    assert result.status_code == 202
+    assert result.json()["reference"] == "11111111-1111-4111-8111-111111111111"
+    assert store.await_count == 1
+    assert "Asha" not in result.text
+
+
+def test_post_package_enquiry(client: TestClient) -> None:
+    store = AsyncMock(return_value="11111111-1111-4111-8111-111111111111")
+    trip = holiday() | {
+        "kind": "package",
+        "destination": "indonesia",
+        "package": "temples-and-terraces-of-bali",
+        "departure_city": "Delhi",
+        "flexible_dates": True,
+        "holiday_type": "beach",
+        "hotel_preference": "No preference yet",
+        "budget": "not_specified",
+    }
+    with patch("app.api.v1.enquiries.store", store):
+        result = client.post("/api/v1/enquiries", json=body(trip))
+    assert result.status_code == 202
+    assert store.await_count == 1
+    assert store.await_args is not None
+    stored = store.await_args.args[2]
+    assert stored.trip.kind == "package"
+    assert stored.trip.package == "temples-and-terraces-of-bali"
+    assert stored.trip.departure_city == "Delhi"
+    assert stored.trip.flexible_dates is True
+
+
 def test_post_enquiry(client: TestClient) -> None:
-    store = AsyncMock()
+    store = AsyncMock(return_value="11111111-1111-4111-8111-111111111111")
     with (
         patch("app.api.v1.enquiries.store", store),
         patch("app.core.http.log.info") as log,
     ):
         result = client.post("/api/v1/enquiries", json=body(stay()))
     assert result.status_code == 202
-    assert result.json() == {"status": "received"}
+    assert result.json() == {
+        "status": "received",
+        "reference": "11111111-1111-4111-8111-111111111111",
+    }
     assert result.headers["cache-control"] == "no-store"
     assert store.await_count == 1
     assert "Asha" not in result.text and "Asha" not in str(log.call_args_list)

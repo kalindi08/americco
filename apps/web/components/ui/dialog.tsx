@@ -14,6 +14,7 @@ export function Dialog({
   onRestore,
   drawer = false,
   banner = false,
+  preview = false,
 }: {
   title: string;
   description: string;
@@ -22,6 +23,7 @@ export function Dialog({
   onRestore: () => void;
   drawer?: boolean;
   banner?: boolean;
+  preview?: boolean;
 }) {
   return (
     <DialogPrimitive.Root
@@ -37,6 +39,7 @@ export function Dialog({
             "review-dialog",
             drawer && "menu-drawer",
             banner && "promo-dialog",
+            preview && "preview-dialog",
           )}
           onCloseAutoFocus={(event) => {
             event.preventDefault();

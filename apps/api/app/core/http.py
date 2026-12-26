@@ -25,6 +25,7 @@ class Error(BaseModel):
 
 ERRORS = {
     400: ("bad_request", "Invalid request."),
+    401: ("unauthenticated", "Sign in to continue."),
     403: ("unsupported_capability", "This option is unavailable."),
     404: ("not_found", "Resource unavailable."),
     405: ("method_not_allowed", "Method unavailable."),
@@ -61,7 +62,22 @@ async def invalid_input(request: Request, exc: Exception) -> JSONResponse:
 
 
 # The only routes that accept a body, with their largest accepted size in bytes.
-BODIES = {"/api/v1/flights/preview": 2048, "/api/v1/enquiries": 4096}
+BODIES = {
+    "/api/v1/flights/preview": (2048, {"POST"}),
+    "/api/v1/enquiries": (4096, {"POST"}),
+    "/api/v1/newsletter": (1024, {"POST"}),
+    "/api/v1/newsletter/unsubscribe": (512, {"POST"}),
+    "/api/v1/auth/login": (1024, {"POST"}),
+    "/api/v1/auth/mfa": (256, {"POST"}),
+    "/api/v1/auth/mfa/enroll": (256, {"POST"}),
+    "/api/v1/auth/logout": (256, {"POST"}),
+}
+PREFIX_BODIES = {
+    "/api/v1/admin/packages/": (16384, {"PATCH", "POST"}),
+    "/api/v1/admin/destinations/": (8192, {"PATCH", "POST"}),
+    "/api/v1/admin/enquiries/": (1024, {"PATCH", "POST"}),
+    "/api/v1/admin/newsletter/": (256, {"POST"}),
+}
 
 
 async def _body_error(request: Request) -> int | None:
@@ -69,13 +85,25 @@ async def _body_error(request: Request) -> int | None:
     lengths = headers.getlist("content-length")
     if "transfer-encoding" in headers or len(lengths) > 1:
         return 413
-    limit = BODIES.get(request.scope["path"]) if request.method == "POST" else None
+    path = request.scope["path"]
+    spec = BODIES.get(path)
+    if spec is None:
+        spec = next(
+            (value for prefix, value in PREFIX_BODIES.items() if path.startswith(prefix)), None
+        )
+    allowed = spec[1] if spec else set()
+    limit = spec[0] if spec and request.method in allowed else None
     if limit is None:
+        if request.method == "POST" and request.scope["path"] == "/api/v1/auth/logout":
+            return None if lengths in ([], ["0"]) else 413
         return None if lengths in ([], ["0"]) else 413
 
     # Only a small, fixed-length JSON message. Uvicorn enforces the declared framing.
     size = headers.get("content-length", "")
-    if not (1 <= len(size) <= 4 and size.isascii() and size.isdigit() and 0 < int(size) <= limit):
+    digits = 5 if limit > 9999 else 4
+    if not (
+        1 <= len(size) <= digits and size.isascii() and size.isdigit() and 0 < int(size) <= limit
+    ):
         return 413
     media = headers.get("content-type", "").lower().replace(" ", "")
     if (

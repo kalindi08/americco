@@ -20,7 +20,7 @@ from app.seed import seed
 
 @pytest.fixture
 def local(monkeypatch: pytest.MonkeyPatch) -> None:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD", "STAFF_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
     monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
@@ -44,6 +44,7 @@ def client(local: None) -> Iterator[TestClient]:
         ("ENQUIRY_KEY", "zz" * 32),
         ("ENQUIRY_KEY", "ab" * 16),
         ("INTAKE_PASSWORD", "too-short"),
+        ("STAFF_PASSWORD", "too-short"),
     ],
 )
 def test_invalid_config(
@@ -81,12 +82,15 @@ def test_seed_loads_sample_holidays_in_every_preview(
     with (
         patch("app.seed.create_async_engine", return_value=engine),
         patch("app.seed.catalog_import.load_photos", AsyncMock()) as photos,
+        patch("app.seed.catalog_import.load_categories", AsyncMock()) as categories,
         patch("app.seed.destination_import.load", AsyncMock()) as places,
         patch("app.seed.catalog_import.load_packages", AsyncMock()) as packages,
+        patch("app.seed.ensure_local_staff", AsyncMock()),
+        patch("app.seed.Path.is_file", return_value=False),
     ):
         asyncio.run(seed(settings))
-    assert photos.called and places.called and packages.called
-    assert conn.execute.await_count == (2 if local_service else 1)
+    assert photos.called and places.called and packages.called and categories.called
+    assert conn.execute.await_count == (3 if local_service else 2)
     with pytest.raises(RuntimeError):
         asyncio.run(seed(settings.model_copy(update={"db_user": "americco_reader"})))
 

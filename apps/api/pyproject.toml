@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "alembic==1.20.1",
+    "argon2-cffi==25.1.0",
     "asyncpg==0.32.0",
     "cryptography==51.0.1",
     "fastapi==0.168.4",
@@ -19,6 +20,7 @@ package = false
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["app/catalog/build_research.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]

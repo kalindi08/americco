@@ -13,6 +13,8 @@ for name in (
     "migrator",
     "seed",
     "intake",
+    "staff",
+    "staff_bootstrap",
     "redis_password",
     "rate_key",
     "enquiry_key",

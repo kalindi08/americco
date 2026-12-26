@@ -1,6 +1,6 @@
 # Americco Holidays — Persistent Project Memory
 
-**Version:** 1.2 | **Last updated:** 24 December 2026
+**Version:** 1.4 | **Last updated:** 26 December 2026, 21:10 IST
 
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
@@ -10,58 +10,60 @@
 - Main website: https://americcoholidays.com/
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
-- Current phase: **live noindex preview** at https://americcoholidays.com/. The [Flights-first homepage](http://127.0.0.1:3100/) remains the local reference. Booking, enquiries and FastMyTrip stay disabled. Destination drafts stay unpublished.
+- Current phase: live noindex preview at https://americcoholidays.com/ on `main` `bc45e66`. Local Cursor worktree is in REVIEW after compact homepage search. Client Phase 9.2 is not started. Booking, enquiries and FastMyTrip stay disabled. Destination drafts stay unpublished.
 
 ## 2. Explicitly supplied by the user
 
-| ID | Fact / requested direction |
-|---|---|
-| F-01 | Americco Holidays website should be rebuilt from scratch and deployed. |
-| F-02 | FastMyTrip is the existing parent booking platform and customer handoff destination. No third-party website serves as a design or functional reference. |
-| F-03 | Desired frontend Next.js, backend FastAPI, database PostgreSQL. |
-| F-04 | UI library candidates: Animate UI, Radix UI, shadcn/ui, React Bits, 21st.dev. |
-| F-05 | Include cache handler, rate limiter, load balancer and strong encryption for customer data. |
-| F-06 | Customer Google login/signup may be added later. |
-| F-07 | Requested six project files: PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md, TASKS.md, MEMORY.md. |
-| F-08 | Codex and Cursor both develop the project. The owner assigns each task dynamically and neither agent owns a layer. Each agent keeps its own handoff file in docs/handoffs/ and works on isolated branches or worktrees. Shared contracts, migrations, lockfiles, infrastructure and docs need coordination. |
-| F-09 | Authorized public-data scraping, structured exports and documented APIs may be considered for catalog synchronization, server-side only, without bypassing authentication, scraping customer records or accessing private checkout systems. Synchronized catalog data must stay distinct from live availability and confirmed prices. See D-13. |
-| F-10 | The owner selected the Flights-first design previously previewed on 3100. Replace the holidays-only homepage, retain Holidays as a tab and use 3100 as the primary web port. |
-| F-11 | Americco owns flight search, results, itinerary and fare review; FastMyTrip owns passengers, payment, reservation, ticketing and confirmation. Deliver in milestones; no real booking, partner request or invented FastMyTrip API. |
+| ID   | Fact / requested direction                                                                                                                                                                                                                                                                                                                                |
+| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F-01 | Americco Holidays website should be rebuilt from scratch and deployed.                                                                                                                                                                                                                                                                                    |
+| F-02 | FastMyTrip is the existing parent booking platform and customer handoff destination. No third-party website serves as a design or functional reference.                                                                                                                                                                                                   |
+| F-03 | Desired frontend Next.js, backend FastAPI, database PostgreSQL.                                                                                                                                                                                                                                                                                           |
+| F-04 | UI library candidates: Animate UI, Radix UI, shadcn/ui, React Bits, 21st.dev.                                                                                                                                                                                                                                                                             |
+| F-05 | Include cache handler, rate limiter, load balancer and strong encryption for customer data.                                                                                                                                                                                                                                                               |
+| F-06 | Customer Google login/signup may be added later.                                                                                                                                                                                                                                                                                                          |
+| F-07 | Requested six project files: PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md, TASKS.md, MEMORY.md.                                                                                                                                                                                                                                                           |
+| F-08 | Superseded 25 Dec 2026 by F-12. Historical: Codex and Cursor both developed the project under owner-assigned tasks.                                                                                                                                                                                                                                       |
+| F-12 | Cursor is the sole development agent for Americco Holidays. Codex no longer develops this project. Cursor owns frontend, backend, database, admin, enquiries, FastMyTrip, chatbot, UI, security, testing and deployment. The primary checkout stays on `main`. Codex handoff notes, branches and worktree are retained until the owner approves deletion. |
+| F-09 | Authorized public-data scraping, structured exports and documented APIs may be considered for catalog synchronization, server-side only, without bypassing authentication, scraping customer records or accessing private checkout systems. Synchronized catalog data must stay distinct from live availability and confirmed prices. See D-13.           |
+| F-10 | The owner selected the Flights-first design previously previewed on 3100. Replace the holidays-only homepage, retain Holidays as a tab and use 3100 as the primary web port.                                                                                                                                                                              |
+| F-11 | Americco owns flight search, results, itinerary and fare review; FastMyTrip owns passengers, payment, reservation, ticketing and confirmation. Deliver in milestones; no real booking, partner request or invented FastMyTrip API.                                                                                                                        |
+| F-13 | On 26 December 2026 the owner required a permanent project tracking, documentation and accountability system. Every future session reads the tracking files at start, updates them after each significant milestone and before ending the session, distinguishes IMPLEMENTED from VERIFIED, and does not start a new phase, deploy, push or make destructive changes without authorization. This instruction remains until the owner changes it. |
 
 ## 3. Decisions and proposals
 
-| ID | Direction | Rationale / approval |
-|---|---|---|
-| D-01 | Guest-first MVP, prioritize holidays/destinations plus flight/hotel entry when supported; additional services by capability | Avoid unnecessary login/scope creep; confirm launch service matrix |
-| D-02 | FastMyTrip authoritative for final reservation/payment and verified status; Americco handles discovery/content/enquiries/handoff | Matches stated parent-platform relationship; confirm merchant/operator/support details |
-| D-03 | FastMyTrip modes A (approved link), B (documented deep link), C (checkout session, preferred), D (live discovery + status) | API/docs are not yet verified; no invented endpoints |
-| D-04 | Modular monorepo, Next.js App Router/TS, FastAPI/Pydantic/SQLAlchemy/Alembic | Maintainability; software versions pinned during foundation |
-| D-05 | Redis shared cache/rate limiter, background queue, object storage, managed KMS/secrets, Cloudflare-equivalent edge | Security/scale; exact providers/budget pending |
-| D-06 | Staff MFA/RBAC at MVP; optional local customer Google OIDC later, no presumed parent SSO | Protect admin/enquiries without mandatory signup |
-| D-07 | AES-256-GCM envelope encryption for necessary sensitive fields, minimum collection, no payment/passport data at MVP | Strong data protection; detailed ownership/retention and KMS pending |
-| D-08 | **Approved for the homepage, 22 Dec 2026.** Photo header, white Flights/Holidays panel, navy destination deck, warm neutrals, teal accents, Inter and Newsreader. Later owner requests on 23 Dec 2026 added the four-service dock, CardSwap stack, AccordionGallery cover and pictured country cards in local review. | Owner selected [UX-03](DESIGN.md) as the design reference. Logo, publication rights, content voice and other screens still require review. |
-| D-09 | Managed frontend/API + data services preferred; VPS alternative; true HA requires multiple failure domains | Budget, traffic, region, availability targets pending |
-| D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback | Requires verified legacy access |
-| D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD | Targets are not measurements or SLA claims |
-| D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases | Estimate only; revise once integration and content scope known |
-| D-14 | Flight discovery uses a configured `FlightProvider` with explicit capability flags. Milestone 1 adds a separate `/flights` preview with a stateless synthetic example; multi-city and nearby airports stay out of discovery | Owner approved milestone 1 scope and shared schema, limit and contract changes on 22 Dec 2026; later milestones need separate approval ([flight discovery](FLIGHT-DISCOVERY.md)) |
-| D-15 | **Approved 23 Dec 2026.** Hosting on the owner's Hostinger VPS: one Docker Compose stack (web, API, PostgreSQL, Redis) behind Caddy with automatic TLS. The owner later chose the primary domain `americcoholidays.com` (and `www`) rather than a subdomain. Enquiry form off; `noindex` until SEO-01. On 23 Dec 2026 the owner asked to put the current destination drafts, sample holidays and labelled sample flight search on the live site without waiting for verification; client docs will update the content later. Code reaches the server through GitHub, each push approved by the owner. DNS is managed in GoDaddy | Single host is a single point of failure (PRD 18.1 option B). Off-site backups, monitoring and HA still need decisions |
-| D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first |
+| ID   | Direction                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Rationale / approval                                                                                                                                                             |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-01 | Guest-first MVP, prioritize holidays/destinations plus flight/hotel entry when supported; additional services by capability                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Avoid unnecessary login/scope creep; confirm launch service matrix                                                                                                               |
+| D-02 | FastMyTrip authoritative for final reservation/payment and verified status; Americco handles discovery/content/enquiries/handoff                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Matches stated parent-platform relationship; confirm merchant/operator/support details                                                                                           |
+| D-03 | FastMyTrip modes A (approved link), B (documented deep link), C (checkout session, preferred), D (live discovery + status)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | API/docs are not yet verified; no invented endpoints                                                                                                                             |
+| D-04 | Modular monorepo, Next.js App Router/TS, FastAPI/Pydantic/SQLAlchemy/Alembic                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Maintainability; software versions pinned during foundation                                                                                                                      |
+| D-05 | Redis shared cache/rate limiter, background queue, object storage, managed KMS/secrets, Cloudflare-equivalent edge                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Security/scale; exact providers/budget pending                                                                                                                                   |
+| D-06 | Staff MFA/RBAC at MVP; optional local customer Google OIDC later, no presumed parent SSO                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Protect admin/enquiries without mandatory signup                                                                                                                                 |
+| D-07 | AES-256-GCM envelope encryption for necessary sensitive fields, minimum collection, no payment/passport data at MVP                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Strong data protection; detailed ownership/retention and KMS pending                                                                                                             |
+| D-08 | **Approved for the homepage, 22 Dec 2026.** Photo header, white Flights/Holidays panel, navy destination deck, warm neutrals, teal accents, Inter and Newsreader. Later owner requests on 23 Dec 2026 added the four-service dock, CardSwap stack, AccordionGallery cover and pictured country cards in local review.                                                                                                                                                                                                                                                                                                           | Owner selected [UX-03](DESIGN.md) as the design reference. Logo, publication rights, content voice and other screens still require review.                                       |
+| D-09 | Managed frontend/API + data services preferred; VPS alternative; true HA requires multiple failure domains                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Budget, traffic, region, availability targets pending                                                                                                                            |
+| D-10 | Preserve SEO through audited content/legacy URL mapping, DNS/mail safety and rollout/rollback                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Requires verified legacy access                                                                                                                                                  |
+| D-11 | Target Core Web Vitals LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; local API targets/availability as in PRD                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Targets are not measurements or SLA claims                                                                                                                                       |
+| D-12 | Roadmap 5–8 working weeks small experienced team; work in dependency-driven phases                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Estimate only; revise once integration and content scope known                                                                                                                   |
+| D-14 | Flight discovery uses a configured `FlightProvider` with explicit capability flags. Milestone 1 adds a separate `/flights` preview with a stateless synthetic example; multi-city and nearby airports stay out of discovery                                                                                                                                                                                                                                                                                                                                                                                                     | Owner approved milestone 1 scope and shared schema, limit and contract changes on 22 Dec 2026; later milestones need separate approval ([flight discovery](FLIGHT-DISCOVERY.md)) |
+| D-15 | **Approved 23 Dec 2026.** Hosting on the owner's Hostinger VPS: one Docker Compose stack (web, API, PostgreSQL, Redis) behind Caddy with automatic TLS. The owner later chose the primary domain `americcoholidays.com` (and `www`) rather than a subdomain. Enquiry form off; `noindex` until SEO-01. On 23 Dec 2026 the owner asked to put the current destination drafts, sample holidays and labelled sample flight search on the live site without waiting for verification; client docs will update the content later. Code reaches the server through GitHub, each push approved by the owner. DNS is managed in GoDaddy | Single host is a single point of failure (PRD 18.1 option B). Off-site backups, monitoring and HA still need decisions                                                           |
+| D-13 | Catalog synchronization from authorized sources (F-09) stays proposed and disabled. PRD section 4 and RULES section 1 apply unchanged, and no request goes to FastMyTrip, until this file records who authorized which hosts, paths and request rate                                                                                                                                                                                                                                                                                                                                                                            | F-09 conflicts with the PRD out-of-scope line on screen scraping FastMyTrip; written authorization and an updated PRD are needed first                                           |
 
 Unless explicitly approved, these directions remain proposals. Record the owner, date and scope of approval below and update related docs.
 
 ## 4. Open questions / blockers
 
-| ID | Priority | Decision needed | Next action |
-|---|---|---|---|
-| O-01 | Critical | FastMyTrip documented API, exact approved URLs, authentication, staging, supported services, session/price/status/reconciliation? | Ask parent developer. If none, approve Mode A link/enquiry. |
-| O-02 | Critical | Which products actually launch and which are enquiry-only? Live prices or curated offers? | Business service matrix. |
-| O-03 | High | Who owns final payments, cancellations/refunds, support and privacy duties? | Verify with businesses and legal/policy owner. |
-| O-04 | High | Legacy code/content/URLs, image rights, logo files, verified contact/claims, DNS/hosting/email access? | Inventory and obtain approved assets. |
-| O-05 | High | Hosting budget, traffic forecast, region, managed/VPS, HA needs, service providers? | Infrastructure decision with owner. |
-| O-06 | High | Data collection/retention, deletion, marketing/analytics consent and privacy disclosures? | Owner/counsel review before production. |
-| O-07 | Medium | Partially resolved: homepage, palette and typography approved (D-08). | Confirm the final logo, content voice and publication rights. Review the remaining layouts separately. |
-| O-08 | Medium | Language, currency, customer regions and pricing basis at MVP? | Confirm market scope. |
+| ID   | Priority | Decision needed                                                                                                                   | Next action                                                                                            |
+| ---- | -------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| O-01 | Critical | FastMyTrip documented API, exact approved URLs, authentication, staging, supported services, session/price/status/reconciliation? | Ask parent developer. If none, approve Mode A link/enquiry.                                            |
+| O-02 | Critical | Which products actually launch and which are enquiry-only? Live prices or curated offers?                                         | Business service matrix.                                                                               |
+| O-03 | High     | Who owns final payments, cancellations/refunds, support and privacy duties?                                                       | Verify with businesses and legal/policy owner.                                                         |
+| O-04 | High     | Legacy code/content/URLs, image rights, logo files, verified contact/claims, DNS/hosting/email access?                            | Inventory and obtain approved assets.                                                                  |
+| O-05 | High     | Hosting budget, traffic forecast, region, managed/VPS, HA needs, service providers?                                               | Infrastructure decision with owner.                                                                    |
+| O-06 | High     | Data collection/retention, deletion, marketing/analytics consent and privacy disclosures?                                         | Owner/counsel review before production.                                                                |
+| O-07 | Medium   | Partially resolved: homepage, palette and typography approved (D-08).                                                             | Confirm the final logo, content voice and publication rights. Review the remaining layouts separately. |
+| O-08 | Medium   | Language, currency, customer regions and pricing basis at MVP?                                                                    | Confirm market scope.                                                                                  |
 
 ## 5. Verified evidence vs non-evidence
 
@@ -71,18 +73,18 @@ The local repository and preview are available. They provide no evidence of part
 
 ## 6. Current implementation status
 
-| Area | Status |
-|---|---|
-| Product PRD | Draft; homepage design approved, broader launch scope pending |
-| Technical architecture | Proposed specification prepared |
-| Engineering rules | Draft prepared |
-| UI design | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Live homepage uses the dock, CardSwap and 18-photo cover. Five other layout pairs remain proposals. |
-| Tasks | See TASKS.md. Publishing, AUTH-01, off-site backups and monitoring remain open. |
-| FastMyTrip integration | Unverified, requires owner contract |
-| Source repository | `main` is the primary checkout. GitHub `main` and the VPS checkout are `b10271f`. Later homepage CSS for 320 px holiday filters is local and uncommitted. |
-| Database, Redis, KMS, admin | Local and production PostgreSQL and Redis in Compose. KMS and staff admin deferred. AUTH-01 is now Cursor's; Codex is no longer used. |
-| Deployment | Live at https://americcoholidays.com/ behind Caddy. `noindex`. Off-site backups and monitoring still open. |
-| Tests | See the dated local evidence below. Hosted checks pending |
+| Area                        | Status                                                                                                                                                                                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product PRD                 | Draft; homepage design approved, broader launch scope pending                                                                                                                                                                                            |
+| Technical architecture      | Proposed specification prepared                                                                                                                                                                                                                          |
+| Engineering rules           | Draft prepared                                                                                                                                                                                                                                           |
+| UI design                   | [Homepage and responsive captures](design/REVIEW.md) accepted as the baseline. Live homepage uses the dock, CardSwap and 18-photo cover. Five other layout pairs remain proposals.                                                                       |
+| Tasks                       | See TASKS.md, CLIENT_REQUIREMENTS.md and PROJECT_STATUS.md. Overall verified completion is 114/255 = 44.7%. Milestone 1 and later local work remain IMPLEMENTED until owner review. Destination publishing, production enquiries, off-site backups and monitoring remain open. |
+| FastMyTrip integration      | Unverified, requires owner contract. See PENDING_INTEGRATIONS.md.                                                                                                                                                                                                        |
+| Source repository           | `main` is the primary checkout at `bc45e66`. Cursor implementation continues in `C:\Projects\americco-cursor` on `feat/M1-functional-foundation`. Nothing on that branch is committed. Codex worktree `C:\Projects\americco-codex` remains at `2016db8` and is clean. |
+| Database, Redis, KMS, admin | Local and production PostgreSQL and Redis in Compose. Owner stack Alembic `0004`. Cursor stack Alembic `0015` with local staff admin, destination review, newsletter and affiliations. KMS remains deferred. Production has no staff admin routes.                       |
+| Deployment                  | Live at https://americcoholidays.com/ behind Caddy. `noindex`. Local 3200 is ahead and uncommitted. Off-site backups and monitoring still open. Production is not ready.                                                                                                 |
+| Tests                       | See the dated local evidence below. Compact homepage search Playwright 48/48. Hosted checks pending                                                                                                                                                                     |
 
 ## 7. Documentation roles and maintenance
 
@@ -90,23 +92,35 @@ The local repository and preview are available. They provide no evidence of part
 - ARCHITECTURE.md: technology decisions, module boundaries, integration and deployment.
 - RULES.md: engineering/AI operating and safety requirements.
 - DESIGN.md: approved homepage and visual tokens, proposed navigation, UX flows and component states.
-- TASKS.md: status, dependency order, evidence and release checklist.
-- MEMORY.md: facts, accepted decisions, blockers, verified status and handoff notes.
+- TASKS.md: canonical task IDs, status, dependency order, evidence and release checklist.
+- CLIENT_REQUIREMENTS.md: requirement inventory mapped to TASKS IDs.
+- PROJECT_STATUS.md: live snapshot, percentages, blockers and deployment status.
+- PROJECT_HANDOFF.md: self-contained reviewer report.
+- CHANGELOG.md: dated product and documentation changes.
+- BUG_TRACKER.md: open and closed defects.
+- PENDING_INTEGRATIONS.md: unfinished external integrations.
+- PRODUCTION_CHECKLIST.md: release gates. The product is not production-ready.
+- reports/client-requirements.md: missing client business information.
+- MEMORY.md: facts, accepted decisions, blockers, verified status, tracking workflow and handoff notes.
+
+**Tracking workflow.** Read the tracking files at the start of every session. Update them after each significant milestone and before ending the session. Record bugs, unresolved issues, decisions, migrations, external dependencies, changelog and handoff. Distinguish IMPLEMENTED from VERIFIED. Do not start a new phase, deploy, push or make destructive changes without authorization.
 
 When a decision changes, update the governing document and task backlog; append a dated entry below. If docs disagree, stop and resolve before modifying the implementation. Do not record credential values, customer personal data, private API payloads or security-sensitive operational details.
 
 ## 8. Decision history
 
-| Date | ID | Entry | Status / evidence |
-|---|---|---|---|
-| 22 Dec 2026 | F-01–F-06 | Initial project direction given by user | Confirmed user request |
-| 22 Dec 2026 | D-01–D-12 | Proposed product/architecture/design plan drafted | Pending approval |
-| 22 Dec 2026 | F-07 | Companion documentation requested | Confirmed request; docs prepared |
-| 22 Dec 2026 | F-08, F-09, D-13 | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled | F-08 confirmed by owner; protocol edits in review; D-13 pending authorization |
-| 22 Dec 2026 | WEB-05, DATA-01, API-01, WEB-03, WEB-04 | Owner reviewed the flight sample, catalogue, holiday pages and homepage Hotels and Bus tabs, approved one commit and a local merge into `main` | `4f2ff10`; section 15 |
-| 22 Dec 2026 | F-10, D-08, O-07 | Owner approved the Flights-first homepage, colors and typography and chose one default preview on 3100 | [Design reference](DESIGN.md) and [Cursor evidence](handoffs/cursor.md). Local commit and fast-forward approved after checks; no push. |
-| 22 Dec 2026 | F-11, D-14 | Owner specified phased flight discovery and FastMyTrip handoff; approved milestone 1 only, with multi-city kept in the homepage planner | In review, uncommitted. See section 14. |
-| 22 Dec 2026 | F-02 | Owner withdrew the earlier third-party reference website. Design and functionality follow the approved homepage, owner requirements and verified FastMyTrip capabilities only | Markdown documentation updated; no code change |
+| Date        | ID                                      | Entry                                                                                                                                                                         | Status / evidence                                                                                                                      |
+| ----------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| 22 Dec 2026 | F-01–F-06                               | Initial project direction given by user                                                                                                                                       | Confirmed user request                                                                                                                 |
+| 22 Dec 2026 | D-01–D-12                               | Proposed product/architecture/design plan drafted                                                                                                                             | Pending approval                                                                                                                       |
+| 22 Dec 2026 | F-07                                    | Companion documentation requested                                                                                                                                             | Confirmed request; docs prepared                                                                                                       |
+| 22 Dec 2026 | F-08, F-09, D-13                        | Multi-agent protocol adopted (COORD-01); catalog synchronization recorded as proposed and disabled                                                                            | F-08 confirmed by owner; later superseded by F-12; D-13 pending authorization                                                          |
+| 25 Dec 2026 | F-12                                    | Owner transferred the whole project to Cursor as sole development agent                                                                                                       | [Handover](reports/ownership-handover.md). Codex notes, branches and worktree retained.                                                |
+| 22 Dec 2026 | WEB-05, DATA-01, API-01, WEB-03, WEB-04 | Owner reviewed the flight sample, catalogue, holiday pages and homepage Hotels and Bus tabs, approved one commit and a local merge into `main`                                | `4f2ff10`; section 15                                                                                                                  |
+| 22 Dec 2026 | F-10, D-08, O-07                        | Owner approved the Flights-first homepage, colors and typography and chose one default preview on 3100                                                                        | [Design reference](DESIGN.md) and [Cursor evidence](handoffs/cursor.md). Local commit and fast-forward approved after checks; no push. |
+| 22 Dec 2026 | F-11, D-14                              | Owner specified phased flight discovery and FastMyTrip handoff; approved milestone 1 only, with multi-city kept in the homepage planner                                       | In review, uncommitted. See section 14.                                                                                                |
+| 22 Dec 2026 | F-02                                    | Owner withdrew the earlier third-party reference website. Design and functionality follow the approved homepage, owner requirements and verified FastMyTrip capabilities only | Markdown documentation updated; no code change                                                                                         |
+| 26 Dec 2026 | F-13                                    | Owner required a permanent tracking system with stable IDs, honest statuses and session updates                                                                                 | Tracking documents written in the Cursor worktree. Phase 9.2 was not started.                                                         |
 
 Template for future entry:
 
@@ -249,3 +263,61 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Evidence.** [Codex handoff](handoffs/codex.md) records 18 destinations, unchanged layout at six widths from 320 to 1920 px, throttled mobile emulation, image failures and rapid navigation. Physical-device testing and existing publication rights checks remain open. No deployment.
 
 **Autoplay follow-up · 24 Dec 2026.** The owner set the homepage cover interval to 3.5 seconds and kept Featured destinations at 2 seconds. Both use the existing animations and pause off-screen, in hidden tabs, under reduced motion and for keyboard interaction with the controls. The deck retains its hover pause. The owner approved a local merge into `main` and will push later. See [verification](handoffs/codex.md).
+
+## 22. Ownership transfer and Milestone 1 — 2026-12-25
+
+**Decision (F-12).** The owner made Cursor the sole development agent for Americco Holidays. Codex is no longer developing the project. Cursor continues from the current implementation. Codex branches, the Codex worktree and `docs/handoffs/codex.md` stay in place.
+
+**Observed Git.** Primary `main` and `origin/main` are `bc45e66`. The live preview serves the owner logo, `/terms`, 192 destination drafts and 6 sample holidays. `/admin` and `/staff/login` are 404 on the live site.
+
+**Milestone 1.** Local only in the Cursor worktree: staff MFA, package categories, 17 unpublished research drafts, package review, local holiday enquiry and a masked staff queue. Public `/holidays` still lists 6 samples. Research drafts stay unpublished until an editor reviews them. No commit, push or deploy.
+
+**CMS-01 destination review.** Local only in the Cursor worktree: staff can list, edit, publish and unpublish countries, cities and attractions. Nothing was published. All 192 countries, 85 cities and 3 attractions remain `review`. Destination create, `/privacy`, KMS, mail, office details and photo-rights review remain open.
+
+**Limits.** FastMyTrip remains unverified. Production enquiries stay off. Customer accounts and the chatbot wait on a PRD change. The owner stack migrate job currently fails `americco_migrator` authentication; volumes were not reset.
+
+## 23. Client Phases 1–8 local verification — 2026-12-26
+
+**Phase 8.5.** Cursor compared live americcoholidays.com, Namaste India Trip as an interaction reference, and local 3200. Phases 1–4 and 6–8 were already on the Cursor worktree. Phase 5 Explore by Experience was missing and is now local REVIEW: homepage carousel, `/experiences`, twelve category pages, footer and dock search links. Cards show nights. Inclusion icons appear only when inclusion strings exist. Ratings, discounts, prices, Call, WhatsApp, socials, privacy, real affiliation logos and real payment logos stay unpublished. Local preview may show labelled Fixture and Pay samples; `APP_ENV=production` hides them. Visible footer Pause stays removed.
+
+**Evidence.** [PHASE_1_TO_8_VERIFICATION](PHASE_1_TO_8_VERIFICATION.md) and `docs/audit/`. Chromium Playwright 144/144. Firefox and WebKit Phase 1–8 subsets 58/58. Overflow clean at 320–1920. Physical devices remain unverified. Live site is still `main` `bc45e66` and does not include these phases.
+
+**Stop.** Phase 9 was not started. No commit, push or deploy.
+
+## 24. Client Phase 9.1 UI audit — 2026-12-26
+
+**Phase 9.1.** Cursor audited live `main` and local 3200, then redesigned underdeveloped public templates on the approved Americco tokens. Offices gained country selection on the existing Natural Earth map. Contact and customize use a split photograph and the existing holiday form. Destination, collection, experience, about, help, terms, flights and 404 pages were tightened without invented facts. The approved homepage identity was left in place.
+
+**Evidence.** [PHASE_9_1_UI_AUDIT](PHASE_9_1_UI_AUDIT.md) and `docs/audit/phase-9.1/`. Overflow clean at 320–1920. Public Playwright 69/69 and isolated staff 6/6. Combined CMS-01 can fail when the catalog quota returns 429 and the holiday page answers 200 for an unavailable read. Live site remains `main` `bc45e66`.
+
+**Stop.** Phase 9.2 was not started. No commit, push or deploy.
+
+## 25. Footer, flags and dock colour — 2026-12-26
+
+**Owner request.** Close the extra space under the footer, restore country flags on global presence, and keep colourful utility icons on the floating dock. Minimalism is not the removal of colour or visual feedback.
+
+**Done locally.** The navy footer fills the dock clearance. Branch countries show flags. Dock actions keep distinct hues and hover washes. Footer, dock and destination Playwright 35/35. Evidence is in the Cursor handoff.
+
+## 26. Floating action dock redesign — 2026-12-26
+
+**Owner request.** Redesign only the floating dock from the three-state reference. Keep honest labels. Show Call and WhatsApp as inactive until verified numbers exist.
+
+**Done locally.** Six colour-coded actions, readable rotating labels, and inactive Call/WhatsApp explanations. Dock Playwright 16/16. Evidence is in the Cursor handoff and `docs/audit/dock-redesign/`. Phase 9.3 was not started.
+
+## 27. Compact homepage search — 2026-12-26
+
+**Owner request.** Compact only the homepage search box so Review trip is no longer cut off. Fix airport suggestions colliding with Live offers and Discover Israel. Recheck the homepage dock. Check Featured Destinations card clickability.
+
+**Done locally.** Homepage search padding and Review trip size are tighter. Airport suggestions paint above the marquees. Header and featured cards stay clickable. Homepage dock stays hidden over search and appears after Featured destinations. `/flights` was unchanged.
+
+**Evidence.** Lint, typecheck, Compose rebuild on 3200, homepage/marquee/dock Playwright 48/48, and browser checks at 1280×720, 1440×800 and 390×844. Owner review remains open.
+
+**Stop.** Phase 9.2 was not started. No commit, push or deploy.
+
+## 28. Permanent project tracking — 2026-12-26
+
+**Decision (F-13).** The owner required a permanent tracking system. Documentation only in the Cursor worktree.
+
+**Done.** CLIENT_REQUIREMENTS.md inventories 256 requirements. TASKS.md uses the new status vocabulary and keeps unfinished IDs, including CLIENT-P9-2 through CLIENT-P9-10. PROJECT_STATUS.md records 114/255 = 44.7% verified completion. PROJECT_HANDOFF.md, CHANGELOG.md, BUG_TRACKER.md, PENDING_INTEGRATIONS.md and PRODUCTION_CHECKLIST.md were written. AGENTS.md now requires the tracking workflow.
+
+**Limits.** This pass did not change application code, commit, push or deploy. Live site remains `main` `bc45e66`. Client Phase 9.2 was not started. Compact homepage search remains local REVIEW awaiting owner review.

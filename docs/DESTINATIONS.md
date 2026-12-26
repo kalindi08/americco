@@ -9,12 +9,12 @@ This note is the contract for the destination directory, country, city and attra
 | Milestone             | Scope                                                                                                                                                 | Owner      | Status                              |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------- |
 | A · GEO-01            | Data model, read API, directory, region, country, city and attraction pages, homepage sections, `/our-offices`, flight pre-fill, metadata and sitemap | Cursor     | Built, in review                    |
-| B · AUTH-01, AUDIT-01 | Staff identity, MFA, sessions, roles, audit log                                                                                                       | Cursor     | Taken over 23 Dec 2026; Codex is no longer used |
-| B · CMS-01            | Destination create, edit, review, publish and feature screens and admin API on top of AUTH-01                                                         | Unassigned | Waits on AUTH-01                    |
-| C · CMS-02, CACHE-01  | Media upload and variants, managed storage, Redis cache and page revalidation after publishing                                                        | Unassigned | Waits on INF-04 storage choice      |
-| D                     | Security review, measured performance, staging documentation                                                                                          | Unassigned | Staging waits on DISC-04 and INF-04 |
+| B · AUTH-01, AUDIT-01 | Staff identity, MFA, sessions, roles, audit log                                                                                                       | Cursor     | Local REVIEW in the Cursor worktree; not on `main` |
+| B · CMS-01            | Destination create, edit, review, publish and feature screens and admin API on top of AUTH-01                                                         | Cursor     | Package, country, city and attraction review are local REVIEW; create still TODO |
+| C · CMS-02, CACHE-01  | Media upload and variants, managed storage, Redis cache and page revalidation after publishing                                                        | Cursor     | Waits on INF-04 storage choice      |
+| D                     | Security review, measured performance, staging documentation                                                                                          | Cursor     | Staging waits on DISC-04 and INF-04 |
 
-Until CMS-01 exists, content changes go through the validated JSON import, the same way as the holiday catalogue. No admin write endpoint is exposed before AUTH-01.
+Country content can now be edited through the local staff admin in the Cursor worktree. Until that work is reviewed, JSON import remains the catalogue source of truth on `main`. Admin write endpoints stay closed to anonymous callers.
 
 ## 2. Publication rules
 
@@ -99,12 +99,12 @@ City and country pages show **Search flights** only for airports that are verifi
 - The API rate-limits by peer, and server-rendered pages all reach it from the web server. In production builds, `lib/api/client.ts` therefore keeps successful (200) GET responses from `/api/v1/packages`, `/api/v1/destinations` and `/api/v1/offices` in process memory for 60 seconds, at most 500 entries. Flights, status and enquiries are never cached, and neither are errors. Pages stay dynamic and `no-store`. A published change can take up to a minute to appear on each web replica.
 - Redis caching of public reads and revalidation after publishing come with CACHE-01; the Redis ACL currently allows only rate-limit commands.
 
-## 8. Coordination with Codex (AUTH-01)
+## 8. Staff admin after AUTH-01
 
-- Migration `0004` belongs to GEO-01. AUTH-01 uses `0005` with `down_revision = "0004"`. Whichever branch merges second rebases and renumbers if needed.
-- Codex owns the staff, session, role and audit tables and an authorization dependency for `/api/v1/admin/...`. GEO-01 adds no admin routes.
-- To limit conflicts, new models live in feature modules (`app/destinations/models.py`, and for example `app/auth/models.py`), imported by `app/db/models.py` for Alembic.
-- Both branches touch `app/main.py`, `packages/contracts/api.d.ts` and the docs. Regenerate contracts after rebasing rather than merging the generated file by hand.
+- Migration `0004` belongs to GEO-01. AUTH-01 uses `0005` with `down_revision = "0004"` and is implemented locally in the Cursor worktree.
+- Cursor owns the staff, session, role and audit tables and the authorization dependency for `/api/v1/admin/...`.
+- New models stay in feature modules (`app/destinations/models.py`, `app/auth/models.py`), imported by `app/db/models.py` for Alembic.
+- Country, city and attraction list, edit, publish and unpublish exist locally under `/api/v1/admin/destinations`. Destination create remains. Public destination reads stay published-only except the existing labelled preview drafts. Unpublish returns a place to `review`. City and attraction publish currently requires a summary because those rows have no recorded sources yet.
 
 ## 9. Initial content
 

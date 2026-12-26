@@ -26,12 +26,25 @@ return 0
 
 
 type ReadScope = Literal[
-    "status", "airports", "flight_capabilities", "flight_preview", "catalog", "enquiry"
+    "status",
+    "airports",
+    "flight_capabilities",
+    "flight_preview",
+    "catalog",
+    "enquiry",
+    "newsletter",
+    "staff_login",
 ]
-QUOTAS = {"flight_preview": 30, "catalog": 240, "enquiry": 20}
+QUOTAS = {
+    "flight_preview": 30,
+    "catalog": 240,
+    "enquiry": 20,
+    "newsletter": 10,
+    "staff_login": 10,
+}
 # The Redis ACL only admits read:* keys, so enquiry quotas share that prefix.
 # The API sees the web server, not the visitor: per-visitor limits wait for RATE-01.
-WINDOWS_MS = {"enquiry": 15 * 60_000}
+WINDOWS_MS = {"enquiry": 15 * 60_000, "newsletter": 15 * 60_000, "staff_login": 15 * 60_000}
 
 
 async def check_read_limit(

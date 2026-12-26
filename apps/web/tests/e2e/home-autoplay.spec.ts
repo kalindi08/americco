@@ -43,7 +43,9 @@ test("WEB-02 reduced motion keeps both galleries manual", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1600 });
   await page.clock.install();
   await page.goto("/");
-  await page.getByRole("button", { name: "Next photograph" }).click();
+  await page
+    .getByRole("button", { name: "Next photograph", exact: true })
+    .click();
   await page.getByRole("button", { name: "Next destination" }).click();
   await page.clock.fastForward(6000);
   await expect(page.locator(".location")).toContainText("Zermatt");

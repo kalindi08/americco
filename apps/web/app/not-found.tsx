@@ -23,22 +23,28 @@ export default function NotFound() {
           </div>
         </div>
         <div className="container-page catalog-body">
-          <div className="catalog-notice">
+          <div className="recovery-panel">
             <p>
               Try a destination guide, a sample holiday, or a quote request.
             </p>
-            <Link href="/destinations" prefetch={false} className="text-action">
-              Browse destinations <ArrowRight size={18} />
-            </Link>
-            <Link href="/holidays" prefetch={false} className="text-action">
-              Browse holiday packages <ArrowRight size={18} />
-            </Link>
-            <Link href="/customize" prefetch={false} className="text-action">
-              Customize a holiday <ArrowRight size={18} />
-            </Link>
-            <Link href="/" prefetch={false} className="text-action">
-              Go to the homepage
-            </Link>
+            <div className="recovery-actions">
+              <Link
+                href="/destinations"
+                prefetch={false}
+                className="quote-primary"
+              >
+                Browse destinations <ArrowRight size={18} />
+              </Link>
+              <Link href="/holidays" prefetch={false} className="text-action">
+                Browse holiday packages <ArrowRight size={18} />
+              </Link>
+              <Link href="/customize" prefetch={false} className="text-action">
+                Customize a holiday <ArrowRight size={18} />
+              </Link>
+              <Link href="/" prefetch={false} className="text-action">
+                Go to the homepage
+              </Link>
+            </div>
           </div>
         </div>
       </main>

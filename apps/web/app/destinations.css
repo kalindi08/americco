@@ -22,6 +22,7 @@
   border-radius: var(--radius-card);
 }
 .place-card:not([data-photo]) .place-link {
+  min-height: 100%;
   padding: 1.25rem 1.5rem 1.5rem;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -313,9 +314,9 @@
 }
 .place-side h2 {
   margin-bottom: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
+  font: 400 1.25rem / 1.2 var(--editorial);
+  letter-spacing: -0.015em;
+  color: var(--foreground);
 }
 .place-side p {
   font-size: 0.9375rem;
@@ -596,7 +597,7 @@ html:has(.lightbox) {
   transition: box-shadow 0.2s var(--ease);
 }
 .continent-card svg,
-.branch-card svg,
+.branch-card .branch-copy span:last-child svg,
 .interest-card svg:last-child {
   transition: transform 0.2s var(--ease);
 }
@@ -720,13 +721,121 @@ html:has(.lightbox) {
   fill: var(--accent);
 }
 .catalog-page .office-map text {
-  fill: var(--foreground);
+  fill: var(--navy);
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 5px;
 }
 .catalog-page .office-marker {
   fill: var(--accent);
 }
 .catalog-page .office-marker-core {
   fill: var(--navy);
+}
+.office-explorer {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.5fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.office-stage {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.office-explorer .office-map {
+  margin: 0;
+}
+.office-explorer .office-map svg {
+  max-height: 18.5rem;
+}
+.office-country-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.office-country-list > li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.office-country {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: inherit;
+}
+.office-country-name,
+.office-panel h2,
+.office-facts dd,
+.branch-copy > span:first-child,
+.region-pick a,
+.plain-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.office-country-name {
+  font: 400 1.35rem / 1.2 var(--editorial);
+}
+.office-country span:last-child,
+.office-pending {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.office-country.is-selected {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--accent);
+}
+.office-country.is-selected .office-country-name,
+.office-country:hover .office-country-name {
+  color: var(--accent);
+}
+.office-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.office-panel .office-facts {
+  margin-top: 1rem;
+}
+.office-panel-kicker {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.office-panel h2 {
+  margin-top: 0.35rem;
+  font: 400 clamp(1.75rem, 2.6vw, 2.25rem) / 1.15 var(--editorial);
+}
+.office-panel > p {
+  max-width: 65ch;
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.office-pin {
+  cursor: pointer;
+}
+.office-pin.is-selected .office-marker,
+.office-branch-land path.is-selected {
+  fill: var(--sun);
+}
+.catalog-page .office-pin:focus-visible {
+  outline: none;
+}
+.catalog-page .office-pin:focus-visible .office-marker {
+  stroke: var(--focus);
+  stroke-width: 3;
 }
 .branch-grid {
   display: grid;
@@ -768,7 +877,7 @@ html:has(.lightbox) {
 
 @media (prefers-reduced-motion: no-preference) {
   .continent-card:hover svg,
-  .branch-card:hover svg,
+  .branch-card:hover .branch-copy span:last-child svg,
   .interest-card:hover svg:last-child {
     transform: translateX(3px);
   }
@@ -780,6 +889,15 @@ html:has(.lightbox) {
 }
 
 @media (max-width: 1023px) {
+  .office-explorer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office-stage {
+    order: -1;
+  }
+  .office-explorer .office-map svg {
+    max-height: none;
+  }
   .continent-grid,
   .interest-nav ul,
   .branch-grid,

@@ -1,13 +1,9 @@
-import Link from "next/link";
 import { connection } from "next/server";
-import { ArrowRight } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
 import { Unavailable } from "@/features/catalog/states";
 import { CompanyHero } from "@/features/company/hero";
 import { placeMetadata } from "@/features/destinations/seo";
-import { isPhotograph, Photo } from "@/features/home/photography";
-import { OfficeMap } from "@/features/offices/map";
-import { officeSlug } from "@/features/offices/paths";
+import { OfficeExplorer } from "@/features/offices/explorer";
 import { listOffices } from "@/lib/api/destinations";
 import "../../home.css";
 import "../../catalog.css";
@@ -36,55 +32,16 @@ export default async function Offices() {
         className="container-page catalog-body"
         aria-labelledby="offices-title"
       >
-        <h2 id="offices-title" className="sr-only">
-          FastMyTrip branches
-        </h2>
+        <div className="results-head">
+          <h2 id="offices-title">Global presence</h2>
+        </div>
+        <p className="results-note">
+          Choose a branch country on the list or the map. Street addresses stay
+          unpublished until they are verified.
+        </p>
         {result.state === "ok" && result.data.length > 0 ? (
           <>
-            <OfficeMap />
-            <ol className="branch-grid office-cards">
-              {result.data.map((office) => {
-                const slug = officeSlug(office.path);
-                const photo = slug && isPhotograph(slug) ? slug : null;
-                return (
-                  <li key={office.iso2 + (office.city ?? "")}>
-                    <Link
-                      href={slug ? `/our-offices/${slug}` : "/our-offices"}
-                      prefetch={false}
-                      className="branch-card"
-                    >
-                      {photo && (
-                        <span className="branch-photo">
-                          <Photo name={photo} lazy decorative />
-                        </span>
-                      )}
-                      <span className="branch-copy">
-                        <span>{office.name ?? office.country}</span>
-                        <span>
-                          Explore office
-                          <ArrowRight size={16} aria-hidden="true" />
-                        </span>
-                      </span>
-                    </Link>
-                    <p className="office-pending">
-                      {office.contact_verified_at
-                        ? "Verified contact details are listed on the office page."
-                        : "Address and contact details to be confirmed"}
-                    </p>
-                    {office.path && (
-                      <Link
-                        href={office.path}
-                        prefetch={false}
-                        className="text-action"
-                      >
-                        About {office.country}
-                        <ArrowRight size={16} aria-hidden="true" />
-                      </Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
+            <OfficeExplorer offices={result.data} />
             <p className="results-note office-scope">
               These are the only countries with a FastMyTrip branch. The
               destinations on this site are places to travel to, not office

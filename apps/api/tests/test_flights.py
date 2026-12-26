@@ -41,7 +41,7 @@ def trip(**overrides: object) -> dict[str, object]:
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD", "STAFF_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
     monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")

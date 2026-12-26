@@ -24,7 +24,7 @@ export default function AboutPage() {
         photo="vietnam"
       />
       <div id="details" tabIndex={-1} className="container-page catalog-body">
-        <div className="story-layout">
+        <div className="about-editorial">
           <section className="detail-section" aria-labelledby="story">
             <h2 id="story">What this site does</h2>
             <p>
@@ -33,13 +33,34 @@ export default function AboutPage() {
               payment. Company history, licences and commercial claims stay
               unpublished until the owner supplies verified documents.
             </p>
-            <h2>How planning works</h2>
-            <p>
-              Browse destinations, open a sample itinerary, or request a quote
-              when no verified package is listed. Destination pages stay marked
-              as drafts until an editor checks the facts.
-            </p>
           </section>
+          <ol className="about-steps">
+            <li>
+              <span>01</span>
+              <h3>Browse a place</h3>
+              <p>
+                Open a country, city or sample itinerary. Destination pages stay
+                marked as drafts until an editor checks the facts.
+              </p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Ask for a plan</h3>
+              <p>
+                Request a quote or customize a holiday when no verified package
+                is listed. Prices and availability are not invented here.
+              </p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Book with FastMyTrip</h3>
+              <p>
+                This preview does not take payments or make reservations.
+                FastMyTrip remains the booking partner once that handoff is
+                approved.
+              </p>
+            </li>
+          </ol>
           <aside className="detail-card">
             <h2>Start planning</h2>
             <p>

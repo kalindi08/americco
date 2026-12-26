@@ -1,0 +1,447 @@
+html:has(.travel-action-dock) body {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+html:has(.travel-action-dock):has(.site-footer) body {
+  padding-bottom: 0;
+}
+.travel-action-landmark {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 28;
+  transform: translateX(-50%);
+}
+.travel-action-landmark.is-blocked {
+  visibility: hidden;
+  pointer-events: none;
+}
+.travel-action-landmark.is-away {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(calc(100% + 1.5rem));
+}
+html:has(.travel-action-landmark) :is(.airport-menu, .ah-combobox-list) {
+  z-index: 32;
+}
+.travel-action-dock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: calc(100vw - 1rem);
+  min-height: 4rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(12 33 51 / 0.06);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 0.7rem 1.8rem rgb(12 33 51 / 0.12),
+    0 0.15rem 0.4rem rgb(12 33 51 / 0.06);
+}
+.travel-action-dock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dock-label, var(--foreground));
+  cursor: pointer;
+}
+.travel-action-dock button[data-dock="search"] {
+  --dock-icon: #ea580c;
+  --dock-well: #fff1e8;
+  --dock-label: #c2410c;
+}
+.travel-action-dock button[data-dock="call"] {
+  --dock-icon: #2563eb;
+  --dock-well: #eaf0ff;
+  --dock-label: #1d4ed8;
+}
+.travel-action-dock button[data-dock="whatsapp"] {
+  --dock-icon: #16a34a;
+  --dock-well: #e5f8ed;
+  --dock-label: #15803d;
+}
+.travel-action-dock button[data-dock="callback"] {
+  --dock-icon: #be185d;
+  --dock-well: #fce7f3;
+  --dock-label: #9d174d;
+}
+.travel-action-dock button[data-dock="plan"] {
+  --dock-icon: #7c3aed;
+  --dock-well: #f0e9ff;
+  --dock-label: #6d28d9;
+}
+.travel-action-dock button[data-dock="support"] {
+  --dock-icon: #0f766e;
+  --dock-well: #ddf5f0;
+  --dock-label: #115e59;
+}
+.travel-dock-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: var(--dock-well);
+  color: var(--dock-icon);
+  transform-origin: center bottom;
+}
+.travel-action-dock button svg,
+.travel-action-dock button svg.lucide {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--dock-icon);
+  stroke-width: 2;
+}
+.travel-action-dock button.is-expanded {
+  gap: 0.5rem;
+  padding-right: 0.5rem;
+}
+.travel-action-dock button:hover,
+.travel-action-dock button:focus-visible,
+.travel-action-dock button.is-expanded {
+  background: transparent;
+  color: var(--dock-label, var(--foreground));
+}
+.travel-action-dock button[data-unavailable="true"] .travel-dock-icon {
+  opacity: 0.86;
+}
+.travel-action-dock button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.travel-dock-label {
+  display: inline-block;
+  max-width: 12rem;
+  overflow: hidden;
+  color: var(--dock-label);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  opacity: 1;
+  white-space: nowrap;
+}
+.travel-dock-label.is-collapsed {
+  max-width: 0;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel-action-landmark {
+    animation: dock-enter 0.32s var(--ease);
+    transition:
+      transform 0.25s var(--ease),
+      opacity 0.25s var(--ease);
+  }
+  .travel-action-dock {
+    transition: width 0.28s var(--ease);
+  }
+  .travel-action-dock button {
+    transition:
+      gap 0.28s var(--ease),
+      padding 0.28s var(--ease);
+  }
+  .travel-dock-label {
+    transition:
+      max-width 0.28s var(--ease),
+      opacity 0.22s var(--ease),
+      transform 0.22s var(--ease);
+  }
+  .travel-dock-label.is-in {
+    animation: dock-label-in 0.22s var(--ease);
+  }
+  .travel-dock-label.is-out {
+    animation: dock-label-out 0.18s var(--ease) forwards;
+  }
+  .dock-dialog {
+    animation: dock-dialog-in 0.3s var(--ease);
+  }
+}
+@keyframes dock-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+}
+@keyframes dock-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes dock-label-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes dock-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+.dock-dialog {
+  width: min(34rem, 100% - 2rem);
+}
+.dock-dialog.is-wide {
+  width: min(40rem, 100% - 2rem);
+}
+.dock-dialog-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.dock-dialog-head h2,
+.dock-dialog .dock-dialog-head [data-radix-dialog-title],
+.dock-dialog-head :is(h2, [id]) {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--brand);
+}
+.dock-dialog-copy {
+  margin: 0.5rem 0 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.dock-search {
+  display: grid;
+  gap: 1rem;
+}
+.dock-search-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+.dock-search-field input {
+  width: 100%;
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+}
+.dock-search-field input:focus {
+  outline: none;
+}
+.dock-search-hint,
+.dock-search h3 {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.dock-search section {
+  display: grid;
+  gap: 0.5rem;
+}
+.dock-search ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dock-search [role="option"],
+.dock-search-popular a,
+.dock-search-chips a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.dock-search [role="option"].is-active,
+.dock-search [role="option"]:hover,
+.dock-search-popular a:hover,
+.dock-search-chips a:hover {
+  background: #eef5f4;
+}
+.dock-search [role="option"] img,
+.dock-search-popular img {
+  width: 3rem;
+  height: 2.25rem;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+.dock-search [role="option"] b,
+.dock-search [role="option"] small {
+  display: block;
+}
+.dock-search [role="option"] small {
+  color: var(--muted-foreground);
+}
+.dock-search-mark {
+  width: 3rem;
+  height: 2.25rem;
+  border-radius: 0.4rem;
+  background: #e7eeef;
+}
+.dock-search-skel {
+  display: grid;
+  gap: 0.5rem;
+}
+.dock-search-skel span {
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: #e7eeef;
+}
+.dock-search-recent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.dock-search-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dock-search-chips a {
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.dock-search-popular {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.dock-search-popular a {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+}
+.dock-search-popular img {
+  width: 100%;
+  height: 4.5rem;
+}
+.dock-support,
+.dock-panel-copy {
+  display: grid;
+  gap: 1rem;
+}
+.dock-call-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dock-call-list a {
+  display: grid;
+  gap: 0.15rem;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.dock-call-list a:hover {
+  background: #eef5f4;
+}
+.dock-call-list span {
+  color: var(--muted-foreground);
+}
+.dock-support details {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.dock-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+body:has(.detail-mobile-cta.is-visible) .travel-action-landmark {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+@media (max-width: 767px) {
+  .dock-dialog,
+  .dock-dialog.is-wide {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    height: min(92dvh, 44rem);
+    max-height: 92dvh;
+    margin: 0;
+    border-radius: 1rem 1rem 0 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  }
+  .dock-search-popular {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .travel-action-dock {
+    gap: 0.25rem;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+  }
+  .travel-dock-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+  .travel-action-dock button {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+  .travel-action-dock button svg,
+  .travel-action-dock button svg.lucide {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .travel-action-dock button.is-expanded {
+    gap: 0.375rem;
+    padding-right: 0.25rem;
+  }
+  .travel-dock-label {
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 359px) {
+  .travel-action-dock {
+    gap: 0.125rem;
+    padding: 0.375rem;
+  }
+  .travel-dock-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .travel-action-dock button {
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+  }
+  .travel-action-dock button svg,
+  .travel-action-dock button svg.lucide {
+    width: 1rem;
+    height: 1rem;
+  }
+  .travel-dock-label {
+    max-width: 7.5rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel-action-landmark,
+  .travel-dock-label,
+  .dock-dialog {
+    animation: none;
+    transition: none;
+  }
+}

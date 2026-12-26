@@ -1,0 +1,115 @@
+.staff-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin-top: 1.5rem;
+}
+.staff-form-wide {
+  max-width: 40rem;
+}
+.staff-form label,
+.staff-form legend {
+  font-size: 0.9375rem;
+}
+.staff-form input,
+.staff-form textarea,
+.staff-form select,
+.staff-actions select,
+.staff-actions input {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.staff-actions label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 10rem;
+}
+.staff-actions > button[type="submit"]:not([class]) {
+  align-self: end;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--foreground);
+}
+.staff-form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+.staff-check {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.staff-check input {
+  min-height: 1.25rem;
+  width: 1.25rem;
+}
+.staff-day {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.staff-detail {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.5rem 1rem;
+  margin-top: 1.5rem;
+}
+.staff-detail dt {
+  color: var(--muted-foreground);
+}
+.staff-error {
+  color: var(--error);
+}
+.staff-secret {
+  display: block;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+  word-break: break-all;
+}
+.staff-table-wrap {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+.staff-table-wrap .staff-table {
+  margin-top: 0;
+}
+.staff-sources {
+  padding-left: 1.25rem;
+}
+.staff-sources li {
+  overflow-wrap: anywhere;
+}
+.staff-back {
+  margin-top: 0;
+}
+.staff-table th,
+.staff-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.staff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}

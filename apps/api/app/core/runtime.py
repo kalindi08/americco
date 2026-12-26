@@ -21,6 +21,7 @@ from app.integrations.fastmytrip import FastMyTrip, adapter
 class Runtime:
     engine: AsyncEngine
     intake: AsyncEngine
+    staff: AsyncEngine
     cipher: FieldCipher
     redis: Redis
     partner: FastMyTrip
@@ -32,6 +33,8 @@ class Runtime:
                 # Verify schema and permissions, including on an empty database.
                 await conn.execute(select(Service.id).limit(1))
             async with self.intake.connect() as conn:
+                await conn.execute(text("SELECT 1"))
+            async with self.staff.connect() as conn:
                 await conn.execute(text("SELECT 1"))
             await self.redis.ping()
 
@@ -54,6 +57,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     }
     engine = create_async_engine(settings.url, pool_size=4, **pool)
     intake = create_async_engine(settings.intake_url, pool_size=2, **pool)
+    staff = create_async_engine(settings.staff_url, pool_size=2, **pool)
     cipher = FieldCipher(settings.enquiry_key_bytes, "local-v1")
     redis = Redis(
         host=settings.redis_host,
@@ -63,10 +67,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         max_connections=12,
         retry=Retry(NoBackoff(), 0),
     )
-    app.state.runtime = Runtime(engine, intake, cipher, redis, adapter(settings), settings)
+    app.state.runtime = Runtime(engine, intake, staff, cipher, redis, adapter(settings), settings)
     try:
         yield
     finally:
         await redis.aclose()
         await engine.dispose()
         await intake.dispose()
+        await staff.dispose()

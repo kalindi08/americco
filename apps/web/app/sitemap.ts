@@ -4,6 +4,7 @@ import { absolute } from "@/features/destinations/seo";
 import { readDirectory, type Card } from "@/features/destinations/model";
 import { officeSlug } from "@/features/offices/paths";
 import { readFilters } from "@/features/catalog/model";
+import { experienceSlugs } from "@/features/experiences/catalog";
 import { listPackages } from "@/lib/api/catalog";
 import {
   listCities,
@@ -19,6 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/destinations",
     "/holidays",
+    "/packages/israel",
+    "/packages/trending",
+    "/packages/india",
+    "/packages/international",
+    "/packages/pilgrimage",
+    "/experiences",
+    ...experienceSlugs.map((slug) => `/experiences/${slug}`),
     "/flights",
     "/our-offices",
     "/about",
@@ -26,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/help",
     "/terms",
     "/customize",
+    "/newsletter/unsubscribe",
   ];
   const countries: Card[] = [];
   for (let page = 1; page <= 11; page++) {

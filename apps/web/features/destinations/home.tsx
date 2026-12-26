@@ -22,6 +22,7 @@ import {
   Photo,
   type Photograph,
 } from "@/features/home/photography";
+import { CountryFlag } from "@/features/offices/flag";
 import { OfficeMap } from "@/features/offices/map";
 import { officeSlug } from "@/features/offices/paths";
 import { readDirectory, type Card, type FeaturedCountry } from "./model";
@@ -215,7 +216,10 @@ export async function DestinationSections() {
                         </span>
                       )}
                       <span className="branch-copy">
-                        <span>{office.country}</span>
+                        <span>
+                          <CountryFlag iso2={office.iso2} />
+                          {office.country}
+                        </span>
                         <span>
                           Explore office
                           <ArrowRight size={16} aria-hidden="true" />

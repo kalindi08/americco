@@ -393,6 +393,23 @@ export async function listFeatured(): Promise<Result<Card[]>> {
   return result(status === 404 ? 503 : status, all(data, card, 12));
 }
 
+const searchTerm = /^[\p{L}\p{M} .'-]{2,64}$/u;
+
+export async function searchDestinations(q: string) {
+  if (!searchTerm.test(q))
+    return {
+      state: "ok" as const,
+      data: { items: [], total: 0, offset: 0, limit: 12, priced: false },
+    };
+  const query = new URLSearchParams({ q, limit: "12" });
+  const { status, data } = await localApi(
+    "/api/v1/destinations/search",
+    undefined,
+    { query },
+  );
+  return result(status === 404 ? 503 : status, page(data, card, 12));
+}
+
 export async function listOffices(): Promise<Result<Office[]>> {
   const { status, data } = await localApi("/api/v1/offices");
   return result(status === 404 ? 503 : status, all(data, office, 50));

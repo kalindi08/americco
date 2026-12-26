@@ -32,11 +32,12 @@ export function CardGridSkeleton({
       aria-hidden={announce ? undefined : true}
     >
       {Array.from({ length: count }, (_, index) => (
-        <div key={index} className="skeleton-card">
+        <div key={index} className="skeleton-card package-skeleton">
           <Skeleton className="skeleton-photo" />
           <Skeleton className="skeleton-line short" />
           <Skeleton className="skeleton-line" />
           <Skeleton className="skeleton-line medium" />
+          <Skeleton className="skeleton-line short" />
         </div>
       ))}
     </div>
@@ -45,7 +46,11 @@ export function CardGridSkeleton({
 
 export function DetailSkeleton({ label = "Loading page" }: { label?: string }) {
   return (
-    <div className="skeleton-detail" role="status" aria-label={label}>
+    <div
+      className="skeleton-detail holiday-detail-skeleton"
+      role="status"
+      aria-label={label}
+    >
       <div className="container-page skeleton-hero">
         <div>
           <Skeleton className="skeleton-line short" />
@@ -55,8 +60,27 @@ export function DetailSkeleton({ label = "Loading page" }: { label?: string }) {
         </div>
         <Skeleton className="skeleton-photo detail" />
       </div>
-      <div className="container-page catalog-body">
-        <CardGridSkeleton count={3} announce={false} />
+      <div className="container-page catalog-body detail-layout">
+        <div>
+          <Skeleton className="skeleton-photo detail holiday-gallery-skeleton" />
+          <div className="holiday-section-skeleton">
+            <Skeleton className="skeleton-line short" />
+            <Skeleton className="skeleton-line" />
+            <Skeleton className="skeleton-line medium" />
+          </div>
+          <div className="holiday-itinerary-skeleton">
+            <Skeleton className="skeleton-line short" />
+            <Skeleton className="skeleton-line" />
+            <Skeleton className="skeleton-line" />
+            <Skeleton className="skeleton-line medium" />
+          </div>
+        </div>
+        <div className="holiday-enquiry-skeleton">
+          <Skeleton className="skeleton-line short" />
+          <Skeleton className="skeleton-line" />
+          <Skeleton className="skeleton-line medium" />
+          <Skeleton className="skeleton-line" />
+        </div>
       </div>
     </div>
   );

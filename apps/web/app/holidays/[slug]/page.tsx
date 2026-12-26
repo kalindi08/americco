@@ -4,15 +4,22 @@ import { connection } from "next/server";
 import { ArrowRight, CalendarDays, Compass, MapPin } from "lucide-react";
 import "@fontsource-variable/newsreader/standard.css";
 import { PackageCards } from "@/features/catalog/cards";
+import { ItineraryTimeline } from "@/features/catalog/itinerary-timeline";
+import { MobileQuoteCta } from "@/features/catalog/mobile-quote-cta";
 import {
+  durationLabel,
   formatDate,
   formatPrice,
   readFilters,
   styleNames,
 } from "@/features/catalog/model";
+import { PackageGallery } from "@/features/catalog/package-gallery";
+import { SectionNav } from "@/features/catalog/section-nav";
 import { Unavailable } from "@/features/catalog/states";
+import { HolidayEnquiryForm } from "@/features/enquiry/holiday-form";
 import { Photo } from "@/features/home/photography";
 import { getPackage, listPackages } from "@/lib/api/catalog";
+import { listHolidayCountries } from "@/lib/api/destinations";
 import "../../home.css";
 import "../../catalog.css";
 
@@ -46,14 +53,44 @@ export default async function Holiday({ params }: Props) {
       </>
     );
   const trip = result.data;
-  const [cover, ...more] = trip.photos;
-  const others = await listPackages(readFilters({}), 4);
+  const [cover] = trip.photos;
+  const others = await listPackages(readFilters({}), 8);
   const related =
     others.state === "ok"
-      ? others.data.items.filter((item) => item.slug !== trip.slug).slice(0, 3)
+      ? others.data.items
+          .filter((item) => item.slug !== trip.slug)
+          .sort((a, b) => {
+            const country = trip.destination.country;
+            return (
+              Number(b.destination.country === country) -
+              Number(a.destination.country === country)
+            );
+          })
+          .slice(0, 6)
       : [];
   const terms = trip.inclusions.length || trip.exclusions.length;
   const countrySlug = trip.destination.path.split("/")[2] ?? "";
+  const countries = await listHolidayCountries();
+  const places =
+    countries.state === "ok"
+      ? countries.data.items.map((item) => ({
+          value: item.slug,
+          label: item.name,
+        }))
+      : countrySlug
+        ? [{ value: countrySlug, label: trip.destination.country }]
+        : [];
+  const enquiries = process.env.ENQUIRIES === "enabled";
+  const quote = countrySlug
+    ? `/contact?destination=${countrySlug}&package=${trip.slug}`
+    : `/contact?package=${trip.slug}`;
+  const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "itinerary", label: "Itinerary" },
+    { id: "inclusions", label: "Inclusions" },
+    { id: "travel", label: "Travel notes" },
+    { id: "questions", label: "Questions" },
+  ];
   return (
     <>
       {cover ? (
@@ -74,12 +111,13 @@ export default async function Holiday({ params }: Props) {
                     {trip.destination.name}
                   </Link>
                 </li>
+                <li>{trip.title}</li>
               </ol>
             </nav>
             <h1>{trip.title}</h1>
             <ul className="detail-meta">
               <li>
-                <CalendarDays size={16} /> {trip.duration_days} days
+                <CalendarDays size={16} /> {durationLabel(trip.duration_days)}
               </li>
               <li>
                 <Compass size={16} /> {styleNames[trip.style]}
@@ -91,6 +129,13 @@ export default async function Holiday({ params }: Props) {
                   : `${trip.destination.name}, ${trip.destination.country}`}
               </li>
             </ul>
+            {trip.stops.length > 0 && (
+              <p className="detail-route">
+                {trip.stops
+                  .filter((stop, index) => stop !== trip.stops[index - 1])
+                  .join(" · ")}
+              </p>
+            )}
             {trip.source === "sample" && (
               <p className="sample-note">
                 Sample itinerary · No live prices or availability
@@ -111,59 +156,36 @@ export default async function Holiday({ params }: Props) {
         className="container-page catalog-body detail-layout"
       >
         <div>
+          {trip.photos.length > 0 && (
+            <section
+              className="detail-section detail-gallery"
+              aria-labelledby="gallery"
+            >
+              <h2 id="gallery">Photographs</h2>
+              <PackageGallery
+                title={trip.title}
+                photos={trip.photos}
+                priority
+                sizes="(max-width: 1023px) 100vw, 42rem"
+              />
+            </section>
+          )}
+          <SectionNav items={sections} />
+          <p className="detail-mobile-inline">
+            <a href="#enquiry" className="quote-primary">
+              Request a quote
+            </a>
+          </p>
           <section className="detail-section" aria-labelledby="overview">
             <h2 id="overview">Overview</h2>
             <p>{trip.overview}</p>
           </section>
-          <section className="detail-section" aria-labelledby="route">
-            <h2 id="route">Day-by-day itinerary</h2>
-            <ol className="route-stops itinerary-days">
-              {trip.itinerary.map((stop, index) => (
-                <li key={stop.day}>
-                  <details open={index === 0 ? true : undefined}>
-                    <summary>
-                      <span className="route-day">Day {stop.day}</span>
-                      <b>{stop.title}</b>
-                    </summary>
-                    {stop.description && <p>{stop.description}</p>}
-                  </details>
-                </li>
-              ))}
-            </ol>
+          <section className="detail-section" aria-labelledby="itinerary">
+            <h2 id="itinerary">Day-by-day itinerary</h2>
+            <ItineraryTimeline days={trip.itinerary} />
           </section>
-          {more.length > 0 && (
-            <section className="detail-section" aria-labelledby="photos">
-              <h2 id="photos">Photos</h2>
-              <div className="photo-strip">
-                {more.map((photo) => (
-                  <div key={photo.key} className="card-photo">
-                    <Photo name={photo.key} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-        <aside className="detail-card" aria-label="Price and booking">
-          <div>
-            <h2>Price</h2>
-            {trip.price ? (
-              <>
-                <p className="detail-price">From {formatPrice(trip.price)}</p>
-                <p className="text-muted-foreground">
-                  Valid until {formatDate(trip.price.valid_until)} · Checked{" "}
-                  {formatDate(trip.price.verified_at)}
-                </p>
-              </>
-            ) : (
-              <p className="detail-price-missing">
-                Prices aren’t available in this preview
-              </p>
-            )}
-          </div>
-          <hr />
-          <div>
-            <h2>What’s included</h2>
+          <section className="detail-section" aria-labelledby="inclusions">
+            <h2 id="inclusions">Inclusions and exclusions</h2>
             {terms ? (
               <dl className="detail-terms">
                 {trip.inclusions.length > 0 && (
@@ -186,19 +208,77 @@ export default async function Holiday({ params }: Props) {
             ) : (
               <p>Inclusions and terms are confirmed before booking</p>
             )}
+          </section>
+          <section className="detail-section" aria-labelledby="travel">
+            <h2 id="travel">Travel and cancellation</h2>
+            <p>
+              This preview does not confirm availability, collect payment or
+              reserve a holiday. Booking and payment stay with FastMyTrip once
+              an authorized integration exists. Cancellation wording published
+              by the owner is on the{" "}
+              <Link href="/terms" prefetch={false}>
+                terms page
+              </Link>
+              .
+            </p>
+          </section>
+          <section className="detail-section" aria-labelledby="questions">
+            <h2 id="questions">Questions</h2>
+            <div className="detail-faq">
+              <details>
+                <summary>Does a quote request book this holiday?</summary>
+                <p>
+                  No. A request stores an enquiry in this preview. Nothing is
+                  reserved and no payment is taken.
+                </p>
+              </details>
+              <details>
+                <summary>Why is there no starting price?</summary>
+                <p>
+                  {trip.price
+                    ? `A verified starting price is shown as ${formatPrice(trip.price)}, valid until ${formatDate(trip.price.valid_until)}.`
+                    : "This itinerary has no verified starting price, so the page asks for a quote instead of inventing a fare."}
+                </p>
+              </details>
+              <details>
+                <summary>Are hotels or vehicles listed?</summary>
+                <p>
+                  Only confirmed package facts are shown. Hotel category and
+                  vehicle availability are not published for this itinerary.
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+        <aside
+          className="detail-card"
+          aria-label="Price and booking"
+          id="enquiry"
+        >
+          <div>
+            <h2>Price</h2>
+            {trip.price ? (
+              <>
+                <p className="detail-price">From {formatPrice(trip.price)}</p>
+                <p className="text-muted-foreground">
+                  Valid until {formatDate(trip.price.valid_until)} · Checked{" "}
+                  {formatDate(trip.price.verified_at)}
+                </p>
+              </>
+            ) : (
+              <p className="detail-price-missing">
+                {trip.source === "research"
+                  ? "Price on request"
+                  : "Prices aren’t available in this preview"}
+              </p>
+            )}
           </div>
           <hr />
           <div className="detail-actions">
             <p className="text-muted-foreground">
               Booking and payment are disabled in this preview
             </p>
-            <Link
-              href={
-                countrySlug ? `/contact?destination=${countrySlug}` : "/contact"
-              }
-              prefetch={false}
-              className="quote-primary"
-            >
+            <Link href={quote} prefetch={false} className="quote-primary">
               Request a quote <ArrowRight size={18} />
             </Link>
             <Link
@@ -223,6 +303,18 @@ export default async function Holiday({ params }: Props) {
               More about {trip.destination.name}
             </Link>
           </div>
+          {enquiries ? (
+            <>
+              <hr />
+              <HolidayEnquiryForm
+                kind="package"
+                destination={countrySlug}
+                packageSlug={trip.slug}
+                packageTitle={trip.title}
+                places={places}
+              />
+            </>
+          ) : null}
         </aside>
       </div>
       {related.length > 0 && (
@@ -236,9 +328,14 @@ export default async function Holiday({ params }: Props) {
               View all <ArrowRight size={18} />
             </Link>
           </div>
-          <PackageCards list={related} />
+          <PackageCards
+            list={related}
+            layout="carousel"
+            label="More holidays"
+          />
         </section>
       )}
+      <MobileQuoteCta />
     </>
   );
 }

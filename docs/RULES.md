@@ -111,4 +111,4 @@ Set consistent project scripts during INF-01 and document actual commands in REA
 
 The code is scoped, maintainable, tested and reviewed; security/accessibility/mobile states accounted for; updated docs accurately reflect implementation; no unapproved assumptions, secrets or new blockers. Record exact tests/limitations and unresolved partner or owner decisions in MEMORY.md.
 
-For Codex, create a short repository-root AGENTS.md entrypoint referencing these six files once the repo is initialized. RULES.md remains the detailed project rulebook; a filename alone does not guarantee automatic agent discovery.
+Keep the short repository-root AGENTS.md entrypoint referencing these six files. RULES.md remains the detailed project rulebook; a filename alone does not guarantee automatic agent discovery.

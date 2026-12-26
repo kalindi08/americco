@@ -11,7 +11,7 @@
 .discovery-banner {
   isolation: isolate;
   position: relative;
-  padding-block: clamp(7rem, 10vw, 10rem) 8rem;
+  padding-block: clamp(6.5rem, 9vw, 8.5rem) 6.5rem;
   background: var(--navy);
   color: var(--surface);
 }
@@ -29,8 +29,8 @@
 }
 .discovery-body {
   position: relative;
-  margin-top: -6rem;
-  padding-bottom: clamp(3rem, 5vw, 5rem);
+  margin-top: -5rem;
+  padding-bottom: calc(clamp(3rem, 5vw, 5rem) + 4.5rem);
 }
 .discovery-body .search-panel,
 .flight-notice {

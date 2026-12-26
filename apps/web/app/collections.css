@@ -1,0 +1,232 @@
+/* Phase 2 homepage collections. Tokens stay on the approved Americco palette. */
+.home-collections {
+  overflow-x: clip;
+}
+.collection-band {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  overflow-x: clip;
+}
+.collection-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.collection-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.collection-inner {
+  position: relative;
+}
+.collection-heading {
+  align-items: flex-end;
+  margin-bottom: 1.5rem;
+}
+.collection-heading h2 {
+  font-family: var(--editorial);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 3.1vw, 2.875rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.collection-israel .collection-heading h2 {
+  font-size: clamp(2.35rem, 3.6vw, 3.25rem);
+}
+.collection-copy {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+}
+.collection-count {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: inherit;
+  opacity: 0.82;
+}
+.collection-copy p {
+  margin: 0;
+}
+.collection-more {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.collection-more p {
+  overflow: hidden;
+  margin-top: 0;
+}
+.collection-more.is-open {
+  grid-template-rows: 1fr;
+}
+.collection-more.is-open p {
+  margin-top: 0.75rem;
+}
+.collection-read {
+  margin-top: 0.75rem;
+}
+.collection-empty {
+  background: var(--surface);
+  color: var(--foreground);
+}
+.package-carousel-bar.is-fit {
+  display: none;
+}
+
+.collection-israel,
+.collection-international {
+  color: white;
+}
+.collection-israel {
+  background: var(--navy);
+}
+.collection-international {
+  background: var(--brand);
+}
+.collection-israel .collection-media {
+  opacity: 0.28;
+}
+.collection-israel .collection-media::after,
+.collection-international::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(255 255 255 / 0.16) 1px,
+    transparent 0
+  );
+  background-size: 28px 28px;
+}
+.collection-international::before {
+  z-index: -1;
+}
+.collection-israel h2,
+.collection-international h2,
+.collection-israel .collection-copy,
+.collection-international .collection-copy {
+  color: white;
+}
+.collection-israel .collection-heading .text-action,
+.collection-international .collection-heading .text-action {
+  color: #8fd0c6;
+}
+.collection-israel .collection-empty .text-action,
+.collection-international .collection-empty .text-action {
+  color: var(--accent);
+}
+.collection-israel .tour-icon,
+.collection-international .tour-icon {
+  background: var(--surface);
+  color: var(--foreground);
+}
+.collection-israel .collection-read,
+.collection-international .collection-read {
+  color: var(--sun);
+}
+
+.collection-trending {
+  background: var(--background);
+}
+.collection-india {
+  background: var(--surface);
+}
+.collection-pilgrimage {
+  background: color-mix(in srgb, var(--background) 78%, var(--sun));
+}
+.collection-pilgrimage .text-action,
+.collection-trending .text-action {
+  color: var(--accent);
+}
+
+.collection-filters .finder {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.catalog-body[data-collection="israel"] .results-head h2,
+.catalog-body[data-collection="pilgrimage"] .results-head h2 {
+  max-width: 18ch;
+}
+.catalog-body[data-collection] .recovery-panel {
+  margin-top: 0.5rem;
+}
+.collection-filters .collection-search,
+.collection-price label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+.collection-search {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.collection-search span {
+  grid-column: 2;
+}
+.collection-search input,
+.collection-price input {
+  grid-column: 1 / -1;
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.collection-price {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection-more {
+    transition: grid-template-rows 480ms var(--ease);
+  }
+  .collection-band.is-in .collection-heading {
+    animation: collection-in 520ms var(--ease);
+  }
+  .collection-band.is-in .tour-card[data-index="0"] {
+    animation-delay: 60ms;
+  }
+  .collection-band.is-in .tour-card[data-index="1"] {
+    animation-delay: 120ms;
+  }
+  .collection-band.is-in .tour-card[data-index="2"] {
+    animation-delay: 180ms;
+  }
+  .collection-band.is-in .tour-card[data-index="3"] {
+    animation-delay: 240ms;
+  }
+}
+@keyframes collection-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (max-width: 1023px) {
+  .collection-filters .finder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .collection-heading {
+    align-items: flex-start;
+  }
+  .collection-price {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 479px) {
+  .collection-filters .finder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

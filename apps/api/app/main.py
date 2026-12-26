@@ -5,7 +5,17 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel
 from starlette.exceptions import HTTPException
 
-from app.api.v1 import catalog, destinations, enquiries, flights, status
+from app.api.v1 import (
+    admin,
+    affiliations,
+    auth,
+    catalog,
+    destinations,
+    enquiries,
+    flights,
+    newsletter,
+    status,
+)
 from app.core.http import Error, http_error, invalid_input, observe
 from app.core.runtime import Runtime, lifespan, runtime
 
@@ -26,6 +36,10 @@ app.include_router(flights.router)
 app.include_router(catalog.router)
 app.include_router(destinations.router)
 app.include_router(enquiries.router)
+app.include_router(newsletter.router)
+app.include_router(affiliations.router)
+app.include_router(auth.router)
+app.include_router(admin.router)
 
 
 class Health(BaseModel):

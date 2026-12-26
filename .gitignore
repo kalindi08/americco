@@ -78,3 +78,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 Desktop.ini
+# Local verification captures and recordings. Markdown audit reports stay tracked.
+docs/audit/
+apps/web/docs/

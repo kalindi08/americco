@@ -5,14 +5,14 @@ This is a private, proprietary project (see [LICENSE](LICENSE)). Only people and
 ## Before you start
 
 1. Get a task from the owner. Work only on assigned task IDs from [TASKS](docs/TASKS.md).
-2. Read [AGENTS](docs/AGENTS.md), including [the multi-agent rules](docs/AGENTS.md#11-multi-agent-collaboration), then [PRD](docs/PRD.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [RULES](docs/RULES.md), [DESIGN](docs/DESIGN.md), [TASKS](docs/TASKS.md) and [MEMORY](docs/MEMORY.md).
+2. Read [AGENTS](docs/AGENTS.md), including [the sole-agent rules](docs/AGENTS.md#11-sole-agent-ownership), then [PRD](docs/PRD.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [RULES](docs/RULES.md), [DESIGN](docs/DESIGN.md), [TASKS](docs/TASKS.md) and [MEMORY](docs/MEMORY.md).
 3. Follow the [README](README.md) to start the stack locally.
 
 ## Branches and worktrees
 
 - Use one branch per task, named `feat/<TASK-ID>-short-name` or `fix/<TASK-ID>-short-name`.
 - Reserve web port `3100` and API port `8000` for the primary checkout. Use the [approved homepage](docs/DESIGN.md) as the design reference.
-- Each agent works in its own Git worktree. For a parallel preview, use separate local credentials, a unique Compose project and free ports, for example `docker compose -p americco-cursor up --build --wait -d` with `WEB_PORT=3200` and `API_PORT=8100` in that shell. Keep the same `WEB_PORT` for Playwright.
+- Cursor implements in `C:\Projects\americco-cursor`. The retained Codex worktree is archival. For a parallel preview, use separate local credentials, a unique Compose project and free ports, for example `docker compose -p americco-cursor up --build --wait -d` with `WEB_PORT=3200` and `API_PORT=8100` in that shell. Keep the same `WEB_PORT` for Playwright.
 - Never commit, push, merge or deploy without the owner's approval.
 
 ## Ask first
@@ -46,7 +46,7 @@ Never report a check as passing unless you ran it.
 
 ## Handoff
 
-Record what you changed, the checks you ran and their results in your own file in `docs/handoffs/`. TASKS and MEMORY are updated only after the owner reviews the work.
+Record what you changed, the checks you ran and their results in `docs/handoffs/cursor.md`. Keep `docs/handoffs/codex.md` as an archive. Update TASKS and MEMORY from observed evidence after owner review, except when the owner asks for a documentation handover.
 
 ## Conduct
 

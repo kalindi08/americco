@@ -81,8 +81,8 @@ test("GEO-01 directory filters live in the URL and can be cleared", async ({
 
   await page.getByRole("link", { name: "Clear filters" }).click();
   await expect(page).toHaveURL(/\/destinations$/);
-  await page.getByLabel("Search").fill("krabi");
-  await page.getByLabel("Search").press("Enter");
+  await page.getByLabel("Search", { exact: true }).fill("krabi");
+  await page.getByLabel("Search", { exact: true }).press("Enter");
   await expect(page).toHaveURL(/\/destinations\?q=krabi$/);
   await expect(page.locator(".place-name")).toHaveText(["Thailand"]);
 
@@ -100,7 +100,7 @@ test("GEO-01 ignores unknown or unsafe directory values", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "192 destinations" }),
   ).toBeVisible();
-  await expect(page.getByLabel("Search")).toHaveValue("");
+  await expect(page.getByLabel("Search", { exact: true })).toHaveValue("");
   await expect(page.locator('a[href^="https://example.com"]')).toHaveCount(0);
   await page.getByRole("link", { name: "Next page" }).click();
   await expect(page).toHaveURL(/\/destinations\?page=2$/);

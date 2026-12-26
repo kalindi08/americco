@@ -73,6 +73,7 @@ export function Explorer({
   details,
   featuredCountries = [],
   israelPackages = [],
+  collections,
 }: {
   brand: ReactNode;
   today: string;
@@ -80,6 +81,7 @@ export function Explorer({
   details: boolean;
   featuredCountries?: FeaturedCountry[];
   israelPackages?: PackageSummary[];
+  collections?: ReactNode;
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
@@ -291,6 +293,7 @@ export function Explorer({
             </div>
           </div>
         </section>
+        {collections}
         <section
           className="container-page home-section holidays"
           aria-labelledby="holidays"

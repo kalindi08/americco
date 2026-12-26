@@ -94,15 +94,21 @@ for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
     expect((await action.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     if (width === 390) await audit(page);
     await expect(skip).toHaveAttribute("href", "#finder");
-    await page.getByRole("button", { name: "Next photograph" }).click();
+    await page
+      .getByRole("button", { name: "Next photograph", exact: true })
+      .click();
     await expect(page.locator(".location")).toContainText("Zermatt");
-    await page.getByRole("button", { name: "Next photograph" }).click();
+    await page
+      .getByRole("button", { name: "Next photograph", exact: true })
+      .click();
     await expect(page.locator(".location")).toContainText("Cappadocia");
     await expect(page.locator(".ag-panel--active img")).toHaveAttribute(
       "alt",
       "Balloons over Cappadocia at sunrise",
     );
-    await page.getByRole("button", { name: "Previous photograph" }).click();
+    await page
+      .getByRole("button", { name: "Previous photograph", exact: true })
+      .click();
     await expect(page.locator(".location")).toContainText("Zermatt");
     expect(
       requests.every(
@@ -379,7 +385,10 @@ test("UX-04 review a sample, save it temporarily, and reopen from the shortlist"
   await page.getByRole("button", { name: "Saved 0 holidays" }).click();
   await expect(dialog).toContainText("Select the heart");
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Plan a trip" }).click();
+  await page
+    .locator("#home")
+    .getByRole("button", { name: "Plan a trip" })
+    .click();
   await dialog.getByRole("button", { name: "Beach" }).click();
   await expect(page.locator(".holiday-grid")).toContainText("Krabi");
   expect(errors).toEqual([]);
@@ -542,6 +551,61 @@ test("From and To suggest airports only after typing a city, state or country", 
     "Type and choose an arrival city for your flight.",
   );
   expect(submissions).toEqual([]);
+});
+
+test("compact homepage search keeps Review trip on a laptop first screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  const review = page.getByRole("button", { name: "Review trip" });
+  await expect(review).toBeVisible();
+  const box = await review.boundingBox();
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(720);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(1280);
+});
+
+test("homepage airport suggestions stay above the promotional marquees", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto("/");
+  const to = page.getByRole("combobox", { name: "To", exact: true });
+  await to.fill("in");
+  await expect(
+    page.getByRole("listbox", { name: "To airports" }),
+  ).toBeVisible();
+  await page.evaluate(() => {
+    document
+      .querySelector(".airport-menu:not([hidden])")
+      ?.scrollIntoView({ block: "center" });
+  });
+  const hit = await page.evaluate(() => {
+    const menu = document.querySelector<HTMLElement>(
+      ".airport-menu:not([hidden])",
+    );
+    const marquees = document.querySelector<HTMLElement>(
+      "#home .promo-marquees",
+    );
+    if (!menu || !marquees) return null;
+    const menuBox = menu.getBoundingClientRect();
+    const marqueeBox = marquees.getBoundingClientRect();
+    const top = Math.max(menuBox.top, marqueeBox.top, 0);
+    const bottom = Math.min(menuBox.bottom, marqueeBox.bottom, innerHeight);
+    if (bottom - top < 8) return { overlap: false };
+    const node = document.elementFromPoint(menuBox.left + 48, top + 8);
+    return {
+      overlap: true,
+      inMenu: Boolean(node?.closest(".airport-menu")),
+      promo: Boolean(node?.closest(".promo-marquees")),
+    };
+  });
+  expect(hit?.overlap).toBe(true);
+  expect(hit?.inMenu).toBe(true);
+  expect(hit?.promo).toBe(false);
 });
 
 test("Hotels plans a stay locally and explains problems", async ({ page }) => {

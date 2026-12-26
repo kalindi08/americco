@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/features/catalog/page-header";
-import { SiteFooter } from "@/features/home/footer";
+import { fallbackFooterNav } from "@/features/footer/nav";
+import { FooterView } from "@/features/footer/view";
 import "./home.css";
 import "./catalog.css";
 
@@ -27,17 +28,23 @@ export default function ErrorPage({
           </div>
         </div>
         <div className="container-page catalog-body">
-          <div className="catalog-notice" role="alert">
-            <button type="button" className="text-action" onClick={reset}>
-              Try again <ArrowRight size={18} />
-            </button>
-            <Link href="/" prefetch={false} className="text-action">
-              Go to the homepage <ArrowRight size={18} />
-            </Link>
+          <div className="recovery-panel" role="alert">
+            <p>The rest of the site is still available from these pages.</p>
+            <div className="recovery-actions">
+              <button type="button" className="quote-primary" onClick={reset}>
+                Try again <ArrowRight size={18} />
+              </button>
+              <Link href="/" prefetch={false} className="text-action">
+                Go to the homepage <ArrowRight size={18} />
+              </Link>
+              <Link href="/help" prefetch={false} className="text-action">
+                Open help <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <FooterView nav={fallbackFooterNav()} newsletter={false} />
     </div>
   );
 }

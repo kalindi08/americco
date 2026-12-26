@@ -15,7 +15,14 @@ from app.catalog.contracts import (
     Photo,
     Price,
 )
-from app.db.models import ItineraryDay, Media, Package, PackageMedia
+from app.db.models import (
+    ItineraryDay,
+    Media,
+    Package,
+    PackageCategory,
+    PackageCategoryLink,
+    PackageMedia,
+)
 from app.destinations.models import City, Country
 from app.destinations.rules import visible
 
@@ -40,6 +47,8 @@ SUMMARY = (
     Package.duration_days,
     Package.style,
     Package.source,
+    Package.featured,
+    Package.inclusions,
     Package.starting_price_minor,
     Package.currency,
     Package.price_basis,
@@ -109,10 +118,24 @@ async def _days(conn: AsyncConnection, ids: Sequence[UUID]) -> dict[UUID, list[I
     return days
 
 
+async def _categories(conn: AsyncConnection, ids: Sequence[UUID]) -> dict[UUID, list[str]]:
+    rows = await conn.execute(
+        select(PackageCategoryLink.package_id, PackageCategory.slug)
+        .join(PackageCategory, PackageCategory.id == PackageCategoryLink.category_id)
+        .where(PackageCategoryLink.package_id.in_(ids))
+        .order_by(PackageCategory.slug)
+    )
+    found: dict[UUID, list[str]] = {}
+    for row in rows:
+        found.setdefault(row.package_id, []).append(row.slug)
+    return found
+
+
 async def _summaries(conn: AsyncConnection, rows: Sequence[Row[Any]]) -> list[PackageSummary]:
     ids = [row.id for row in rows]
     photos = await _photos(conn, ids) if ids else {}
     days = await _days(conn, ids) if ids else {}
+    categories = await _categories(conn, ids) if ids else {}
     return [
         PackageSummary(
             slug=row.slug,
@@ -122,8 +145,12 @@ async def _summaries(conn: AsyncConnection, rows: Sequence[Row[Any]]) -> list[Pa
             style=row.style,
             stops=[stop.title for stop in days.get(row.id, [])],
             photo=next(iter(photos.get(row.id, [])), None),
+            photos=photos.get(row.id, []),
+            inclusions=list(row.inclusions or []),
             price=_price(row),
             source=row.source,
+            categories=categories.get(row.id, []),
+            featured=bool(row.featured),
         )
         for row in rows
     ]
@@ -135,11 +162,40 @@ def _package_rules(query: PackageQuery, samples: bool) -> list[ColumnElement[boo
         rules.append(Country.slug == query.country)
     if query.style:
         rules.append(Package.style == query.style)
+    if query.category:
+        rules.append(
+            Package.id.in_(
+                select(PackageCategoryLink.package_id)
+                .join(PackageCategory, PackageCategory.id == PackageCategoryLink.category_id)
+                .where(PackageCategory.slug == query.category)
+            )
+        )
+    if query.featured:
+        rules.append(Package.featured.is_(True))
+    if query.q:
+        needle = query.q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        rules.append(Package.title.ilike(f"%{needle}%", escape="\\"))
     if query.min_days:
         rules.append(Package.duration_days >= query.min_days)
     if query.max_days:
         rules.append(Package.duration_days <= query.max_days)
+    priced = and_(
+        Package.starting_price_minor.is_not(None),
+        Package.valid_until > func.now(),
+    )
+    if query.min_price:
+        rules.extend((priced, Package.starting_price_minor >= query.min_price))
+    if query.max_price:
+        rules.extend((priced, Package.starting_price_minor <= query.max_price))
     return rules
+
+
+def _order(query: PackageQuery) -> tuple[object, ...]:
+    if query.sort == "title":
+        return (Package.title,)
+    if query.sort == "duration":
+        return (Package.duration_days, Package.title)
+    return (Package.rank, Package.title)
 
 
 async def packages(
@@ -151,24 +207,27 @@ async def packages(
     rules = [*_package_rules(query, samples), *where]
     joined = _joined()
     total = await conn.scalar(select(func.count()).select_from(joined.where(*rules).subquery()))
+    priced = await conn.scalar(
+        select(func.count()).select_from(
+            joined.where(*rules, Package.valid_until > func.now()).subquery()
+        )
+    )
     rows = await conn.execute(
-        joined.where(*rules)
-        .order_by(Package.rank, Package.title)
-        .offset(query.offset)
-        .limit(query.limit)
+        joined.where(*rules).order_by(*_order(query)).offset(query.offset).limit(query.limit)
     )
     return PackagePage(
         items=await _summaries(conn, rows.all()),
         total=total or 0,
         offset=query.offset,
         limit=query.limit,
+        priced=bool(priced),
     )
 
 
 async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDetail | None:
     row = (
         await conn.execute(
-            _joined(Package.overview, Package.inclusions, Package.exclusions).where(
+            _joined(Package.overview, Package.exclusions).where(
                 Package.slug == slug, visible_package(samples)
             )
         )
@@ -176,13 +235,10 @@ async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDet
     if row is None:
         return None
     (summary,) = await _summaries(conn, [row])
-    photos = await _photos(conn, [row.id])
     days = await _days(conn, [row.id])
     return PackageDetail(
         **summary.model_dump(),
         overview=row.overview,
         itinerary=days.get(row.id, []),
-        photos=photos.get(row.id, []),
-        inclusions=row.inclusions,
         exclusions=row.exclusions,
     )

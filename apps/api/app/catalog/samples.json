@@ -4,56 +4,65 @@
     {
       "key": "bali",
       "alt": "The lakeside temple of Ulun Danu Beratan in Bali",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/brown-and-green-temple-near-body-of-water-under-blue-and-white-cloudy-sky-during-daytime-bnMPFPuSCI0",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Guillaume Marques"
     },
     {
       "key": "temple",
       "alt": "A temple in morning mist on a lake in Bali",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/pura-ulun-danu-bratan-temple-bali-WbDevcvGhMs",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Arya Krisdyantara"
     },
     {
       "key": "dubai",
       "alt": "The Burj Khalifa at sunset in Dubai",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/burj-khalifa-towers-over-the-dubai-skyline-at-sunset-9n7rZJLWY7o",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "zarlinaa"
     },
     {
       "key": "switzerland",
       "alt": "The Matterhorn reflected in an alpine lake",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/snow-capped-matterhorn-reflecting-in-a-tranquil-alpine-lake-dcbzsDTWNBw",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "poli_graphy"
     },
     {
       "key": "alpine",
       "alt": "Sunlight on the cliffs of Lauterbrunnen",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/a-scenic-view-of-a-valley-with-mountains-in-the-background-oKiAWVJX49w",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Jakub Vavra"
     },
     {
       "key": "jaipur",
       "alt": "The pink arches of Hawa Mahal in Jaipur",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/hawa-mahal-facade-in-jaipur-hoYdNJdamBY",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Digvijay Tiwari"
     },
     {
       "key": "thailand",
       "alt": "A long-tail boat in the shallows of Krabi",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/a-traditional-thai-boat-floats-in-clear-turquoise-water-6b5IMhP0uIc",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Margo Evardson"
     },
     {
       "key": "krabi",
       "alt": "Sunset on Railay Beach in Krabi",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/a-beautiful-beach-scene-with-rock-formations-and-boats-P0I_K9GweNg",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Pratyush Joshi"
     },
     {
       "key": "cappadocia",
       "alt": "Hot air balloons over the valleys of Cappadocia",
-      "source": "Unsplash, see docs/design/REVIEW.md",
-      "licence": "Unsplash License, owner review pending"
+      "source": "https://unsplash.com/photos/hot-air-balloons-float-over-a-mountainous-landscape-at-sunrise-ihu2T3dzRkA",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "john_cameron"
     }
   ],
   "packages": [
@@ -72,6 +81,11 @@
           "description": "A few slow mornings on the shore"
         },
         {
+          "day": 2,
+          "title": "Krabi at leisure",
+          "description": "A slower shore morning before the island days"
+        },
+        {
           "day": 3,
           "title": "Railay",
           "description": "Railay’s limestone cliffs"
@@ -80,10 +94,18 @@
           "day": 4,
           "title": "Phi Phi Islands",
           "description": "A boat trip around the islands"
+        },
+        {
+          "day": 5,
+          "title": "Depart Krabi",
+          "description": "Checkout and onward transfer"
         }
       ],
       "photos": ["krabi", "thailand"],
-      "rank": 10
+      "status": "published",
+      "rank": 10,
+      "featured": true,
+      "categories": ["international"]
     },
     {
       "slug": "temples-and-terraces-of-bali",
@@ -100,18 +122,36 @@
           "description": "Walks through the rice terraces"
         },
         {
+          "day": 2,
+          "title": "Ubud countryside",
+          "description": "A second day around the terraces and village lanes"
+        },
+        {
           "day": 3,
           "title": "Bedugul",
           "description": "Lakeside temples in the highlands"
         },
         {
+          "day": 4,
+          "title": "Travel to the coast",
+          "description": "Transfer toward the last two days by the sea"
+        },
+        {
           "day": 5,
           "title": "Sanur",
           "description": "Two last days by the sea"
+        },
+        {
+          "day": 6,
+          "title": "Depart Bali",
+          "description": "Checkout and onward transfer"
         }
       ],
       "photos": ["temple", "bali"],
-      "rank": 20
+      "status": "published",
+      "rank": 20,
+      "featured": true,
+      "categories": ["international"]
     },
     {
       "slug": "swiss-valleys-by-rail",
@@ -127,18 +167,46 @@
           "description": "The shores of Lake Lucerne"
         },
         {
+          "day": 2,
+          "title": "Lucerne lakeshore",
+          "description": "A slower day by the lake before travelling on"
+        },
+        {
           "day": 3,
           "title": "Lauterbrunnen",
           "description": "By rail to the valley of waterfalls"
         },
         {
+          "day": 4,
+          "title": "Lauterbrunnen walks",
+          "description": "Valley paths and waterfall viewpoints"
+        },
+        {
+          "day": 5,
+          "title": "Travel toward Zermatt",
+          "description": "Rail connections south through the mountains"
+        },
+        {
           "day": 6,
           "title": "Zermatt",
           "description": "A few days for mountain walks"
+        },
+        {
+          "day": 7,
+          "title": "Zermatt at leisure",
+          "description": "A second mountain day if the weather is clear"
+        },
+        {
+          "day": 8,
+          "title": "Depart Switzerland",
+          "description": "Checkout and onward transfer"
         }
       ],
       "photos": ["alpine", "switzerland"],
-      "rank": 30
+      "status": "published",
+      "rank": 30,
+      "featured": true,
+      "categories": ["international"]
     },
     {
       "slug": "rajasthan-in-colour",
@@ -155,18 +223,41 @@
           "description": "Sandstone façades in the morning light"
         },
         {
+          "day": 2,
+          "title": "Jaipur old city",
+          "description": "A second morning among the pink façades"
+        },
+        {
           "day": 3,
           "title": "Jodhpur",
           "description": "The old city"
         },
         {
+          "day": 4,
+          "title": "Jodhpur lanes",
+          "description": "Market streets below the fort"
+        },
+        {
+          "day": 5,
+          "title": "Travel to Udaipur",
+          "description": "Onward road or rail toward the lakes"
+        },
+        {
           "day": 6,
           "title": "Udaipur",
           "description": "Finish by Lake Pichola"
+        },
+        {
+          "day": 7,
+          "title": "Depart Udaipur",
+          "description": "Checkout and onward transfer"
         }
       ],
       "photos": ["jaipur"],
-      "rank": 40
+      "status": "published",
+      "rank": 40,
+      "featured": true,
+      "categories": ["india"]
     },
     {
       "slug": "dubai-creek-to-coast",
@@ -187,13 +278,21 @@
           "title": "Downtown Dubai"
         },
         {
+          "day": 3,
+          "title": "Dubai Creek evening",
+          "description": "A slower evening back by the water"
+        },
+        {
           "day": 4,
           "title": "Dubai Marina",
           "description": "An evening walk along the waterfront"
         }
       ],
       "photos": ["dubai"],
-      "rank": 50
+      "status": "published",
+      "rank": 50,
+      "featured": true,
+      "categories": ["international"]
     },
     {
       "slug": "the-valleys-of-cappadocia",
@@ -218,10 +317,18 @@
           "day": 3,
           "title": "Uçhisar",
           "description": "End the day in Uçhisar"
+        },
+        {
+          "day": 4,
+          "title": "Depart Cappadocia",
+          "description": "Checkout and onward transfer"
         }
       ],
       "photos": ["cappadocia"],
-      "rank": 60
+      "status": "published",
+      "rank": 60,
+      "featured": true,
+      "categories": ["international"]
     },
     {
       "slug": "forts-of-rajasthan-draft",
@@ -232,14 +339,20 @@
       "style": "culture",
       "overview": "Development draft that must never appear publicly.",
       "itinerary": [
-        {
-          "day": 1,
-          "title": "Jaipur"
-        }
+        { "day": 1, "title": "Jaipur" },
+        { "day": 2, "title": "Jaipur forts" },
+        { "day": 3, "title": "Travel west" },
+        { "day": 4, "title": "Jodhpur" },
+        { "day": 5, "title": "Jodhpur lanes" },
+        { "day": 6, "title": "Travel south" },
+        { "day": 7, "title": "Udaipur" },
+        { "day": 8, "title": "Udaipur lakes" },
+        { "day": 9, "title": "Depart" }
       ],
       "photos": ["jaipur"],
       "status": "draft",
-      "rank": 70
+      "rank": 70,
+      "categories": ["india"]
     }
   ]
 }

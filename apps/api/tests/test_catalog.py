@@ -25,7 +25,7 @@ async def no_database(resources: object) -> AsyncIterator[object]:
 
 @pytest.fixture
 def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD"):
+    for field in ("DB_PASSWORD", "REDIS_PASSWORD", "RATE_KEY", "INTAKE_PASSWORD", "STAFF_PASSWORD"):
         monkeypatch.setenv(field, "x" * 40)
     monkeypatch.setenv("ENQUIRY_KEY", "ab" * 32)
     monkeypatch.setenv("APP_ENV", "development")
@@ -59,10 +59,16 @@ SUMMARY = PackageSummary(
         "/api/v1/packages?limit=0",
         "/api/v1/packages?offset=1001",
         "/api/v1/packages?style=desert",
+        "/api/v1/packages?category=cruise",
         "/api/v1/packages?country=Not%20A%20Slug",
         "/api/v1/packages?destination=thailand",
         "/api/v1/packages?min_days=8&max_days=5",
         "/api/v1/packages?min_days=61",
+        "/api/v1/packages?sort=popular",
+        "/api/v1/packages?q=",
+        "/api/v1/packages?q=" + "a" * 81,
+        "/api/v1/packages?min_price=9&max_price=2",
+        "/api/v1/packages?featured=maybe",
         "/api/v1/packages?redirect=https://unsafe.invalid",
         "/api/v1/packages/Not_A_Slug",
         "/api/v1/packages/" + "a" * 65,
@@ -95,6 +101,16 @@ def test_listing_shape_and_filters(client: TestClient) -> None:
         "beach",
         5,
         None,
+    )
+    with patch.object(queries, "packages", AsyncMock(return_value=page)) as listing:
+        result = client.get("/api/v1/packages?category=india&featured=true&q=Rajasthan&sort=title")
+    assert result.status_code == 200
+    query = listing.await_args_list[0].args[1]
+    assert (query.category, query.featured, query.q, query.sort) == (
+        "india",
+        True,
+        "Rajasthan",
+        "title",
     )
 
 
@@ -176,6 +192,46 @@ def test_sample_file() -> None:
     assert samples.source == "sample"
     assert len(published) == 6 and len(samples.packages) == 7
     assert all(package.price is None for package in samples.packages)
+    assert all(
+        [day.day for day in package.itinerary] == list(range(1, package.duration_days + 1))
+        for package in samples.packages
+    )
+    omitted = Catalog.model_validate(
+        {
+            **samples.model_dump(mode="json"),
+            "packages": [
+                {key: value for key, value in package.items() if key != "status"}
+                for package in samples.model_dump(mode="json")["packages"]
+            ],
+        }
+    )
+    assert all(package.status == "draft" for package in omitted.packages)
+    published = [package for package in samples.packages if package.status == "published"]
+    assert all(package.featured and package.categories for package in published)
+    assert {category for package in published for category in package.categories} == {
+        "india",
+        "international",
+    }
+
+
+def test_research_file() -> None:
+    from app.catalog.importer import RESEARCH
+
+    drafts = read(RESEARCH)
+    assert drafts.source == "research"
+    assert {category for package in drafts.packages for category in package.categories} == {
+        "israel",
+        "india",
+        "international",
+        "pilgrimage",
+    }
+    assert all(package.status == "draft" and package.price is None for package in drafts.packages)
+    assert all(
+        [day.day for day in package.itinerary] == list(range(1, package.duration_days + 1))
+        for package in drafts.packages
+    )
+    assert all(photo.licence and photo.creator for photo in drafts.photos)
+    assert "mumbai-coast-draft" in {package.slug for package in drafts.packages}
 
 
 def test_import_rejects_inconsistent_data() -> None:
@@ -198,3 +254,33 @@ def test_import_rejects_inconsistent_data() -> None:
         Catalog.model_validate(catalog(packages=[package, package]))
     with pytest.raises(ValidationError):
         Catalog.model_validate(catalog(source="scraped"))
+    research = {
+        "source": "research",
+        "photos": [photo for photo in data["photos"] if photo["key"] in package["photos"]],
+        "packages": [
+            {
+                **package,
+                "status": "draft",
+                "price": None,
+                "categories": ["india"],
+                "source_urls": ["https://www.incredibleindia.org/"],
+                "itinerary": [
+                    {"day": day, "title": f"Day {day}"}
+                    for day in range(1, package["duration_days"] + 1)
+                ],
+            }
+        ],
+    }
+    Catalog.model_validate(research)
+    with pytest.raises(ValidationError):
+        Catalog.model_validate(
+            {
+                **research,
+                "packages": [
+                    {
+                        **research["packages"][0],
+                        "itinerary": [{"day": 1, "title": "Only the first day"}],
+                    }
+                ],
+            }
+        )

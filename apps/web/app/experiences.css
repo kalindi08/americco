@@ -1,0 +1,111 @@
+.experience-band {
+  padding-block: var(--section-space);
+  background: var(--background);
+  overflow-x: clip;
+}
+.experience-band h2 {
+  font-family: var(--editorial);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 3.1vw, 2.875rem);
+  line-height: 1.1;
+}
+.experience-carousel {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.experience-carousel-track {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 0.25rem 0.75rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.experience-card {
+  position: relative;
+  flex: 0 0 min(16.5rem, 72vw);
+  min-height: 22rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  color: white;
+  scroll-snap-align: start;
+  isolation: isolate;
+}
+.experience-card-photo,
+.experience-card-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.experience-card-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(12 33 51 / 0.08) 28%,
+    rgb(12 33 51 / 0.78) 100%
+  );
+}
+.experience-card-copy {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+}
+.experience-card-name {
+  font: 400 1.65rem / 1.15 var(--editorial);
+  letter-spacing: -0.02em;
+}
+.experience-card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+}
+.experience-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.catalog-body > .lede {
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+.experience-index .experience-card {
+  flex: none;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .experience-band .section-heading {
+    display: grid;
+    align-items: start;
+    gap: 0.75rem;
+  }
+  .experience-band .section-heading .text-action {
+    justify-self: start;
+  }
+}
+@media (max-width: 359px) {
+  .experience-band .section-heading h2 {
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experience-card-photo img {
+    transition: transform 280ms var(--ease);
+  }
+  .experience-card:hover .experience-card-photo img,
+  .experience-card:focus-visible .experience-card-photo img {
+    transform: scale(1.04);
+  }
+}

@@ -1,0 +1,1223 @@
+{
+  "source": "research",
+  "photos": [
+    {
+      "key": "israel",
+      "alt": "View across the Sea of Galilee toward the hills of Israel",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/146355876",
+      "licence": "CC0, Wikimedia Commons, owner review pending",
+      "creator": "Rakoon"
+    },
+    {
+      "key": "israel-jerusalem",
+      "alt": "Old city walls and the Tower of David in Jerusalem",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/89476402",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "creator": "Pudelek"
+    },
+    {
+      "key": "israel-tel-aviv",
+      "alt": "Tel Aviv beach and skyline on the Mediterranean coast",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/143804129",
+      "licence": "CC BY 2.5, Wikimedia Commons, owner review pending",
+      "creator": "\u05e2\u05e0\u05ea \u05e4\u05e8\u05e0\u05e7 \u05d2\u05d5\u05e8\u05dc\u05d9"
+    },
+    {
+      "key": "israel-nazareth",
+      "alt": "The Basilica of the Annunciation in Nazareth",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/35424145",
+      "licence": "CC BY-SA 2.0, Wikimedia Commons, owner review pending",
+      "creator": "Dan Lundberg"
+    },
+    {
+      "key": "israel-dead-sea",
+      "alt": "The Dead Sea seen from the Judean desert",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/33362598",
+      "licence": "CC BY 2.5, Wikimedia Commons, owner review pending",
+      "creator": "Boaz Dolev"
+    },
+    {
+      "key": "india",
+      "alt": "The Taj Mahal in Agra beyond its long garden pool",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/11293223",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "creator": "Yann; edited by King of Hearts"
+    },
+    {
+      "key": "jaipur",
+      "alt": "The pink arches of Hawa Mahal in Jaipur",
+      "source": "https://unsplash.com/photos/hawa-mahal-facade-in-jaipur-hoYdNJdamBY",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Digvijay Tiwari"
+    },
+    {
+      "key": "bali",
+      "alt": "The lakeside temple of Ulun Danu Beratan in Bali",
+      "source": "https://unsplash.com/photos/brown-and-green-temple-near-body-of-water-under-blue-and-white-cloudy-sky-during-daytime-bnMPFPuSCI0",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Guillaume Marques"
+    },
+    {
+      "key": "temple",
+      "alt": "A temple in morning mist on a lake in Bali",
+      "source": "https://unsplash.com/photos/pura-ulun-danu-bratan-temple-bali-WbDevcvGhMs",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Arya Krisdyantara"
+    },
+    {
+      "key": "thailand",
+      "alt": "A long-tail boat in the shallows of Krabi",
+      "source": "https://unsplash.com/photos/a-traditional-thai-boat-floats-in-clear-turquoise-water-6b5IMhP0uIc",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "Margo Evardson"
+    },
+    {
+      "key": "cappadocia",
+      "alt": "Hot air balloons over the valleys of Cappadocia",
+      "source": "https://unsplash.com/photos/hot-air-balloons-float-over-a-mountainous-landscape-at-sunrise-ihu2T3dzRkA",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "john_cameron"
+    },
+    {
+      "key": "switzerland",
+      "alt": "The Matterhorn reflected in an alpine lake",
+      "source": "https://unsplash.com/photos/snow-capped-matterhorn-reflecting-in-a-tranquil-alpine-lake-dcbzsDTWNBw",
+      "licence": "Unsplash License, owner review pending",
+      "creator": "poli_graphy"
+    },
+    {
+      "key": "france",
+      "alt": "Mont-Saint-Michel and its abbey rising from the bay",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/79528206",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "creator": "Amaustan"
+    },
+    {
+      "key": "mauritius",
+      "alt": "Le Morne Brabant peninsula and its lagoon from the air",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/148043211",
+      "licence": "CC BY 2.0, Wikimedia Commons, owner review pending",
+      "creator": "dronepicr"
+    },
+    {
+      "key": "singapore",
+      "alt": "Marina Bay in Singapore at dusk",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/81619823",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "creator": "Basile Morin"
+    },
+    {
+      "key": "malaysia",
+      "alt": "The Petronas Towers above the Kuala Lumpur skyline",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/37651385",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "creator": "CEphoto, Uwe Aranas"
+    },
+    {
+      "key": "united-states",
+      "alt": "Layered rock walls of the Grand Canyon",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/73619388",
+      "licence": "CC BY 3.0, Wikimedia Commons, owner review pending",
+      "creator": "Lennart Sikkema"
+    },
+    {
+      "key": "turkiye",
+      "alt": "Hagia Sophia and its minarets in Istanbul",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/71442817",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "creator": "Adli Wahid"
+    },
+    {
+      "key": "indonesia",
+      "alt": "The spires of Prambanan temple in Java",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/43357334",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "creator": "CEphoto, Uwe Aranas"
+    },
+    {
+      "key": "jordan",
+      "alt": "Ad Deir, the Monastery carved into the rock at Petra",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/29674565",
+      "licence": "CC BY-SA 3.0, Wikimedia Commons, owner review pending",
+      "creator": "Azurfrog"
+    },
+    {
+      "key": "egypt",
+      "alt": "The pyramids of Giza",
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/page/40998161",
+      "licence": "CC BY-SA 4.0, Wikimedia Commons, owner review pending",
+      "creator": "KennyOMG"
+    }
+  ],
+  "packages": [
+    {
+      "slug": "jerusalem-old-city-draft",
+      "country": "israel",
+      "title": "Jerusalem Old City and nearby hills",
+      "style": "culture",
+      "overview": "A draft city stay built around the Old City quarters, the Mount of Olives and a slower day for museums. It does not claim current departures or entry conditions.",
+      "photos": [
+        "israel-jerusalem",
+        "israel"
+      ],
+      "categories": [
+        "israel",
+        "pilgrimage"
+      ],
+      "source_urls": [
+        "https://www.gov.il/en/departments/ministry_of_tourism",
+        "https://whc.unesco.org/en/list/148/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Jerusalem",
+          "description": "Airport transfer and an evening walk outside the walls."
+        },
+        {
+          "day": 2,
+          "title": "Old City quarters",
+          "description": "Jaffa Gate, the Armenian, Jewish, Muslim and Christian quarters."
+        },
+        {
+          "day": 3,
+          "title": "Mount of Olives",
+          "description": "Viewpoints over the Old City and nearby churches, with time to rest."
+        },
+        {
+          "day": 4,
+          "title": "Museums and markets",
+          "description": "Israel Museum or a local market, depending on opening days."
+        },
+        {
+          "day": 5,
+          "title": "Depart Jerusalem",
+          "description": "Hotel checkout and transfer for the onward journey."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 5
+    },
+    {
+      "slug": "galilee-nazareth-draft",
+      "country": "israel",
+      "title": "Galilee and Nazareth",
+      "style": "culture",
+      "overview": "A northern circuit covering Nazareth, the Sea of Galilee shore and a day around Capernaum. Operating conditions need editor confirmation before publication.",
+      "photos": [
+        "israel-nazareth",
+        "israel"
+      ],
+      "categories": [
+        "israel",
+        "pilgrimage"
+      ],
+      "source_urls": [
+        "https://www.gov.il/en/departments/ministry_of_tourism",
+        "https://www.nazareth.muni.il/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive and transfer north",
+          "description": "Travel from the arrival airport toward Nazareth or Tiberias."
+        },
+        {
+          "day": 2,
+          "title": "Nazareth",
+          "description": "Basilica of the Annunciation and the old market streets."
+        },
+        {
+          "day": 3,
+          "title": "Sea of Galilee",
+          "description": "Shore towns and a lakeside afternoon."
+        },
+        {
+          "day": 4,
+          "title": "Capernaum and nearby sites",
+          "description": "Northern shore visits, subject to opening hours."
+        },
+        {
+          "day": 5,
+          "title": "Free morning",
+          "description": "Optional boat ride or rest day by the lake."
+        },
+        {
+          "day": 6,
+          "title": "Depart",
+          "description": "Transfer to the airport or onward city."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "dead-sea-judean-desert-draft",
+      "country": "israel",
+      "title": "Dead Sea and the Judean desert",
+      "style": "culture",
+      "overview": "A short desert stay with Masada at sunrise, a Dead Sea shore visit and a return through Jerusalem. Confirm access and safety notes before any public listing.",
+      "photos": [
+        "israel-dead-sea",
+        "israel-jerusalem"
+      ],
+      "categories": [
+        "israel"
+      ],
+      "source_urls": [
+        "https://www.parks.org.il/en/",
+        "https://whc.unesco.org/en/list/1040/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive and descend to the desert",
+          "description": "Transfer toward the Dead Sea hotel area."
+        },
+        {
+          "day": 2,
+          "title": "Masada",
+          "description": "Early visit to the plateau, then return to the shore."
+        },
+        {
+          "day": 3,
+          "title": "Dead Sea shore",
+          "description": "Float or walk the shoreline, with sun protection and hydration."
+        },
+        {
+          "day": 4,
+          "title": "Ein Gedi or rest",
+          "description": "Oasis walk if open, otherwise a slower hotel day."
+        },
+        {
+          "day": 5,
+          "title": "Depart via Jerusalem",
+          "description": "Morning transfer and onward departure."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 5
+    },
+    {
+      "slug": "golden-triangle-draft",
+      "country": "india",
+      "city": "new-delhi",
+      "title": "Golden Triangle: Delhi, Agra and Jaipur",
+      "style": "culture",
+      "overview": "A classic north India circuit covering Delhi monuments, the Taj Mahal in Agra and Jaipur's walled city. Travel times are indicative until an editor confirms the route.",
+      "photos": [
+        "india",
+        "jaipur"
+      ],
+      "categories": [
+        "india"
+      ],
+      "source_urls": [
+        "https://www.incredibleindia.org/",
+        "https://whc.unesco.org/en/list/252/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Delhi",
+          "description": "Airport transfer and rest after the flight."
+        },
+        {
+          "day": 2,
+          "title": "Old and New Delhi",
+          "description": "Jama Masjid area, Rajpath viewpoints and a museum stop."
+        },
+        {
+          "day": 3,
+          "title": "Delhi to Agra",
+          "description": "Road or rail to Agra and an evening view of the Taj gardens area."
+        },
+        {
+          "day": 4,
+          "title": "Taj Mahal and Agra Fort",
+          "description": "Morning Taj visit, then Agra Fort before travelling on."
+        },
+        {
+          "day": 5,
+          "title": "Jaipur",
+          "description": "Amber Fort and the old city bazaars."
+        },
+        {
+          "day": 6,
+          "title": "Return to Delhi and depart",
+          "description": "Drive or train back to Delhi for the outbound flight."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "rajasthan-lakes-draft",
+      "country": "india",
+      "city": "rajasthan",
+      "title": "Rajasthan forts and lakes",
+      "style": "culture",
+      "overview": "Jaipur, Jodhpur and Udaipur in one draft circuit. Palace hotels and live event dates are not assumed.",
+      "photos": [
+        "jaipur",
+        "india"
+      ],
+      "categories": [
+        "india"
+      ],
+      "source_urls": [
+        "https://www.incredibleindia.org/",
+        "https://www.tourism.rajasthan.gov.in/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Jaipur",
+          "description": "Transfer and an evening walk in the old city."
+        },
+        {
+          "day": 2,
+          "title": "Jaipur forts",
+          "description": "Amber Fort and the City Palace area."
+        },
+        {
+          "day": 3,
+          "title": "Jaipur to Jodhpur",
+          "description": "Travel west and see the blue old city from Mehrangarh."
+        },
+        {
+          "day": 4,
+          "title": "Jodhpur",
+          "description": "Fort museum and market streets."
+        },
+        {
+          "day": 5,
+          "title": "Jodhpur to Udaipur",
+          "description": "Travel south to the lake city."
+        },
+        {
+          "day": 6,
+          "title": "Udaipur",
+          "description": "City Palace and a lake boat if operating."
+        },
+        {
+          "day": 7,
+          "title": "Udaipur at leisure",
+          "description": "Craft workshops or a slower palace day."
+        },
+        {
+          "day": 8,
+          "title": "Depart Udaipur",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 8
+    },
+    {
+      "slug": "kashmir-gulmarg-draft",
+      "country": "india",
+      "title": "Kashmir valley and Gulmarg",
+      "style": "mountains",
+      "overview": "A mountain draft for Srinagar and Gulmarg. Seasonal road and gondola conditions need editor confirmation, and no winter dates are promised.",
+      "photos": [
+        "india"
+      ],
+      "categories": [
+        "india"
+      ],
+      "source_urls": [
+        "https://www.incredibleindia.org/",
+        "https://www.jktourism.jk.gov.in/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Srinagar",
+          "description": "Airport transfer and a Dal Lake evening if boats are running."
+        },
+        {
+          "day": 2,
+          "title": "Srinagar gardens",
+          "description": "Mughal gardens and old city walks."
+        },
+        {
+          "day": 3,
+          "title": "Gulmarg",
+          "description": "Day trip to the meadow and gondola if operating."
+        },
+        {
+          "day": 4,
+          "title": "Pahalgam or rest",
+          "description": "Valley day or a slower Srinagar morning."
+        },
+        {
+          "day": 5,
+          "title": "Depart Srinagar",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 5
+    },
+    {
+      "slug": "mumbai-coast-draft",
+      "country": "india",
+      "city": "mumbai",
+      "title": "Mumbai harbour and old quarters",
+      "style": "city",
+      "overview": "A short west-coast draft covering the harbourfront, colonial-era streets and a slower market morning. It does not claim hotel availability or current event dates.",
+      "photos": [
+        "india"
+      ],
+      "categories": [
+        "india"
+      ],
+      "source_urls": [
+        "https://www.incredibleindia.org/",
+        "https://whc.unesco.org/en/list/945/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Mumbai",
+          "description": "Airport transfer and rest after the flight."
+        },
+        {
+          "day": 2,
+          "title": "Harbour and Fort",
+          "description": "Gateway of India area and the Fort precinct streets."
+        },
+        {
+          "day": 3,
+          "title": "Markets and neighbourhoods",
+          "description": "Crawford Market or a chosen museum, then a free evening."
+        },
+        {
+          "day": 4,
+          "title": "Depart Mumbai",
+          "description": "Checkout and airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 4
+    },
+    {
+      "slug": "goa-coast-draft",
+      "country": "india",
+      "city": "goa",
+      "title": "Goa coast and old quarter",
+      "style": "beach",
+      "overview": "A short coastal draft covering north or south Goa beaches and the churches of Old Goa.",
+      "photos": [
+        "india"
+      ],
+      "categories": [
+        "india"
+      ],
+      "source_urls": [
+        "https://www.incredibleindia.org/",
+        "https://www.goatourism.gov.in/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Goa",
+          "description": "Airport transfer to the chosen beach belt."
+        },
+        {
+          "day": 2,
+          "title": "Beach day",
+          "description": "A full day on the sand with time for a coastal village."
+        },
+        {
+          "day": 3,
+          "title": "Old Goa",
+          "description": "Basilica of Bom Jesus and Se Cathedral, then Panaji streets."
+        },
+        {
+          "day": 4,
+          "title": "Inland spice farm or rest",
+          "description": "Optional plantation visit, otherwise a free day."
+        },
+        {
+          "day": 5,
+          "title": "Depart Goa",
+          "description": "Checkout and airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 5
+    },
+    {
+      "slug": "bali-highlands-coast-draft",
+      "country": "indonesia",
+      "city": "bali",
+      "title": "Bali highlands and coast",
+      "style": "culture",
+      "overview": "A complete six-day draft from Ubud through the lake temples to Sanur. This is original copy for review, not the labelled sample itinerary.",
+      "photos": [
+        "bali",
+        "temple"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.indonesia.travel/",
+        "https://whc.unesco.org/en/list/1194/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive and settle in Ubud",
+          "description": "Airport transfer and an easy evening near the rice fields."
+        },
+        {
+          "day": 2,
+          "title": "Ubud temples and terraces",
+          "description": "Tirta Empul or a nearby water temple and Tegallalang."
+        },
+        {
+          "day": 3,
+          "title": "Highlands and lakes",
+          "description": "Ulun Danu Beratan and Bedugul viewpoints."
+        },
+        {
+          "day": 4,
+          "title": "Travel to the coast",
+          "description": "Transfer to Sanur or a south-coast base."
+        },
+        {
+          "day": 5,
+          "title": "Coast day",
+          "description": "Beach time and a sunset walk."
+        },
+        {
+          "day": 6,
+          "title": "Depart Bali",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "thailand-bangkok-phuket-draft",
+      "country": "thailand",
+      "city": "bangkok",
+      "title": "Bangkok temples and Phuket coast",
+      "style": "beach",
+      "overview": "A two-centre draft: Bangkok temples and river life, then a Phuket beach stay.",
+      "photos": [
+        "thailand"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.tourismthailand.org/",
+        "https://www.tourismthailand.org/Destinations"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Bangkok",
+          "description": "Airport transfer and rest."
+        },
+        {
+          "day": 2,
+          "title": "Bangkok temples",
+          "description": "Grand Palace area and Wat Pho, with river transport if running."
+        },
+        {
+          "day": 3,
+          "title": "Fly to Phuket",
+          "description": "Domestic connection and hotel check-in."
+        },
+        {
+          "day": 4,
+          "title": "Phuket beaches",
+          "description": "West-coast beach day."
+        },
+        {
+          "day": 5,
+          "title": "Island boat trip",
+          "description": "Phang Nga or nearby islands if sea conditions allow."
+        },
+        {
+          "day": 6,
+          "title": "Free day",
+          "description": "Old Phuket Town or rest."
+        },
+        {
+          "day": 7,
+          "title": "Depart Phuket",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 7
+    },
+    {
+      "slug": "turkiye-istanbul-cappadocia-draft",
+      "country": "turkiye",
+      "city": "istanbul",
+      "title": "Istanbul and Cappadocia",
+      "style": "culture",
+      "overview": "Istanbul's historic peninsula, then Cappadocia valleys. Balloon flights are optional and weather-dependent.",
+      "photos": [
+        "turkiye",
+        "cappadocia"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.goturkiye.com/",
+        "https://whc.unesco.org/en/list/357/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Istanbul",
+          "description": "Transfer and Bosphorus evening if time allows."
+        },
+        {
+          "day": 2,
+          "title": "Sultanahmet",
+          "description": "Hagia Sophia, Blue Mosque exterior and the Hippodrome."
+        },
+        {
+          "day": 3,
+          "title": "Bazaars and ferries",
+          "description": "Grand Bazaar and a short ferry crossing."
+        },
+        {
+          "day": 4,
+          "title": "Fly to Cappadocia",
+          "description": "Domestic flight and cave-hotel check-in."
+        },
+        {
+          "day": 5,
+          "title": "Valleys",
+          "description": "Goreme open-air museum and valley walks."
+        },
+        {
+          "day": 6,
+          "title": "Optional dawn balloon",
+          "description": "Weather-dependent flight or a slower viewpoint morning."
+        },
+        {
+          "day": 7,
+          "title": "Depart",
+          "description": "Transfer to Kayseri or Nevsehir airport."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 7
+    },
+    {
+      "slug": "mauritius-lagoon-draft",
+      "country": "mauritius",
+      "city": "port-louis",
+      "title": "Mauritius lagoon week",
+      "style": "beach",
+      "overview": "Port Louis, a lagoon base and a south-coast day. Resort names stay out until contracting is confirmed.",
+      "photos": [
+        "mauritius"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.mymauritius.travel/",
+        "https://www.tourism-mauritius.mu/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Mauritius",
+          "description": "Airport transfer to the coast."
+        },
+        {
+          "day": 2,
+          "title": "Lagoon day",
+          "description": "Swim or boat inside the reef if conditions allow."
+        },
+        {
+          "day": 3,
+          "title": "Port Louis",
+          "description": "Central market and waterfront."
+        },
+        {
+          "day": 4,
+          "title": "South coast",
+          "description": "Chamarel or nearby viewpoints, subject to road conditions."
+        },
+        {
+          "day": 5,
+          "title": "Free day",
+          "description": "Rest or water sports arranged locally."
+        },
+        {
+          "day": 6,
+          "title": "Depart",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "paris-switzerland-draft",
+      "country": "france",
+      "city": "paris",
+      "title": "Paris and a Swiss lake day",
+      "style": "city",
+      "overview": "Paris museums and neighbourhoods, then a rail day toward Switzerland. Cross-border tickets need editor confirmation.",
+      "photos": [
+        "france",
+        "switzerland"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.france.fr/en",
+        "https://www.myswitzerland.com/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Paris",
+          "description": "Transfer and an evening along the Seine."
+        },
+        {
+          "day": 2,
+          "title": "Central Paris",
+          "description": "Ile de la Cite and a museum of the editor's choice."
+        },
+        {
+          "day": 3,
+          "title": "Neighbourhoods",
+          "description": "Montmartre or the Marais, with time for markets."
+        },
+        {
+          "day": 4,
+          "title": "Rail to Switzerland",
+          "description": "Day train toward a lake city such as Geneva or Lausanne."
+        },
+        {
+          "day": 5,
+          "title": "Lake and old town",
+          "description": "Lakeside walk and return or overnight as later confirmed."
+        },
+        {
+          "day": 6,
+          "title": "Depart",
+          "description": "Airport transfer from the final city."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "singapore-malaysia-draft",
+      "country": "singapore",
+      "city": "singapore",
+      "title": "Singapore and Kuala Lumpur",
+      "style": "city",
+      "overview": "Singapore neighbourhoods, then a short hop to Kuala Lumpur. Cross-border timing is indicative.",
+      "photos": [
+        "singapore",
+        "malaysia"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.visitsingapore.com/",
+        "https://www.malaysia.travel/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Singapore",
+          "description": "Transfer and Marina Bay evening."
+        },
+        {
+          "day": 2,
+          "title": "Singapore neighbourhoods",
+          "description": "Civic District, Kampong Gelam or Chinatown."
+        },
+        {
+          "day": 3,
+          "title": "Gardens or coast",
+          "description": "Gardens by the Bay or a southern islands trip if operating."
+        },
+        {
+          "day": 4,
+          "title": "Travel to Kuala Lumpur",
+          "description": "Flight or rail, then hotel check-in."
+        },
+        {
+          "day": 5,
+          "title": "Kuala Lumpur",
+          "description": "Batu Caves or city towers and markets."
+        },
+        {
+          "day": 6,
+          "title": "Depart Kuala Lumpur",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 6
+    },
+    {
+      "slug": "new-york-city-draft",
+      "country": "united-states",
+      "city": "new-york",
+      "title": "New York neighbourhoods",
+      "style": "city",
+      "overview": "A city draft covering Manhattan neighbourhoods, a museum day and a harbour viewpoint.",
+      "photos": [
+        "united-states"
+      ],
+      "categories": [
+        "international"
+      ],
+      "source_urls": [
+        "https://www.iloveny.com/",
+        "https://www.nycgo.com/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in New York",
+          "description": "Airport transfer and rest."
+        },
+        {
+          "day": 2,
+          "title": "Lower Manhattan",
+          "description": "Harbour views and the financial district streets."
+        },
+        {
+          "day": 3,
+          "title": "Midtown and parks",
+          "description": "Central Park and a chosen museum."
+        },
+        {
+          "day": 4,
+          "title": "Brooklyn or downtown",
+          "description": "Brooklyn Bridge walk or downtown neighbourhoods."
+        },
+        {
+          "day": 5,
+          "title": "Depart",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 5
+    },
+    {
+      "slug": "holy-land-pilgrimage-draft",
+      "country": "israel",
+      "title": "Holy Land pilgrimage circuit",
+      "style": "culture",
+      "overview": "A longer pilgrimage draft linking Jerusalem, Bethlehem-area visits if permitted, Nazareth and the Galilee. It does not state that departures are currently operating.",
+      "photos": [
+        "israel-jerusalem",
+        "israel-nazareth"
+      ],
+      "categories": [
+        "pilgrimage",
+        "israel"
+      ],
+      "source_urls": [
+        "https://www.gov.il/en/departments/ministry_of_tourism",
+        "https://whc.unesco.org/en/list/148/",
+        "https://whc.unesco.org/en/list/1433/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Jerusalem",
+          "description": "Transfer and orientation near the Old City."
+        },
+        {
+          "day": 2,
+          "title": "Christian holy sites",
+          "description": "Church of the Holy Sepulchre and nearby stations, with queue time."
+        },
+        {
+          "day": 3,
+          "title": "Mount of Olives and Gethsemane",
+          "description": "Viewpoints and garden visits."
+        },
+        {
+          "day": 4,
+          "title": "Bethlehem day",
+          "description": "Only if the editor confirms current access; otherwise a Jerusalem museum day."
+        },
+        {
+          "day": 5,
+          "title": "Travel north",
+          "description": "Transfer toward Nazareth."
+        },
+        {
+          "day": 6,
+          "title": "Nazareth",
+          "description": "Basilica of the Annunciation and nearby sites."
+        },
+        {
+          "day": 7,
+          "title": "Galilee",
+          "description": "Capernaum and the lakeshore."
+        },
+        {
+          "day": 8,
+          "title": "Return and depart",
+          "description": "Transfer to the airport."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 8
+    },
+    {
+      "slug": "jordan-petra-draft",
+      "country": "jordan",
+      "city": "amman",
+      "title": "Amman and Petra",
+      "style": "culture",
+      "overview": "A Jordan draft for pilgrimage and heritage travellers: Amman, Madaba or Mount Nebo, then Petra.",
+      "photos": [
+        "jordan"
+      ],
+      "categories": [
+        "pilgrimage",
+        "international"
+      ],
+      "source_urls": [
+        "https://international.visitjordan.com/",
+        "https://whc.unesco.org/en/list/326/"
+      ],
+      "itinerary": [
+        {
+          "day": 1,
+          "title": "Arrive in Amman",
+          "description": "Transfer and rest."
+        },
+        {
+          "day": 2,
+          "title": "Amman citadel",
+          "description": "Citadel, Roman theatre and downtown markets."
+        },
+        {
+          "day": 3,
+          "title": "Madaba and Mount Nebo",
+          "description": "Mosaic map and the memorial church if open."
+        },
+        {
+          "day": 4,
+          "title": "Travel to Petra",
+          "description": "Desert highway south to Wadi Musa."
+        },
+        {
+          "day": 5,
+          "title": "Petra",
+          "description": "Siq, Treasury and the royal tombs."
+        },
+        {
+          "day": 6,
+          "title": "Optional Petra second day",
+          "description": "Monastery climb or a slower museum morning."
+        },
+        {
+          "day": 7,
+          "title": "Return toward Amman",
+          "description": "Road north and overnight."
+        },
+        {
+          "day": 8,
+          "title": "Depart Amman",
+          "description": "Airport transfer."
+        }
+      ],
+      "status": "draft",
+      "rank": 100,
+      "inclusions": [
+        "Draft itinerary for editor review",
+        "Price on request"
+      ],
+      "exclusions": [
+        "International flights unless later confirmed",
+        "Travel insurance",
+        "Personal expenses"
+      ],
+      "duration_days": 8
+    }
+  ]
+}

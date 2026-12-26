@@ -15,6 +15,7 @@ const cachedReads = [
   "/api/v1/packages",
   "/api/v1/destinations",
   "/api/v1/offices",
+  "/api/v1/affiliations",
 ];
 const cacheMs = 60_000;
 const cacheLimit = 500;

@@ -1,5 +1,7 @@
 # Codex handoff
 
+**Archive · 25 Dec 2026.** Codex is no longer developing Americco Holidays. Cursor is the sole development agent. These notes stay for history. Do not delete this file, the Codex worktree or Codex branches without owner approval. Current status is in [the ownership handover](../reports/ownership-handover.md).
+
 ## WEB-02 · Branded homepage intro · 24 Dec 2026
 
 **DONE** · Codex · `feat/WEB-02-branded-intro` in `americco-codex`, based on `a4f18c7`. [Local preview](http://127.0.0.1:3300/) uses the isolated Compose project and mock API on 8200. Open the homepage directly in a fresh tab with motion enabled. The owner approved committing this change, merging to main and pushing to GitHub. No deployment.

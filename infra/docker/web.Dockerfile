@@ -17,5 +17,6 @@ COPY --from=node /usr/local/bin/node /usr/local/bin/node
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build /srv/apps/web/.next/standalone ./
 COPY --from=build /srv/apps/web/.next/static ./apps/web/.next/static
+COPY --from=build /srv/apps/web/public ./apps/web/public
 USER 10001
 CMD ["node", "apps/web/server.js"]

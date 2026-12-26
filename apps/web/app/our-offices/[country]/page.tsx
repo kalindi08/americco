@@ -10,6 +10,7 @@ import { QuoteInvite } from "@/features/destinations/quote";
 import { placeMetadata } from "@/features/destinations/seo";
 import { readFilters } from "@/features/catalog/model";
 import { isPhotograph } from "@/features/home/photography";
+import { CountryFlag } from "@/features/offices/flag";
 import { officeSlug } from "@/features/offices/paths";
 import { listPackages } from "@/lib/api/catalog";
 import { countrySummary } from "@/features/destinations/model";
@@ -80,7 +81,10 @@ export default async function OfficePage({ params }: Props) {
             <dl className="office-facts">
               <div>
                 <dt>Country</dt>
-                <dd>{office.country}</dd>
+                <dd>
+                  <CountryFlag iso2={office.iso2} />
+                  {office.country}
+                </dd>
               </div>
               <div>
                 <dt>City</dt>
@@ -141,6 +145,7 @@ export default async function OfficePage({ params }: Props) {
                     href={slug ? `/our-offices/${slug}` : "/our-offices"}
                     prefetch={false}
                   >
+                    <CountryFlag iso2={item.iso2} />
                     {item.country}
                   </Link>
                 </li>

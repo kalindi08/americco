@@ -61,7 +61,9 @@ export function Cards({
               <span className="trip-text">
                 <span className="flex items-center gap-2 text-sm font-medium text-accent">
                   <CalendarDays size={16} />
-                  {idea.days} days <span aria-hidden="true">·</span>
+                  {idea.days} days
+                  {idea.days > 1 ? ` · ${idea.days - 1} nights` : ""}{" "}
+                  <span aria-hidden="true">·</span>
                   {idea.style}
                 </span>
                 <span className="trip-title">

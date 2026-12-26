@@ -146,6 +146,9 @@ The server renders the [approved homepage](DESIGN.md) and supplies the initial c
 | catalog / destinations | Published package content, destination filters, itinerary and valid offer read models |
 | content | Draft/publish, SEO metadata, media associations, content moderation |
 | enquiries | Input validation, encryption, retention, agent assignment and background notifications |
+| newsletter | Consented holiday-update subscriptions, sealed email, duplicate handling and unsubscribe |
+| affiliations | Verified recognition marks; public reads hide drafts, expired rows, evidence and FastMyTrip entities. The footer shows labelled sample marks until a verified Americco record exists. |
+| payments | Informational FastMyTrip payment marks from local configuration. No gateway, card data or checkout. The footer shows labelled sample marks until a verified method exists. |
 | booking_handoff | Local intent lifecycle, idempotency, review, expiry, safe redirect |
 | partner | FastMyTrip capability resolution and approved link/API adapter |
 | auth | Staff identity, session/role enforcement; optional customer OIDC later |
@@ -154,6 +157,7 @@ The server renders the [approved homepage](DESIGN.md) and supplies the initial c
 | integrations / workers | Private media upload, key operations, mail, optional webhook/reconciliation jobs |
 
 API conventions:
+
 - Versioned /api/v1; JSON with explicit schemas and sanitized error envelope.
 - Resource-level authorization before read/write; public endpoints filter published/supported state.
 - Paginate/bound list requests; normalize/filter query parameters; stable sort and IDs.
@@ -168,11 +172,13 @@ API conventions:
 |---|---|---|
 | GET | /api/v1/destinations/regions, /categories, /countries, /countries/{country}, /countries/{country}/cities/{city}, .../attractions/{attraction}, /search, /featured | Implemented (GEO-01); published content only, see [DESTINATIONS](DESTINATIONS.md) |
 | GET | /api/v1/offices | Implemented (GEO-01); FastMyTrip branch countries |
-| GET | /api/v1/packages, /api/v1/packages/{slug} | Catalog and filters |
+| GET | /api/v1/packages, /api/v1/packages/{slug} | Published catalogue only. Filters include `country`, `category`, `q`, `featured`, `sort`, duration and price. A package may belong to several categories. `featured` is an editorial flag. Responses include `featured` on each summary and `priced` on the page. Drafts stay unpublished. Public collection pages are `/packages/{israel,trending,india,international,pilgrimage}`. |
 | GET | /api/v1/services, /api/v1/offers, /api/v1/blog | Enabled/valid/published entries |
 | GET | /api/v1/flights/capabilities, /api/v1/airports/search | Implemented; development provider only, otherwise disabled |
 | POST | /api/v1/flights/preview | Implemented; stateless synthetic example; the only accepted request body (≤ 2048 bytes JSON) |
-| POST | /api/v1/enquiries | Spam controls, encrypted persist, job enqueue |
+| POST | /api/v1/enquiries | Spam controls, encrypted persist, job enqueue. Holiday kinds include `callback` for the travel dock. |
+| POST | /api/v1/newsletter, /api/v1/newsletter/unsubscribe | Consented newsletter subscribe and token unsubscribe. Gated on `ENQUIRIES`. No mail is sent until a provider is configured. |
+| GET | /api/v1/affiliations | Published, verified, logo-authorized and unexpired Americco marks only. Evidence references stay on the staff API. Logo files are served from `/affiliations/` after authorization. |
 | POST | /api/v1/booking-intents | Create an intent, not a reservation |
 | GET | /api/v1/booking-intents/{id} | Owner/session-authorized review (no-store) |
 | POST | /api/v1/booking-intents/{id}/handoff | Revalidate and issue approved redirect |
@@ -257,7 +263,7 @@ Use exact canonical origin, HTTPS, approved effective port and allowed path. Avo
 
 Cache-aside: fetch on miss, bound concurrency, invalidate after committed update, jitter expiry and protect against stampedes. Avoid storing PII in public cache or keys.
 
-Two-layer rate controls (edge and atomic distributed Redis) with bounded retries. Initial limits: public reads 120/min per IP; search 20/min per session + IP; enquiries 5/15 min; handoff 10/min per session + IP; tune after traffic. Honor Retry-After, prevent forwarded-IP spoofing and measure NAT false positives. Fail safely if security-dependent Redis unavailable.
+Two-layer rate controls (edge and atomic distributed Redis) with bounded retries. Initial limits: public reads 120/min per IP; search 20/min per session + IP; enquiries 5/15 min; newsletter 10/15 min; handoff 10/min per session + IP; tune after traffic. Honor Retry-After, prevent forwarded-IP spoofing and measure NAT false positives. Fail safely if security-dependent Redis unavailable.
 
 Timeouts, circuit breaker, bounded exponential backoff only for safe/idempotent calls; queue jobs have retry cap, dead-letter or failed-job review. Parent outages degrade to clear messaging or approved enquiry.
 

@@ -2,12 +2,15 @@ import "server-only";
 import { cache } from "react";
 import {
   apiQuery,
+  categoryNames,
   isSlug,
   styleNames,
+  type Category,
   type Filters,
   type PackageDetail,
   type PackageSummary,
   type Page,
+  type Photo,
   type Price,
   type Result,
   type Source,
@@ -25,7 +28,34 @@ import {
 } from "./validate";
 
 function source(value: unknown): value is Source {
-  return value === "sample" || value === "owner" || value === "fastmytrip";
+  return (
+    value === "sample" ||
+    value === "owner" ||
+    value === "fastmytrip" ||
+    value === "research"
+  );
+}
+
+function gallery(value: unknown, fallback: Photo | null): Photo[] | null {
+  if (value === undefined) return fallback ? [fallback] : [];
+  if (!Array.isArray(value) || value.length > 12) return null;
+  return value.map(photo).filter((item) => item !== null);
+}
+
+function inclusions(value: unknown): string[] | null {
+  if (value === undefined) return [];
+  return texts(value, 20) ? value : null;
+}
+
+function categories(value: unknown): Category[] | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > 4) return null;
+  const items = value.map((item) =>
+    typeof item === "string" && Object.hasOwn(categoryNames, item)
+      ? (item as Category)
+      : null,
+  );
+  return items.some((item) => item === null) ? null : (items as Category[]);
 }
 
 function price(value: unknown): Price | null | undefined {
@@ -69,9 +99,15 @@ export function packageSummary(value: unknown): PackageSummary | null {
     !Object.hasOwn(styleNames, value.style) ||
     !texts(value.stops) ||
     !source(value.source) ||
-    cost === undefined
+    cost === undefined ||
+    (value.featured !== undefined && typeof value.featured !== "boolean")
   )
     return null;
+  const cover = photo(value.photo);
+  const photos = gallery(value.photos, cover);
+  const included = inclusions(value.inclusions);
+  const tagged = categories(value.categories);
+  if (!photos || !included || !tagged) return null;
   return {
     slug: value.slug,
     title: value.title,
@@ -83,9 +119,13 @@ export function packageSummary(value: unknown): PackageSummary | null {
     duration_days: value.duration_days as number,
     style: value.style as Style,
     stops: value.stops,
-    photo: photo(value.photo),
+    photo: cover ?? photos[0] ?? null,
+    photos,
+    inclusions: included,
     price: cost,
     source: value.source,
+    categories: tagged,
+    featured: value.featured === true,
   };
 }
 
@@ -100,7 +140,8 @@ export function page<T>(
     value.items.length > max ||
     !count(value.total, 100000) ||
     !count(value.offset, 1000) ||
-    !count(value.limit, max)
+    !count(value.limit, max) ||
+    (value.priced !== undefined && typeof value.priced !== "boolean")
   )
     return null;
   const items = value.items.map(item);
@@ -110,6 +151,7 @@ export function page<T>(
     total: value.total as number,
     offset: value.offset as number,
     limit: value.limit as number,
+    priced: value.priced === true,
   };
 }
 
@@ -169,6 +211,7 @@ export const getPackage = cache(
         photos: data.photos.map(photo).filter((item) => item !== null),
         inclusions: data.inclusions,
         exclusions: data.exclusions,
+        categories: summary.categories,
       },
     };
   },
