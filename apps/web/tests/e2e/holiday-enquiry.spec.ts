@@ -94,3 +94,47 @@ test("LEAD-01 trip preferences persist when moving between steps", async ({
   await form.getByRole("button", { name: "Back to trip preferences" }).click();
   await expect(form.getByLabel("Departure city")).toHaveValue("Delhi");
 });
+
+for (const width of [390, 1440]) {
+  test(
+    "LEAD-01 country, style, budget and calling code persist at " +
+      width +
+      "px",
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 880 });
+      await page.goto("/customize");
+      const input = page.getByRole("combobox", { name: "Destination" });
+      await input.fill("Indon");
+      await input.press("ArrowDown");
+      await input.press("Enter");
+      await expect(input).toHaveValue("Indonesia");
+      await page.getByRole("button", { name: "Continue", exact: true }).click();
+      const form = page.getByRole("form", { name: "Holiday enquiry" });
+      await form.getByRole("button", { name: "More preferences" }).click();
+      await form.getByRole("button", { name: "More", exact: true }).click();
+      const city = form.getByRole("button", { name: "City", exact: true });
+      await city.click();
+      await form.getByRole("button", { name: "Budget & notes" }).click();
+      const budget = form.getByRole("radio", { name: "Under ₹50,000" });
+      await budget.check();
+      await form
+        .getByRole("button", { name: "Continue to contact details" })
+        .click();
+      const code = form.getByRole("combobox", { name: "Country calling code" });
+      await code.fill("sing");
+      await code.press("Enter");
+      await expect(code).toHaveValue("+65 Singapore");
+      await form
+        .getByRole("button", { name: "Back to trip preferences" })
+        .click();
+      await expect(city).toHaveAttribute("aria-pressed", "true");
+      await expect(budget).toBeChecked();
+      await form
+        .getByRole("button", { name: "Continue to contact details" })
+        .click();
+      await expect(code).toHaveValue("+65 Singapore");
+      await page.goBack();
+      await expect(input).toHaveValue("Indonesia");
+    },
+  );
+}

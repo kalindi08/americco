@@ -32,27 +32,50 @@ const places: { photo: Photograph; label: string }[] = [
   { photo: "argentina", label: "Perito Moreno, Argentina" },
 ];
 
-const accordionMs = 600;
 const coverIntervalMs = 3500;
+const wrap = (value: number) => (value + places.length) % places.length;
 
 export function Spotlight({ children }: { children: ReactNode }) {
-  const [index, setIndex] = useState(0);
-  const [changing, setChanging] = useState(false);
+  const [{ index, previous }, setFrame] = useState({ index: 0, previous: 0 });
+  const [request, setRequest] = useState({ target: 0, step: 1 });
   const cover = useRef<HTMLDivElement>(null);
   const [autoplay, setAutoplay] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
-  const settle = useRef(0);
   const place = places[index] ?? places[0]!;
-  const move = useCallback((delta: number) => {
-    setIndex((value) => (value + delta + places.length) % places.length);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setChanging(false);
-      return;
-    }
-    setChanging(true);
-    window.clearTimeout(settle.current);
-    settle.current = window.setTimeout(() => setChanging(false), accordionMs);
+  const move = useCallback((step: number) => {
+    setRequest(({ target }) => ({ target: wrap(target + step), step }));
   }, []);
+
+  // Never expose an undecoded photo or change its caption ahead of the pixels.
+  useEffect(() => {
+    if (request.target === index) return;
+    const root = cover.current;
+    const image = root?.querySelector<HTMLImageElement>(
+      "[data-ag-pending] img",
+    );
+    if (!root || !image) return;
+    let cancelled = false;
+    // A hung image request must not freeze autoplay. Keep the good frame,
+    // skip in the requested direction and stop when we wrap back to it.
+    const skip = () => {
+      if (cancelled) return;
+      cancelled = true;
+      move(request.step);
+    };
+    const deadline = window.setTimeout(skip, coverIntervalMs);
+    const current = root.querySelector(".ag-panel--active");
+    const settle =
+      current?.getAnimations().map((animation) => animation.finished) ?? [];
+    // Rapid taps share the current reveal. Only the last requested slide commits.
+    Promise.all([image.decode(), Promise.allSettled(settle)]).then(() => {
+      window.clearTimeout(deadline);
+      if (!cancelled) setFrame({ index: request.target, previous: index });
+    }, skip);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(deadline);
+    };
+  }, [index, request, move]);
 
   useEffect(() => {
     const element = cover.current;
@@ -79,29 +102,24 @@ export function Spotlight({ children }: { children: ReactNode }) {
       intro?.removeEventListener("close", update);
       motion.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
-      window.clearTimeout(settle.current);
     };
   }, []);
 
   // Give each photograph a full interval after manual navigation.
   useEffect(() => {
-    if (!autoplay || keyboardFocus) return;
+    if (!autoplay || keyboardFocus || request.target !== index) return;
     const timer = window.setTimeout(() => move(1), coverIntervalMs);
     return () => window.clearTimeout(timer);
-  }, [autoplay, index, keyboardFocus, move]);
+  }, [autoplay, index, keyboardFocus, move, request.target]);
 
   return (
     <section className="spotlight" aria-labelledby="hero-title">
       <div ref={cover} className="cover-photo">
         <AccordionGallery
           index={index}
-          labels={places.map((item) => item.label)}
-          expandRatio={changing ? 0.52 : 1}
-          duration={0.6}
-          tilt={0}
-          parallax={0}
-          grayscale={changing}
-          className={changing ? "is-changing" : ""}
+          previous={previous}
+          pending={request.target}
+          preload={autoplay && !keyboardFocus ? wrap(index + 1) : undefined}
         >
           {places.map((item, placeIndex) => (
             <Photo

@@ -23,7 +23,7 @@ export default async function Offices() {
     <>
       <CompanyHero
         title="Our offices"
-        lede="Americco Holidays helps you plan. Booking and payment will be handled by FastMyTrip, which has branches in these countries."
+        lede="Explore FastMyTrip’s branch network across Asia, Africa, Europe and North America."
         photo="united-kingdom"
       />
       <section
@@ -36,16 +36,14 @@ export default async function Offices() {
           <h2 id="offices-title">Global presence</h2>
         </div>
         <p className="results-note">
-          Choose a branch country on the list or the map. Street addresses stay
-          unpublished until they are verified.
+          Choose a country on the map or in the list for branch details.
         </p>
         {result.state === "ok" && result.data.length > 0 ? (
           <>
             <OfficeExplorer offices={result.data} />
             <p className="results-note office-scope">
-              These are the only countries with a FastMyTrip branch. The
-              destinations on this site are places to travel to, not office
-              locations.
+              The places listed under Destinations are holiday destinations, not
+              office locations.
             </p>
           </>
         ) : result.state === "ok" ? (

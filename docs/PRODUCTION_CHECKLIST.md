@@ -1,9 +1,33 @@
 # Production checklist
 
-**Last updated:** 26 December 2026, 21:05 IST  
+## 29 December 2026 · Americco pilgrimage brochures
+
+Confirm brochure terms, internal business contacts printed in PDFs, cover photo rights, operation and pricing before public release. No public upload or deployment performed. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
+
+## 29 December 2026 · Catalogue screenshot follow-up
+
+Local checks passed for the catalogue changes. Retain the existing photo and editorial review gates before publication. Physical phone and Safari checks remain open. [Verification and screenshots](handoffs/cursor.md#catalogue-screenshot-follow-up).
+
+## 29 December 2026 · Responsive UI review
+
+Local responsive checks passed. Before release verify phone keyboards, mobile Safari, image coverage and deployment-specific integration settings. This pass did not enable live services. [Report and local evidence](UI_REFERENCE_REVIEW.md).
+
+28 December 2026. Recheck the four planner forms on physical touch devices and confirm service capabilities before enabling live search. [Planner evidence](handoffs/cursor.md#four-service-planner).
+
+28 December 2026. Local design approval recorded. Confirm commercial terms, editorial evidence, rights and channel availability separately. Verify quota exhaustion and physical devices before launch. [Interior review](handoffs/cursor.md#interior-review-and-local-approval).
+
+28 December 2026. Keep indicative comparisons separate from sale prices. Verify rates, traveller basis, travel dates, taxes and inclusions before commercial use. [INR evidence](handoffs/cursor.md#per-person-inr-comparisons).
+
+27 December 2026. Keep AMERICCO_LOCAL_CATALOGUE unset outside local review and exclude the snapshot from releases. Check that the web catalogue and sitemap use approved API content. The Jerusalem preview and historical comparisons have no publication approval. [Local storefront evidence](handoffs/cursor.md#local-storefront-catalogue).
+
+27 December 2026. All draft galleries have linked source and licence credits. Check releases, non-copyright restrictions and commercial terms before publication. Leave affiliation artwork, direct phone links and live supplier access off. Never publish the private review HTML. [Catalogue report](PACKAGE_CATALOGUE_REPORT.md) and [handoff](handoffs/cursor.md#market-research-and-photo-credits).
+
+**26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Live handoff stays off. See [session evidence](handoffs/cursor.md#active-work).
+
+**Last updated:** 27 December 2026<br>
 **Production-ready:** no
 
-This checklist reuses the TASKS release gates and [DEPLOY.md](DEPLOY.md). The live site is a noindex preview on `main` `bc45e66`. Local 3200 is uncommitted and is not a production candidate until the owner reviews it.
+This checklist reuses the TASKS release gates and [DEPLOY.md](DEPLOY.md). The live site is a noindex preview on `bc45e66`. Local `main` `9120313` plus uncommitted catalogue and FastMyTrip work is not a production candidate until the owner reviews it.
 
 ## Current live gates
 
@@ -12,7 +36,7 @@ This checklist reuses the TASKS release gates and [DEPLOY.md](DEPLOY.md). The li
 | Live preview reachable over TLS | VERIFIED | `https://americcoholidays.com` serves `bc45e66` |
 | `noindex, nofollow` | VERIFIED | Preview stays unindexed |
 | Production enquiries off | VERIFIED | `ENQUIRIES` remains disabled on the live site |
-| FastMyTrip mock or disabled | PARTIAL | Live preview is labelled sample. No partner contract |
+| FastMyTrip mock or disabled | PARTIAL | Live preview is labelled sample. Public discovery recorded. No partner contract. Live handoff off |
 | `/foundation` 404 in production | VERIFIED | Production mode hides the diagnostic page |
 | Same-disk daily dumps | PARTIAL | Dumps exist. Off-site copy is missing |
 | Restore drill including keys | NOT STARTED | Local restore was tested during the 23 Dec setup. Off-site encrypted restore is open |
@@ -37,7 +61,13 @@ Copied from TASKS. None of these is complete.
 
 ## Local work not on production
 
-Milestone 1, client Phases 1–8, Phase 8.5, Phase 9.1, dock redesign and compact homepage search exist only on local 3200. They are not deployed.
+The four marquee rows have no visible playback buttons in the review build. Recheck reduced motion, touch previews and the Featured destinations card on physical devices.
+
+27 December dock review passed in local Chrome at desktop and emulated mobile widths. Confirm safe-area spacing and scroll recovery on physical phones before rollout. Call is under Support below 992 px. [Dock verification](handoffs/cursor.md#dock-follow-up).
+
+The 26 December storefront changes passed local Chrome and build checks. Before launch, replace the labelled mock associations with authorized marks, validate payment options by channel, confirm telephone and WhatsApp destinations and test on physical mobile devices. Review CMS-01-429 under load. Live FastMyTrip remains off.
+
+Milestone 1, client Phases 1–8, Phase 8.5, Phase 9.1, dock redesign, compact homepage search, the unpublished catalogue pilot and FastMyTrip discovery exist only on local `main`. They are not deployed.
 
 ## Deploy references
 

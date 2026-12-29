@@ -42,7 +42,9 @@ async function audit(page: Page) {
 async function signIn(page: Page) {
   await page.goto("/staff/login");
   await page.getByLabel("Email").fill("editor@americco.local");
-  await page.getByLabel("Password").fill(secretFile("staff_bootstrap"));
+  await page
+    .getByLabel("Password", { exact: true })
+    .fill(secretFile("staff_bootstrap"));
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByLabel("Authenticator code")).toBeVisible();
   const enroll = page.locator(".staff-secret");
@@ -80,7 +82,9 @@ test("AUTH-01 staff pages deny anonymous visitors", async ({ page }) => {
 test("AUTH-01 rejects a wrong staff password", async ({ page }) => {
   await page.goto("/staff/login");
   await page.getByLabel("Email").fill("editor@americco.local");
-  await page.getByLabel("Password").fill("definitely-not-the-password");
+  await page
+    .getByLabel("Password", { exact: true })
+    .fill("definitely-not-the-password");
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.locator(".staff-error")).toContainText("not accepted");
 });

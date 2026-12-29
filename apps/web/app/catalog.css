@@ -26,7 +26,7 @@
   transition: color 0.15s var(--ease);
 }
 .page-nav a:hover {
-  color: var(--accent);
+  color: #b7eee4;
 }
 .page-nav a[aria-current="page"]:after {
   content: "";
@@ -104,7 +104,7 @@
   text-wrap: pretty;
 }
 .catalog-body {
-  padding-block: clamp(2.5rem, 4vw, 3.5rem) calc(var(--section-space) + 4.5rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-space);
 }
 .catalog-body.raised {
   position: relative;
@@ -185,7 +185,7 @@
 
 .company-hero {
   position: relative;
-  min-height: clamp(22rem, 48vw, 32rem);
+  min-height: clamp(21rem, 36vw, 29rem);
   display: grid;
   align-items: end;
   color: white;
@@ -194,11 +194,17 @@
 .company-hero::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
+  inset: 0;
   z-index: 1;
-  height: 9rem;
   pointer-events: none;
-  background: linear-gradient(rgb(12 33 51 / 0.78), transparent);
+  background:
+    linear-gradient(
+      180deg,
+      rgb(6 25 40 / 0.79),
+      transparent 36%,
+      rgb(6 25 40 / 0.68)
+    ),
+    linear-gradient(90deg, rgb(6 25 40 / 0.66), transparent 80%);
 }
 .company-hero-photo,
 .company-hero-photo :is(picture, img) {
@@ -212,7 +218,7 @@
   position: relative;
   z-index: 2;
   padding-block: clamp(7rem, 12vw, 9rem) clamp(2.5rem, 5vw, 4rem);
-  background: linear-gradient(transparent, rgb(12 33 51 / 0.78));
+  text-wrap: pretty;
 }
 .place-hero-credit {
   margin-top: 0.75rem;
@@ -226,6 +232,9 @@
   font: 400 clamp(2.5rem, 4.2vw, 3.75rem) / 1.05 var(--editorial);
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+.company-hero-copy h1 {
+  max-width: 24ch;
 }
 .company-hero .lede {
   max-width: 52ch;
@@ -408,8 +417,8 @@
   line-height: 1.6;
 }
 .staff-login-panel {
-  max-width: 28rem;
-  padding: 1.5rem;
+  max-width: 30rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -583,14 +592,14 @@
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
-.route-stops li {
+.route-stops > li {
   position: relative;
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 0.25rem 1rem;
   padding-left: 2rem;
 }
-.route-stops li:before {
+.route-stops > li:before {
   content: "";
   position: absolute;
   left: 0;
@@ -601,10 +610,10 @@
   border-radius: 50%;
   background: var(--background);
 }
-.route-stops li:last-child:before {
+.route-stops > li:last-child:before {
   background: var(--accent);
 }
-.route-stops li:not(:last-child):after {
+.route-stops > li:not(:last-child):after {
   content: "";
   position: absolute;
   left: calc(0.375rem - 0.5px);
@@ -628,21 +637,20 @@
   line-height: 1.6;
   color: var(--muted-foreground);
 }
-.itinerary-days li {
+.itinerary-days > li {
   display: block;
 }
-.itinerary-days summary {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.25rem 1rem;
-  cursor: pointer;
-  list-style: none;
+.itinerary-days > li:has([aria-expanded="true"])::before {
+  background: var(--accent);
+  outline: 4px solid #dceeea;
 }
-.itinerary-days summary::-webkit-details-marker {
-  display: none;
+.itinerary-days ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  line-height: 1.6;
 }
-.itinerary-days details p {
-  margin: 0.5rem 0 0 5.5rem;
+.itinerary-days ul li::marker {
+  color: var(--accent);
 }
 .photo-strip {
   display: grid;
@@ -729,7 +737,7 @@
   padding-bottom: var(--section-space);
 }
 
-/* Interactive package cards. Homepage holiday-grid stays unchanged. */
+/* Interactive package cards. */
 .package-grid {
   display: grid;
   gap: 1.5rem;
@@ -740,6 +748,7 @@
   min-width: 0;
 }
 .tour-card {
+  color: var(--foreground);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -954,6 +963,12 @@
   margin-top: auto;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+.tour-price small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
 }
 .tour-price a {
   color: var(--accent);
@@ -1379,7 +1394,7 @@
   .photo-strip {
     grid-template-columns: minmax(0, 1fr);
   }
-  .route-stops li {
+  .route-stops > li {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.125rem;
   }
@@ -1543,16 +1558,30 @@
   transform: rotate(180deg);
 }
 .itinerary-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  overflow: hidden;
-  margin: 0.35rem 0 0 5.5rem;
+  display: none;
+  margin: 0.5rem 0 0 5.5rem;
 }
 .itinerary-panel.is-open {
-  grid-template-rows: 1fr;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 66ch;
 }
-.itinerary-panel > * {
-  overflow: hidden;
+.itinerary-panel p {
+  grid-column: auto;
+}
+.itinerary-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--accent);
+}
+.itinerary-toggle {
+  align-items: center;
+  min-height: 2.75rem;
+}
+.itinerary-days > li::before {
+  top: 1rem;
+}
+.itinerary-days > li:not(:last-child)::after {
+  top: 2rem;
+  bottom: -2rem;
 }
 .itinerary-place {
   color: var(--muted-foreground);
@@ -1641,8 +1670,14 @@
   .dialog-shade {
     animation: shade-enter 0.28s var(--ease);
   }
-  .itinerary-panel {
-    transition: grid-template-rows 0.28s var(--ease);
+  .itinerary-panel.is-open {
+    animation: itinerary-reveal 180ms var(--ease);
+  }
+  @keyframes itinerary-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
   .package-preview-main > * {
     animation: preview-stagger 0.32s var(--ease) both;
@@ -1759,4 +1794,224 @@
   .itinerary-panel {
     margin-left: 0;
   }
+}
+
+.catalog-page .tour-card {
+  border-color: #d9e2e1;
+  box-shadow: none;
+}
+.catalog-page .tour-card:is(:hover, :focus-within) {
+  transform: none;
+  border-color: var(--accent);
+}
+.catalog-page .tour-card:hover .tour-gallery-slide img {
+  transform: none;
+}
+.catalog-page .tour-card.is-in {
+  animation: none;
+}
+.catalog-page .tour-card .trip-title {
+  text-wrap: balance;
+}
+.catalog-page .filter-panel {
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 24px rgb(12 33 51 / 0.07);
+}
+.catalog-page .filter-panel .trip-cell:focus-within {
+  background: #f2f8f7;
+}
+.catalog-page .enquiry-panel > .quote-actions {
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+}
+.catalog-page .enquiry-photo {
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .catalog-page .enquiry-photo {
+    position: sticky;
+    top: 2rem;
+    height: clamp(28rem, 68svh, 42rem);
+  }
+  .enquiry-photo-copy {
+    padding: 5rem 2rem 2rem;
+  }
+  .enquiry-photo-copy p {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 767px) {
+  .company-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgb(6 25 40 / 0.8),
+      rgb(6 25 40 / 0.43) 28%,
+      rgb(6 25 40 / 0.89)
+    );
+  }
+  .company-hero-copy {
+    padding-block: 7rem 2rem;
+  }
+  .company-hero h1,
+  .page-band h1 {
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
+  }
+  .enquiry-panel {
+    padding: 1rem;
+  }
+  .enquiry-photo {
+    height: 15rem;
+  }
+  .itinerary-days > li::before {
+    top: 0.45rem;
+  }
+  .itinerary-days > li:not(:last-child)::after {
+    top: 1.5rem;
+    bottom: -1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .itinerary-toggle svg {
+    transition: none;
+  }
+}
+
+.gallery-credits {
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.gallery-credits summary {
+  width: fit-content;
+  padding-block: 0.65rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.gallery-credits ol {
+  padding-inline-start: 1.25rem;
+  list-style: decimal;
+}
+.gallery-credits li {
+  margin-block-end: 0.5rem;
+}
+.gallery-credits a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Size by available space alongside country facts and inside horizontal collections. */
+.detail-section:is([aria-labelledby="cities"], [aria-labelledby="holidays"])
+  > h2 {
+  margin-bottom: 1.25rem;
+}
+.detail-section[aria-labelledby="cities"] .place-grid,
+.detail-section[aria-labelledby="holidays"] .package-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+}
+.tour-card {
+  container: tour / inline-size;
+}
+.tour-duration {
+  border-radius: 0.45rem;
+}
+.tour-card .tour-actions {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.tour-card .tour-actions :is(.tour-primary, .tour-quiet) {
+  width: 100%;
+  padding-inline: 0.25rem;
+  min-width: 0;
+  text-align: center;
+}
+@container tour (max-width: 330px) {
+  .tour-actions :is(.tour-quiet, .tour-primary) {
+    font-size: 0.875rem;
+  }
+  .tour-actions .tour-primary svg {
+    display: none;
+  }
+  .tour-duration {
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.75rem;
+  }
+  .tour-card-tools {
+    top: 0.5rem;
+    right: 0.5rem;
+    gap: 0.35rem;
+  }
+  .tour-card-tools .tour-icon {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+}
+@container tour (max-width: 275px) {
+  .tour-card .tour-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour-duration {
+    top: auto;
+    bottom: 2.5rem;
+  }
+}
+#trip-planner {
+  scroll-margin-top: 1.5rem;
+  margin-block: clamp(2rem, 4vw, 4rem);
+}
+
+.group-rates {
+  display: grid;
+  gap: 0.85rem;
+  color: var(--foreground);
+  font-size: 0.94rem;
+}
+.group-rates dl {
+  background: #f7f5ee;
+  border-radius: 0.85rem;
+  padding: 0.35rem 1rem;
+}
+.group-rates dl div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-block: 0.7rem;
+}
+.group-rates dl div + div {
+  border-top: 1px solid #dae0d9;
+}
+.group-rates dd {
+  font-size: 1.15rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #075e5c;
+}
+.group-brochure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #a0c1bf;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  color: #075e5c;
+  text-align: center;
+}
+.group-brochure:hover {
+  background: #eff7f6;
+}
+.group-brochure svg {
+  flex: none;
+}
+.group-terms {
+  margin-block: 1rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  display: grid;
+  gap: 0.75rem;
 }

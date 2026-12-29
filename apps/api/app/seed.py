@@ -40,7 +40,9 @@ async def seed(settings: DatabaseSettings) -> None:
             if await asyncio.to_thread(research.is_file):
                 drafts = catalog_import.read(research)
                 await catalog_import.load_photos(conn, drafts)
-                await catalog_import.load_packages(conn, drafts)
+                # A startup seed has no permission to inspect commercial fields.
+                # Preserve existing editorial and pricing work on every restart.
+                await catalog_import.load_packages(conn, drafts, insert_only=True)
             # Retention runs on each start until a scheduled worker exists (JOB-01).
             await conn.execute(delete(Enquiry).where(Enquiry.retention_until <= func.now()))
             await conn.execute(

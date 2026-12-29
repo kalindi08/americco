@@ -16,8 +16,8 @@ export function HomeExperiences() {
               Explore by experience
             </h2>
             <p className="collection-copy">
-              Choose a travel feeling. Published packages appear only when the
-              catalogue already supports that experience.
+              Find a trip by what you want to do, from wildlife drives to
+              heritage walks.
             </p>
           </div>
           <Link href="/experiences" prefetch={false} className="text-action">

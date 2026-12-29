@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import "@fontsource-variable/newsreader/standard.css";
@@ -12,8 +13,7 @@ import "../experiences.css";
 
 export const metadata = placeMetadata({
   title: "Explore by experience",
-  description:
-    "Browse Americco holiday ideas by travel experience. Packages appear only when published catalogue fields support the match.",
+  description: "Browse Americco holiday ideas by travel experience.",
   path: "/experiences",
 });
 
@@ -23,7 +23,7 @@ export default async function ExperiencesPage() {
     <Shell skip="Skip to experiences">
       <CompanyHero
         title="Explore by experience"
-        lede="Family, honeymoon, pilgrimage and other travel feelings. No tour counts or prices are invented here."
+        lede="Browse family trips, pilgrimages, wildlife journeys and coastal breaks."
         photo="islands"
       />
       <div id="details" tabIndex={-1} className="container-page catalog-body">
@@ -43,6 +43,11 @@ export default async function ExperiencesPage() {
                   sizes="(max-width:767px) 92vw, 22rem"
                 />
               </span>
+              <ArrowUpRight
+                className="experience-arrow"
+                aria-hidden="true"
+                size={21}
+              />
               <span className="experience-card-copy">
                 <span className="experience-card-name">{item.name}</span>
                 <span>{item.short}</span>

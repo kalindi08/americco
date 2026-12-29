@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import CardSwap, { Card, type CardSwapHandle } from "@/components/CardSwap";
 import FadeContent from "@/components/FadeContent";
@@ -113,11 +112,16 @@ function DeckBackground({
 }
 
 export function Deck({
-  open,
   saved,
   toggle,
   countries = [],
-}: CardActions & { countries?: FeaturedCountry[] }) {
+  previewOpen,
+  onPreview,
+}: Omit<CardActions, "open"> & {
+  countries?: FeaturedCountry[];
+  previewOpen: boolean;
+  onPreview: (place: Idea | FeaturedCountry, source: HTMLButtonElement) => void;
+}) {
   const swap = useRef<CardSwapHandle>(null);
   const [index, setIndex] = useState(0);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
@@ -171,7 +175,7 @@ export function Deck({
         visibleCards={5}
         cardRadius={16}
         delay={2000}
-        autoplay={!quiet && !keyboardFocus}
+        autoplay={!quiet && !keyboardFocus && !previewOpen}
         pauseOnHover
         draggable={!quiet}
         parallax={still ? 0 : 0.28}
@@ -181,10 +185,6 @@ export function Deck({
         intro={!quiet}
         theme="dark"
         onChange={setIndex}
-        onCardClick={(cardIndex) => {
-          const card = cards[cardIndex];
-          if (cardIndex === index && card?.kind === "idea") open(card.idea);
-        }}
       >
         {cards.map((card, cardIndex) => {
           const front = cardIndex === index;
@@ -194,40 +194,35 @@ export function Deck({
               className="deck-card"
               aria-hidden={front ? undefined : true}
             >
-              {card.kind === "idea" ? (
-                <button
-                  type="button"
-                  className="deck-action"
-                  draggable={false}
-                  tabIndex={front ? undefined : -1}
-                  aria-hidden={front ? undefined : true}
-                  aria-label={front ? `Explore ${card.idea.place}` : undefined}
-                >
-                  <Photo
-                    name={card.idea.photo}
-                    sizes="(max-width: 767px) 82vw, 480px"
-                  />
-                </button>
-              ) : (
-                <Link
-                  href={card.place.path}
-                  prefetch={false}
-                  draggable={false}
-                  className="deck-action"
-                  tabIndex={front ? undefined : -1}
-                  aria-hidden={front ? undefined : true}
-                  aria-label={front ? card.place.name : undefined}
-                  onClick={(event) => {
-                    if (!front) event.preventDefault();
-                  }}
-                >
-                  <Photo
-                    name={card.place.photo}
-                    lazy
-                    sizes="(max-width: 767px) 82vw, 480px"
-                  />
-                </Link>
-              )}
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                className="deck-action"
+                tabIndex={front ? undefined : -1}
+                aria-hidden={front ? undefined : true}
+                aria-label={
+                  front
+                    ? card.kind === "idea"
+                      ? `Explore ${card.idea.place}`
+                      : card.place.name
+                    : undefined
+                }
+                onClick={(event) => {
+                  if (front)
+                    onPreview(
+                      card.kind === "idea" ? card.idea : card.place,
+                      event.currentTarget,
+                    );
+                }}
+              >
+                <Photo
+                  name={
+                    card.kind === "idea" ? card.idea.photo : card.place.photo
+                  }
+                  lazy={card.kind === "country"}
+                  sizes="(max-width: 767px) 82vw, 480px"
+                />
+              </button>
               <p className="deck-tag">
                 {card.kind === "idea"
                   ? `${card.idea.days} days · ${card.idea.style}`

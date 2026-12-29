@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("Phase 8 public footer shows labelled sample payment marks", async ({
+test("Phase 8 public footer shows FastMyTrip payment categories", async ({
   page,
 }) => {
   await page.goto("/about");
@@ -11,11 +11,11 @@ test("Phase 8 public footer shows labelled sample payment marks", async ({
   await expect(page.locator(".footer-payments")).toBeVisible();
   await expect(
     page.getByText(
-      "Sample payment marks for preview. Verified FastMyTrip methods will replace these.",
+      "Available payment methods may vary by booking and destination.",
     ),
   ).toBeVisible();
   await expect(
-    page.locator(".footer-payments img[alt='Development payment fixture A']"),
+    page.locator(".footer-payments img[alt='Credit cards']"),
   ).toHaveCount(1);
   await expect(page.getByText("Visa")).toHaveCount(0);
   await expect(page.getByText("PayPal")).toHaveCount(0);

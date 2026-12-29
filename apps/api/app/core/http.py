@@ -73,7 +73,7 @@ BODIES = {
     "/api/v1/auth/logout": (256, {"POST"}),
 }
 PREFIX_BODIES = {
-    "/api/v1/admin/packages/": (16384, {"PATCH", "POST"}),
+    "/api/v1/admin/packages/": (32768, {"PATCH", "POST"}),
     "/api/v1/admin/destinations/": (8192, {"PATCH", "POST"}),
     "/api/v1/admin/enquiries/": (1024, {"PATCH", "POST"}),
     "/api/v1/admin/newsletter/": (256, {"POST"}),

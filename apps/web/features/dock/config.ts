@@ -21,9 +21,23 @@ const planned: DockAction[] = [
   { id: "support", label: "Travel support", accent: "ink" },
 ];
 
-export function visibleDockActions(enquiries?: boolean): DockAction[] {
-  void enquiries;
-  return planned;
+const mobileOrder: DockActionId[] = [
+  "search",
+  "plan",
+  "support",
+  "callback",
+  "whatsapp",
+];
+const mobileActions = mobileOrder.map((id) =>
+  planned.find((action) => action.id === id)!,
+);
+
+export function visibleDockActions(
+  _enquiries?: boolean,
+  compact = false,
+): DockAction[] {
+  void _enquiries;
+  return compact ? mobileActions : planned;
 }
 
 export function hiddenDockReason(id: DockActionId, enquiries: boolean) {

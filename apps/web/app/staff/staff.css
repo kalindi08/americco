@@ -113,3 +113,101 @@
   gap: 0.75rem;
   margin-top: 1.5rem;
 }
+
+.staff-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 100svh;
+  background: var(--navy);
+  padding: 7rem max(1rem, calc((100vw - 78rem) / 2)) 3rem;
+}
+.staff-entry-view,
+.staff-entry-view picture,
+.staff-entry-view img,
+.staff-entry-view::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.staff-entry-view::after {
+  content: "";
+  background:
+    linear-gradient(var(--navy), transparent 36%),
+    linear-gradient(90deg, var(--navy) 36%, transparent 80%);
+}
+.staff-entry .staff-login-panel {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.staff-login-panel h1 {
+  font: 400 2.5rem/1.1 var(--editorial);
+}
+.staff-login-panel .results-note {
+  margin-block: 0.75rem 1.5rem;
+  line-height: 1.6;
+}
+.staff-form :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+.staff-form :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.staff-login-panel input {
+  margin-bottom: 0.5rem;
+}
+.staff-table thead {
+  background: #edf3f2;
+}
+.staff-table tbody tr:is(:hover, :focus-within) {
+  background: #f2f8f7;
+}
+@media (max-width: 899px) {
+  .staff-entry {
+    justify-items: center;
+  }
+  .staff-entry-view::after {
+    background: linear-gradient(
+      var(--navy),
+      rgb(12 33 51 / 0.3) 45%,
+      var(--navy)
+    );
+  }
+}
+
+.staff-market {
+  max-width: 40rem;
+  list-style: none;
+  padding: 0;
+}
+.staff-market li {
+  border-top: 1px solid var(--border);
+  padding-block: 1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.staff-market strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.staff-market a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.staff-preview .detail-meta svg,
+.staff-preview .sample-note {
+  color: inherit;
+}
+.staff-preview .sample-note {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}

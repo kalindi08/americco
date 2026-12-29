@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Compass, Globe2, MapPinned, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Choice } from "../catalog/filters";
+import { continentPhotos } from "./continent-photos";
+import { PhotoChoices, Choice } from "../catalog/filters";
 import { directoryHref, type Directory } from "./model";
 
 // Without JavaScript the form still submits as a plain GET with the same keys.
@@ -28,7 +29,7 @@ export function DirectoryFilters({
     <form
       role="search"
       aria-label="Find a destination"
-      className="filter-panel"
+      className="directory-search"
       action="/destinations"
       method="get"
       onSubmit={(event) => {
@@ -36,21 +37,28 @@ export function DirectoryFilters({
         router.push(directoryHref({ ...draft, q: draft.q.trim(), page: 1 }));
       }}
     >
-      <div className="finder directory-finder">
-        <label className="finder-choice finder-text">
-          <Search className="choice-symbol" size={18} aria-hidden="true" />
-          <span>Search</span>
-          <input
-            type="search"
-            name="q"
-            value={draft.q}
-            maxLength={64}
-            pattern="[\p{L}\p{M} .'\-]*"
-            placeholder="Country or city"
-            autoComplete="off"
-            onChange={(event) => setDraft({ ...draft, q: event.target.value })}
-          />
-        </label>
+      <label className="finder-choice finder-text">
+        <Search className="choice-symbol" size={18} aria-hidden="true" />
+        <span>Search</span>
+        <input
+          type="search"
+          name="q"
+          value={draft.q}
+          maxLength={64}
+          pattern="[\p{L}\p{M} .'\-]*"
+          placeholder="Country or city"
+          autoComplete="off"
+          onChange={(event) => setDraft({ ...draft, q: event.target.value })}
+        />
+      </label>
+      <PhotoChoices
+        title="Explore by continent"
+        options={continents}
+        photos={continentPhotos}
+        value={draft.continent}
+        onChange={(continent) => setDraft({ ...draft, continent, region: "" })}
+      />
+      <div className="browse-fields">
         <Choice
           icon={Globe2}
           name="continent"
@@ -82,11 +90,11 @@ export function DirectoryFilters({
           value={draft.interest}
           onChange={(interest) => setDraft({ ...draft, interest })}
         />
+        <Button type="submit" className="browse-submit">
+          <Search size={18} />
+          Show destinations
+        </Button>
       </div>
-      <Button type="submit" className="panel-action">
-        <Search size={18} />
-        Show destinations
-      </Button>
     </form>
   );
 }

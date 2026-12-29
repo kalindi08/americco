@@ -1,11 +1,14 @@
 "use client";
 
+import { PlanAction } from "@/features/plan/plan-action";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import type { FooterColumn } from "./nav";
 
 function NavLink({ name, href }: { name: string; href: string }) {
+  if (name === "Plan a trip")
+    return <PlanAction className="plan-compact" href={href} />;
   return (
     <Link prefetch={false} href={href} className="footer-nav-link">
       <span>{name}</span>

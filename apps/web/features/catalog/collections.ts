@@ -32,8 +32,8 @@ export const collections: CollectionCopy[] = [
     heading: "Israel tour packages",
     listingTitle: "Israel tour packages",
     short:
-      "City, coast and desert routes in Israel, shown only after a package is published.",
-    more: "Jerusalem, the Galilee, the Mediterranean coast and the Dead Sea each need different days on the ground. Entry rules and local conditions change, so unpublished research stays in review. If no itinerary is listed yet, start a customized Israel enquiry rather than treating a draft as bookable.",
+      "Explore Jerusalem’s Old City, the Galilee lakeshore and the desert paths above the Dead Sea.",
+    more: "Allow a few days for the markets and museums of Jerusalem. For a longer trip, add the coastal towns of Jaffa and Acre or head north to Nazareth. Check current travel advice before choosing dates.",
     photo: "israel-jerusalem",
     enquire: "/customize?destination=israel",
     viewAll: "/packages/israel",
@@ -42,9 +42,8 @@ export const collections: CollectionCopy[] = [
     id: "trending",
     heading: "Featured journeys",
     listingTitle: "Featured journeys",
-    short:
-      "Editorially selected published itineraries. There is no verified trend ranking yet.",
-    more: "This collection uses the catalogue featured flag and editorial order. It is not a popularity chart, a bestseller list or a live demand signal. Sample holidays remain labelled examples with no prices.",
+    short: "A selection of city breaks, coastal stays and longer journeys.",
+    more: "Compare the daily routes, time on the road and free afternoons to find a trip that fits your pace.",
     photo: "jaipur",
     enquire: "/customize",
     viewAll: "/packages/trending",
@@ -54,8 +53,8 @@ export const collections: CollectionCopy[] = [
     heading: "India tour packages",
     listingTitle: "India tour packages",
     short:
-      "Published journeys across Indian states and regions, starting with the current catalogue.",
-    more: "India itineraries can sit in more than one collection when the same package is also international or pilgrimage. Filters stay on the listing page. Unpublished drafts never appear here.",
+      "From the forts of Rajasthan to the Kerala backwaters, find a route that fits your time away.",
+    more: "A few days can take you through the lanes of Jaipur or along the Goan coast. Allow more time for trips that combine hill towns, temple visits and long stretches by road.",
     photo: "jaipur",
     enquire: "/customize?destination=india",
     viewAll: "/packages/india",
@@ -64,9 +63,8 @@ export const collections: CollectionCopy[] = [
     id: "international",
     heading: "International tour packages",
     listingTitle: "International tour packages",
-    short:
-      "Published itineraries beyond India that Americco currently lists in the catalogue.",
-    more: "Worldwide enquiry coverage excludes Pakistan and North Korea. A destination without a published package can still be requested as a customized trip. Do not treat sample itineraries as confirmed departures.",
+    short: "Plan a city stay, an island break or a journey across borders.",
+    more: "Start with the places you most want to see. Ask us about travel between stops, entry requirements and extra nights along the way.",
     photo: "dubai",
     enquire: "/customize",
     viewAll: "/packages/international",
@@ -76,8 +74,8 @@ export const collections: CollectionCopy[] = [
     heading: "Pilgrimage tour packages",
     listingTitle: "Pilgrimage tour packages",
     short:
-      "Sacred journeys appear here only after editorial review and publication.",
-    more: "Pilgrimage packages may also belong to Israel, India or international collections. Imagery stays with the published itinerary. Until a route is approved, request a customized pilgrimage rather than opening a draft.",
+      "Explore sacred places from the banks of the Ganges to the hills of Jerusalem.",
+    more: "Tell us which sites matter most to you and how far you prefer to walk each day. We can help you plan around service times and rest days.",
     photo: "israel-nazareth",
     enquire: "/customize",
     viewAll: "/packages/pilgrimage",
@@ -117,6 +115,8 @@ export function collectionFilters(id: CollectionId): Filters {
 type Params = Record<string, string | string[] | undefined>;
 
 export type CollectionFilters = Filters & {
+  month?: string;
+  adults?: number;
   collection: CollectionId;
   q: string;
   sort: Sort;
@@ -140,6 +140,10 @@ export function readCollectionFilters(
   const maxPrice = Number(one("max_price"));
   return {
     collection,
+    month: /^\d{4}-(0[1-9]|1[012])$/.test(one("month"))
+      ? one("month")
+      : undefined,
+    adults: /^[1-9]$/.test(one("adults")) ? Number(one("adults")) : undefined,
     country: isSlug(country) ? country : "",
     style: Object.hasOwn(styleNames, style) ? (style as Style) : "",
     length: Object.hasOwn(lengthNames, length) ? (length as Length) : "",
@@ -168,6 +172,8 @@ export function collectionQuery(filters: CollectionFilters): URLSearchParams {
   if (filters.sort !== "rank") query.set("sort", filters.sort);
   if (filters.minPrice) query.set("min_price", String(filters.minPrice));
   if (filters.maxPrice) query.set("max_price", String(filters.maxPrice));
+  if (filters.month) query.set("month", filters.month);
+  if (filters.adults) query.set("adults", String(filters.adults));
   if (filters.page > 1) query.set("page", String(filters.page));
   return query;
 }

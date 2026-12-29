@@ -1,9 +1,10 @@
+import { Pager } from "@/features/catalog/pager";
 import Link from "next/link";
 import { connection } from "next/server";
 import "@fontsource-variable/newsreader/standard.css";
 import { plural } from "@/features/catalog/model";
 import { Unavailable } from "@/features/catalog/states";
-import { CompanyHero } from "@/features/company/hero";
+import "../../directory.css";
 import { PlaceCards } from "@/features/destinations/cards";
 import { DirectoryFilters } from "@/features/destinations/filters";
 import {
@@ -14,6 +15,7 @@ import {
 } from "@/features/destinations/model";
 import { placeMetadata } from "@/features/destinations/seo";
 import {
+  jerusalemPreview,
   listCategories,
   listContinents,
   listCountries,
@@ -56,7 +58,25 @@ export default async function Destinations({
       ? requested.interest
       : "",
   };
-  const result = await listCountries(filters);
+  const [result, localCity] = await Promise.all([
+    listCountries(filters),
+    filters.page === 1 &&
+    filters.q.length >= 2 &&
+    "jerusalem".includes(filters.q.toLowerCase()) &&
+    !filters.continent &&
+    !filters.interest &&
+    !filters.region
+      ? jerusalemPreview()
+      : null,
+  ]);
+  if (
+    result.state === "ok" &&
+    localCity &&
+    !result.data.items.some((item) => item.path === localCity.card.path)
+  ) {
+    result.data.items.unshift(localCity.card);
+    result.data.total++;
+  }
   const names = Object.fromEntries(
     interests.map((item) => [item.slug, item.name]),
   );
@@ -68,12 +88,11 @@ export default async function Destinations({
   );
   return (
     <>
-      <CompanyHero
-        title="Destinations"
-        lede="Countries and cities to plan around, by region and interest"
-        photo="japan"
-      />
-      <div className="container-page catalog-body">
+      <div className="container-page catalog-body browse-page">
+        <header className="browse-heading">
+          <h1>Destinations</h1>
+          <p>Choose a continent or search for a country or city.</p>
+        </header>
         <DirectoryFilters
           key={directoryQuery(filters).toString()}
           value={filters}
@@ -142,41 +161,27 @@ export default async function Destinations({
                   </Link>
                 </div>
               )}
-              {result.data.total > result.data.limit && (
-                <nav className="pager" aria-label="Pages">
-                  {filters.page > 1 && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={directoryHref({
-                        ...filters,
-                        page: filters.page - 1,
-                      })}
-                    >
-                      Previous page
-                    </Link>
-                  )}
-                  {result.data.offset + result.data.limit <
-                    result.data.total && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={directoryHref({
-                        ...filters,
-                        page: filters.page + 1,
-                      })}
-                    >
-                      Next page
-                    </Link>
-                  )}
-                </nav>
-              )}
+              <Pager
+                page={filters.page}
+                total={result.data.total}
+                limit={result.data.limit}
+                href={(page) => directoryHref({ ...filters, page })}
+              />
             </>
           ) : (
             <>
               <h2 id="results-title" className="sr-only">
                 Destinations
               </h2>
+              {localCity && (
+                <>
+                  <p className="results-note">
+                    Local itinerary preview. Other results are temporarily
+                    unavailable.
+                  </p>
+                  <PlaceCards list={[localCity.card]} names={names} />
+                </>
+              )}
               <Unavailable retry={directoryHref(filters)} />
             </>
           )}

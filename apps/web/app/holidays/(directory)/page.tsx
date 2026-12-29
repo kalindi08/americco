@@ -1,3 +1,4 @@
+import { Pager } from "@/features/catalog/pager";
 import Link from "next/link";
 import { connection } from "next/server";
 import "@fontsource-variable/newsreader/standard.css";
@@ -10,7 +11,7 @@ import {
   type Filters,
 } from "@/features/catalog/model";
 import { Unavailable } from "@/features/catalog/states";
-import { CompanyHero } from "@/features/company/hero";
+import "../../directory.css";
 import { listPackages } from "@/lib/api/catalog";
 import { listHolidayCountries } from "@/lib/api/destinations";
 import "../../home.css";
@@ -19,7 +20,7 @@ import "../../catalog.css";
 export const metadata = {
   title: "Holiday packages | Americco Holidays — Design preview",
   description:
-    "Browse sample holiday itineraries by destination, travel style and length. No live prices or bookings.",
+    "Explore holiday routes by destination, travel style and duration. Compare itineraries and request a quote for your dates.",
 };
 
 function href(filters: Filters) {
@@ -44,15 +45,27 @@ export default async function Holidays({
     destinations.some(([slug]) => slug === requested.country);
   const filters = known ? requested : { ...requested, country: "" };
   const result = await listPackages(filters);
-  const filtered = !!(filters.country || filters.style || filters.length);
+  const filtered = !!(
+    filters.q ||
+    filters.country ||
+    filters.style ||
+    filters.length
+  );
   return (
     <>
-      <CompanyHero
-        title="Holiday packages"
-        lede="Itineraries by destination, travel style and length. Sample holidays have no live prices."
-        photo="krabi"
-      />
-      <div className="container-page catalog-body">
+      <div className="container-page catalog-body browse-page">
+        <header className="browse-heading">
+          <h1>Holiday packages</h1>
+          <p>
+            {result.state === "ok" &&
+            result.data.items.some((item) => item.groupTour)
+              ? "Explore Americco group tours and other itineraries. Request a quote to confirm your dates and price."
+              : result.state === "ok" &&
+                  result.data.items.some((item) => item.indication)
+                ? "Compare itineraries and indicative prices. Request a quote for your dates."
+                : "Sample holidays have no live prices."}
+          </p>
+        </header>
         <HolidayFilters
           key={filterQuery(filters).toString()}
           value={filters}
@@ -131,29 +144,12 @@ export default async function Holidays({
                   </Link>
                 </div>
               )}
-              {result.data.total > result.data.limit && (
-                <nav className="pager" aria-label="Pages">
-                  {filters.page > 1 && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={href({ ...filters, page: filters.page - 1 })}
-                    >
-                      Previous page
-                    </Link>
-                  )}
-                  {result.data.offset + result.data.limit <
-                    result.data.total && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={href({ ...filters, page: filters.page + 1 })}
-                    >
-                      Next page
-                    </Link>
-                  )}
-                </nav>
-              )}
+              <Pager
+                page={filters.page}
+                total={result.data.total}
+                limit={result.data.limit}
+                href={(page) => href({ ...filters, page })}
+              />
             </>
           ) : (
             <>

@@ -7,7 +7,7 @@ html:has(.travel-action-dock):has(.site-footer) body {
 .travel-action-landmark {
   position: fixed;
   left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
   z-index: 28;
   transform: translateX(-50%);
 }
@@ -24,32 +24,36 @@ html:has(.travel-action-landmark) :is(.airport-menu, .ah-combobox-list) {
   z-index: 32;
 }
 .travel-action-dock {
+  --step: 2.625rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  width: max-content;
   max-width: calc(100vw - 1rem);
-  min-height: 4rem;
-  padding: 0.75rem;
-  border: 1px solid rgb(12 33 51 / 0.06);
+  padding: 0.375rem;
+  border: 1px solid rgb(12 33 51 / 0.08);
   border-radius: 999px;
   background: #fff;
   box-shadow:
-    0 0.7rem 1.8rem rgb(12 33 51 / 0.12),
-    0 0.15rem 0.4rem rgb(12 33 51 / 0.06);
+    0 8px 24px rgb(12 33 51 / 0.15),
+    0 2px 6px rgb(12 33 51 / 0.06);
 }
 .travel-action-dock button {
   display: inline-flex;
+  position: relative;
+  flex: none;
   align-items: center;
   justify-content: center;
-  gap: 0;
-  min-width: 2.5rem;
-  min-height: 2.5rem;
+  width: var(--step);
+  height: var(--step);
   padding: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--dock-label, var(--foreground));
   cursor: pointer;
+}
+.travel-dock-short {
+  display: none;
 }
 .travel-action-dock button[data-dock="search"] {
   --dock-icon: #ea580c;
@@ -85,100 +89,207 @@ html:has(.travel-action-landmark) :is(.airport-menu, .ah-combobox-list) {
   display: grid;
   flex: none;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 1.875rem;
+  height: 1.875rem;
   border-radius: 999px;
   background: var(--dock-well);
   color: var(--dock-icon);
-  transform-origin: center bottom;
 }
 .travel-action-dock button svg,
 .travel-action-dock button svg.lucide {
-  width: 1.375rem;
-  height: 1.375rem;
+  width: 1rem;
+  height: 1rem;
   color: var(--dock-icon);
   stroke-width: 2;
 }
-.travel-action-dock button.is-expanded {
-  gap: 0.5rem;
-  padding-right: 0.5rem;
+.travel-action-dock button:is(:hover, :focus-visible) .travel-dock-icon {
+  background: var(--dock-label);
 }
-.travel-action-dock button:hover,
-.travel-action-dock button:focus-visible,
-.travel-action-dock button.is-expanded {
-  background: transparent;
-  color: var(--dock-label, var(--foreground));
-}
-.travel-action-dock button[data-unavailable="true"] .travel-dock-icon {
-  opacity: 0.86;
+.travel-action-dock button:is(:hover, :focus-visible) svg.lucide {
+  color: white;
 }
 .travel-action-dock button:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
-.travel-dock-label {
-  display: inline-block;
-  max-width: 12rem;
-  overflow: hidden;
-  color: var(--dock-label);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  opacity: 1;
-  white-space: nowrap;
+/* A two-column enquiry page has a free lane over the photograph. */
+@media (min-width: 1024px) {
+  body:has(.enquiry-stage) .travel-action-landmark {
+    left: max(22%, calc(50% - 22rem));
+  }
 }
-.travel-dock-label.is-collapsed {
-  max-width: 0;
-  opacity: 0;
+@media (min-width: 992px) {
+  .travel-action-dock button {
+    justify-content: flex-start;
+    padding-inline: 0.375rem;
+    overflow: clip;
+  }
+  .travel-action-dock button.is-expanded {
+    width: calc(var(--step) + var(--label-width, 0px));
+  }
+  .travel-action-dock button.is-expanded[data-pointed] {
+    width: calc(
+      var(--step) + max(var(--label-width, 0px), var(--pointer-room, 0px))
+    );
+  }
+  /* Keep the plan action in the measured expansion and leave the compass visible when collapsed. */
+  .travel-action-dock button[data-dock="plan"] {
+    --sweep: 450ms cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    --edge: 0.375rem;
+    --dot: 1.875rem;
+    --inset: var(--edge) var(--edge) var(--edge)
+      calc(100% - var(--edge) - var(--dot));
+  }
+  [data-dock="plan"] .travel-dock-label {
+    padding-right: 2.75rem;
+  }
+  .travel-action-dock [data-dock="plan"] .plan-arrows {
+    right: 0;
+    background: var(--dock-label);
+  }
+  .travel-action-dock [data-dock="plan"] .plan-arrows svg.lucide {
+    color: white;
+  }
+  .travel-action-dock button[data-dock="plan"]::before {
+    content: "";
+    position: absolute;
+    inset: var(--inset);
+    border-radius: inherit;
+    background: var(--dock-label);
+    opacity: 0;
+    transition:
+      inset var(--sweep),
+      opacity 200ms ease;
+  }
+  .travel-action-dock
+    button[data-dock="plan"]:is(
+      :hover,
+      :focus-visible,
+      [data-pressed]
+    )::before {
+    opacity: 1;
+    inset: 0;
+  }
+  .travel-action-dock
+    button[data-dock="plan"]:is(:hover, :focus-visible, [data-pressed])
+    .travel-dock-label {
+    color: white;
+  }
+  [data-dock="plan"] .travel-dock-icon,
+  [data-dock="plan"] .travel-dock-label {
+    position: relative;
+  }
+  .travel-dock-label {
+    flex: none;
+    width: max-content;
+    padding: 0 0.875rem 0 0.5rem;
+    white-space: nowrap;
+    font-size: 0.84375rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-0.25rem);
+  }
+  .is-expanded .travel-dock-label {
+    opacity: 1;
+    transform: none;
+  }
+  .travel-action-dock
+    button:where(:not(:hover, :focus-visible))
+    .travel-dock-label {
+    color: var(--navy);
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .travel-action-landmark {
     animation: dock-enter 0.32s var(--ease);
     transition:
-      transform 0.25s var(--ease),
-      opacity 0.25s var(--ease);
-  }
-  .travel-action-dock {
-    transition: width 0.28s var(--ease);
+      transform 250ms ease,
+      opacity 250ms ease;
   }
   .travel-action-dock button {
+    transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .travel-dock-icon,
+  .travel-dock-icon svg {
     transition:
-      gap 0.28s var(--ease),
-      padding 0.28s var(--ease);
+      color 200ms ease,
+      background-color 200ms ease;
   }
   .travel-dock-label {
     transition:
-      max-width 0.28s var(--ease),
-      opacity 0.22s var(--ease),
-      transform 0.22s var(--ease);
+      opacity 150ms ease,
+      transform 150ms ease,
+      color 200ms ease;
   }
-  .travel-dock-label.is-in {
-    animation: dock-label-in 0.22s var(--ease);
-  }
-  .travel-dock-label.is-out {
-    animation: dock-label-out 0.18s var(--ease) forwards;
+  .is-expanded .travel-dock-label {
+    transition-delay: 100ms, 100ms, 0ms;
   }
   .dock-dialog {
     animation: dock-dialog-in 0.3s var(--ease);
+  }
+}
+@media (min-width: 992px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .travel-action-dock button[data-dock="search"]:hover svg {
+    animation: dock-search 600ms ease;
+  }
+  .travel-action-dock button[data-dock="call"]:hover svg {
+    animation: dock-ring 600ms ease;
+  }
+  .travel-action-dock
+    button:is([data-dock="whatsapp"], [data-dock="support"]):hover
+    svg {
+    animation: dock-pop 450ms ease;
+  }
+  .travel-action-dock button[data-dock="callback"]:hover svg {
+    animation: dock-hop 500ms ease;
+  }
+  .travel-action-dock button[data-dock="plan"]:hover .travel-dock-icon svg {
+    animation: dock-turn 600ms ease;
+  }
+}
+@keyframes dock-search {
+  25% {
+    transform: translate(-2px, -1px);
+  }
+  50% {
+    transform: translate(2px, 1px);
+  }
+  75% {
+    transform: translate(-1px, 1px);
+  }
+}
+@keyframes dock-ring {
+  20%,
+  60% {
+    transform: rotate(-14deg);
+  }
+  40%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes dock-pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@keyframes dock-hop {
+  40% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+}
+@keyframes dock-turn {
+  50% {
+    transform: rotate(18deg) scale(1.15);
   }
 }
 @keyframes dock-enter {
   from {
     opacity: 0;
     transform: translateX(-50%) translateY(10px);
-  }
-}
-@keyframes dock-label-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@keyframes dock-label-out {
-  to {
-    opacity: 0;
-    transform: translateY(-6px);
   }
 }
 @keyframes dock-dialog-in {
@@ -373,7 +484,7 @@ html:has(.travel-action-landmark) :is(.airport-menu, .ah-combobox-list) {
 body:has(.detail-mobile-cta.is-visible) .travel-action-landmark {
   bottom: calc(4.75rem + env(safe-area-inset-bottom));
 }
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   .dock-dialog,
   .dock-dialog.is-wide {
     inset: auto 0 0;
@@ -388,53 +499,107 @@ body:has(.detail-mobile-cta.is-visible) .travel-action-landmark {
   .dock-search-popular {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .travel-action-landmark {
+    bottom: 0;
+    width: 100%;
+    transition:
+      transform 280ms cubic-bezier(0.2, 0.75, 0.28, 1),
+      opacity 220ms ease;
+  }
   .travel-action-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    max-width: none;
+    padding: 0.125rem 0 calc(0.125rem + env(safe-area-inset-bottom));
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+  .travel-action-dock button {
+    width: 100%;
+    height: 3.5rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 0.25rem;
     gap: 0.25rem;
-    min-height: 3.5rem;
-    padding: 0.5rem;
-  }
-  .travel-dock-icon {
-    width: 2rem;
-    height: 2rem;
-  }
-  .travel-action-dock button {
-    min-width: 2rem;
-    min-height: 2rem;
-  }
-  .travel-action-dock button svg,
-  .travel-action-dock button svg.lucide {
-    width: 1.125rem;
-    height: 1.125rem;
-  }
-  .travel-action-dock button.is-expanded {
-    gap: 0.375rem;
-    padding-right: 0.25rem;
+    border-radius: var(--radius-button);
+    transition: none;
   }
   .travel-dock-label {
-    font-size: 0.875rem;
+    display: none;
   }
-}
-@media (max-width: 359px) {
-  .travel-action-dock {
-    gap: 0.125rem;
-    padding: 0.375rem;
+  .travel-dock-short {
+    display: block;
+    color: var(--navy);
+    font-size: clamp(0.625rem, 2.8vw, 0.75rem);
+    font-weight: 600;
+    line-height: 1.25;
   }
-  .travel-dock-icon {
-    width: 1.75rem;
-    height: 1.75rem;
+  .travel-action-dock button .travel-dock-icon {
+    width: 1.625rem;
+    height: 1.625rem;
+    background: none;
   }
-  .travel-action-dock button {
-    min-width: 1.75rem;
-    min-height: 1.75rem;
-  }
-  .travel-action-dock button svg,
   .travel-action-dock button svg.lucide {
-    width: 1rem;
-    height: 1rem;
+    width: 1.4375rem;
+    height: 1.4375rem;
   }
-  .travel-dock-label {
-    max-width: 7.5rem;
-    font-size: 0.8125rem;
+  .travel-action-dock button:is(:hover, :focus-visible) .travel-dock-icon {
+    background: none;
+  }
+  .travel-action-dock button:is(:hover, :focus-visible) svg.lucide {
+    color: var(--dock-label);
+  }
+  .travel-action-dock button[data-dock="plan"] {
+    overflow: hidden;
+    --sweep: 450ms cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  }
+  [data-dock="plan"] .travel-dock-icon svg {
+    grid-area: 1/1;
+    transition: transform var(--sweep);
+  }
+  [data-dock="plan"] .plan-touch-arrow {
+    transform: translateX(-100%) scale(0);
+  }
+  .travel-action-dock button[data-dock="plan"]::before {
+    content: "";
+    position: absolute;
+    inset: 50%;
+    background: var(--dock-well);
+    border-radius: inherit;
+    transition: inset var(--sweep);
+  }
+  [data-dock="plan"] :is(.travel-dock-short, .travel-dock-icon) {
+    position: relative;
+  }
+  .travel-action-dock
+    button[data-dock="plan"]:is(
+      :active,
+      :focus-visible,
+      [data-pressed]
+    )::before {
+    inset: 0;
+  }
+  [data-dock="plan"]:is(:active, :focus-visible, [data-pressed])
+    .travel-dock-icon
+    svg:first-child {
+    transform: translateX(100%) scale(0);
+  }
+  [data-dock="plan"]:is(:active, :focus-visible, [data-pressed])
+    .plan-touch-arrow {
+    transform: none;
+  }
+  .travel-action-dock button[data-dock="support"] .travel-dock-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: white;
+    border: 2px solid white;
+    box-shadow: 0 3px 14px rgb(5 77 70 / 0.22);
+  }
+  .travel-dock-icon img {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    object-fit: cover;
   }
 }
 @media (prefers-reduced-motion: reduce) {

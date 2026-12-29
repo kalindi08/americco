@@ -14,7 +14,7 @@ import "./LogoLoop.css";
 
 // Vendored from @react-bits/LogoLoop-TS-CSS. The stock engine writes inline
 // transforms and CSS variables, which the nonce-only style policy rejects.
-// Motion now paints through an adopted stylesheet, matching CardSwap.
+// Animate the track on the browser timeline without inline styles.
 
 export type LogoItem = {
   node: ReactNode;
@@ -28,7 +28,6 @@ export interface LogoLoopProps {
   direction?: "left" | "right";
   hoverSpeed?: number;
   pauseOnHover?: boolean;
-  paused?: boolean;
   fadeOut?: boolean;
   intro?: boolean;
   draggable?: boolean;
@@ -47,7 +46,6 @@ export const LogoLoop = memo(function LogoLoop({
   direction = "left",
   hoverSpeed = 0,
   pauseOnHover = true,
-  paused = false,
   fadeOut = false,
   intro = false,
   draggable = false,
@@ -59,7 +57,6 @@ export const LogoLoop = memo(function LogoLoop({
   const reactId = useId().replace(/:/g, "");
   const rootRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<CSSStyleSheet | null>(null);
   const offsetRef = useRef(0);
   const [copies, setCopies] = useState(2);
   const [period, setPeriod] = useState(0);
@@ -94,24 +91,12 @@ export const LogoLoop = memo(function LogoLoop({
   );
 
   useIsomorphicLayoutEffect(() => {
-    const sheet = new CSSStyleSheet();
-    sheetRef.current = sheet;
-    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    return () => {
-      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
-        (item) => item !== sheet,
-      );
-      if (sheetRef.current === sheet) sheetRef.current = null;
-    };
-  }, [reactId]);
-
-  useIsomorphicLayoutEffect(() => {
     const root = rootRef.current;
     const track = trackRef.current;
     if (!root || !track) return;
 
     const measure = () => {
-      const first = track.children[0] as HTMLElement | undefined;
+      const first = track.children[primary] as HTMLElement | undefined;
       const nextPeriod = first?.getBoundingClientRect().width ?? 0;
       setPeriod((current) =>
         Math.abs(current - nextPeriod) < 0.5 ? current : nextPeriod,
@@ -125,119 +110,80 @@ export const LogoLoop = memo(function LogoLoop({
     measure();
     const resize = new ResizeObserver(measure);
     resize.observe(root);
-    if (track.children[0]) resize.observe(track.children[0]);
+    if (track.children[primary]) resize.observe(track.children[primary]);
     return () => resize.disconnect();
-  }, [copies, signature]);
+  }, [copies, signature, primary]);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || period <= 0) return;
+    const track = trackRef.current;
+    if (!root || !track || period <= 0 || speed <= 0) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let hovered = false;
-    let focused = false;
+    const duration = (period / speed) * 1000;
+    const start = direction === "right" ? -period : 0;
+    const end = direction === "right" ? 0 : -period;
+    const loop = track.animate(
+      [
+        { transform: `translate3d(${start}px,0,0)` },
+        { transform: `translate3d(${end}px,0,0)` },
+      ],
+      { duration, iterations: Infinity, easing: "linear" },
+    );
+    loop.currentTime = offsetRef.current * duration;
     let visible = true;
-    let frame = 0;
-    let last = 0;
-    let offset = offsetRef.current;
-
-    const paint = () => {
-      const sheet = sheetRef.current;
-      if (!sheet) return;
+    let hovered =
+      root.matches(":hover") && matchMedia("(hover: hover)").matches;
+    const sync = () => {
       if (motion.matches) {
-        sheet.replaceSync(
-          `[data-loop="${reactId}"] .logoloop__track{transform:none;}`,
-        );
+        loop.cancel();
         return;
       }
-      const x = direction === "right" ? offset - period : -offset;
-      sheet.replaceSync(
-        `[data-loop="${reactId}"] .logoloop__track{transform:translate3d(${x.toFixed(2)}px,0,0);}`,
-      );
-    };
-
-    const tick = (now: number) => {
-      frame = 0;
-      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
-      last = now;
-      const hold =
-        paused ||
-        focused ||
-        (pauseOnHover && hovered) ||
-        motion.matches ||
-        !visible;
-      const rate = hold ? (hovered && !paused ? hoverSpeed : 0) : speed;
-      if (rate) {
-        offset = (offset + rate * dt) % period;
-        offsetRef.current = offset;
+      const rate = hovered && pauseOnHover ? hoverSpeed / speed : 1;
+      if (
+        !visible ||
+        document.hidden ||
+        root.matches(":focus-within") ||
+        !rate
+      ) {
+        loop.pause();
+      } else {
+        loop.playbackRate = rate;
+        loop.play();
       }
-      paint();
-      if (!motion.matches && visible) frame = requestAnimationFrame(tick);
     };
-
-    const wake = () => {
-      if (frame || motion.matches) {
-        paint();
-        return;
-      }
-      last = 0;
-      frame = requestAnimationFrame(tick);
+    const enter = (event: PointerEvent) => {
+      hovered = event.pointerType !== "touch";
+      sync();
     };
-
-    const onEnter = () => {
-      hovered = true;
-      wake();
-    };
-    const onLeave = () => {
+    const leave = () => {
       hovered = false;
-      wake();
+      sync();
     };
-    const onFocusIn = () => {
-      focused = true;
-      wake();
-    };
-    const onFocusOut = (event: FocusEvent) => {
-      if (root.contains(event.relatedTarget as Node | null)) return;
-      focused = false;
-      wake();
-    };
-    const onMotion = () => {
-      if (motion.matches && frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-      paint();
-      wake();
-    };
-
-    root.addEventListener("pointerenter", onEnter);
-    root.addEventListener("pointerleave", onLeave);
-    root.addEventListener("focusin", onFocusIn);
-    root.addEventListener("focusout", onFocusOut);
-    motion.addEventListener("change", onMotion);
-
-    let observer: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver((entries) => {
-        visible = entries[entries.length - 1]?.isIntersecting ?? true;
-        if (visible) wake();
-      });
-      observer.observe(root);
-    }
-
-    paint();
-    wake();
-
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      sync();
+    });
+    observer.observe(root);
+    root.addEventListener("pointerenter", enter);
+    root.addEventListener("pointerleave", leave);
+    root.addEventListener("focusin", sync);
+    root.addEventListener("focusout", sync);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    sync();
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      root.removeEventListener("pointerenter", onEnter);
-      root.removeEventListener("pointerleave", onLeave);
-      root.removeEventListener("focusin", onFocusIn);
-      root.removeEventListener("focusout", onFocusOut);
-      motion.removeEventListener("change", onMotion);
-      observer?.disconnect();
+      offsetRef.current = (Number(loop.currentTime) % duration) / duration;
+      loop.cancel();
+      observer.disconnect();
+      root.removeEventListener("pointerenter", enter);
+      root.removeEventListener("pointerleave", leave);
+      root.removeEventListener("focusin", sync);
+      root.removeEventListener("focusout", sync);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
     };
-  }, [direction, hoverSpeed, pauseOnHover, paused, period, reactId, speed]);
+  }, [direction, hoverSpeed, pauseOnHover, period, speed]);
 
   const rootClassName = [
     "logoloop",

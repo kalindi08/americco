@@ -8,6 +8,8 @@ import pytest
 from httpx2 import AsyncClient
 from sqlalchemy import select, text
 
+from app.admin.contracts import PackageQuery
+from app.admin.packages import get_package, list_packages
 from app.core.limits import WINDOW
 from app.core.runtime import Runtime, lifespan
 from app.db.models import Service
@@ -81,6 +83,8 @@ async def check_catalog() -> None:
         assert research.status_code == 404
         mumbai = await client.get("/api/v1/packages/mumbai-coast-draft")
         assert mumbai.status_code == 404
+        for slug in ("ranthambore-safari-draft", "tiberias-kinneret-draft", "italy-venice-draft"):
+            assert (await client.get(f"/api/v1/packages/{slug}")).status_code == 404
         assert (await client.get("/api/v1/admin/packages")).status_code == 401
         assert (await client.get("/api/v1/admin/destinations")).status_code == 401
         assert (await client.get("/api/v1/admin/destinations/indonesia/cities")).status_code == 401
@@ -111,13 +115,32 @@ async def check_catalog() -> None:
                     "WHERE slug = 'holy-land-pilgrimage-draft'"
                 )
             )
-            assert urls == 3
-            for table in ("staff_users", "staff_sessions", "audit_events"):
+            assert urls == 4
+            for table in (
+                "staff_users",
+                "staff_sessions",
+                "audit_events",
+                "package_price_observations",
+            ):
                 readable = await conn.scalar(
                     text("SELECT has_table_privilege(current_user, :t, 'SELECT')"),
                     {"t": table},
                 )
                 assert readable is False
+        drafts = await list_packages(runtime.staff, PackageQuery(status="draft"))
+        research_rows = [row for row in drafts.items if row.source == "research"]
+        assert len(research_rows) >= 200 and all(row.categories for row in research_rows)
+        safari = await get_package(runtime.staff, "ranthambore-safari-draft")
+        assert safari.status == "draft" and len(safari.photos) == 4
+        assert safari.market_observations and not safari.market_min_minor
+        assert safari.duration_days == len(safari.itinerary)
+        golden = await get_package(runtime.staff, "golden-triangle-draft")
+        assert golden.status == "draft"
+        assert golden.market_observations
+        assert golden.market_observations[0]["currency"] == "INR"
+        jerusalem = await get_package(runtime.staff, "jerusalem-old-city-draft")
+        assert jerusalem.status == "draft"
+        assert jerusalem.duration_days == len(jerusalem.itinerary)
 
 
 @pytest.mark.integration

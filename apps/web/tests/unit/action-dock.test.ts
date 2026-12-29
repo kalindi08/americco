@@ -3,11 +3,7 @@ import {
   hiddenDockReason,
   visibleDockActions,
 } from "../../features/dock/config";
-import {
-  actionDockMotion,
-  actionDockTargets,
-  influence,
-} from "../../features/dock/motion";
+import { actionDockMotion } from "../../features/dock/motion";
 import {
   clearRecent,
   groupHits,
@@ -46,17 +42,20 @@ describe("travel action dock", () => {
     expect(hiddenDockReason("plan", true)).toBeNull();
   });
 
-  it("magnifies the nearest action more than a neighbour", () => {
-    expect(influence(0)).toBe(1);
-    expect(actionDockTargets(0, false).scale).toBeCloseTo(
-      actionDockMotion.hoverScale,
-    );
-    expect(actionDockTargets(0, false).lift).toBe(actionDockMotion.lift);
-    expect(actionDockMotion.rotateMs).toBe(3000);
-    expect(actionDockMotion.restoreMs).toBe(900);
-    const neighbour = actionDockTargets(48, false);
-    expect(neighbour.scale).toBeGreaterThan(1.02);
-    expect(neighbour.scale).toBeLessThan(actionDockMotion.hoverScale);
+  it("keeps support central on compact layouts and uses separate scroll timings", () => {
+    expect(visibleDockActions(true, true).map((item) => item.id)).toEqual([
+      "search",
+      "plan",
+      "support",
+      "callback",
+      "whatsapp",
+    ]);
+    expect(actionDockMotion).toEqual({
+      rotateMs: 5000,
+      resumeMs: 2200,
+      restoreMs: 300,
+      mobileRestoreMs: 1200,
+    });
   });
 
   it("groups published search hits and stores recent local searches", () => {

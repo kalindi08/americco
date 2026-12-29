@@ -4,6 +4,7 @@ import {
   filterQuery,
   durationLabel,
   formatPrice,
+  referenceAmount,
   readFilters,
 } from "../../features/catalog/model";
 import { getPackage, listPackages } from "../../lib/api/catalog";
@@ -191,4 +192,17 @@ describe("catalogue API reads", () => {
       "unavailable",
     );
   });
+});
+
+it("formats a market comparison in Indian rupees per traveller", () => {
+  expect(
+    referenceAmount({
+      amount_minor: 18483500,
+      currency: "INR",
+      basis: "per_person",
+      duration_days: 8,
+      checked_at: "2026-12-28",
+      fx_date: null,
+    }),
+  ).toBe("₹1,84,835 / person");
 });

@@ -1,3 +1,7 @@
+import { GroupRates } from "@/features/catalog/group-rates";
+import { brochureAmount } from "@/features/catalog/model";
+import { dayPhotos } from "@/features/catalog/day-photos";
+import { PhotoCredits } from "@/features/catalog/photo-credits";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -10,6 +14,7 @@ import {
   durationLabel,
   formatDate,
   formatPrice,
+  referenceAmount,
   readFilters,
   styleNames,
 } from "@/features/catalog/model";
@@ -54,6 +59,10 @@ export default async function Holiday({ params }: Props) {
     );
   const trip = result.data;
   const [cover] = trip.photos;
+  const creditKeys = new Set([
+    ...trip.photos.map((p) => p.key),
+    ...dayPhotos(trip.itinerary, trip.photos),
+  ]);
   const others = await listPackages(readFilters({}), 8);
   const related =
     others.state === "ok"
@@ -70,6 +79,12 @@ export default async function Holiday({ params }: Props) {
       : [];
   const terms = trip.inclusions.length || trip.exclusions.length;
   const countrySlug = trip.destination.path.split("/")[2] ?? "";
+  const destinationPath =
+    (trip.groupTour || trip.indication) &&
+    countrySlug === "israel" &&
+    trip.destination.name === "Jerusalem"
+      ? "/destinations/israel/jerusalem"
+      : trip.destination.path;
   const countries = await listHolidayCountries();
   const places =
     countries.state === "ok"
@@ -107,7 +122,7 @@ export default async function Holiday({ params }: Props) {
                   </Link>
                 </li>
                 <li>
-                  <Link href={trip.destination.path} prefetch={false}>
+                  <Link href={destinationPath} prefetch={false}>
                     {trip.destination.name}
                   </Link>
                 </li>
@@ -120,23 +135,39 @@ export default async function Holiday({ params }: Props) {
                 <CalendarDays size={16} /> {durationLabel(trip.duration_days)}
               </li>
               <li>
-                <Compass size={16} /> {styleNames[trip.style]}
+                <Compass size={16} />{" "}
+                {trip.groupTour ? "Pilgrimage" : styleNames[trip.style]}
               </li>
               <li>
                 <MapPin size={16} />{" "}
-                {trip.destination.name === trip.destination.country
-                  ? trip.destination.name
-                  : `${trip.destination.name}, ${trip.destination.country}`}
+                {trip.groupTour
+                  ? "Amman to Cairo"
+                  : trip.destination.name === trip.destination.country
+                    ? trip.destination.name
+                    : `${trip.destination.name}, ${trip.destination.country}`}
               </li>
             </ul>
-            {trip.stops.length > 0 && (
+            {(trip.route || trip.stops.length > 0) && (
               <p className="detail-route">
-                {trip.stops
-                  .filter((stop, index) => stop !== trip.stops[index - 1])
-                  .join(" · ")}
+                {trip.route ||
+                  trip.stops
+                    .filter((stop, index) => stop !== trip.stops[index - 1])
+                    .join(" · ")}
               </p>
             )}
-            {trip.source === "sample" && (
+            {trip.groupTour && (
+              <p className="sample-note">
+                Brochure rate · {brochureAmount(trip.groupTour.adultINR)} /
+                adult · Dates on request
+              </p>
+            )}
+            {trip.indication && (
+              <p className="sample-note">
+                Indicative · {referenceAmount(trip.indication)} for a comparable
+                trip
+              </p>
+            )}
+            {trip.source === "sample" && !trip.indication && (
               <p className="sample-note">
                 Sample itinerary · No live prices or availability
               </p>
@@ -168,21 +199,36 @@ export default async function Holiday({ params }: Props) {
                 priority
                 sizes="(max-width: 1023px) 100vw, 42rem"
               />
+              <PhotoCredits
+                photos={Array.from(creditKeys).flatMap((key) =>
+                  key ? [{ key }] : [],
+                )}
+              />
             </section>
           )}
           <SectionNav items={sections} />
           <p className="detail-mobile-inline">
             <a href="#enquiry" className="quote-primary">
-              Request a quote
+              {trip.groupTour
+                ? "View rates and download PDF"
+                : "Request a quote"}
             </a>
           </p>
           <section className="detail-section" aria-labelledby="overview">
             <h2 id="overview">Overview</h2>
+            {trip.short_description ? <p>{trip.short_description}</p> : null}
             <p>{trip.overview}</p>
+            {trip.highlights && trip.highlights.length > 0 ? (
+              <ul>
+                {trip.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
           </section>
           <section className="detail-section" aria-labelledby="itinerary">
-            <h2 id="itinerary">Day-by-day itinerary</h2>
-            <ItineraryTimeline days={trip.itinerary} />
+            <h2 id="itinerary">Your itinerary</h2>
+            <ItineraryTimeline days={trip.itinerary} photos={trip.photos} />
           </section>
           <section className="detail-section" aria-labelledby="inclusions">
             <h2 id="inclusions">Inclusions and exclusions</h2>
@@ -206,18 +252,36 @@ export default async function Holiday({ params }: Props) {
                 )}
               </dl>
             ) : (
-              <p>Inclusions and terms are confirmed before booking</p>
+              <p>
+                {trip.groupTour
+                  ? "The brochure describes the daily programme and meals. Ask for a written quote specifying flights, visas, entry fees, taxes and other inclusions for your departure."
+                  : "Inclusions and terms are confirmed before booking"}
+              </p>
             )}
           </section>
           <section className="detail-section" aria-labelledby="travel">
             <h2 id="travel">Travel and cancellation</h2>
+            {trip.groupTour && (
+              <div className="group-terms">
+                <p>
+                  The itinerary applies once all group members have paid in
+                  full. Site visits, hotels and border crossings are subject to
+                  confirmation.
+                </p>
+                <p>
+                  Under the tour terms, the group will not travel in the event
+                  of war or if travel to Israel is unsafe. In those
+                  circumstances, participants can apply for a refund or postpone
+                  until travel is safe. Americco will communicate changes,
+                  cancellations or postponements.
+                </p>
+              </div>
+            )}
             <p>
-              This preview does not confirm availability, collect payment or
-              reserve a holiday. Booking and payment stay with FastMyTrip once
-              an authorized integration exists. Cancellation wording published
-              by the owner is on the{" "}
-              <Link href="/terms" prefetch={false}>
-                terms page
+              Check availability for your dates before making travel plans. This
+              preview cannot reserve a place or take payment. Read the{" "}
+              <Link href="/terms#cancellation" prefetch={false}>
+                cancellation policy
               </Link>
               .
             </p>
@@ -225,6 +289,23 @@ export default async function Holiday({ params }: Props) {
           <section className="detail-section" aria-labelledby="questions">
             <h2 id="questions">Questions</h2>
             <div className="detail-faq">
+              {trip.slug === "baitul-muqaddas-ziyarat" && (
+                <details>
+                  <summary>Does the Cairo visit include the pyramids?</summary>
+                  <p>
+                    The brochure highlights Giza, but the daily programme lists
+                    Cairo’s Islamic landmarks and an optional evening Nile
+                    cruise. Please confirm a Giza visit when requesting your
+                    quote.
+                  </p>
+                </details>
+              )}
+              {(trip.faqs ?? []).map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
               <details>
                 <summary>Does a quote request book this holiday?</summary>
                 <p>
@@ -233,18 +314,22 @@ export default async function Holiday({ params }: Props) {
                 </p>
               </details>
               <details>
-                <summary>Why is there no starting price?</summary>
+                <summary>How is the price confirmed?</summary>
                 <p>
-                  {trip.price
-                    ? `A verified starting price is shown as ${formatPrice(trip.price)}, valid until ${formatDate(trip.price.valid_until)}.`
-                    : "This itinerary has no verified starting price, so the page asks for a quote instead of inventing a fare."}
+                  {trip.groupTour
+                    ? "The brochure lists adult and under-12 rates. Americco confirms the departure, final price and inclusions for your group in writing."
+                    : trip.indication
+                      ? "Market comparisons give a rough budget. We check your dates, room type, transfers and group size before quoting."
+                      : trip.price
+                        ? `A verified starting price is shown as ${formatPrice(trip.price)}, valid until ${formatDate(trip.price.valid_until)}.`
+                        : "Request a quote with your preferred dates and group size so we can check the current rate."}
                 </p>
               </details>
               <details>
                 <summary>Are hotels or vehicles listed?</summary>
                 <p>
-                  Only confirmed package facts are shown. Hotel category and
-                  vehicle availability are not published for this itinerary.
+                  Ask for hotel names, room categories and vehicle options when
+                  requesting your quote. Availability varies by date.
                 </p>
               </details>
             </div>
@@ -257,7 +342,35 @@ export default async function Holiday({ params }: Props) {
         >
           <div>
             <h2>Price</h2>
-            {trip.price ? (
+            {trip.groupTour ? (
+              <GroupRates tour={trip.groupTour} slug={trip.slug} />
+            ) : trip.references?.length ? (
+              <>
+                <p>Indicative market prices</p>
+                {trip.references.map((ref, index) => (
+                  <div key={index}>
+                    <p className="detail-price">{referenceAmount(ref)}</p>
+                    <small>
+                      {ref.duration_days
+                        ? ref.duration_days + "-day comparison · "
+                        : ""}
+                      Checked {formatDate(ref.checked_at)}
+                    </small>
+                    {ref.fx_date && (
+                      <p className="text-muted-foreground">
+                        <small>
+                          ECB exchange rate from {formatDate(ref.fx_date)}
+                        </small>
+                      </p>
+                    )}
+                  </div>
+                ))}
+                <p>
+                  Comparable trips may differ in dates, route and inclusions.
+                  Request a quote for your trip.
+                </p>
+              </>
+            ) : trip.price ? (
               <>
                 <p className="detail-price">From {formatPrice(trip.price)}</p>
                 <p className="text-muted-foreground">
@@ -296,27 +409,36 @@ export default async function Holiday({ params }: Props) {
               Search sample flights <ArrowRight size={18} />
             </Link>
             <Link
-              href={trip.destination.path}
+              href={destinationPath}
               prefetch={false}
               className="text-action"
             >
               More about {trip.destination.name}
             </Link>
           </div>
-          {enquiries ? (
-            <>
-              <hr />
-              <HolidayEnquiryForm
-                kind="package"
-                destination={countrySlug}
-                packageSlug={trip.slug}
-                packageTitle={trip.title}
-                places={places}
-              />
-            </>
-          ) : null}
+          {enquiries && (
+            <a className="text-action" href="#trip-planner">
+              Plan this trip <ArrowRight size={18} />
+            </a>
+          )}
         </aside>
       </div>
+      {enquiries && (
+        <section
+          id="trip-planner"
+          aria-label="Plan this trip"
+          className="container-page"
+        >
+          <HolidayEnquiryForm
+            kind="package"
+            destination={countrySlug}
+            packageSlug={trip.slug}
+            packageTitle={trip.title}
+            packagePhoto={trip.photo?.key}
+            places={places}
+          />
+        </section>
+      )}
       {related.length > 0 && (
         <section
           className="container-page home-section catalog-related"

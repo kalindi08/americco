@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
 import "./marquee.css";
 
@@ -12,6 +12,8 @@ export type BrandLogoItem = {
   href?: string;
 };
 
+export type MembershipName = Pick<BrandLogoItem, "id" | "name" | "alt">;
+
 export function BrandLogoMarquee({
   items,
   label,
@@ -19,24 +21,19 @@ export function BrandLogoMarquee({
   direction = "left",
   variant = "affiliation",
 }: {
-  items: BrandLogoItem[];
+  items: (BrandLogoItem | MembershipName)[];
   label: string;
   speed?: number;
   direction?: "left" | "right";
   variant?: "affiliation" | "payment";
 }) {
-  const [hidden, setHidden] = useState(false);
+  const [failed, setFailed] = useState<string[]>([]);
+  const visible = items.filter(
+    (item) => !("src" in item) || !failed.includes(item.src),
+  );
+  if (!visible.length) return null;
 
-  useEffect(() => {
-    const update = () => setHidden(document.hidden);
-    update();
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
-
-  if (!items.length) return null;
-
-  const logos: LogoItem[] = items.map((item) => ({
+  const logos: LogoItem[] = visible.map((item) => ({
     title: item.name,
     ariaLabel: item.alt,
     node: item.name,
@@ -50,7 +47,6 @@ export function BrandLogoMarquee({
           ? "brand-logo-marquee brand-logo-marquee--payment"
           : "brand-logo-marquee"
       }
-      data-paused={hidden ? "true" : undefined}
     >
       <LogoLoop
         logos={logos}
@@ -58,7 +54,6 @@ export function BrandLogoMarquee({
         speed={speed}
         hoverSpeed={0}
         pauseOnHover
-        paused={hidden}
         fadeOut
         intro={false}
         draggable={false}
@@ -66,23 +61,41 @@ export function BrandLogoMarquee({
         ariaLabel={label}
         renderItem={(_item, key) => {
           const [copy, indexText] = key.split("-");
-          const source = items[Number(indexText)];
+          const source = visible[Number(indexText)];
           if (!source) return null;
           const duplicate = copy !== (direction === "right" ? "1" : "0");
+          if (!("src" in source)) {
+            return (
+              <span className="brand-membership" title={source.alt}>
+                <span aria-hidden="true">{source.name}</span>
+                <span className="sr-only">{source.alt}</span>
+              </span>
+            );
+          }
           const image = (
             // Local affiliation marks keep their own proportions.
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={source.src}
+              onError={() =>
+                setFailed((list) =>
+                  list.includes(source.src) ? list : [...list, source.src],
+                )
+              }
               alt={duplicate ? "" : source.alt}
               width={payment ? 96 : 160}
               height={payment ? 28 : 48}
             />
           );
-          if (!source.href || duplicate)
+          if (!source.href)
             return <span className="brand-logo-plate">{image}</span>;
           return (
-            <a className="brand-logo-plate" href={source.href} rel="noreferrer">
+            <a
+              className="brand-logo-plate"
+              href={source.href}
+              tabIndex={duplicate ? -1 : undefined}
+              rel="noreferrer"
+            >
               {image}
             </a>
           );

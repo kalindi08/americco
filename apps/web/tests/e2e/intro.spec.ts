@@ -21,7 +21,10 @@ for (const [width, height] of [
     await expect(
       dialog.getByRole("button", { name: "Skip intro" }),
     ).toBeFocused();
-    await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 1536);
+    await expect(dialog.locator("img")).toHaveJSProperty(
+      "naturalWidth",
+      width < 640 ? 900 : 1536,
+    );
     await expect(page.locator(".spotlight")).toBeAttached();
     const greetings = dialog.locator(".intro-greeting");
     await expect(greetings).toHaveText([
@@ -134,4 +137,70 @@ test("WEB-02 navigating home from another page skips the intro", async ({
   await expect(page).toHaveURL(/\/$/);
   await expect(page.locator(".spotlight")).toBeVisible();
   await expect(page.locator(".home-intro")).toBeHidden();
+});
+
+test("WEB-02 delayed artwork never overlaps the welcome with greetings", async ({
+  page,
+}) => {
+  await page.route(art, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    await route.continue();
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const intro = page.locator(".home-intro");
+  await expect(intro).toBeVisible();
+  const frames = await intro.evaluate(async (dialog) => {
+    let overlap = false;
+    let welcome = false;
+    let unveiled = false;
+    const visible = (node: Element) =>
+      Number(getComputedStyle(node).opacity) > 0.05;
+    while (dialog.hasAttribute("open")) {
+      await new Promise(requestAnimationFrame);
+      const greeting = Array.from(
+        dialog.querySelectorAll(".intro-greeting"),
+      ).some(visible);
+      const message = visible(dialog.querySelector(".intro-welcome")!);
+      overlap ||= greeting && message;
+      welcome ||= message;
+      unveiled ||=
+        visible(dialog.querySelector(".intro-paper")!) &&
+        visible(dialog.querySelector("img")!);
+    }
+    return { overlap, welcome, unveiled };
+  });
+  expect(frames).toEqual({ overlap: false, welcome: true, unveiled: true });
+});
+
+test("WEB-02 mobile artwork arriving late cannot restart or cut off the intro", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+  try {
+    const page = await context.newPage();
+    await page.route(art, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1350));
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const dialog = page.locator(".home-intro");
+    await expect(dialog).toHaveAttribute("data-playing", "fallback");
+    await expect(dialog.locator(".intro-wordmark")).toBeVisible();
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(dialog.locator("img")).toHaveJSProperty("naturalWidth", 900);
+    await expect(dialog).toHaveAttribute("data-playing", "fallback");
+    await expect(dialog.locator(".intro-welcome")).toHaveCSS("opacity", "1");
+    await expect(dialog).toBeHidden();
+    await expect(page.locator(".location")).toContainText("Phi Phi");
+    await page.reload();
+    await expect(dialog).toBeHidden();
+  } finally {
+    await context.close();
+  }
 });

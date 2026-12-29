@@ -1,15 +1,14 @@
 "use client";
 
-import type { KeyboardEvent, ReactNode } from "react";
-import Link from "next/link";
 import {
-  ArrowRight,
-  BedDouble,
-  Bus,
-  CalendarDays,
-  Palmtree,
-  Plane,
-} from "lucide-react";
+  useLayoutEffect,
+  useRef,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+
+import { BedDouble, Bus, Palmtree, Plane } from "lucide-react";
+import "./ticket.css";
 import { ServiceDock } from "./service-dock";
 
 export const tabs = [
@@ -35,6 +34,32 @@ export function SearchPanel({
   select: (tab: Tab) => void;
   panels: Record<Tab, ReactNode>;
 }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const height = useRef(0);
+  const animation = useRef<Animation | undefined>(undefined);
+  useLayoutEffect(() => {
+    const root = stage.current!;
+    const panel = document.getElementById("panel-" + tab)!;
+    const measure = () => {
+      const next = panel.offsetHeight;
+      if (!next || next === height.current) return;
+      const from =
+        animation.current?.playState === "running"
+          ? root.getBoundingClientRect().height
+          : height.current;
+      animation.current?.cancel();
+      height.current = next;
+      if (from && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        animation.current = root.animate(
+          [{ height: from + "px" }, { height: next + "px" }],
+          { duration: 350, easing: "cubic-bezier(.22,.68,.32,1)" },
+        );
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(panel);
+    return () => resize.disconnect();
+  }, [tab]);
   function keys(event: KeyboardEvent<HTMLDivElement>) {
     const index = tabs.findIndex(([id]) => id === tab);
     const next = {
@@ -57,32 +82,20 @@ export function SearchPanel({
         select={(id) => select(id as Tab)}
         onKeyDown={keys}
       />
-      <div className="panel-head">
-        <p>
-          <CalendarDays size={16} />
-          Planning preview · nothing is booked
-        </p>
-        {tab === "flights" && (
-          <Link
-            href="/flights"
-            prefetch={false}
-            className="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline"
+      <div className="service-forms" ref={stage}>
+        {tabs.map(([id]) => (
+          <div
+            key={id}
+            id={`panel-${id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${id}`}
+            inert={tab !== id}
+            aria-hidden={tab !== id}
           >
-            Try flight search <ArrowRight size={16} />
-          </Link>
-        )}
+            {panels[id]}
+          </div>
+        ))}
       </div>
-      {tabs.map(([id]) => (
-        <div
-          key={id}
-          id={`panel-${id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${id}`}
-          hidden={tab !== id}
-        >
-          {panels[id]}
-        </div>
-      ))}
     </div>
   );
 }

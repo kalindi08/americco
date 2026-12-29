@@ -58,7 +58,7 @@ export function DateField({
     <Cell label={label} htmlFor={id} invalid={!!problem} className="trip-date">
       {date ? (
         <>
-          <span className="trip-value" aria-hidden="true">
+          <span className="trip-value" key={value} aria-hidden="true">
             {date.day} <small>{date.month}</small>
           </span>
           <span className="trip-detail" aria-hidden="true">
@@ -134,7 +134,7 @@ export function TravellerField<T extends string>({
         onClick={() => setOpen(true)}
       >
         <span className="trip-label">Travellers &amp; class</span>
-        <span className="trip-value">
+        <span key={count} className="trip-value">
           {count} <small>{count === 1 ? "Traveller" : "Travellers"}</small>
         </span>
         <span className="trip-detail">{label(cabin)}</span>

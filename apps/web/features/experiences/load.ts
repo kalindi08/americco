@@ -1,4 +1,4 @@
-import { listPackages } from "@/lib/api/catalog";
+import { collectionCandidates } from "@/lib/api/catalog";
 import { listCountries } from "@/lib/api/destinations";
 import { readDirectory } from "@/features/destinations/model";
 import {
@@ -22,10 +22,7 @@ async function interestCountries(interest: string) {
 }
 
 export async function loadPublishedPackages() {
-  const result = await listPackages(
-    { country: "", style: "", length: "", page: 1 },
-    24,
-  );
+  const result = await collectionCandidates();
   return result.state === "ok" ? result.data.items : [];
 }
 

@@ -1154,6 +1154,78 @@ export interface components {
             source_urls: string[];
             /** Photos */
             photos: string[];
+            /** Duration Nights */
+            duration_nights?: number | null;
+            /** Short Description */
+            short_description?: string | null;
+            /** Start Place */
+            start_place?: string | null;
+            /** End Place */
+            end_place?: string | null;
+            /** Route */
+            route?: string | null;
+            /**
+             * Highlights
+             * @default []
+             */
+            highlights: string[];
+            /**
+             * Interests
+             * @default []
+             */
+            interests: string[];
+            /** Accommodation */
+            accommodation?: string | null;
+            /** Meals */
+            meals?: string | null;
+            /** Transport */
+            transport?: string | null;
+            /**
+             * Optional Activities
+             * @default []
+             */
+            optional_activities: string[];
+            /** Seasonal */
+            seasonal?: string | null;
+            /**
+             * Editorial Status
+             * @default research_draft
+             */
+            editorial_status: string;
+            /**
+             * Commercial Status
+             * @default pricing_pending
+             */
+            commercial_status: string;
+            /** Market Min Minor */
+            market_min_minor?: number | null;
+            /** Market Max Minor */
+            market_max_minor?: number | null;
+            /** Suggested Price Minor */
+            suggested_price_minor?: number | null;
+            /** Market Currency */
+            market_currency?: string | null;
+            /**
+             * Content Locked
+             * @default false
+             */
+            content_locked: boolean;
+            /** Last Verified At */
+            last_verified_at?: string | null;
+            /**
+             * Faqs
+             * @default []
+             */
+            faqs: {
+                [key: string]: string;
+            }[];
+            /**
+             * Market Observations
+             * @default []
+             */
+            market_observations: {
+                [key: string]: unknown;
+            }[];
         };
         /** AdminPackagePage */
         AdminPackagePage: {
@@ -1584,6 +1656,22 @@ export interface components {
             title: string;
             /** Description */
             description?: string | null;
+            /** Location */
+            location?: string | null;
+            /**
+             * Activities
+             * @default []
+             */
+            activities: string[];
+            /**
+             * Optional Activities
+             * @default []
+             */
+            optional_activities: string[];
+            /** Meals */
+            meals?: string | null;
+            /** Accommodation */
+            accommodation?: string | null;
         };
         /**
          * DestinationRef
@@ -2097,6 +2185,22 @@ export interface components {
             title: string;
             /** Description */
             description: string | null;
+            /** Location */
+            location?: string | null;
+            /**
+             * Activities
+             * @default []
+             */
+            activities: string[];
+            /**
+             * Optional Activities
+             * @default []
+             */
+            optional_activities: string[];
+            /** Meals */
+            meals?: string | null;
+            /** Accommodation */
+            accommodation?: string | null;
         };
         /** Link */
         Link: {
@@ -2305,6 +2409,51 @@ export interface components {
             itinerary: components["schemas"]["ItineraryStop"][];
             /** Exclusions */
             exclusions: string[];
+            /** Duration Nights */
+            duration_nights?: number | null;
+            /** Short Description */
+            short_description?: string | null;
+            /** Start Place */
+            start_place?: string | null;
+            /** End Place */
+            end_place?: string | null;
+            /** Route */
+            route?: string | null;
+            /**
+             * Highlights
+             * @default []
+             */
+            highlights: string[];
+            /**
+             * Interests
+             * @default []
+             */
+            interests: string[];
+            /** Accommodation */
+            accommodation?: string | null;
+            /** Meals */
+            meals?: string | null;
+            /** Transport */
+            transport?: string | null;
+            /**
+             * Optional Activities
+             * @default []
+             */
+            optional_activities: string[];
+            /** Seasonal */
+            seasonal?: string | null;
+            /**
+             * Faqs
+             * @default []
+             */
+            faqs: components["schemas"]["PackageFaq"][];
+        };
+        /** PackageFaq */
+        PackageFaq: {
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
         };
         /** PackagePage */
         PackagePage: {
@@ -2342,6 +2491,32 @@ export interface components {
             source_urls?: string[] | null;
             /** Photos */
             photos?: string[] | null;
+            /** Duration Nights */
+            duration_nights?: number | null;
+            /** Short Description */
+            short_description?: string | null;
+            /** Start Place */
+            start_place?: string | null;
+            /** End Place */
+            end_place?: string | null;
+            /** Route */
+            route?: string | null;
+            /** Highlights */
+            highlights?: string[] | null;
+            /** Interests */
+            interests?: string[] | null;
+            /** Accommodation */
+            accommodation?: string | null;
+            /** Meals */
+            meals?: string | null;
+            /** Transport */
+            transport?: string | null;
+            /** Optional Activities */
+            optional_activities?: string[] | null;
+            /** Seasonal */
+            seasonal?: string | null;
+            /** Editorial Status */
+            editorial_status?: ("research_draft" | "content_reviewed" | "pricing_pending" | "pricing_approved" | "ready_for_publication") | null;
         };
         /** PackageSummary */
         PackageSummary: {

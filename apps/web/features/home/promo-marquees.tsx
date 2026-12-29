@@ -6,7 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import FadeContent from "@/components/FadeContent";
 import LogoLoop, { type LogoItem } from "@/components/LogoLoop";
-import { formatPrice, type PackageSummary } from "../catalog/model";
+import {
+  brochureAmount,
+  formatPrice,
+  referenceAmount,
+  type PackageSummary,
+} from "../catalog/model";
 import { countryCredits } from "../destinations/country-credits";
 import {
   israelAdvisory,
@@ -80,32 +85,19 @@ function PromoLoop({
   speed: number;
   renderItem: (item: LogoItem, key: string) => ReactNode;
 }) {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className="logo-loop" data-paused={paused ? "true" : undefined}>
-      <LogoLoop
-        logos={logos}
-        direction={direction}
-        speed={speed}
-        hoverSpeed={0}
-        pauseOnHover
-        paused={paused}
-        fadeOut={false}
-        intro={false}
-        draggable={false}
-        ariaLabel={label}
-        renderItem={renderItem}
-      />
-      <button
-        type="button"
-        className="logo-loop-pause"
-        aria-pressed={paused}
-        aria-label={paused ? `Play ${label}` : `Pause ${label}`}
-        onClick={() => setPaused((value) => !value)}
-      >
-        {paused ? "Play" : "Pause"}
-      </button>
-    </div>
+    <LogoLoop
+      logos={logos}
+      direction={direction}
+      speed={speed}
+      hoverSpeed={0}
+      pauseOnHover
+      fadeOut={false}
+      intro={false}
+      draggable={false}
+      ariaLabel={label}
+      renderItem={renderItem}
+    />
   );
 }
 
@@ -263,7 +255,15 @@ export function PromoMarquees({
                     <Link href={`/holidays/${item.slug}`}>{item.title}</Link>
                     <span>
                       {item.duration_days} days
-                      {item.price ? ` · ${formatPrice(item.price)}` : ""}
+                      {item.groupTour
+                        ? " · Brochure rate " +
+                          brochureAmount(item.groupTour.adultINR) +
+                          " / adult"
+                        : item.indication
+                          ? " · Indicative " + referenceAmount(item.indication)
+                          : item.price
+                            ? ` · ${formatPrice(item.price)}`
+                            : ""}
                     </span>
                   </li>
                 ))}

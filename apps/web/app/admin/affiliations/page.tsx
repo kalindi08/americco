@@ -65,17 +65,13 @@ export default async function AdminAffiliations() {
           </ul>
         ) : (
           <p role="status">
-            No affiliation records are stored. The public footer currently shows
-            labelled sample marks until verified Americco records exist.
+            No logo records are stored. The footer lists the five memberships
+            confirmed by Americco in plain text.
           </p>
         )}
         <section aria-labelledby="fixture-preview">
           <h2 id="fixture-preview">Development fixture preview</h2>
-          <p>
-            These marks are labelled sample artwork. They are not verified
-            affiliations. The public footer uses them until verified records
-            replace them.
-          </p>
+          <p>These sample marks are for internal layout testing only.</p>
           <div className="affiliation-preview">
             <BrandLogoMarquee
               items={affiliationFixtures}

@@ -1,6 +1,57 @@
 # Changelog
 
-Dated product and documentation changes. Live site remains `main` `bc45e66` unless a later deploy is recorded.
+## 29 December 2026 · Americco pilgrimage brochures
+
+Integrated three owner pilgrimage tours, supplied cover photographs, day schedules, programme highlights, group terms, country filters and PDF downloads in the private preview. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
+
+## 29 December 2026 · Catalogue screenshot follow-up
+
+Replaced both directory banners with search and photo filters, restored city photography, fixed clipped itinerary controls and moved package enquiries into a full-width section. Reused the homepage tour carousel for Holiday packages and separated the covers of all 206 preview trips. [Verification and screenshots](handoffs/cursor.md#catalogue-screenshot-follow-up).
+
+## 29 December 2026 · Responsive UI review
+
+Updated standalone flights, destination selection, flight review, the connected quote form, destination discovery and itineraries. Corrected footer branding and removed the planning and payment copy. Added seven credited photo pairs. [Report and local evidence](UI_REFERENCE_REVIEW.md).
+
+29 December 2026. Kept the 18-photo homepage cover and 3.5-second timing. Changed how the accordion reveals each image and added a compact phone logo and slow-network fallback. [Cover and intro evidence](handoffs/cursor.md#cover-and-mobile-intro).
+
+28 December 2026. Replaced the four-style Plan a trip menu with six photographic links. Added the supplied arrow animation, reduced motion support and a guided enquiry option in the dock. [Picker evidence](handoffs/cursor.md#travel-style-picker).
+
+28 December 2026 · UX-05. VERIFIED locally. The flight planner airplane follows the dotted route and stays centered with reduced motion. [Chrome evidence](handoffs/cursor.md#flight-route-motion).
+
+28 December 2026. Updated only the four-service planner and its supporting search, review and catalogue flows. Added animated non-stop filtering, stay categories, Israel-first package search and bus journey preferences. [Planner evidence](handoffs/cursor.md#four-service-planner).
+
+28 December 2026. Refined interior typography, menus, filter controls, help topics, itinerary navigation, forms and staff review. Added catalogue search, paging and duplicate read protection. Corrected the staff preview skip target. [Interior review](handoffs/cursor.md#interior-review-and-local-approval).
+
+28 December 2026. Converted foreign holiday comparisons to INR, added 22 sourced per-person comparisons and showed the exchange-rate date on converted prices. [INR evidence](handoffs/cursor.md#per-person-inr-comparisons).
+
+27 December 2026. Enabled all researched holidays in local browsing, Quick view, filters and search. Added the Jerusalem city preview and restored legible text on cards over dark backgrounds. [Local storefront evidence](handoffs/cursor.md#local-storefront-catalogue).
+
+27 December 2026. Added 93 market references to the research file and 92 to unlocked local drafts. Corrected 38 galleries, added linked credits and replaced public mock artwork with five confirmed membership names. Preserved contact alternatives. [Catalogue report](PACKAGE_CATALOGUE_REPORT.md) and [handoff](handoffs/cursor.md#market-research-and-photo-credits).
+
+27 December 2026. Added [Featured destination previews](handoffs/cursor.md#featured-destination-previews) to the deck and expanded grid. Removed the four homepage and footer playback buttons. [Local marquee checks](handoffs/cursor.md#marquee-controls) passed in Chrome.
+
+## 27 December 2026 - Floating dock, local review
+
+Measured label widths, matched the reference hover and scroll timing and fixed pointer targets during resizing. Label rotation resumes after closing a panel. The five mobile shortcuts include raised Support with Call inside. [Dock verification](handoffs/cursor.md#dock-follow-up).
+
+**26 December 2026 · Catalogue pilot and FastMyTrip discovery.** See [session evidence](handoffs/cursor.md#active-work).
+
+Dated product and documentation changes. Live site remains `bc45e66` unless a later deploy is recorded.
+
+## 26 December 2026 - Storefront fixes, local only
+
+- Restored both footer loops with labelled affiliation examples and general payment options. Added pause and resume.
+- Home logo returns to the top without a skeleton. Removed Preview. Featured cards open their destination and retain the flip and swipe interactions. Synchronized intro playback after image decode.
+- Updated floating dock hover, keyboard and touch behavior. Added alternate contact paths while phone details are missing.
+- Refined inner headers, package and destination cards, itinerary disclosure, contact and holiday forms, staff sign-in, flights and help. Fixed the repeated destination selector.
+- [Verification](handoffs/cursor.md#storefront-fixes-and-inner-pages--26-dec-2026) includes the combined production build and two Chrome runs. No deployment.
+
+## 26 December 2026 — catalogue pilot and FastMyTrip discovery
+
+- Applied Alembic `0016` and imported 30 unpublished research drafts with 10/10/10/5 category tags.
+- Added staff private preview. Public collections still show only published labelled samples. Selling prices remain absent.
+- Recorded public FastMyTrip findings and kept the adapter fail-closed. Sample flights show an inactive Continue to FastMyTrip control.
+- No publish, bulk catalogue expansion, live booking, commit, push or deploy. Phase 9.2 was not started.
 
 ## 26 December 2026 — permanent project tracking
 

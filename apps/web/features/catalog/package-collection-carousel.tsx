@@ -3,12 +3,14 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import type { PackageSummary } from "./model";
-import { TourPackageCard } from "./tour-package-card";
+import { TourPackageCard, type SampleActions } from "./tour-package-card";
 
 export function PackageCollectionCarousel({
   list,
+  sampleActions,
   label,
 }: {
+  sampleActions?: (item: PackageSummary, index: number) => SampleActions;
   list: PackageSummary[];
   label: string;
 }) {
@@ -145,6 +147,7 @@ export function PackageCollectionCarousel({
         {list.map((item, index) => (
           <TourPackageCard
             key={item.slug}
+            sample={sampleActions?.(item, index)}
             item={item}
             index={index}
             priority={index === 0}

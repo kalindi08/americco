@@ -41,10 +41,7 @@ test("Live offers marquee opens a preview dialog and restores focus", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause live offers" }).click();
-  await expect(
-    page.getByRole("button", { name: "Play live offers" }),
-  ).toBeVisible();
+  await page.locator(".promo-offers .logoloop").hover();
   const maldives = page
     .locator(".promo-offers")
     .getByRole("button", { name: "Maldives", exact: true });
@@ -70,7 +67,7 @@ test("Live offers dialog keeps its action reachable at 375px", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 375, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause live offers" }).click();
+  await page.locator(".promo-offers .logoloop").hover();
   await page
     .locator(".promo-offers")
     .getByRole("button", { name: "Maldives", exact: true })
@@ -88,10 +85,7 @@ test("Israel marquee opens a campaign dialog and restores focus", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause Discover Israel" }).click();
-  await expect(
-    page.getByRole("button", { name: "Play Discover Israel" }),
-  ).toBeVisible();
+  await page.locator(".promo-israel .logoloop").hover();
   const jerusalem = page
     .locator(".promo-israel")
     .getByRole("button", { name: "Jerusalem" });
@@ -120,7 +114,7 @@ test("Israel campaign dialog keeps its action reachable at 375px", async ({
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 375, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause Discover Israel" }).click();
+  await page.locator(".promo-israel .logoloop").hover();
   await page
     .locator(".promo-israel")
     .getByRole("button", { name: "Jerusalem" })
@@ -172,14 +166,32 @@ test("Israel marquee animates and pauses on hover", async ({ page }) => {
   );
 });
 
-test("Israel marquee can be paused from the keyboard", async ({ page }) => {
+test("all four marquees omit playback buttons and keyboard focus pauses offers", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const pause = page.getByRole("button", { name: "Pause Discover Israel" });
-  await expect(pause).toHaveText("Pause");
-  await pause.focus();
-  await page.keyboard.press("Enter");
+  const loops = page.locator(
+    ".promo-row .logoloop, .brand-logo-marquee .logoloop",
+  );
+  await expect(loops).toHaveCount(4);
   await expect(
-    page.getByRole("button", { name: "Play Discover Israel" }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page
+      .locator(".promo-row, .brand-logo-marquee")
+      .getByRole("button", { name: /^(Pause|Play) / }),
+  ).toHaveCount(0);
+  for (const selector of [".promo-offers", ".promo-israel"]) {
+    const row = page.locator(selector);
+    await row.scrollIntoViewIfNeeded();
+    const item = row.getByRole("button").first();
+    const state = () =>
+      row
+        .locator(".logoloop__track")
+        .evaluate((el) => el.getAnimations()[0]?.playState);
+    await expect.poll(state).toBe("running");
+    await item.focus();
+    await expect.poll(state).toBe("paused");
+    await item.blur();
+    await expect.poll(state).toBe("running");
+  }
 });

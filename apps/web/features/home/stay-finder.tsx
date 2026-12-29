@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { BedDouble, CalendarDays, UsersRound } from "lucide-react";
+import { TicketField, Nights, Segments } from "./ticket";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { AskExpert, askDescription, askTitle } from "../enquiry/ask-expert";
@@ -18,6 +20,7 @@ import {
   nights,
   plannedStay,
   stayLimits,
+  stayTypes,
   type Stay,
 } from "./planners";
 
@@ -61,9 +64,27 @@ export function StayFinder({ today }: { today: string }) {
         submit();
       }}
     >
+      <div className="ticket-options">
+        <Segments
+          name="stays"
+          label="Stay type"
+          options={stayTypes}
+          selected={stay.stayType ?? "All stays"}
+          change={(stayType) => update({ stayType })}
+        />
+      </div>
       <div className="trip-row stay-row">
         <PlaceField
           id="stay-city"
+          scene={
+            stay.stayType === "Resorts"
+              ? "islands"
+              : stay.stayType === "Villas"
+                ? "alpine"
+                : stay.stayType === "Hotels"
+                  ? "dubai"
+                  : "temple"
+          }
           label="Where to"
           kind="city"
           items={stayCities}
@@ -71,65 +92,78 @@ export function StayFinder({ today }: { today: string }) {
           problem={problems["stay-city"]}
           change={(code) => update({ city: code })}
         />
-        <DateField
-          id="stay-in"
-          label="Check-in"
-          value={stay.checkIn}
-          min={today}
-          problem={problems["stay-in"]}
-          change={(checkIn) =>
-            update(
-              checkIn && stay.checkOut <= checkIn
-                ? { checkIn, checkOut: shift(checkIn, 1) }
-                : { checkIn },
-            )
-          }
-        />
-        <DateField
-          id="stay-out"
-          label="Check-out"
-          value={stay.checkOut}
-          min={stay.checkIn ? shift(stay.checkIn, 1) : today}
-          problem={problems["stay-out"]}
-          change={(checkOut) => update({ checkOut })}
-        />
-        <CountField
-          id="stay-guests"
-          label="Rooms & guests"
-          value={stay.adults + stay.children}
-          unit={stay.adults + stay.children === 1 ? "Guest" : "Guests"}
-          detail={`${stay.rooms} ${stay.rooms === 1 ? "room" : "rooms"}${length > 0 ? ` · ${length} ${length === 1 ? "night" : "nights"}` : ""}`}
-          title="Rooms and guests"
-          description={`Up to ${stayLimits.rooms} rooms. Each room needs an adult.`}
-          problem={problems["stay-guests"]}
-          counters={[
-            {
-              key: "rooms",
-              name: "Rooms",
-              hint: "One adult or more in each",
-              value: stay.rooms,
-              min: 1,
-              max: Math.min(stayLimits.rooms, stay.adults),
-            },
-            {
-              key: "adults",
-              name: "Adults",
-              hint: "12 years and over",
-              value: stay.adults,
-              min: Math.max(1, stay.rooms),
-              max: stayLimits.adults,
-            },
-            {
-              key: "children",
-              name: "Children",
-              hint: "Under 12",
-              value: stay.children,
-              min: 0,
-              max: stayLimits.children,
-            },
-          ]}
-          change={(key, value) => update({ [key]: value } as Partial<Stay>)}
-        />
+        <div className="ticket-fields">
+          <TicketField icon={CalendarDays}>
+            <DateField
+              id="stay-in"
+              label="Check-in"
+              value={stay.checkIn}
+              min={today}
+              problem={problems["stay-in"]}
+              change={(checkIn) =>
+                update(
+                  checkIn && stay.checkOut <= checkIn
+                    ? { checkIn, checkOut: shift(checkIn, 1) }
+                    : { checkIn },
+                )
+              }
+            />
+          </TicketField>
+          <Nights start={stay.checkIn} end={stay.checkOut} />
+          <TicketField icon={CalendarDays}>
+            <DateField
+              id="stay-out"
+              label="Check-out"
+              value={stay.checkOut}
+              min={stay.checkIn ? shift(stay.checkIn, 1) : today}
+              problem={problems["stay-out"]}
+              change={(checkOut) => update({ checkOut })}
+            />
+          </TicketField>
+          <TicketField icon={UsersRound}>
+            <CountField
+              id="stay-guests"
+              label="Rooms & guests"
+              value={stay.adults + stay.children}
+              unit={stay.adults + stay.children === 1 ? "Guest" : "Guests"}
+              detail={`${stay.rooms} ${stay.rooms === 1 ? "room" : "rooms"}${length > 0 ? ` · ${length} ${length === 1 ? "night" : "nights"}` : ""}`}
+              title="Rooms and guests"
+              description={`Up to ${stayLimits.rooms} rooms. Each room needs an adult.`}
+              problem={problems["stay-guests"]}
+              counters={[
+                {
+                  key: "rooms",
+                  name: "Rooms",
+                  hint: "One adult or more in each",
+                  value: stay.rooms,
+                  min: 1,
+                  max: Math.min(stayLimits.rooms, stay.adults),
+                },
+                {
+                  key: "adults",
+                  name: "Adults",
+                  hint: "12 years and over",
+                  value: stay.adults,
+                  min: Math.max(1, stay.rooms),
+                  max: stayLimits.adults,
+                },
+                {
+                  key: "children",
+                  name: "Children",
+                  hint: "Under 12",
+                  value: stay.children,
+                  min: 0,
+                  max: stayLimits.children,
+                },
+              ]}
+              change={(key, value) => update({ [key]: value } as Partial<Stay>)}
+            />
+          </TicketField>
+          <Button id="review-stay" type="submit" className="panel-action">
+            <BedDouble size={22} />
+            Review stay
+          </Button>
+        </div>
       </div>
       <div className="trip-problems" aria-live="polite">
         {shown.length > 0 && (
@@ -142,9 +176,6 @@ export function StayFinder({ today }: { today: string }) {
           </ul>
         )}
       </div>
-      <Button id="review-stay" type="submit" className="panel-action">
-        Review stay
-      </Button>
 
       {review && place && (
         <Dialog
@@ -163,6 +194,11 @@ export function StayFinder({ today }: { today: string }) {
           {ask ? (
             <EnquiryForm
               trip={stayEnquiry(stay)}
+              preference={
+                stay.stayType && stay.stayType !== "All stays"
+                  ? "Stay type: " + stay.stayType
+                  : ""
+              }
               summary={[
                 place.city,
                 `${length} ${length === 1 ? "night" : "nights"} from ${describe(stay.checkIn).full}`,
@@ -191,7 +227,9 @@ export function StayFinder({ today }: { today: string }) {
                   </span>
                 </li>
               </ol>
-              <p className="trip-who">{guestLabel(stay)}</p>
+              <p className="trip-who">
+                {guestLabel(stay)} · {stay.stayType ?? "All stays"}
+              </p>
               <AskExpert onAsk={() => setAsk(true)} />
               <div className="dialog-actions">
                 <Button

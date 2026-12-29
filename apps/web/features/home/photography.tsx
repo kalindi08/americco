@@ -1,3 +1,17 @@
+import nishat from "./photos/packages/nishat.webp";
+import nishatCard from "./photos/packages/nishat-card.webp";
+import gulmarg from "./photos/packages/gulmarg.webp";
+import gulmargCard from "./photos/packages/gulmarg-card.webp";
+import pahalgam from "./photos/packages/pahalgam.webp";
+import pahalgamCard from "./photos/packages/pahalgam-card.webp";
+import betaab from "./photos/packages/betaab.webp";
+import betaabCard from "./photos/packages/betaab-card.webp";
+import aru from "./photos/packages/aru.webp";
+import aruCard from "./photos/packages/aru-card.webp";
+import skyline from "./photos/packages/skyline.webp";
+import skylineCard from "./photos/packages/skyline-card.webp";
+import deeksha from "./photos/packages/deeksha.webp";
+import deekshaCard from "./photos/packages/deeksha-card.webp";
 import type { StaticImageData } from "next/image";
 import islands from "./photos/islands.webp";
 import islandsCompact from "./photos/islands-small.webp";
@@ -28,6 +42,20 @@ import alpine from "./photos/alpine.webp";
 import alpineCompact from "./photos/alpine-card.webp";
 import { countryPhotos } from "./country-photos";
 import { israelPhotos } from "./israel-photos";
+import { packagePhotos } from "./package-photos";
+import museum from "./photos/packages/israel-museum.webp";
+import museumCard from "./photos/packages/israel-museum-card.webp";
+import einGedi from "./photos/packages/israel-ein-gedi.webp";
+import einGediCard from "./photos/packages/israel-ein-gedi-card.webp";
+import jerusalemCover from "./photos/packages/americco-jerusalem.webp";
+import jerusalemCard from "./photos/packages/americco-jerusalem-card.webp";
+import petraCover from "./photos/packages/americco-petra.webp";
+import petraCard from "./photos/packages/americco-petra-card.webp";
+import gizaCover from "./photos/packages/americco-giza.webp";
+import gizaCard from "./photos/packages/americco-giza-card.webp";
+import kodai from "./photos/packages/india-kodaikanal.webp";
+import kodaiCard from "./photos/packages/india-kodaikanal-card.webp";
+import { bulkPhotos } from "./bulk-photos";
 
 // The CDN renditions are bundled locally. No image proxy, remote URLs or inline CSS.
 type Photo = {
@@ -102,10 +130,68 @@ const photos = {
   },
   ...countryPhotos,
   ...israelPhotos,
+  ...packagePhotos,
+  deeksha: {
+    main: deeksha,
+    compact: deekshaCard,
+    alt: "Deekshabhoomi in Nagpur",
+  },
+  skyline: {
+    main: skyline,
+    compact: skylineCard,
+    alt: "Sunset over Ho Chi Minh City",
+  },
+  aru: { main: aru, compact: aruCard, alt: "Aru Valley near Pahalgam" },
+  betaab: {
+    main: betaab,
+    compact: betaabCard,
+    alt: "Betaab Valley in Kashmir",
+  },
+  pahalgam: {
+    main: pahalgam,
+    compact: pahalgamCard,
+    alt: "Lidder Valley near Pahalgam",
+  },
+  gulmarg: { main: gulmarg, compact: gulmargCard, alt: "Meadows of Gulmarg" },
+  nishat: { main: nishat, compact: nishatCard, alt: "Nishat Bagh in Srinagar" },
+  "india-kodaikanal": {
+    main: kodai,
+    compact: kodaiCard,
+    alt: "Kodaikanal Lake in Tamil Nadu",
+  },
+  "israel-museum": {
+    main: museum,
+    compact: museumCard,
+    alt: "The Shrine of the Book at the Israel Museum in Jerusalem",
+  },
+  "israel-ein-gedi": {
+    main: einGedi,
+    compact: einGediCard,
+    alt: "David Waterfall in the Ein Gedi nature reserve",
+  },
+  "americco-jerusalem": {
+    main: jerusalemCover,
+    compact: jerusalemCard,
+    alt: "The Dome of the Rock and the Old City of Jerusalem at dusk",
+  },
+  "americco-petra": {
+    main: petraCover,
+    compact: petraCard,
+    alt: "The Monastery at Petra, Jordan",
+  },
+  "americco-giza": {
+    main: gizaCover,
+    compact: gizaCard,
+    alt: "The Great Sphinx and a pyramid at Giza",
+  },
+  ...bulkPhotos,
 } satisfies Record<string, Photo>;
 export type Photograph = keyof typeof photos;
 export function isPhotograph(key: string): key is Photograph {
   return Object.hasOwn(photos, key);
+}
+export function photoAlt(name: Photograph) {
+  return (photos[name] as Photo).alt;
 }
 export function photoSource(name: Photograph) {
   const { main } = photos[name] as Photo;

@@ -38,8 +38,8 @@ export const experiences: ExperienceCopy[] = [
     name: "Family holidays",
     heading: "Family holidays",
     short:
-      "Plan a family trip around published destinations and a customized enquiry.",
-    more: "No published holiday currently carries a family tag, so this page does not invent packages or tour counts. Start a customized request and an editor can match a suitable itinerary.",
+      "Plan around school breaks, short transfers and days with room to rest.",
+    more: "Share the ages of your children and the time you prefer to spend on the road. We can suggest a route with fewer hotel changes.",
     photo: "valley",
   },
   {
@@ -47,8 +47,8 @@ export const experiences: ExperienceCopy[] = [
     name: "Honeymoon",
     heading: "Honeymoon journeys",
     short:
-      "Quieter routes for two, matched only when a published destination lists a honeymoon interest.",
-    more: "Matches come from published destination interests. Unpublished research stays hidden. If nothing is listed yet, send a customized honeymoon enquiry.",
+      "Find time for two between beach days, city walks and hill country stays.",
+    more: "Compare the number of nights in each place. An extra day at one stop can leave more time for a long lunch or an evening walk.",
     photo: "bali",
     interest: "honeymoon",
   },
@@ -57,8 +57,8 @@ export const experiences: ExperienceCopy[] = [
     name: "Adventure",
     heading: "Adventure journeys",
     short:
-      "Active routes matched from published destination interests, without invented difficulty or prices.",
-    more: "Adventure matches use the existing destination interest. Package drafts stay unpublished until an editor approves them.",
+      "Explore active routes through mountains, forests and desert country.",
+    more: "Ask about walking distances, altitude and trail conditions for your dates before settling on a route.",
     photo: "alpine",
     interest: "adventure",
   },
@@ -67,8 +67,8 @@ export const experiences: ExperienceCopy[] = [
     name: "Pilgrimage",
     heading: "Pilgrimage journeys",
     short:
-      "Sacred routes appear here only after a pilgrimage package is published.",
-    more: "This page reuses the pilgrimage collection. Research drafts stay hidden. If the list is empty, start a customized pilgrimage enquiry.",
+      "Visit sacred sites along the Ganges or in the hills around Jerusalem.",
+    more: "Allow time for prayer, local customs and rest between visits. Tell us which stops are essential to your journey.",
     photo: "israel-nazareth",
     category: "pilgrimage",
   },
@@ -76,9 +76,8 @@ export const experiences: ExperienceCopy[] = [
     slug: "wildlife",
     name: "Wildlife",
     heading: "Wildlife and safari",
-    short:
-      "Wildlife routes matched from published safari and wildlife destination interests.",
-    more: "No safari inventory is invented here. Matches appear only when a published destination carries the wildlife interest and a published package sits in that country.",
+    short: "Explore national parks, forest trails and safari routes.",
+    more: "Park seasons, entry permits and morning drives can shape the whole trip. Ask about access for your dates.",
     photo: "kenya",
     interest: "safari-wildlife",
   },
@@ -86,8 +85,8 @@ export const experiences: ExperienceCopy[] = [
     slug: "beach",
     name: "Beach",
     heading: "Beach holidays",
-    short: "Coastal packages that already use the beach travel style.",
-    more: "Beach matches use the published package style. Prices, ratings and inclusions stay hidden until they are approved.",
+    short: "Find a stretch of coast for a short break or a longer island stay.",
+    more: "Compare beach locations and transfer times, especially when a ferry or domestic flight is part of your route.",
     photo: "krabi",
     style: "beach",
     holidayStyle: "beach",
@@ -97,8 +96,8 @@ export const experiences: ExperienceCopy[] = [
     name: "Luxury",
     heading: "Luxury escapes",
     short:
-      "Longer-stay ideas matched from published destination luxury interests.",
-    more: "Luxury is a destination interest, not a fabricated package class. Empty results stay empty until matching content is published.",
+      "Choose a slower stay with time for private visits and special occasions.",
+    more: "Tell us which room types, transfers and experiences you would like included in your quote.",
     photo: "dubai",
     interest: "luxury",
   },
@@ -106,9 +105,8 @@ export const experiences: ExperienceCopy[] = [
     slug: "culture",
     name: "Culture",
     heading: "Culture and heritage",
-    short:
-      "Heritage routes from the culture package style and published culture interests.",
-    more: "Culture matches use the existing package style and destination interest. No extra taxonomy was added for this page.",
+    short: "Spend time in old quarters, museums, temples and historic towns.",
+    more: "Follow a route through the places that interest you most. Ask us to leave time for a market visit or a guided neighbourhood walk.",
     photo: "jaipur",
     style: "culture",
     interest: "culture-heritage",
@@ -118,36 +116,32 @@ export const experiences: ExperienceCopy[] = [
     slug: "wellness",
     name: "Wellness",
     heading: "Wellness journeys",
-    short:
-      "Ask for a slower trip. No published package currently carries a wellness tag.",
-    more: "This page stays honest when the catalogue has no wellness field. Use the customized enquiry rather than treating a sample holiday as a spa programme.",
+    short: "Make space for quiet mornings and longer stays in one place.",
+    more: "Tell us about the pace and activities you prefer. Ask for specific spa treatments or classes when you request a quote.",
     photo: "temple",
   },
   {
     slug: "cruises",
     name: "Cruises",
     heading: "Cruise holidays",
-    short:
-      "Cruise inventory is not published. Start a customized request if you need a sailing.",
-    more: "Americco does not invent cruise departures, cabins or fares. This page stays empty until a published package exists.",
+    short: "Ask about a sailing that fits your travel dates.",
+    more: "Share your preferred departure port, length of stay and cabin needs so we can check suitable options.",
     photo: "thailand",
   },
   {
     slug: "group",
     name: "Group",
     heading: "Group travel",
-    short:
-      "Plan a shared itinerary through a customized enquiry. No group packages are published yet.",
-    more: "Group size and dates belong in the enquiry. This page does not list fabricated departures.",
+    short: "Plan a shared route for friends, family or colleagues.",
+    more: "Send your group size, starting city and preferred dates. Include any room sharing or mobility requirements.",
     photo: "islands",
   },
   {
     slug: "solo",
     name: "Solo",
     heading: "Solo travel",
-    short:
-      "Independent trips can start from a customized enquiry. No solo packages are tagged yet.",
-    more: "Solo travel is not a catalogue field today. The page offers a prefilled customize path instead of invented packages.",
+    short: "Build an independent trip around the places you want to explore.",
+    more: "Ask about single rooms, local transfers and guided visits for the days you would like company.",
     photo: "mountains",
   },
 ];
@@ -169,13 +163,19 @@ export function packagesForExperience(
   experience: ExperienceCopy,
   interestCountries: ReadonlySet<string> = new Set(),
 ) {
-  if (!experience.category && !experience.style && !experience.interest)
-    return [];
   return items.filter((item) => {
+    if (
+      item.indication &&
+      (item.interests?.includes(experience.slug) ||
+        (experience.slug === "culture" && item.interests?.includes("heritage")))
+    )
+      return true;
     if (experience.category && item.categories.includes(experience.category))
       return true;
     if (experience.style && item.style === experience.style) return true;
     if (
+      !item.groupTour &&
+      item.source !== "research" &&
       experience.interest &&
       interestCountries.has(countrySlugFromPath(item.destination.path))
     )

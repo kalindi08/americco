@@ -16,6 +16,7 @@ export type FeaturedCountry = {
   name: string;
   path: string;
   context: string;
+  summary: string;
   photo: Photo["key"];
   review: boolean;
 };

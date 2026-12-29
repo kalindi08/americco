@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest";
-import {
-  footerPaymentItems,
-  usingSamplePayments,
-} from "../../features/footer/preview";
+import { footerPaymentItems } from "../../features/footer/preview";
 import { paymentFixtures } from "../../features/payments/fixtures";
 import {
   isPublicPaymentMethod,
   listPublicPaymentMethods,
-  paymentMethods,
+  paymentCategories,
   type PaymentMethod,
 } from "../../features/payments/methods";
 
@@ -26,9 +23,21 @@ const verified: PaymentMethod = {
 };
 
 describe("payment methods", () => {
-  it("keeps the public catalogue empty until methods are verified", () => {
-    expect(paymentMethods).toEqual([]);
+  it("lists owner-confirmed payment categories without network logos", () => {
     expect(listPublicPaymentMethods()).toEqual([]);
+    expect(paymentCategories.map((method) => method.id)).toEqual([
+      "credit",
+      "debit",
+      "upi",
+      "online",
+      "wallet",
+      "transfer",
+    ]);
+    expect(
+      paymentCategories.every((method) =>
+        method.src.startsWith("data:image/svg+xml"),
+      ),
+    ).toBe(true);
   });
 
   it("publishes only verified enabled FastMyTrip methods", () => {
@@ -49,20 +58,14 @@ describe("payment methods", () => {
     ).toEqual(["later", "verified-one"]);
   });
 
-  it("shows labelled sample marks until a verified method exists", () => {
-    expect(usingSamplePayments([])).toBe(true);
-    expect(footerPaymentItems([])).toEqual(paymentFixtures);
-    expect(usingSamplePayments([verified])).toBe(false);
+  it("replaces general categories when provider records are available", () => {
+    expect(footerPaymentItems([])).toEqual(paymentCategories);
     expect(footerPaymentItems([verified])).toEqual([verified]);
   });
 
-  it("hides labelled sample payment marks in production", () => {
-    const previous = process.env.APP_ENV;
-    process.env.APP_ENV = "production";
-    expect(usingSamplePayments([])).toBe(false);
-    expect(footerPaymentItems([])).toEqual([]);
-    if (previous === undefined) delete process.env.APP_ENV;
-    else process.env.APP_ENV = previous;
+  it("never presents development payment marks in the public footer", () => {
+    for (const mark of paymentFixtures)
+      expect(footerPaymentItems([])).not.toContainEqual(mark);
   });
 
   it("keeps development marks unnamed as real payment brands", () => {

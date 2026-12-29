@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { ArrowRight, Heart, Share2 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Photo } from "../home/photography";
 import { InclusionList } from "./inclusion-icons";
 import {
+  brochureAmount,
   durationLabel,
   formatPrice,
+  referenceAmount,
   styleNames,
   type PackageSummary,
 } from "./model";
@@ -44,22 +47,31 @@ function routeStops(stops: string[]) {
   return (places.length ? places : unique).slice(0, 4);
 }
 
+export type SampleActions = {
+  saved: boolean;
+  toggle: () => void;
+  open: (source: HTMLButtonElement) => void;
+};
+
 export function TourPackageCard({
+  sample,
   item,
   index = 0,
   priority = false,
 }: {
+  sample?: SampleActions;
   item: PackageSummary;
   index?: number;
   priority?: boolean;
 }) {
   const card = useRef<HTMLElement>(null);
   const preview = useRef<HTMLButtonElement>(null);
-  const saved = useSyncExternalStore(
+  const shortlisted = useSyncExternalStore(
     (onStoreChange) => subscribeWishlist(() => onStoreChange()),
     () => readWishlist().includes(item.slug),
     () => false,
   );
+  const saved = sample?.saved ?? shortlisted;
   const [note, setNote] = useState("");
   const [copyUrl, setCopyUrl] = useState("");
   const [open, setOpen] = useState(false);
@@ -69,7 +81,7 @@ export function TourPackageCard({
     : item.photo
       ? [item.photo]
       : [];
-  const inclusions = item.inclusions.slice(0, 4);
+  const inclusions = item.groupTour?.programme ?? item.inclusions.slice(0, 4);
   const route = routeStops(item.stops);
   const enquire = enquireHref(item);
 
@@ -129,15 +141,28 @@ export function TourPackageCard({
   return (
     <article
       ref={card}
-      className={entered ? "tour-card is-in" : "tour-card"}
+      className={["tour-card", entered && "is-in", sample && "trip-card"]
+        .filter(Boolean)
+        .join(" ")}
       data-index={index}
     >
       <div className="tour-card-media">
-        <PackageGallery
-          title={item.title}
-          photos={photos}
-          priority={priority}
-        />
+        {sample && item.photo ? (
+          <button
+            type="button"
+            className="card-photo card-action"
+            aria-label={"Preview " + item.title}
+            onClick={(event) => sample.open(event.currentTarget)}
+          >
+            <Photo name={item.photo.key} lazy decorative />
+          </button>
+        ) : (
+          <PackageGallery
+            title={item.title}
+            photos={photos}
+            priority={priority}
+          />
+        )}
         <p className="tour-duration">{durationLabel(item.duration_days)}</p>
         <div className="tour-card-tools">
           <button
@@ -150,7 +175,8 @@ export function TourPackageCard({
                 : `Save ${item.title}`
             }
             onClick={() => {
-              toggleWishlist(item.slug);
+              if (sample) sample.toggle();
+              else toggleWishlist(item.slug);
               setNote(saved ? "Removed from saved holidays" : "Saved holiday");
             }}
           >
@@ -167,7 +193,9 @@ export function TourPackageCard({
         </div>
       </div>
       <div className="tour-card-body">
-        <p className="tour-place">{placeLine(item)}</p>
+        <p className="tour-place">
+          {item.groupTour ? "Americco group tour" : placeLine(item)}
+        </p>
         {route.length > 0 && (
           <ol className="tour-route" aria-label="Travel route">
             {route.slice(0, 4).map((stop) => (
@@ -180,10 +208,37 @@ export function TourPackageCard({
             {item.title}
           </Link>
         </h3>
-        <p className="tour-style">{styleNames[item.style]}</p>
+        <p className="tour-style">
+          {item.groupTour
+            ? "Pilgrimage · Dates on request"
+            : styleNames[item.style]}
+        </p>
         <InclusionList items={inclusions} />
         <p className="tour-price">
-          {item.price ? (
+          {item.groupTour ? (
+            <>
+              <span>{brochureAmount(item.groupTour.adultINR)} / adult</span>
+              <small>
+                {brochureAmount(item.groupTour.childINR)} / child under 12
+              </small>
+              <small>
+                Brochure rates
+                {item.groupTour.groupSize
+                  ? " · Group of " + item.groupTour.groupSize
+                  : ""}
+              </small>
+            </>
+          ) : item.indication ? (
+            <>
+              <span>{referenceAmount(item.indication)}</span>
+              <small>
+                Indicative
+                {item.indication.duration_days
+                  ? " · " + item.indication.duration_days + "-day comparison"
+                  : " · market comparison"}
+              </small>
+            </>
+          ) : item.price ? (
             <>
               From <span>{formatPrice(item.price)}</span>
             </>
@@ -198,7 +253,9 @@ export function TourPackageCard({
             ref={preview}
             type="button"
             className="tour-quiet"
-            onClick={() => setOpen(true)}
+            onClick={(event) =>
+              sample ? sample.open(event.currentTarget) : setOpen(true)
+            }
           >
             Quick view
           </button>

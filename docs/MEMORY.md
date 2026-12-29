@@ -1,6 +1,32 @@
 # Americco Holidays — Persistent Project Memory
 
-**Version:** 1.4 | **Last updated:** 26 December 2026, 21:10 IST
+## 29 December 2026 · Americco pilgrimage brochures
+
+Americco brochure rates have no validity window. Preserve them as on-request group rates, distinct from market references and confirmed inventory. The 48-person basis applies to Baitul only. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
+
+## 29 December 2026 · Catalogue screenshot follow-up
+
+Use route-specific covers for package enquiries as well as galleries. A country default can put the Taj Mahal on unrelated India trips. Preserve available-width sizing for cards next to a sidebar. [Verification and screenshots](handoffs/cursor.md#catalogue-screenshot-follow-up).
+
+## 29 December 2026 · Responsive UI review
+
+Use docs/desktop and docs/mobile as the nine paired visual references. The standalone flight ticket is separate from the homepage widget. Prefer published day data over illustrated examples. Preserve the two-step quote and the Americco Holidays global presence footer heading. [Report and local evidence](UI_REFERENCE_REVIEW.md).
+
+28 December 2026. Owner preference for future work is to skip both unslop and unaislop. The approved Plan a trip update covers its triggers and travel style picker only. Keep the guided enquiry accessible. [Travel style picker](handoffs/cursor.md#travel-style-picker).
+
+28 December 2026. The four supplied references authorize changing the homepage planner only. Preserve unrelated homepage sections and keep the local catalogue and mock flight checks separate from bookings. [Planner evidence](handoffs/cursor.md#four-service-planner).
+
+28 December 2026. Owner approved local interior review. Keep homepage and Featured Destinations unchanged. Retain INR per person, the Jerusalem preview, five text memberships, six general payment categories and existing contact alternatives. [Interior review](handoffs/cursor.md#interior-review-and-local-approval).
+
+28 December 2026. The owner wants INR per person on every holiday. Use explicit per-person sources and keep group totals and unclear units out of the local display. [INR evidence](handoffs/cursor.md#per-person-inr-comparisons).
+
+27 December 2026. Owner requested all 200 research trips and Jerusalem on the local customer site. Use the loopback preview on port 3100. The anonymous API still returns six samples. Keep market references separate from selling prices. [Local storefront evidence](handoffs/cursor.md#local-storefront-catalogue).
+
+27 December 2026. Owner confirmed TAAI, TAFI, IAAI, IATO and OTOAI memberships. Use names only pending artwork authorization. Owner requested existing Call and WhatsApp alternatives. Keep listing prices internal, preserve locked content and use the separate local review for the Jerusalem reference. [Catalogue report](PACKAGE_CATALOGUE_REPORT.md) and [handoff](handoffs/cursor.md#market-research-and-photo-credits).
+
+**26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished research drafts and a fail-closed partner adapter on local `main`. See [session evidence](handoffs/cursor.md#active-work).
+
+**Version:** 1.4 | **Last updated:** 26 December 2026, 23:20 IST
 
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
@@ -10,7 +36,7 @@
 - Main website: https://americcoholidays.com/
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
-- Current phase: live noindex preview at https://americcoholidays.com/ on `main` `bc45e66`. Local Cursor worktree is in REVIEW after compact homepage search. Client Phase 9.2 is not started. Booking, enquiries and FastMyTrip stay disabled. Destination drafts stay unpublished.
+- Current phase: live noindex preview at https://americcoholidays.com/ on `bc45e66`. Local checkout is `C:\Projects\americco` on `main` `9120313` with uncommitted catalogue and FastMyTrip work. Client Phase 9.2 is not started. Booking and live FastMyTrip stay disabled. Destination drafts and research packages stay unpublished.
 
 ## 2. Explicitly supplied by the user
 
@@ -321,3 +347,25 @@ Sections 9–12 are historical checkpoints. Section 13 supersedes earlier homepa
 **Done.** CLIENT_REQUIREMENTS.md inventories 256 requirements. TASKS.md uses the new status vocabulary and keeps unfinished IDs, including CLIENT-P9-2 through CLIENT-P9-10. PROJECT_STATUS.md records 114/255 = 44.7% verified completion. PROJECT_HANDOFF.md, CHANGELOG.md, BUG_TRACKER.md, PENDING_INTEGRATIONS.md and PRODUCTION_CHECKLIST.md were written. AGENTS.md now requires the tracking workflow.
 
 **Limits.** This pass did not change application code, commit, push or deploy. Live site remains `main` `bc45e66`. Client Phase 9.2 was not started. Compact homepage search remains local REVIEW awaiting owner review.
+
+## 29. Catalogue pilot and FastMyTrip discovery — 2026-12-26
+
+**Owner request.** Verify the package database, complete an unpublished 10/10/10/5 research pilot, then document public FastMyTrip findings and strengthen the disabled adapter. No bulk catalogue expansion, no publish, no live booking.
+
+**Catalogue.** Alembic `0016` is applied. PostgreSQL holds 30 unpublished research drafts, 1 sample draft and 6 published labelled samples. Category tags: Israel 10, India 10, international 10, pilgrimage 5. Selling prices: 0. Market observations: 2, staff-only. Staff preview exists at `/admin/packages/{slug}/preview`. See [PACKAGE_CATALOGUE_REPORT](PACKAGE_CATALOGUE_REPORT.md).
+
+**FastMyTrip.** Ordinary public navigation of fastmytrip.com found search forms, public legal pages and iframe shells. No authorized contract, offer ID, session or return URL was published. The adapter stays fail-closed. Sample flight results show an inactive Continue to FastMyTrip control. See [FASTMYTRIP_DISCOVERY](FASTMYTRIP_DISCOVERY.md).
+
+**Stop.** Remaining 25 Israel / 75 India / 100 international bulk set was not started. No commit, push, deploy or live handoff.
+
+## 30. Storefront review on 26 December 2026
+
+The owner requested homepage bug fixes only, with visual refinements on inner pages and the shared dock and footer. The reference dock was inspected at desktop and phone widths. The owner authorized clearly labelled mock affiliation content for now and described general payment support through parent FastMyTrip. Show credit and debit cards, UPI, net banking, wallets and bank transfer with original icons. Replace placeholders with approved data when available. No verified payment network, live integration or phone numbers were supplied. The local Chrome recording showed an overlap between greetings and welcome on repeat load. Keep these animations on one timeline. [Local evidence](handoffs/cursor.md#storefront-fixes-and-inner-pages--26-dec-2026).
+
+## 31. Dock reference confirmed on 27 December 2026
+
+The owner confirmed Namaste India Trip as the interaction reference. This supersedes the earlier fixed label gap, pointer magnification and six-column mobile layout. Keep six desktop actions and five compact shortcuts. The raised Americco mark opens Support, which includes Call. Keep the guided enquiry and published support options honest. Verified numbers are still missing. [Dock verification](handoffs/cursor.md#dock-follow-up).
+
+The owner requested removal of all four marquee playback buttons on 27 December. Preserve automatic hover and keyboard focus pauses and reduced motion.
+
+On 27 December the owner clarified the Featured destinations interaction. First open a dismissible preview, then let View destination navigate. The earlier direct link on first click is superseded. The holiday itinerary and shortlist flows remain separate.

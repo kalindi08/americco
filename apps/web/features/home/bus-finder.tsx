@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeftRight } from "lucide-react";
+import { Preference, TicketField, RouteBridge, Segments } from "./ticket";
+import { CalendarDays, UsersRound, Bus, BedDouble } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { AskExpert, askDescription, askTitle } from "../enquiry/ask-expert";
@@ -11,10 +12,11 @@ import { DateField } from "../flights/fields";
 import { RouteLine } from "../flights/route-line";
 import { CountField } from "../search/count-field";
 import { PlaceField } from "../search/place-field";
-import { describe, localToday } from "./flights";
+import { describe, localToday, shift } from "./flights";
 import { busCities, city } from "./places";
 import {
   busLimits,
+  busTypes,
   checkRide,
   plannedRide,
   seatLabel,
@@ -28,6 +30,7 @@ function focus(id: string) {
 export function BusFinder({ today }: { today: string }) {
   const [ride, setRide] = useState<Ride>(() => plannedRide(today));
   const [checkedOn, setCheckedOn] = useState<string | null>(null);
+  const [reverse, setReverse] = useState(false);
   const [review, setReview] = useState(false);
   const [ask, setAsk] = useState(false);
   const edit = useRef(false);
@@ -38,6 +41,13 @@ export function BusFinder({ today }: { today: string }) {
   const update = (change: Partial<Ride>) =>
     setRide((current) => ({ ...current, ...change }));
 
+  const round = ride.back !== undefined;
+  const preferences = [
+    ride.busType,
+    ride.back && "Return " + describe(ride.back).full,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   function close() {
     setReview(false);
     setAsk(false);
@@ -61,10 +71,27 @@ export function BusFinder({ today }: { today: string }) {
         submit();
       }}
     >
+      <div className="ticket-options">
+        <Segments
+          options={["One way", "Round trip"] as const}
+          label="Bus journey"
+          name="bus-kind"
+          selected={round ? "Round trip" : "One way"}
+          change={(kind) =>
+            update({
+              back:
+                kind === "Round trip"
+                  ? shift(ride.date || today, 1)
+                  : undefined,
+            })
+          }
+        />
+      </div>
       <div className="trip-row bus-row">
         <div className="trip-route">
           <PlaceField
             id="bus-from"
+            scene="india-mumbai"
             label="From"
             kind="city"
             items={busCities}
@@ -72,16 +99,18 @@ export function BusFinder({ today }: { today: string }) {
             problem={problems["bus-from"]}
             change={(code) => update({ from: code })}
           />
-          <button
-            type="button"
-            className="swap"
-            aria-label="Swap departure and destination cities"
-            onClick={() => update({ from: ride.to, to: ride.from })}
-          >
-            <ArrowLeftRight size={18} />
-          </button>
+          <RouteBridge
+            bus
+            reverse={reverse}
+            label="Swap departure and destination cities"
+            onSwap={() => {
+              setReverse((v) => !v);
+              update({ from: ride.to, to: ride.from });
+            }}
+          />
           <PlaceField
             id="bus-to"
+            scene="india-udaipur"
             label="To"
             kind="city"
             items={busCities}
@@ -90,35 +119,71 @@ export function BusFinder({ today }: { today: string }) {
             change={(code) => update({ to: code })}
           />
         </div>
-        <DateField
-          id="bus-date"
-          label="Travel date"
-          value={ride.date}
-          min={today}
-          problem={problems["bus-date"]}
-          change={(date) => update({ date })}
-        />
-        <CountField
-          id="bus-seats"
-          label="Passengers"
-          value={ride.seats}
-          unit={ride.seats === 1 ? "Seat" : "Seats"}
-          detail="Any bus type"
-          title="Passengers"
-          description={`Up to ${busLimits.seats} passengers.`}
-          problem={problems["bus-seats"]}
-          counters={[
-            {
-              key: "seats",
-              name: "Passengers",
-              hint: "Each passenger needs a seat",
-              value: ride.seats,
-              min: 1,
-              max: busLimits.seats,
-            },
-          ]}
-          change={(_, seats) => update({ seats })}
-        />
+        <div className={round ? "ticket-fields return-bus" : "ticket-fields"}>
+          <TicketField icon={CalendarDays}>
+            <DateField
+              id="bus-date"
+              label="Departure"
+              value={ride.date}
+              min={today}
+              problem={problems["bus-date"]}
+              change={(date) =>
+                update(
+                  ride.back && ride.back < date
+                    ? { date, back: date }
+                    : { date },
+                )
+              }
+            />
+          </TicketField>
+          {round && (
+            <TicketField icon={CalendarDays}>
+              <DateField
+                id="bus-back"
+                label="Return"
+                value={ride.back ?? ""}
+                min={ride.date || today}
+                problem={problems["bus-back"]}
+                change={(back) => update({ back })}
+              />
+            </TicketField>
+          )}
+          <TicketField icon={UsersRound}>
+            <CountField
+              id="bus-seats"
+              label="Passengers"
+              value={ride.seats}
+              unit={ride.seats === 1 ? "Seat" : "Seats"}
+              detail={seatLabel(ride.seats)}
+              title="Passengers"
+              description={`Up to ${busLimits.seats} passengers.`}
+              problem={problems["bus-seats"]}
+              counters={[
+                {
+                  key: "seats",
+                  name: "Passengers",
+                  hint: "Each passenger needs a seat",
+                  value: ride.seats,
+                  min: 1,
+                  max: busLimits.seats,
+                },
+              ]}
+              change={(_, seats) => update({ seats })}
+            />
+          </TicketField>
+          <Preference
+            label="Bus type"
+            icon={BedDouble}
+            choices={busTypes}
+            value={ride.busType ?? ""}
+            placeholder="Any bus type"
+            change={(busType) => update({ busType })}
+          />
+          <Button id="review-bus" type="submit" className="panel-action">
+            <Bus size={22} />
+            Review trip
+          </Button>
+        </div>
       </div>
       <div className="trip-problems" aria-live="polite">
         {shown.length > 0 && (
@@ -131,9 +196,6 @@ export function BusFinder({ today }: { today: string }) {
           </ul>
         )}
       </div>
-      <Button id="review-bus" type="submit" className="panel-action">
-        Review journey
-      </Button>
 
       {review && from && to && (
         <Dialog
@@ -152,6 +214,7 @@ export function BusFinder({ today }: { today: string }) {
           {ask ? (
             <EnquiryForm
               trip={busEnquiry(ride)}
+              preference={preferences}
               summary={[
                 `${from.city} to ${to.city}`,
                 describe(ride.date).full,
@@ -176,7 +239,10 @@ export function BusFinder({ today }: { today: string }) {
                   <span>{describe(ride.date).full}</span>
                 </li>
               </ol>
-              <p className="trip-who">{seatLabel(ride.seats)}</p>
+              <p className="trip-who">
+                {seatLabel(ride.seats)} · {round ? "Round trip" : "One way"}{" "}
+                {preferences && " · " + preferences}
+              </p>
               <AskExpert onAsk={() => setAsk(true)} />
               <div className="dialog-actions">
                 <Button

@@ -11,6 +11,12 @@ import nazareth from "./photos/israel/israel-nazareth.webp";
 import nazarethCard from "./photos/israel/israel-nazareth-card.webp";
 import deadSea from "./photos/israel/israel-dead-sea.webp";
 import deadSeaCard from "./photos/israel/israel-dead-sea-card.webp";
+import masada from "./photos/israel/israel-masada.webp";
+import masadaCard from "./photos/israel/israel-masada-card.webp";
+import acre from "./photos/israel/israel-acre.webp";
+import acreCard from "./photos/israel/israel-acre-card.webp";
+import caesarea from "./photos/israel/israel-caesarea.webp";
+import caesareaCard from "./photos/israel/israel-caesarea-card.webp";
 
 type Photo = {
   main: StaticImageData;
@@ -49,6 +55,21 @@ export const israelPhotos = {
     compact: deadSeaCard,
     alt: "The Dead Sea seen from the Judean desert",
   },
+  "israel-masada": {
+    main: masada,
+    compact: masadaCard,
+    alt: "The plateau of Masada above the Judean desert",
+  },
+  "israel-acre": {
+    main: acre,
+    compact: acreCard,
+    alt: "The old harbour of Acre",
+  },
+  "israel-caesarea": {
+    main: caesarea,
+    compact: caesareaCard,
+    alt: "The remains at Caesarea",
+  },
 } satisfies Record<string, Photo>;
 
 export const israelCredits = {
@@ -82,5 +103,21 @@ export const israelCredits = {
     creator: "Boaz Dolev",
     licence: "CC BY 2.5, Wikimedia Commons",
     source: "https://commons.wikimedia.org/wiki/Special:Redirect/page/33362598",
+  },
+  "israel-masada": {
+    creator: "Mark87 at English Wikipedia",
+    licence: "Public domain, Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Special:Redirect/page/1991148",
+  },
+  "israel-acre": {
+    creator: "Orrling",
+    licence: "CC BY-SA 3.0, Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Special:Redirect/page/29323505",
+  },
+  "israel-caesarea": {
+    creator: "Marwan hamad",
+    licence: "CC BY-SA 4.0, Wikimedia Commons",
+    source:
+      "https://commons.wikimedia.org/wiki/Special:Redirect/page/176388921",
   },
 } as const;

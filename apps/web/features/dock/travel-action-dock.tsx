@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowRight,
   CalendarClock,
   Compass,
   LifeBuoy,
@@ -8,15 +9,17 @@ import {
   Phone,
   Search,
 } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   useCallback,
   useEffect,
-  useMemo,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
+  type ReactNode,
 } from "react";
 import { CallPanel } from "./call-panel";
 import { CallbackForm } from "./callback-form";
@@ -34,16 +37,23 @@ import {
   whatsappHref,
 } from "./contacts";
 import { DockDialog } from "./dock-dialog";
-import {
-  actionDockMotion,
-  actionDockTargets,
-  settled,
-  springStep,
-} from "./motion";
+import { actionDockMotion } from "./motion";
+import mark from "../home/logo-mark.webp";
+import { PlanArrows, usePlanPress } from "../plan/plan-action";
+import { TripDialog } from "../plan/trip-dialog";
 import { PlanPanel } from "./plan-panel";
 import { SearchOverlay } from "./search-overlay";
 import type { SearchHit } from "./search-model";
 import { SupportPanel } from "./support-panel";
+
+const shortLabels = {
+  search: "Search",
+  call: "Call",
+  whatsapp: "WhatsApp",
+  callback: "Callback",
+  plan: "Plan a trip",
+  support: "Support",
+} as const;
 
 const icons = {
   search: Search,
@@ -62,12 +72,15 @@ type Catalog = {
   experiences?: { slug: string; name: string; href: string }[];
 };
 
-type Body = {
-  scale: number;
-  lift: number;
-  scaleV: number;
-  liftV: number;
-};
+function compactDock() {
+  return window.matchMedia("(max-width: 991px)").matches;
+}
+
+function subscribeDockSize(update: () => void) {
+  const media = window.matchMedia("(max-width: 991px)");
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
 
 function staffPath(path: string) {
   return path.startsWith("/staff") || path.startsWith("/admin");
@@ -122,32 +135,51 @@ function searchFormBlocksDock() {
     overlapsDockZone(document.querySelector("#home .search-panel")) ||
     overlapsDockZone(document.querySelector("#home .promo-marquees")) ||
     overlapsDockZone(document.querySelector(".discovery-body .search-panel")) ||
-    overlapsDockZone(document.querySelector(".filter-panel")) ||
+    overlapsDockZone(
+      document.querySelector(".filter-panel, .directory-search"),
+    ) ||
     overlapsDockZone(document.querySelector(".catalog-notice")) ||
-    overlapsDockZone(document.querySelector(".customize-form")) ||
+    (window.innerWidth < 1024 &&
+      overlapsDockZone(document.querySelector(".enquiry-panel"))) ||
     overlapsDockZone(document.querySelector(".site-footer")) ||
-    anyOverlapsDockZone(".tour-actions") ||
+    anyOverlapsDockZone(
+      ".country-choice, .quote-journey, .world, .interest-nav, .office-panel, .office-country, .enquiry-aside a, .detail-sections, .itinerary-timeline, .quote-invite .quote-actions",
+    ) ||
+    anyOverlapsDockZone(
+      ".tour-actions, .tour-price, .tour-card-tools, .place-text, .tour-gallery-nav, .tour-gallery-dots",
+    ) ||
     anyOverlapsDockZone(".experience-card") ||
-    anyOverlapsDockZone(".footer-cta") ||
+    anyOverlapsDockZone(".footer-cta-action") ||
+    anyOverlapsDockZone(".deck-controls > .icon-control") ||
     anyOverlapsDockZone(".detail-mobile-inline") ||
     anyOverlapsDockZone(".detail-mobile-cta.is-visible") ||
     anyOverlapsDockZone(".package-preview-cta")
   );
 }
 
-export function TravelActionDock({ catalog }: { catalog: Catalog }) {
+export function TravelActionDock({
+  catalog,
+  planStyles,
+}: {
+  catalog: Catalog;
+  planStyles: ReactNode;
+}) {
   const pathname = usePathname();
-  const actions = useMemo(
-    () => visibleDockActions(catalog.enquiries),
-    [catalog.enquiries],
+  const planPress = usePlanPress();
+  const compact = useSyncExternalStore(
+    subscribeDockSize,
+    compactDock,
+    () => false,
   );
+  const actions = visibleDockActions(catalog.enquiries, compact);
   const rootRef = useRef<HTMLDivElement>(null);
   const restore = useRef<HTMLElement | null>(null);
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<"in" | "out">("in");
   const [hover, setHover] = useState<number | null>(null);
   const [focusItem, setFocusItem] = useState<number | null>(null);
-  const [focusInside, setFocusInside] = useState(false);
+  const resumeFromHover = useRef(false);
+  const pointerOpener = useRef(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const [opened, setOpened] = useState<{
     path: string;
     id: DockActionId;
@@ -173,11 +205,32 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
     searchFormBlocksDock,
     () => false,
   );
-  const concealed = blocked || overlayOpen || scrolling;
+  const concealed = blocked || overlayOpen || scrolling || Boolean(panel);
   const away = hidden || concealed;
-  const expanded =
-    hover ?? focusItem ?? (actions.length ? index % actions.length : 0);
-  const current = actions[expanded] ?? actions[0];
+  const expanded = compact ? -1 : (hover ?? focusItem ?? index);
+
+  // Each label keeps its natural width even while clipped. Fonts and zoom
+  // can change these measurements without changing the viewport.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || compact) return;
+    const measure = (label: HTMLElement) => {
+      label.parentElement?.style.setProperty(
+        "--label-width",
+        label.offsetWidth + "px",
+      );
+    };
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) measure(entry.target as HTMLElement);
+    });
+    root
+      .querySelectorAll<HTMLElement>(".travel-dock-label")
+      .forEach((label) => {
+        measure(label);
+        observer.observe(label);
+      });
+    return () => observer.disconnect();
+  }, [ready, compact, hidden]);
 
   useEffect(() => {
     const sync = () => {
@@ -194,7 +247,13 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
         ),
       );
     };
-    const start = window.setTimeout(sync, 0);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setReduceMotion(motion.matches);
+    const start = window.setTimeout(() => {
+      sync();
+      syncMotion();
+    }, 0);
+    motion.addEventListener("change", syncMotion);
     const observer = new MutationObserver(sync);
     observer.observe(document.body, {
       attributes: true,
@@ -207,6 +266,7 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
     document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.clearTimeout(start);
+      motion.removeEventListener("change", syncMotion);
       observer.disconnect();
       document.removeEventListener("visibilitychange", onVisible);
     };
@@ -216,14 +276,23 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
     let idle = 0;
     let lastY = window.scrollY;
     const onScroll = () => {
-      const nextY = window.scrollY;
+      const nextY = Math.max(0, window.scrollY);
       if (nextY === lastY) return;
+      const down = nextY > lastY;
       lastY = nextY;
-      setScrolling(true);
       window.clearTimeout(idle);
+      setHover(null);
+      setFocusItem(null);
+      if (compactDock() && !down) {
+        setScrolling(false);
+        return;
+      }
+      setScrolling(true);
       idle = window.setTimeout(
         () => setScrolling(false),
-        actionDockMotion.restoreMs,
+        compactDock()
+          ? actionDockMotion.mobileRestoreMs
+          : actionDockMotion.restoreMs,
       );
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -231,189 +300,82 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
       window.removeEventListener("scroll", onScroll);
       window.clearTimeout(idle);
     };
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (
-      motion.matches ||
-      panel ||
+      compact ||
+      reduceMotion ||
       away ||
       hover !== null ||
-      focusInside ||
+      focusItem !== null ||
       !tabVisible
     )
       return;
-    if (actions.length < 2) return;
-    let swap = 0;
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      setPhase("out");
-      swap = window.setTimeout(() => {
+    const timer = window.setTimeout(
+      () => {
+        resumeFromHover.current = false;
         setIndex((value) => (value + 1) % actions.length);
-        setPhase("in");
-      }, 180);
-    }, actionDockMotion.rotateMs);
-    return () => {
-      window.clearInterval(timer);
-      window.clearTimeout(swap);
-    };
-  }, [actions.length, away, focusInside, hover, panel, tabVisible]);
+      },
+      resumeFromHover.current
+        ? actionDockMotion.resumeMs
+        : actionDockMotion.rotateMs,
+    );
+    return () => window.clearTimeout(timer);
+  }, [
+    actions.length,
+    away,
+    compact,
+    focusItem,
+    hover,
+    index,
+    reduceMotion,
+    tabVisible,
+  ]);
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k")
         return;
-      if (typingTarget(event.target) && panel !== "search") return;
+      if (
+        hidden ||
+        (overlayOpen && !panel) ||
+        (typingTarget(event.target) && panel !== "search")
+      )
+        return;
       event.preventDefault();
-      restore.current = document.activeElement as HTMLElement | null;
+      if (!panel) {
+        pointerOpener.current = false;
+        restore.current = document.activeElement as HTMLElement | null;
+      }
       setPanel("search");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [panel, setPanel]);
+  }, [panel, setPanel, hidden, overlayOpen]);
 
-  useEffect(() => {
+  if (!ready || hidden) return null;
+
+  function preview(item: number, clientX: number) {
     const root = rootRef.current;
-    if (!root || away) return;
-    const sheet = new CSSStyleSheet();
-    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-    const bodies: Body[] = actions.map(() => ({
-      scale: 1,
-      lift: 0,
-      scaleV: 0,
-      liftV: 0,
-    }));
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarse = window.matchMedia("(pointer: coarse)");
-    let mouseX = Number.POSITIVE_INFINITY;
-    let pressed = -1;
-    let frame = 0;
-    let last = 0;
-    let hovering = false;
-
-    const canMagnify = () =>
-      !motion.matches && !coarse.matches && hovering && Number.isFinite(mouseX);
-
-    const paint = () => {
-      sheet.replaceSync(
-        bodies
-          .map(
-            (body, item) =>
-              `.travel-action-dock [data-dock-index="${item}"]{transform:translateY(${(-body.lift).toFixed(2)}px) scale(${body.scale.toFixed(3)});}`,
-          )
-          .join(""),
-      );
-    };
-
-    const tick = (time: number) => {
-      frame = 0;
-      const dt = Math.min(
-        0.032,
-        Math.max(0.008, (time - last) / 1000 || 0.016),
-      );
-      last = time;
-      const wells = [
-        ...root.querySelectorAll<HTMLElement>("[data-dock-index]"),
-      ];
-      let moving = false;
-      bodies.forEach((body, item) => {
-        const well = wells[item];
-        const box = well?.getBoundingClientRect();
-        const centre = box ? box.left + box.width / 2 : 0;
-        const target = canMagnify()
-          ? actionDockTargets(mouseX - centre, pressed === item)
-          : {
-              scale: pressed === item && !motion.matches ? 0.96 : 1,
-              lift: 0,
-            };
-        const [scale, scaleV] = springStep(
-          body.scale,
-          body.scaleV,
-          target.scale,
-          dt,
-          actionDockMotion.stiffness,
-          actionDockMotion.damping,
-        );
-        const [lift, liftV] = springStep(
-          body.lift,
-          body.liftV,
-          target.lift,
-          dt,
-          actionDockMotion.stiffness,
-          actionDockMotion.damping,
-        );
-        body.scale = scale;
-        body.scaleV = scaleV;
-        body.lift = lift;
-        body.liftV = liftV;
-        if (
-          !settled(scale, scaleV, target.scale) ||
-          !settled(lift, liftV, target.lift)
-        )
-          moving = true;
-      });
-      paint();
-      if (moving) frame = requestAnimationFrame(tick);
-    };
-
-    const wake = () => {
-      if (frame) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    };
-    const onMove = (event: globalThis.PointerEvent) => {
-      if (event.pointerType === "touch" || coarse.matches || motion.matches)
-        return;
-      hovering = true;
-      mouseX = event.clientX;
-      wake();
-    };
-    const onLeave = () => {
-      hovering = false;
-      mouseX = Number.POSITIVE_INFINITY;
-      pressed = -1;
-      setHover(null);
-      wake();
-    };
-    const onDown = (event: globalThis.PointerEvent) => {
-      const target = (event.target as Element | null)?.closest?.(
-        "[data-dock-index]",
-      );
-      if (!target || !root.contains(target)) return;
-      pressed = Number(target.getAttribute("data-dock-index"));
-      if (event.pointerType !== "touch") mouseX = event.clientX;
-      hovering = event.pointerType !== "touch";
-      wake();
-    };
-    const onUp = () => {
-      if (pressed < 0) return;
-      pressed = -1;
-      wake();
-    };
-    paint();
-    root.addEventListener("pointermove", onMove);
-    root.addEventListener("pointerleave", onLeave);
-    root.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
-    return () => {
-      cancelAnimationFrame(frame);
-      root.removeEventListener("pointermove", onMove);
-      root.removeEventListener("pointerleave", onLeave);
-      root.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
-      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
-        (item) => item !== sheet,
-      );
-    };
-  }, [actions, away, ready]);
-
-  if (!ready || hidden || !current) return null;
+    if (compact || hover === item || !root) return;
+    // In a centred pill a shorter label pulls both edges inward. Keep the
+    // pointer inside the chosen action even when coming from the longest one.
+    const box = root.getBoundingClientRect();
+    const step = root.querySelector("button")!.offsetHeight;
+    const centre =
+      box.left + box.width / 2 + (item - (actions.length - 1) / 2) * step;
+    const room = Math.max(0, 2 * Math.abs(clientX - centre) - step + 8);
+    root.style.setProperty("--pointer-room", Math.ceil(room) + "px");
+    resumeFromHover.current = true;
+    setHover(item);
+    setIndex(item);
+  }
 
   function open(id: DockActionId, source: HTMLElement) {
     restore.current = source;
+    setHover(null);
+    setFocusItem(null);
     const blockedReason = hiddenDockReason(id, catalog.enquiries);
     if (blockedReason) {
       setPanel(id);
@@ -443,10 +405,31 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
   }
 
   function restoreFocus() {
-    restore.current?.focus();
+    requestAnimationFrame(() => {
+      restore.current?.focus({ preventScroll: true });
+      pointerOpener.current = false;
+    });
   }
 
   function onDockKey(event: KeyboardEvent<HTMLDivElement>) {
+    if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      setHover(null);
+      const buttons = Array.from(
+        event.currentTarget.querySelectorAll("button"),
+      );
+      const current = buttons.indexOf(event.target as HTMLButtonElement);
+      const target =
+        event.key === "Home"
+          ? 0
+          : event.key === "End"
+            ? actions.length - 1
+            : (current +
+                (event.key === "ArrowRight" ? 1 : -1) +
+                actions.length) %
+              actions.length;
+      buttons[target]?.focus();
+    }
     if (event.key === "Escape" && panel) {
       event.preventDefault();
       close();
@@ -459,32 +442,28 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
       ? "Search trips"
       : panel === "callback"
         ? "Request callback"
-        : panel === "plan"
-          ? "Plan a trip"
-          : panel === "call"
-            ? "Call us"
-            : panel === "whatsapp"
-              ? "WhatsApp Chat"
-              : "Travel support";
+        : panel === "call"
+          ? "Call us"
+          : panel === "whatsapp"
+            ? "WhatsApp Chat"
+            : "Travel support";
   const description = unavailable
     ? unavailable
     : panel === "search"
       ? "Find published destinations, cities, attractions and holiday packages."
       : panel === "callback"
         ? "Leave a phone number and an optional time. This does not confirm a call."
-        : panel === "plan"
-          ? "Share trip preferences through the guided enquiry. Suggestions are not confirmed prices or availability."
-          : panel === "call"
-            ? "Choose a published Americco telephone number. A call does not confirm a booking."
-            : panel === "whatsapp"
-              ? "Open WhatsApp with the current page. This does not confirm a booking."
-              : "Published help, contact paths and a callback request. No live agent is waiting.";
+        : panel === "call"
+          ? "Choose a published Americco telephone number. A call does not confirm a booking."
+          : panel === "whatsapp"
+            ? "Open WhatsApp with the current page. This does not confirm a booking."
+            : "Published help, contact paths and a callback request. No live agent is waiting.";
 
   return (
     <>
       <aside
         className={
-          blocked || overlayOpen
+          blocked || overlayOpen || panel
             ? "travel-action-landmark is-blocked"
             : scrolling
               ? "travel-action-landmark is-away"
@@ -501,79 +480,133 @@ export function TravelActionDock({ catalog }: { catalog: Catalog }) {
           aria-label="Travel actions"
           onKeyDown={onDockKey}
           onPointerLeave={() => setHover(null)}
-          onFocusCapture={() => setFocusInside(true)}
-          onBlurCapture={(event) => {
-            if (
-              !event.currentTarget.contains(event.relatedTarget as Node | null)
-            ) {
-              setFocusInside(false);
-              setFocusItem(null);
-            }
-          }}
+          onBlurCapture={() => setFocusItem(null)}
         >
           {actions.map((action, item) => {
             const Icon = icons[action.id];
             const show = item === expanded;
             const actionReady = dockActionReady(action.id, catalog.enquiries);
-            const reason = hiddenDockReason(action.id, catalog.enquiries);
+
             return (
               <button
                 key={action.id}
                 type="button"
+                {...(action.id === "plan" ? planPress : {})}
                 data-dock={action.id}
+                data-pointed={hover === item || undefined}
                 data-accent={action.accent}
                 className={show ? "is-expanded" : undefined}
                 aria-label={action.label}
                 data-unavailable={actionReady ? undefined : "true"}
                 aria-pressed={panel === action.id}
-                title={reason ? `${action.label}. ${reason}` : action.label}
-                onMouseEnter={() => setHover(item)}
-                onFocus={() => setFocusItem(item)}
-                onClick={(event) => open(action.id, event.currentTarget)}
-              >
-                <span className="travel-dock-icon" data-dock-index={item}>
-                  <Icon size={22} strokeWidth={2} aria-hidden="true" />
-                </span>
-                <span
-                  className={
-                    show
-                      ? phase === "out" && hover === null && focusItem === null
-                        ? "travel-dock-label is-out"
-                        : "travel-dock-label is-in"
-                      : "travel-dock-label is-collapsed"
+                onPointerMove={(event) => {
+                  if (event.pointerType === "mouse")
+                    preview(item, event.clientX);
+                }}
+                onFocus={(event) => {
+                  if (
+                    !pointerOpener.current &&
+                    event.currentTarget.matches(":focus-visible")
+                  ) {
+                    setHover(null);
+                    setFocusItem(item);
                   }
-                  aria-hidden="true"
-                >
+                }}
+                onClick={(event) => {
+                  pointerOpener.current = event.detail > 0;
+                  open(action.id, event.currentTarget);
+                }}
+              >
+                <span className="travel-dock-icon" aria-hidden="true">
+                  {compact && action.id === "support" ? (
+                    <picture>
+                      <img src={mark.src} alt="" width={44} height={44} />
+                    </picture>
+                  ) : (
+                    <>
+                      <Icon size={22} strokeWidth={2} />
+                      {compact && action.id === "plan" && (
+                        <ArrowRight className="plan-touch-arrow" />
+                      )}
+                    </>
+                  )}
+                </span>
+                <span className="travel-dock-label" aria-hidden="true">
                   {action.label}
+                  {action.id === "plan" && <PlanArrows />}
+                </span>
+                <span className="travel-dock-short" aria-hidden="true">
+                  {shortLabels[action.id]}
                 </span>
               </button>
             );
           })}
         </div>
       </aside>
-      {panel ? (
+      <TripDialog
+        open={panel === "plan"}
+        onDismiss={close}
+        onRestore={restoreFocus}
+        styles={planStyles}
+        enquiry={
+          <PlanPanel
+            enquiries={catalog.enquiries}
+            places={catalog.places}
+            onNavigate={close}
+          />
+        }
+      />
+      {panel && panel !== "plan" ? (
         <DockDialog
           title={title}
           description={description}
-          wide={panel === "search" || panel === "plan"}
+          wide={panel === "search"}
           onDismiss={close}
           onRestore={restoreFocus}
         >
-          {unavailable ? null : panel === "search" ? (
+          {unavailable ? (
+            <div className="dock-support-actions">
+              {catalog.enquiries && (
+                <button
+                  type="button"
+                  className="quote-primary"
+                  onClick={() => setPanel("callback")}
+                >
+                  Request callback
+                </button>
+              )}
+              <Link
+                className="text-action"
+                href="/contact"
+                prefetch={false}
+                onClick={close}
+              >
+                Contact
+              </Link>
+              <Link
+                className="text-action"
+                href="/help"
+                prefetch={false}
+                onClick={close}
+              >
+                Help
+              </Link>
+            </div>
+          ) : panel === "search" ? (
             <SearchOverlay catalog={catalog} onNavigate={close} />
           ) : null}
           {!unavailable && panel === "callback" ? <CallbackForm /> : null}
           {!unavailable && panel === "call" ? <CallPanel /> : null}
-          {!unavailable && panel === "plan" ? (
-            <PlanPanel
-              enquiries={catalog.enquiries}
-              places={catalog.places}
-              onNavigate={close}
-            />
-          ) : null}
           {!unavailable && panel === "support" ? (
             <SupportPanel
               enquiries={catalog.enquiries}
+              onCall={
+                compact
+                  ? () => {
+                      if (restore.current) open("call", restore.current);
+                    }
+                  : undefined
+              }
               onCallback={() => setPanel("callback")}
               onPlan={() => setPanel("plan")}
               onNavigate={close}

@@ -1,3 +1,5 @@
+import "@fontsource-variable/newsreader/standard.css";
+import { Photo } from "@/features/home/photography";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { StaffLoginForm } from "@/features/staff/login-form";
@@ -17,16 +19,14 @@ export default async function StaffLoginPage() {
   if (await currentStaff()) redirect("/admin");
   return (
     <Shell skip="Skip to staff sign in">
-      <div className="page-band">
-        <div className="container-page">
-          <h1>Staff sign in</h1>
+      <div id="details" tabIndex={-1} className="staff-entry">
+        <div className="staff-entry-view">
+          <Photo name="alpine" priority decorative sizes="100vw" />
         </div>
-      </div>
-      <div id="details" tabIndex={-1} className="container-page catalog-body">
         <div className="staff-login-panel">
+          <h1>Staff sign in</h1>
           <p className="results-note">
-            Editors and sales staff use this page. Customer accounts are not
-            part of this preview.
+            Use your Americco work email and have your authenticator ready.
           </p>
           <StaffLoginForm />
         </div>

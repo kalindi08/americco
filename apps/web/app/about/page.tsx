@@ -20,27 +20,27 @@ export default function AboutPage() {
     <Shell skip="Skip to about">
       <CompanyHero
         title="About Americco Holidays"
-        lede="A planning preview for flights, destinations and sample holidays. Nothing is booked on this site."
+        lede="From a first idea to a day-by-day route, plan your trip with Americco Holidays."
         photo="vietnam"
       />
       <div id="details" tabIndex={-1} className="container-page catalog-body">
         <div className="about-editorial">
           <section className="detail-section" aria-labelledby="story">
-            <h2 id="story">What this site does</h2>
+            <h2 id="story">How we help you plan</h2>
             <p>
-              Americco Holidays helps you explore destinations and review sample
-              holiday ideas. FastMyTrip remains responsible for booking and
-              payment. Company history, licences and commercial claims stay
-              unpublished until the owner supplies verified documents.
+              Compare routes, choose how long to spend in each place and see
+              what a similar trip might cost. Bring those choices together in a
+              request for a personal itinerary.
             </p>
           </section>
           <ol className="about-steps">
             <li>
               <span>01</span>
-              <h3>Browse a place</h3>
+              <h3>Choose a place</h3>
               <p>
-                Open a country, city or sample itinerary. Destination pages stay
-                marked as drafts until an editor checks the facts.
+                Explore the coast, the mountains or a city you’d like to get to
+                know. Check the stops on each route before deciding how many
+                days to set aside.
               </p>
             </li>
             <li>
@@ -48,12 +48,13 @@ export default function AboutPage() {
               <h3>Ask for a plan</h3>
               <p>
                 Request a quote or customize a holiday when no verified package
-                is listed. Prices and availability are not invented here.
+                is listed. Check prices and availability before making travel
+                plans.
               </p>
             </li>
             <li>
               <span>03</span>
-              <h3>Book with FastMyTrip</h3>
+              <h3>Check before booking</h3>
               <p>
                 This preview does not take payments or make reservations.
                 FastMyTrip remains the booking partner once that handoff is
@@ -64,8 +65,7 @@ export default function AboutPage() {
           <aside className="detail-card">
             <h2>Start planning</h2>
             <p>
-              Use the directory to find a country, then customize a holiday if
-              no confirmed package is published.
+              Choose a destination or tell us about a trip you’d like to make.
             </p>
             <Link href="/destinations" prefetch={false} className="text-action">
               Explore destinations <ArrowRight size={18} />

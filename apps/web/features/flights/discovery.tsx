@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { describe, partyLabel } from "../home/flights";
+import { readPlan, clearPlan } from "./planner-transfer";
 import { RouteLine } from "./route-line";
 import { FlightSearchForm } from "./search-form";
 import {
@@ -105,6 +106,15 @@ function Example({ sample, search }: { sample: Sample; search: Search }) {
             {partyLabel(search.passengers)} · {cabinNames[search.cabin]}
           </p>
           <p>Booking and payment are disabled</p>
+          <div className="handoff-unavailable">
+            <p role="status">
+              FastMyTrip handoff is unavailable. This preview cannot open a
+              booking or send passenger details.
+            </p>
+            <Button type="button" disabled>
+              Continue to FastMyTrip
+            </Button>
+          </div>
         </div>
       </div>
     </>
@@ -120,7 +130,8 @@ export function Discovery({
   previewAction: (search: Search) => Promise<Preview>;
   to?: string;
 }) {
-  const [search, setSearch] = useState(() => initialSearch(options, to));
+  const [search, setSearch] = useState(() => readPlan(options, to));
+  useEffect(clearPlan, []);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [busy, setBusy] = useState(false);
   const feedback = useRef<HTMLDivElement>(null);
@@ -146,6 +157,18 @@ export function Discovery({
   function change(next: Search) {
     setPreview(null);
     setSearch(next);
+    // Only persist the public airport prefill. Leave all private criteria out of the URL.
+    if (
+      next.destination === search.destination ||
+      !options.airports.some((item) => item.code === next.destination)
+    )
+      return;
+    const url = new URL(window.location.href);
+    if (next.destination === initialSearch(options).destination)
+      url.searchParams.delete("to");
+    else url.searchParams.set("to", next.destination);
+    if (url.href !== window.location.href)
+      window.history.replaceState(null, "", url);
   }
   async function submit(criteria: Search) {
     setPreview(null);
@@ -174,9 +197,15 @@ export function Discovery({
         submit={submit}
         busy={busy}
       />
-      <div className="flight-feedback" ref={feedback} tabIndex={-1}>
+      <div
+        className="flight-feedback container-page"
+        ref={feedback}
+        tabIndex={-1}
+      >
         {busy ? (
-          <p role="status">Checking sample routes…</p>
+          <p role="status" className="sample-pending">
+            Checking sample routes…
+          </p>
         ) : preview?.state === "sample" ? (
           <Example search={search} sample={preview.sample} />
         ) : (

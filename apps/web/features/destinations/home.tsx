@@ -1,7 +1,9 @@
+import { continentPhotos } from "./continent-photos";
 import { cache } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   Gem,
   Heart,
   Landmark,
@@ -17,11 +19,7 @@ import {
   listOffices,
 } from "@/lib/api/destinations";
 import { ideas } from "@/features/home/ideas";
-import {
-  isPhotograph,
-  Photo,
-  type Photograph,
-} from "@/features/home/photography";
+import { isPhotograph, Photo } from "@/features/home/photography";
 import { CountryFlag } from "@/features/offices/flag";
 import { OfficeMap } from "@/features/offices/map";
 import { officeSlug } from "@/features/offices/paths";
@@ -31,15 +29,14 @@ const samplePaths = new Set(
   ideas.map((idea) => `/destinations/${idea.placeSlug}`),
 );
 
-const continentPhotos: Record<string, Photograph> = {
-  asia: "japan",
-  europe: "france",
-  africa: "kenya",
-  "north-america": "canada",
-  "south-america": "peru",
-  oceania: "new-zealand",
+const captions: Record<string, string> = {
+  asia: "Mount Fuji, Japan",
+  europe: "Mont Saint-Michel, France",
+  africa: "Amboseli, Kenya",
+  "north-america": "Moraine Lake, Canada",
+  "south-america": "Machu Picchu, Peru",
+  oceania: "Milford Sound, New Zealand",
 };
-
 const interestIcons = {
   beach: Umbrella,
   luxury: Gem,
@@ -56,6 +53,7 @@ function picturedCountry(item: Card): FeaturedCountry | null {
     name: item.name,
     path: item.path,
     context: item.context,
+    summary: item.summary,
     photo: item.photo.key,
     review: item.review,
   };
@@ -101,6 +99,11 @@ export async function DestinationSections() {
     categories.state === "ok"
       ? categories.data.filter((item) => item.count > 0)
       : [];
+  for (const [list, order] of [
+    [groups, Object.keys(continentPhotos)],
+    [interests, Object.keys(interestIcons)],
+  ] as const)
+    list.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
   const branches = offices.state === "ok" ? offices.data : [];
   return (
     <>
@@ -108,13 +111,13 @@ export async function DestinationSections() {
         <section className="home-section world" aria-labelledby="world">
           <div className="container-page">
             <div className="section-heading">
-              <h2 id="world">Where to next</h2>
+              <h2 id="world">Where to next?</h2>
               <Link
                 href="/destinations"
                 prefetch={false}
                 className="text-action"
               >
-                All destinations
+                View all destinations
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>
@@ -136,8 +139,10 @@ export async function DestinationSections() {
                             </span>
                           )}
                           <span className="continent-name">
-                            {item.name}
-                            <ArrowRight size={18} aria-hidden="true" />
+                            <span>
+                              {item.name} <small>{captions[item.slug]}</small>
+                            </span>
+                            <ArrowUpRight size={20} aria-hidden="true" />
                           </span>
                         </Link>
                       </li>
@@ -151,6 +156,7 @@ export async function DestinationSections() {
                 className="interest-nav"
                 aria-label="Browse destinations by interest"
               >
+                <h3>Explore by interest</h3>
                 <ul>
                   {interests.map((item) => {
                     const Icon =
@@ -163,9 +169,12 @@ export async function DestinationSections() {
                           prefetch={false}
                           className="interest-card"
                         >
-                          <Icon size={18} aria-hidden="true" />
+                          <Icon
+                            size={34}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
                           <span>{item.name}</span>
-                          <ArrowRight size={18} aria-hidden="true" />
                         </Link>
                       </li>
                     );

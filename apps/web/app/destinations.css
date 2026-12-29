@@ -951,3 +951,228 @@ html:has(.lightbox) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.catalog-page .place-hero .review-note {
+  max-width: 60ch;
+  line-height: 1.5;
+}
+.catalog-page .place-hero .lede {
+  text-wrap: pretty;
+}
+.catalog-page .place-link:focus-visible {
+  outline-offset: 4px;
+}
+.catalog-page .office-country {
+  min-height: 3rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-page .place-name svg {
+    transition: transform 180ms var(--ease);
+  }
+  .catalog-page .place-link:is(:hover, :focus-visible) .place-name svg {
+    transform: translateX(3px);
+  }
+}
+
+.world.home-section {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  background: #fcf8f0;
+  color: #102d3d;
+}
+.world .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 1.35rem;
+}
+.world #world,
+.world .interest-nav h3 {
+  font: 600 clamp(2rem, 4vw, 3.75rem)/1.08 var(--editorial);
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.world .section-heading a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.world .continent-grid {
+  gap: 0.85rem;
+}
+.world .continent-photo {
+  aspect-ratio: 1.86;
+}
+.world .continent-name {
+  padding: 3.5rem 1.2rem 1.1rem;
+  align-items: end;
+  background: linear-gradient(transparent, #03192edb 70%);
+  font: 550 clamp(1.3rem, 2.2vw, 2rem)/1.06 var(--editorial);
+}
+.world .continent-name small {
+  display: block;
+  font: 400 0.84rem/1.4 var(--font-sans, sans-serif);
+  margin-top: 0.3rem;
+}
+.world .continent-name svg {
+  background: #fff;
+  border-radius: 50%;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.52rem;
+  color: #005e60;
+}
+.world .interest-nav {
+  margin-top: 2.6rem;
+}
+.world .interest-nav ul {
+  margin-top: 1.2rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.world .interest-card {
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  text-align: center;
+  justify-items: center;
+  align-content: center;
+  color: #102d3d;
+  background: #deedf5;
+  font-weight: 550;
+  line-height: 1.15;
+  height: 100%;
+  padding: 1rem 0.55rem;
+  box-shadow: 0 4px 12px #09253508;
+  border: 0;
+}
+.world .interest-card svg {
+  color: #005e60;
+  transition: transform 0.25s;
+}
+.world .interest-nav li:nth-child(2) a {
+  background: #faeddc;
+}
+.world .interest-nav li:nth-child(3) a {
+  background: #e0ede4;
+}
+.world .interest-nav li:nth-child(4) a {
+  background: #eae4ef;
+}
+.world .interest-nav li:nth-child(5) a {
+  background: #f6e1df;
+}
+.world .interest-nav li:nth-child(6) a {
+  background: #e7eadc;
+}
+.world .interest-nav li:nth-child(2) svg {
+  color: #895415;
+}
+.world .interest-nav li:nth-child(4) svg {
+  color: #533c74;
+}
+.world .interest-nav li:nth-child(5) svg {
+  color: #983944;
+}
+.world .continent-card,
+.world .interest-card {
+  transition:
+    translate 0.25s,
+    scale 0.15s,
+    box-shadow 0.25s;
+}
+.world .continent-card img {
+  transition: transform 0.5s;
+}
+@media (hover: hover) {
+  .world .continent-card:hover,
+  .world .interest-card:hover {
+    translate: 0 -3px;
+    box-shadow: 0 7px 16px #09253514;
+  }
+  .world .continent-card:hover img {
+    transform: scale(1.06);
+  }
+  .world .continent-card:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .world .interest-card:hover svg {
+    transform: scale(1.12);
+  }
+}
+.world :is(.continent-card, .interest-card):active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .world nav li {
+      animation: world-enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+    .world nav li:nth-child(3n + 2) {
+      animation-range: entry 4% entry 29%;
+    }
+    .world nav li:nth-child(3n) {
+      animation-range: entry 8% entry 33%;
+    }
+    @keyframes world-enter {
+      from {
+        opacity: 0.45;
+        transform: translateY(10px);
+      }
+    }
+  }
+}
+@media (max-width: 990px) {
+  .world .interest-nav ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .world .continent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .world .section-heading {
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .world .section-heading a {
+    font-size: 0.78rem;
+    gap: 0.18rem;
+  }
+  .world #world,
+  .world .interest-nav h3 {
+    font-size: clamp(1.45rem, 6.6vw, 2.1rem);
+  }
+  .world .continent-grid,
+  .world .interest-nav ul {
+    gap: 0.55rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .world .continent-photo {
+    aspect-ratio: 1.42;
+  }
+  .world .continent-name {
+    font-size: clamp(0.99rem, 4.25vw, 1.32rem);
+    padding: 2.5rem 0.55rem 0.7rem;
+  }
+  .world .continent-name small,
+  .world .continent-name svg {
+    display: none;
+  }
+  .world .interest-nav {
+    margin-top: 1.65rem;
+  }
+  .world .interest-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    text-align: left;
+    justify-items: start;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    padding: 0.8rem 0.6rem;
+  }
+  .world .interest-card svg {
+    width: 26px;
+  }
+}

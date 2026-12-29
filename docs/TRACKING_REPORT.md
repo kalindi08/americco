@@ -5,6 +5,10 @@
 **Live site:** `main` `bc45e66`  
 **Purpose:** One file that records everything tracked in the permanent tracking pass, and everything asked in the 26 December 2026 tracking prompt.
 
+See the [27 December dock follow-up](handoffs/cursor.md#dock-follow-up) for the current desktop and mobile behavior.
+
+The subsequent [storefront review](handoffs/cursor.md#storefront-fixes-and-inner-pages--26-dec-2026) is recorded in the primary checkout. See [current progress](PROJECT_STATUS.md) and the [local screenshot gallery](audit/storefront-review.html).
+
 This report is a snapshot. The live source-of-truth files remain:
 
 | Prompt file | Canonical location | Role |

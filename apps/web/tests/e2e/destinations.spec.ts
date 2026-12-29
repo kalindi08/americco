@@ -59,6 +59,12 @@ test("GEO-01 directory filters live in the URL and can be cleared", async ({
     page.getByRole("heading", { name: "192 destinations" }),
   ).toBeVisible();
   const region = page.getByLabel("Region", { exact: true });
+  const tile = page.getByRole("button", { name: "Asia", exact: true });
+  await tile.click();
+  await expect(tile).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Continent")).toHaveValue("asia");
+  await tile.click();
+  await expect(page.getByLabel("Continent")).toHaveValue("");
   await page.getByLabel("Continent").selectOption("europe");
   await expect(region).toHaveCount(0);
   await page.getByLabel("Continent").selectOption("asia");
@@ -222,7 +228,7 @@ test("GEO-01 homepage curates destinations without fake numbers", async ({
   await page.goto("/");
   const world = page.getByRole("region", { name: "Where to next" });
   await expect(
-    world.getByRole("link", { name: "Asia", exact: true }),
+    world.getByRole("link", { name: /^Asia(?: Mount Fuji, Japan)?$/ }),
   ).toHaveAttribute("href", "/destinations/region/asia");
   await expect(
     world.getByRole("link", { name: "Beach holidays", exact: true }),

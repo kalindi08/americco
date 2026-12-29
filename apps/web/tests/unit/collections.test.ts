@@ -1,3 +1,4 @@
+import { selectLocalPackages } from "../../features/catalog/local-selection";
 import { describe, expect, it } from "vitest";
 import {
   collectionHref,
@@ -89,5 +90,44 @@ describe("package collections", () => {
         readCollectionFilters("trending", { q: "Bali", sort: "duration" }),
       ),
     ).toBe("/packages/trending?q=Bali&sort=duration");
+  });
+});
+
+describe("local itinerary preview", () => {
+  const trips = Array.from({ length: 25 }, (_, i) => ({
+    ...sample("trip-" + i, ["india"]),
+    title: i === 0 ? "Jaipur at dawn" : "Delhi stay",
+    duration_days: i + 1,
+    indication: {
+      amount_minor: 12000,
+      basis: "per_person" as const,
+      currency: "INR" as const,
+      fx_date: null,
+      duration_days: 3,
+      checked_at: "2026-12-27",
+    },
+  }));
+  const base = readCollectionFilters("india", {});
+  it("keeps every itinerary reachable across pages", () => {
+    const all = [1, 2, 3].flatMap(
+      (page) => selectLocalPackages(trips, { ...base, page }).items,
+    );
+    expect(all).toEqual(trips);
+    expect(
+      selectLocalPackages(trips, { ...base, country: "israel" }).total,
+    ).toBe(0);
+  });
+  it("matches search and duration without treating comparisons as sale fares", () => {
+    const result = selectLocalPackages(trips, {
+      ...base,
+      q: "JAIPUR",
+      length: "1-4",
+    });
+    expect(result.items).toEqual([trips[0]]);
+    expect(result.priced).toBe(false);
+    expect(selectLocalPackages(trips, { ...base, minPrice: 1 }).total).toBe(0);
+    expect(selectLocalPackages(trips, { ...base, length: "5-7" }).total).toBe(
+      3,
+    );
   });
 });

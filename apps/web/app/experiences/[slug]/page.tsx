@@ -1,3 +1,5 @@
+import { Pager } from "@/features/catalog/pager";
+import { pageSize } from "@/features/catalog/model";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -41,7 +43,9 @@ export async function generateMetadata({
 
 export default async function ExperiencePage({
   params,
+  searchParams,
 }: {
+  searchParams: Promise<{ page?: string }>;
   params: Promise<{ slug: string }>;
 }) {
   await connection();
@@ -50,6 +54,11 @@ export default async function ExperiencePage({
   const experience = experienceBySlug(slug);
   if (!experience) notFound();
   const packages = await loadExperiencePackages(experience);
+  const requested = Number((await searchParams).page);
+  const page =
+    Number.isSafeInteger(requested) && requested > 0
+      ? Math.min(requested, Math.ceil(packages.length / pageSize) || 1)
+      : 1;
   const enquire = experienceCustomizeHref(experience);
   return (
     <Shell skip="Skip to experience">
@@ -63,16 +72,30 @@ export default async function ExperiencePage({
         {packages.length ? (
           <section aria-labelledby="experience-packages">
             <h2 id="experience-packages">
-              {packages.length} published{" "}
+              {packages.length}{" "}
+              {packages.some((item) => item.indication) ? "" : "published "}
               {packages.length === 1 ? "holiday" : "holidays"}
             </h2>
-            <PackageCards list={packages} />
+            <PackageCards
+              list={packages.slice((page - 1) * pageSize, page * pageSize)}
+            />
+            <Pager
+              page={page}
+              limit={pageSize}
+              total={packages.length}
+              href={(n) =>
+                "/experiences/" +
+                slug +
+                (n === 1 ? "" : "?page=" + n) +
+                "#experience-packages"
+              }
+            />
           </section>
         ) : (
           <div className="recovery-panel" role="status">
             <p>
-              No published packages match this experience yet. Research drafts
-              stay hidden until an editor approves them.
+              No published packages match this experience yet. Tell us about
+              your dates and the places you have in mind.
             </p>
             <div className="recovery-actions">
               <Link href={enquire} prefetch={false} className="quote-primary">

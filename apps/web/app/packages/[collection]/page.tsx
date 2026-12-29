@@ -1,3 +1,4 @@
+import { Pager } from "@/features/catalog/pager";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -83,6 +84,24 @@ export default async function CollectionListing({
           destinations={destinations}
           priced={result.state === "ok" && !!result.data.priced}
         />
+        {(query.adults || query.month) && (
+          <p className="results-note">
+            Trip preferences ·{" "}
+            {[
+              query.month &&
+                new Intl.DateTimeFormat("en-IN", {
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                }).format(new Date(query.month + "-01")),
+              query.adults &&
+                query.adults + " " + (query.adults === 1 ? "adult" : "adults"),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            . Dates and group availability require confirmation.
+          </p>
+        )}
         <section
           id="results"
           tabIndex={-1}
@@ -146,29 +165,12 @@ export default async function CollectionListing({
                   </div>
                 </div>
               )}
-              {result.data.total > result.data.limit && (
-                <nav className="pager" aria-label="Pages">
-                  {query.page > 1 && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={collectionHref({ ...query, page: query.page - 1 })}
-                    >
-                      Previous page
-                    </Link>
-                  )}
-                  {result.data.offset + result.data.limit <
-                    result.data.total && (
-                    <Link
-                      prefetch={false}
-                      className="text-action"
-                      href={collectionHref({ ...query, page: query.page + 1 })}
-                    >
-                      Next page
-                    </Link>
-                  )}
-                </nav>
-              )}
+              <Pager
+                page={query.page}
+                total={result.data.total}
+                limit={result.data.limit}
+                href={(page) => collectionHref({ ...query, page })}
+              />
             </>
           ) : (
             <>

@@ -4,7 +4,15 @@ import { shift, type Problems } from "./flights";
 export const stayLimits = { rooms: 5, adults: 10, children: 6, nights: 30 };
 export const busLimits = { seats: 6 };
 
+export const stayTypes = ["All stays", "Hotels", "Resorts", "Villas"] as const;
+export const busTypes = [
+  "AC Sleeper",
+  "AC Seater",
+  "Non-AC Sleeper",
+  "Non-AC Seater",
+] as const;
 export type Stay = {
+  stayType?: (typeof stayTypes)[number];
   city: string;
   checkIn: string;
   checkOut: string;
@@ -12,7 +20,14 @@ export type Stay = {
   adults: number;
   children: number;
 };
-export type Ride = { from: string; to: string; date: string; seats: number };
+export type Ride = {
+  from: string;
+  to: string;
+  date: string;
+  seats: number;
+  back?: string;
+  busType?: string;
+};
 
 export function plannedStay(today: string): Stay {
   return {
@@ -88,6 +103,8 @@ export function checkRide(ride: Ride, today: string): Problems {
   if (!ride.date) problems["bus-date"] = "Add a travel date.";
   else if (ride.date < today)
     problems["bus-date"] = "The travel date has already passed.";
+  if (ride.back !== undefined && (!ride.back || ride.back < ride.date))
+    problems["bus-back"] = "Choose a return on or after departure.";
   if (ride.seats < 1 || ride.seats > busLimits.seats)
     problems["bus-seats"] = `Plan for ${busLimits.seats} passengers or fewer.`;
   return problems;

@@ -2,6 +2,8 @@
 
 import { useState, type KeyboardEvent } from "react";
 import { MapPin } from "lucide-react";
+import { Scenery, placePhoto } from "../home/ticket";
+import type { Photograph } from "../home/photography";
 import { Cell } from "../flights/fields";
 import { matchPlaces, region, type Place } from "./suggest";
 
@@ -14,6 +16,7 @@ export function PlaceField<T extends Place>({
   change,
   problem,
   kind = "airport",
+  scene,
 }: {
   id: string;
   label: string;
@@ -22,6 +25,7 @@ export function PlaceField<T extends Place>({
   change: (code: string) => void;
   problem?: string;
   kind?: "airport" | "city";
+  scene?: Photograph;
 }) {
   const [query, setQuery] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -78,6 +82,12 @@ export function PlaceField<T extends Place>({
       invalid={!!problem}
       className="airport-field"
     >
+      {scene && (
+        <Scenery
+          name={placePhoto(selected, scene)}
+          editing={query !== null && open}
+        />
+      )}
       <input
         id={id}
         type="text"
@@ -96,7 +106,16 @@ export function PlaceField<T extends Place>({
         aria-describedby={problem ? `${id}-problem` : `${id}-detail`}
         className="trip-value"
         value={query ?? selected?.city ?? ""}
-        placeholder={airport ? "Type a city or country" : "Type a place"}
+        data-long={(query ?? selected?.city ?? "").length > 10 || undefined}
+        placeholder={
+          scene
+            ? id === "stay-city"
+              ? "Choose a destination"
+              : "Choose city"
+            : airport
+              ? "Type a city or country"
+              : "Type a place"
+        }
         onFocus={(e) => e.target.select()}
         onKeyDown={keys}
         onChange={(e) => {
@@ -116,15 +135,41 @@ export function PlaceField<T extends Place>({
         }}
       />
       <span className="trip-detail" id={`${id}-detail`}>
-        {selected
-          ? airport
-            ? `${selected.code}, ${selected.name}`
-            : region(selected)
-          : airport
-            ? "City, state, country or airport code"
-            : "City, state or country"}
+        {scene && open && !matches.length ? (
+          <span role="status">
+            {airport
+              ? "No matching airports. Try a city or code."
+              : "No matching places. Try another city."}
+          </span>
+        ) : scene && selected ? (
+          airport ? (
+            <>
+              <b className="iata">{selected.code}</b>
+              <span className="sr-only">, </span>
+              <span>{selected.name}</span>
+            </>
+          ) : (
+            <>
+              <MapPin size={17} aria-hidden="true" />
+              {region(selected)}
+            </>
+          )
+        ) : selected ? (
+          airport ? (
+            `${selected.code}, ${selected.name}`
+          ) : (
+            region(selected)
+          )
+        ) : airport ? (
+          "City, state, country or airport code"
+        ) : (
+          "City, state or country"
+        )}
       </span>
-      <div className="airport-menu" hidden={!open}>
+      <div
+        className="airport-menu"
+        hidden={!open || (!!scene && !matches.length)}
+      >
         <ul role="listbox" id={list} aria-label={`${label} ${noun}`}>
           {matches.map((item, index) => (
             <li
@@ -148,7 +193,7 @@ export function PlaceField<T extends Place>({
           ))}
         </ul>
         <p role="status" className={matches.length ? "sr-only" : undefined}>
-          {!open
+          {!open || (scene && !matches.length)
             ? null
             : matches.length
               ? `${matches.length} matching ${noun}`

@@ -8,6 +8,7 @@ import {
   readDirectory,
 } from "../../features/destinations/model";
 import {
+  customizeCountries,
   getCity,
   getCountry,
   listCountries,
@@ -122,6 +123,31 @@ describe("destination directory filters", () => {
 });
 
 describe("destination API reads", () => {
+  it("keeps valid destination choices when a later directory page fails", async () => {
+    const fetch = respond(429, {});
+    fetch.mockResolvedValueOnce(
+      Response.json({ items: [card], total: 25, offset: 0, limit: 24 }),
+    );
+    expect(await customizeCountries()).toMatchObject({
+      state: "ok",
+      partial: true,
+      data: [card],
+    });
+  });
+  it("uses available holiday countries when the directory is rate limited", async () => {
+    const fetch = respond(200, {
+      items: [card],
+      total: 1,
+      offset: 0,
+      limit: 24,
+    });
+    fetch.mockResolvedValueOnce(Response.json({}, { status: 429 }));
+    expect(await customizeCountries()).toMatchObject({
+      state: "ok",
+      partial: true,
+      data: [card],
+    });
+  });
   it("requests countries with validated parameters", async () => {
     const fetch = respond(200, {
       items: [card],

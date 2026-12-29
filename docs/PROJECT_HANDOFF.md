@@ -1,20 +1,60 @@
 # Project handoff
 
-**Last updated:** 26 December 2026, 21:05 IST  
+## 29 December 2026 · Americco pilgrimage brochures
+
+Open /packages/pilgrimage on port 3100. The first three cards use owner brochures. Website booking remains off. The dated price references for research packages are separate. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
+
+## 29 December 2026 · Catalogue screenshot follow-up
+
+The rebuilt preview runs at http://127.0.0.1:3100. Check /destinations, /holidays, /destinations/india and the embedded Bali trip planner. Keep local research data restricted to the preview. Route image choices are keyed by package slug. [Verification and screenshots](handoffs/cursor.md#catalogue-screenshot-follow-up).
+
+## 29 December 2026 · Responsive UI review
+
+Local preview uses port 3100 and development_mock. Review the desktop and phone gallery, then check the selection sheets and itinerary on physical devices. Keep the existing homepage widget separate from the dedicated flights page. [Report and local evidence](UI_REFERENCE_REVIEW.md).
+
+29 December 2026. Review the WEB-02 cover on [localhost](http://127.0.0.1:3100/). To see the intro, use a fresh session without a URL fragment or reduced motion. The mobile artwork and desktop original are separate files. [Cover and intro evidence](handoffs/cursor.md#cover-and-mobile-intro).
+
+28 December 2026. The Plan a trip picker is ready for local review. The dock opens the six choices and offers Customize your trip for the existing enquiry. Footer links still lead to /customize. [Picker evidence](handoffs/cursor.md#travel-style-picker).
+
+28 December 2026 · UX-05. VERIFIED locally. The flight planner airplane follows the dotted route and stays centered with reduced motion. [Chrome evidence](handoffs/cursor.md#flight-route-motion).
+
+28 December 2026. Use [the local planner](http://127.0.0.1:3100/) for the four approved reference designs. Test flight filters on the development mock. Travel month and group size are preferences. [Planner evidence](handoffs/cursor.md#four-service-planner).
+
+28 December 2026. Use [the review storefront](http://127.0.0.1:3100/holidays) and the authenticated staff overview for the approved display scope. See [before and after](audit/interior-review.html) and [68 passing Chrome checks](audit/verified-control.log). Keep direct contact alternatives. Check distinct-request quota exhaustion before release. [Interior review](handoffs/cursor.md#interior-review-and-local-approval).
+
+28 December 2026. Keep the generated preview snapshot current with the exporter. Its format now includes both research rows and per-person sample references. Local API 8000 and web 3100 were restarted. [INR evidence](handoffs/cursor.md#per-person-inr-comparisons).
+
+27 December 2026. Local customer review is enabled on port 3100. The website merges a display-only snapshot with published holidays. Regenerate the file after research edits. Keep it out of deployments. [Local storefront evidence](handoffs/cursor.md#local-storefront-catalogue).
+
+27 December 2026. The searchable review includes the protected Jerusalem reference and 800 gallery credits. The ordinary startup seed is insert-only for research. Local review uses the americco-review-api container on port 8000 and the web production build on port 3100. The regular Compose API remains stopped. [Catalogue report](PACKAGE_CATALOGUE_REPORT.md) and [handoff](handoffs/cursor.md#market-research-and-photo-credits).
+
+27 December 2026. Removed the four homepage and footer playback buttons. [Local marquee checks](handoffs/cursor.md#marquee-controls) passed in Chrome.
+
+**26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished research drafts and a fail-closed partner adapter on local `main`. See [session evidence](handoffs/cursor.md#active-work).
+
+**Last updated:** 28 December 2026<br>
 **Reviewer audience:** owner or later developer. No secrets, credentials, customer data or environment values are recorded here.
 
 ## Overview
 
-Americco Holidays is a guest-first travel storefront for [americcoholidays.com](https://americcoholidays.com). FastMyTrip remains the parent booking platform. The live site is a noindex preview on `main` `bc45e66`. Local work in `C:\Projects\americco-cursor` on `feat/M1-functional-foundation` is uncommitted and ahead of `main`.
+Americco Holidays is a guest-first travel storefront for [americcoholidays.com](https://americcoholidays.com). FastMyTrip remains the parent booking platform. The live site is a noindex preview on `bc45e66`. Local checkout `C:\Projects\americco` is `main` `9120313` with uncommitted storefront, catalogue and FastMyTrip work.
 
-Current phase: local REVIEW after compact homepage search. Client Phase 9.2 is not started. Overall verified completion is 114 / 255 = 44.7%. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Current phase: local REVIEW after the unpublished catalogue expansion and public FastMyTrip discovery. Client Phase 9.2 is not started. Overall verified completion is 126 / 255 = 49.4% after the storefront checks. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Dock follow-up on 27 December
+
+[Desktop recording](audit/dock-desktop.webm) and [mobile recording](audit/dock-mobile.webm) are local to this checkout. The revised preview on port 3100 passed 19 Chrome dock tests and all 30 pointer transitions. Below 992 px the five shortcuts include a raised Support button with Call inside. Physical device checks and verified phone numbers remain open. [Dock verification](handoffs/cursor.md#dock-follow-up).
+
+## Storefront review on 26 December
+
+The local comparison used Next on 3100 against the Compose baseline on 3200. [Screenshot review](audit/storefront-review.html) and logs are local only. [Handoff evidence](handoffs/cursor.md#storefront-fixes-and-inner-pages--26-dec-2026) covers the recorded intro overlap, same-page logo, destination links, dock, footer and inner pages. Replace mock affiliations before launch. The live preview has not changed.
 
 ## Stack
 
 - Frontend: Next.js 16 App Router, React 19, TypeScript, Tailwind, shadcn/Radix
 - API: FastAPI, Pydantic, Uvicorn
 - Data: PostgreSQL, SQLAlchemy, Alembic, Redis
-- Local run: Docker Compose. Cursor stack uses project `americco-cursor`, web 3200, API 8100
+- Local run: Docker Compose project `americco-local`, web 3200, API 8100
 - Production: Hostinger VPS, Compose behind Caddy, TLS
 
 Exact local commands are in [README.md](../README.md). Production steps are in [DEPLOY.md](DEPLOY.md).
@@ -33,8 +73,9 @@ Modular monolith. Next.js is presentation. FastAPI owns validated business data.
 | Client Phases 1–8 and 8.5 | Implemented locally on 3200 |
 | Client Phase 9.1 | Public-page audit and redesign implemented locally. Homepage identity unchanged |
 | Compact homepage search | Local checks passed. Owner review open |
+| Catalogue | 200 unpublished research drafts. Staff preview verified locally. Owner review pending |
 | Client Phases 9.2–9.10 | Not started |
-| FastMyTrip handoff | Blocked on DISC-01 |
+| FastMyTrip handoff | Blocked on DISC-01. Public discovery recorded. Adapter remains fail-closed |
 
 ## Client requirements
 
@@ -42,9 +83,9 @@ The full inventory is [CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md). Missing 
 
 ## Frontend
 
-Live homepage: Flights-first hero, service tabs, destination deck, six labelled sample journeys, owner logo. Local 3200 also has collections, Explore by Experience, redesigned inner pages, a six-action dock and compact homepage search. Call and WhatsApp stay inactive until verified numbers exist. Sample affiliation and payment marks stay labelled locally and are coded to hide in production. A production browser pass of that hiding is not recorded.
+Live homepage: Flights-first hero, service tabs, destination deck, six labelled sample journeys, owner logo. The local development build also has collections, Explore by Experience, redesigned inner pages, six desktop dock actions and compact homepage search. Call and WhatsApp offer alternate contact paths until verified numbers exist. Local production mode shows owner-confirmed membership names and general payment categories.
 
-Homepage search after the compact pass: Review trip stays on a 1280×720 first screen. Airport suggestions paint above homepage marquees. Featured destination cards open the sample itinerary or country page.
+Homepage search after the compact pass: Review trip stays on a 1280×720 first screen. Airport suggestions paint above homepage marquees. Featured destinations open a compact [preview](handoffs/cursor.md#featured-destination-previews) first. Only View destination opens the corresponding page.
 
 ## Backend
 
@@ -52,7 +93,7 @@ Public catalogue reads are published-only. Enquiry intake encrypts contact field
 
 ## Database
 
-Owner / `main` stack historically Alembic `0004`. Cursor worktree Alembic head is `0015` (`0001`–`0015` present). Migrations are additive. 192 countries, 85 cities and 3 attractions remain `review`. 17 research packages stay unpublished. Six labelled sample packages remain the public catalogue.
+Local `main` Alembic head is `0016`. Live site remains earlier. Migrations are additive. 192 countries, 85 cities and 3 attractions remain `review`. 200 research packages stay unpublished drafts. Six labelled sample packages remain the public catalogue.
 
 ## Admin and auth
 
@@ -60,7 +101,7 @@ Staff MFA, sessions, RBAC, package review, destination review and a masked enqui
 
 ## Payments and booking
 
-Americco does not take customer payments and does not implement a payment gateway. Booking review, FastMyTrip redirect and parent status are blocked. Browser return must never confirm a booking. Sample payment marks are labelled previews, not accepted methods.
+Americco does not take customer payments and does not implement a payment gateway. Booking review, FastMyTrip redirect and parent status are blocked. Browser return must never confirm a booking. The six categories describe general options. Availability by channel, brand and currency is unverified.
 
 ## Content
 
@@ -72,7 +113,7 @@ Local field encryption uses AES-256-GCM with a local key. KMS, rotation, retenti
 
 ## Tests
 
-Recorded local evidence lives in the Cursor handoff and the Phase 1–8 / 9.1 reports. Recent compact-homepage checks: lint, typecheck, Compose rebuild on 3200, homepage/marquee/dock Playwright 48/48, and browser confirmation of Review trip, airport stacking, featured cards and homepage dock. Physical devices remain unverified. This tracking pass ran no application tests because no application code changed.
+Recorded local evidence lives in the Cursor handoff and the Phase 1–8 / 9.1 reports. Recent compact-homepage checks: lint, typecheck, Compose rebuild on 3200, homepage/marquee/dock Playwright 48/48, and browser confirmation of Review trip, airport stacking, featured cards and homepage dock. Physical devices remain unverified. The subsequent storefront pass passed 41 and 26 targeted Chrome checks across two runs.
 
 ## Deployment
 
@@ -95,6 +136,8 @@ Live preview is `bc45e66`, noindex, enquiries off. Local 3200 is uncommitted. Fu
 4. Floating dock redesign, then scroll/hover fixes
 5. Compact homepage search, airport stacking and featured-card checks
 6. Permanent tracking documents
+7. Unpublished catalogue pilot with staff preview
+8. Public FastMyTrip discovery and fail-closed adapter foundation
 
 ## Pending work
 

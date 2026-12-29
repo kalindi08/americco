@@ -1,0 +1,32 @@
+.flight-arc {
+  color: #005e60;
+  width: 100%;
+  overflow: visible;
+}
+.flight-arc .arc-jet {
+  transform: translate(100px, 16.5px);
+  animation: arc-flight 1.2s ease-out;
+}
+.flight-arc .arc-ink {
+  animation: arc-trail 0.9s ease-out;
+}
+@keyframes arc-trail {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes arc-flight {
+  0% {
+    transform: translate(6px, 51px) rotate(-34deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(53px, 25px) rotate(-19deg);
+  }
+}

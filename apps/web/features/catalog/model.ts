@@ -22,7 +22,7 @@ export const lengthNames = {
   "8-plus": "8+ days",
 } as const;
 export type Length = keyof typeof lengthNames;
-const lengthDays: Record<Length, [number, number | null]> = {
+export const lengthDays: Record<Length, [number, number | null]> = {
   "1-4": [1, 4],
   "5-7": [5, 7],
   "8-plus": [8, null],
@@ -44,7 +44,49 @@ export type Price = {
   valid_until: string;
   verified_at: string;
 };
+export type MarketReference = {
+  amount_minor: number;
+  currency: "INR";
+  basis: "per_person";
+  duration_days: number | null;
+  checked_at: string;
+  fx_date: string | null;
+};
+
+const rupees = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
+export function referenceAmount(ref: MarketReference) {
+  return rupees.format(ref.amount_minor / 100) + " / person";
+}
+
+// Owner brochure rates have no validity window or inventory feed.
+export type GroupTour = {
+  adultINR: number;
+  childINR: number;
+  countries: string[];
+  groupSize?: number;
+  programme: string[];
+};
+
+export function brochureAmount(inr: number) {
+  return rupees.format(inr);
+}
+
+export function visitsCountry(item: PackageSummary, slug: string) {
+  return (
+    item.groupTour?.countries.includes(slug) ??
+    item.destination.path.split("/")[2] === slug
+  );
+}
+
 export type PackageSummary = {
+  groupTour?: GroupTour;
+  indication?: MarketReference;
+  interests?: string[];
   slug: string;
   title: string;
   destination: { name: string; country: string; path: string };
@@ -59,12 +101,37 @@ export type PackageSummary = {
   categories: Category[];
   featured: boolean;
 };
+export type ItineraryDay = {
+  photo?: Photograph | null;
+  day: number;
+  title: string;
+  description: string | null;
+  location?: string | null;
+  activities?: string[];
+  optional_activities?: string[];
+  meals?: string | null;
+  accommodation?: string | null;
+};
+export type PackageFaq = { question: string; answer: string };
 export type PackageDetail = PackageSummary & {
+  references?: MarketReference[];
   overview: string;
-  itinerary: { day: number; title: string; description: string | null }[];
+  itinerary: ItineraryDay[];
   photos: Photo[];
   inclusions: string[];
   exclusions: string[];
+  duration_nights?: number | null;
+  short_description?: string | null;
+  start_place?: string | null;
+  end_place?: string | null;
+  route?: string | null;
+  highlights?: string[];
+  accommodation?: string | null;
+  meals?: string | null;
+  transport?: string | null;
+  optional_activities?: string[];
+  seasonal?: string | null;
+  faqs?: PackageFaq[];
 };
 export type Page<T> = {
   items: T[];
@@ -123,7 +190,9 @@ export function readFilters(params: Params): Filters {
   const style = one("style");
   const length = one("length");
   const page = Number(one("page") || "1");
+  const q = one("q").replace(/\s+/g, " ").trim().slice(0, 80);
   return {
+    ...(q && !/[\u0000-\u001f]/.test(q) ? { q } : {}),
     country: isSlug(country) ? country : "",
     style: Object.hasOwn(styleNames, style) ? (style as Style) : "",
     length: Object.hasOwn(lengthNames, length) ? (length as Length) : "",
@@ -136,6 +205,7 @@ export function filterQuery(filters: Filters): URLSearchParams {
   if (filters.country) query.set("country", filters.country);
   if (filters.style) query.set("style", filters.style);
   if (filters.length) query.set("length", filters.length);
+  if (filters.q) query.set("q", filters.q);
   if (filters.page > 1) query.set("page", String(filters.page));
   return query;
 }

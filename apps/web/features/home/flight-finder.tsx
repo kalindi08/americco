@@ -1,14 +1,28 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeftRight, Plus, Trash2 } from "lucide-react";
+import {
+  Plane,
+  ArrowRight,
+  CalendarDays,
+  UsersRound,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import Link from "next/link";
+import { transferPlan } from "../flights/planner-transfer";
+import { TicketField, Nights, RouteBridge } from "./ticket";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { AskExpert, askDescription, askTitle } from "../enquiry/ask-expert";
 import { EnquiryForm } from "../enquiry/enquiry-form";
 import { flightEnquiry } from "../enquiry/model";
 import { DateField, TravellerField } from "../flights/fields";
-import { RouteLine } from "../flights/route-line";
+import { FlightArc, airportPhoto } from "../flights/flight-art";
+import { RouteCredit } from "../catalog/route-credit";
+import { Photo } from "./photography";
+import { PlaneTakeoff, PlaneLanding, CheckCircle, Pencil } from "lucide-react";
+import "./air-review.css";
 import { PlaceField } from "../search/place-field";
 import {
   airport,
@@ -50,6 +64,7 @@ function Place({
     <PlaceField
       id={id}
       label={label}
+      scene={id.endsWith("-from") ? "mountains" : "islands"}
       items={airports}
       code={value}
       problem={problem}
@@ -78,6 +93,21 @@ export function FlightFinder({
   const last = legs[legs.length - 1]!;
   const place = airport(last.to)?.place ?? null;
 
+  const panorama = airportPhoto(airport(last.to));
+  const swipeStart = useRef<number | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  function dismiss() {
+    if (ask || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      close();
+      return;
+    }
+    if (leaving) return;
+    setLeaving(true);
+    window.setTimeout(() => {
+      setLeaving(false);
+      close();
+    }, 240);
+  }
   function leg(index: number, change: Partial<Leg>) {
     setTrip((current) => ({
       ...current,
@@ -116,21 +146,44 @@ export function FlightFinder({
         submit();
       }}
     >
-      <fieldset className="trip-kind">
-        <legend className="sr-only">Trip type</legend>
-        {kinds.map(([kind, name]) => (
-          <label key={kind}>
-            <input
-              type="radio"
-              name="trip-kind"
-              value={kind}
-              checked={trip.kind === kind}
-              onChange={() => setTrip((current) => withKind(current, kind))}
-            />
-            {name}
-          </label>
-        ))}
-      </fieldset>
+      <div className="ticket-options">
+        <fieldset className="trip-kind">
+          <legend className="sr-only">Trip type</legend>
+          {kinds.map(([kind, name]) => (
+            <label key={kind}>
+              <input
+                type="radio"
+                name="trip-kind"
+                value={kind}
+                checked={trip.kind === kind}
+                onChange={() => setTrip((current) => withKind(current, kind))}
+              />
+              {name}
+            </label>
+          ))}
+        </fieldset>
+        <label className="direct-check">
+          <input
+            type="checkbox"
+            checked={!!trip.directOnly}
+            onChange={(e) => setTrip({ ...trip, directOnly: e.target.checked })}
+          />
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7" pathLength="1" />
+          </svg>
+          Non-stop only
+        </label>
+        {!multi && (
+          <Link
+            href="/flights"
+            prefetch={false}
+            onNavigate={() => transferPlan(trip)}
+            className="planner-link"
+          >
+            Try flight search <ArrowRight size={15} />
+          </Link>
+        )}
+      </div>
       {legs.map((item, i) => (
         <div key={i} className={multi ? "trip-row multi" : "trip-row"}>
           <div className="trip-route">
@@ -141,18 +194,14 @@ export function FlightFinder({
               problem={problems[`leg-${i}-from`]}
               change={(from) => leg(i, { from })}
             />
-            <button
-              type="button"
-              className="swap"
-              aria-label={
+            <RouteBridge
+              label={
                 multi
                   ? `Swap cities for flight ${i + 1}`
                   : "Swap departure and arrival cities"
               }
-              onClick={() => leg(i, { from: item.to, to: item.from })}
-            >
-              <ArrowLeftRight size={18} />
-            </button>
+              onSwap={() => leg(i, { from: item.to, to: item.from })}
+            />
             <Place
               id={`leg-${i}-to`}
               label={multi ? `Flight ${i + 1} to` : "To"}
@@ -161,76 +210,98 @@ export function FlightFinder({
               change={(to) => leg(i, { to })}
             />
           </div>
-          <DateField
-            id={`leg-${i}-date`}
-            label={multi ? "Date" : "Departure"}
-            value={item.date}
-            min={i > 0 ? (trip.legs[i - 1]?.date ?? today) : today}
-            problem={problems[`leg-${i}-date`]}
-            change={(date) => leg(i, { date })}
-          />
-          {i === 0 &&
-            !multi &&
-            (trip.kind === "round" ? (
+          <div className="ticket-fields">
+            <TicketField icon={CalendarDays}>
               <DateField
-                id="back"
-                label="Return"
-                value={trip.back}
-                min={first.date || today}
-                problem={problems.back}
-                change={(back) => setTrip((current) => ({ ...current, back }))}
+                id={`leg-${i}-date`}
+                label={multi ? "Date" : "Departure"}
+                value={item.date}
+                min={i > 0 ? (trip.legs[i - 1]?.date ?? today) : today}
+                problem={problems[`leg-${i}-date`]}
+                change={(date) => leg(i, { date })}
               />
+            </TicketField>
+            {!multi && (
+              <Nights
+                start={first.date}
+                end={trip.kind === "round" ? trip.back : ""}
+              />
+            )}
+            {!multi && (
+              <TicketField icon={CalendarDays}>
+                {trip.kind === "round" ? (
+                  <DateField
+                    id="back"
+                    label="Return"
+                    value={trip.back}
+                    min={first.date || today}
+                    problem={problems.back}
+                    change={(back) =>
+                      setTrip((current) => ({ ...current, back }))
+                    }
+                  />
+                ) : (
+                  <div className="trip-cell trip-date">
+                    <span className="trip-label" aria-hidden="true">
+                      Return
+                    </span>
+                    <button
+                      type="button"
+                      className="add-return"
+                      onClick={() => {
+                        setTrip((current) => ({
+                          ...current,
+                          kind: "round",
+                          back: current.back || shift(first.date || today, 6),
+                        }));
+                        focus("back");
+                      }}
+                    >
+                      Add a return
+                    </button>
+                  </div>
+                )}
+              </TicketField>
+            )}
+            {i === 0 ? (
+              <TicketField icon={UsersRound}>
+                <TravellerField
+                  party={trip.party}
+                  cabin={trip.cabin}
+                  cabins={cabins}
+                  problem={problems.party}
+                  change={(party, cabin) =>
+                    setTrip((current) => ({ ...current, party, cabin }))
+                  }
+                />
+              </TicketField>
             ) : (
-              <div className="trip-cell trip-date">
-                <span className="trip-label" aria-hidden="true">
-                  Return
-                </span>
-                <button
-                  type="button"
-                  className="add-return"
-                  onClick={() => {
-                    setTrip((current) => ({
-                      ...current,
-                      kind: "round",
-                      back: current.back || shift(first.date || today, 6),
-                    }));
-                    focus("back");
-                  }}
-                >
-                  Add a return
-                </button>
+              <div className="trip-cell trip-remove">
+                {legs.length > 2 && (
+                  <button
+                    type="button"
+                    className="text-action"
+                    onClick={() => {
+                      setTrip((current) => ({
+                        ...current,
+                        legs: current.legs.filter((_, n) => n !== i),
+                      }));
+                      focus(`leg-${i - 1}-from`);
+                    }}
+                  >
+                    <Trash2 size={18} />
+                    Remove flight {i + 1}
+                  </button>
+                )}
               </div>
-            ))}
-          {i === 0 ? (
-            <TravellerField
-              party={trip.party}
-              cabin={trip.cabin}
-              cabins={cabins}
-              problem={problems.party}
-              change={(party, cabin) =>
-                setTrip((current) => ({ ...current, party, cabin }))
-              }
-            />
-          ) : (
-            <div className="trip-cell trip-remove">
-              {legs.length > 2 && (
-                <button
-                  type="button"
-                  className="text-action"
-                  onClick={() => {
-                    setTrip((current) => ({
-                      ...current,
-                      legs: current.legs.filter((_, n) => n !== i),
-                    }));
-                    focus(`leg-${i - 1}-from`);
-                  }}
-                >
-                  <Trash2 size={18} />
-                  Remove flight {i + 1}
-                </button>
-              )}
-            </div>
-          )}
+            )}
+            {i === legs.length - 1 && (
+              <Button id="review-trip" type="submit" className="panel-action">
+                <Plane size={22} />
+                Review trip
+              </Button>
+            )}
+          </div>
         </div>
       ))}
       {multi && legs.length < limits.legs && (
@@ -270,24 +341,23 @@ export function FlightFinder({
           </ul>
         )}
       </div>
-      <Button id="review-trip" type="submit" className="panel-action">
-        Review trip
-      </Button>
 
       {review && (
         <Dialog
+          flightReview={!ask}
           title={ask ? askTitle : "Review your trip"}
           description={
             ask
               ? askDescription
               : "This is a planning preview. Fares and seats aren’t shown, and nothing has been booked."
           }
-          onDismiss={close}
+          onDismiss={dismiss}
           onRestore={restore}
         >
           {ask ? (
             <EnquiryForm
               trip={flightEnquiry(trip)}
+              preference={trip.directOnly ? "Non-stop flights only." : ""}
               summary={[
                 `${airport(first.from)?.city} to ${airport(last.to)?.city}${trip.kind === "round" ? " and back" : ""}`,
                 describe(first.date).full,
@@ -302,37 +372,85 @@ export function FlightFinder({
             />
           ) : (
             <>
-              <ol className="trip-summary">
-                {legs.map((item, i) => (
+              <div
+                className="sheet-handle"
+                aria-hidden="true"
+                data-leaving={leaving}
+                onPointerDown={(e) => {
+                  swipeStart.current = e.clientY;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerUp={(e) => {
+                  if (
+                    swipeStart.current !== null &&
+                    e.clientY - swipeStart.current > 60
+                  )
+                    dismiss();
+                  swipeStart.current = null;
+                }}
+              />
+              {panorama && (
+                <div className="review-view">
+                  <Photo
+                    name={panorama}
+                    decorative
+                    priority
+                    sizes="(max-width:760px) 100vw, 760px"
+                  />
+                </div>
+              )}
+              {panorama && <RouteCredit name={panorama} />}
+              <ol className="review-legs">
+                {[
+                  ...legs,
+                  ...(trip.kind === "round"
+                    ? [{ from: first.to, to: first.from, date: trip.back }]
+                    : []),
+                ].map(({ from, to, date }, i) => (
                   <li key={i}>
-                    <b>
-                      {airport(item.from)?.city}
-                      <RouteLine />
-                      <span className="sr-only"> to </span>
-                      {airport(item.to)?.city}
-                    </b>
-                    <span>
-                      {item.from} to {item.to} · {describe(item.date).full}
-                    </span>
+                    <div>
+                      {i && !multi ? <PlaneLanding /> : <PlaneTakeoff />}
+                      <strong>
+                        {multi
+                          ? "Flight " + (i + 1)
+                          : i
+                            ? "Return"
+                            : "Outbound"}
+                      </strong>
+                      <span>
+                        <span className="sr-only">
+                          {from} to {to} ·{" "}
+                        </span>
+                        {describe(date).full}
+                      </span>
+                    </div>
+                    <p>
+                      <b>{airport(from)?.city}</b>
+                      {from}
+                    </p>
+                    <FlightArc />
+                    <p>
+                      <b>{airport(to)?.city}</b>
+                      {to}
+                    </p>
                   </li>
                 ))}
-                {trip.kind === "round" && (
-                  <li>
-                    <b>
-                      {airport(first.to)?.city}
-                      <RouteLine />
-                      <span className="sr-only"> to </span>
-                      {airport(first.from)?.city}
-                    </b>
-                    <span>
-                      {first.to} to {first.from} · {describe(trip.back).full}
-                    </span>
-                  </li>
-                )}
               </ol>
               <p className="trip-who">
-                {partyLabel(trip.party)} · {trip.cabin}
+                <UsersRound size={18} />
+                {partyLabel(trip.party)} · {trip.cabin} ·{" "}
+                {trip.directOnly ? "Non-stop only" : "Connections allowed"}
               </p>
+              {!multi && (
+                <Link
+                  href="/flights"
+                  prefetch={false}
+                  onNavigate={() => transferPlan(trip)}
+                  className="review-search"
+                >
+                  Search sample flights <ArrowRight size={16} />
+                </Link>
+              )}
               {place && (
                 <button
                   type="button"
@@ -345,19 +463,21 @@ export function FlightFinder({
                   See sample holidays in {place}
                 </button>
               )}
-              <AskExpert onAsk={() => setAsk(true)} />
+
               <div className="dialog-actions">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => {
                     after.current = "edit";
-                    setReview(false);
+                    dismiss();
                   }}
                 >
-                  Edit trip
+                  <Pencil size={17} /> Edit trip
                 </Button>
-                <Button type="button" onClick={() => setReview(false)}>
+                <AskExpert onAsk={() => setAsk(true)} />
+                <Button type="button" onClick={dismiss}>
+                  <CheckCircle size={17} />
                   Done
                 </Button>
               </div>

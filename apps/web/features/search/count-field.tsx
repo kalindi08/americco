@@ -51,7 +51,7 @@ export function CountField({
         onClick={() => setOpen(true)}
       >
         <span className="trip-label">{label}</span>
-        <span className="trip-value">
+        <span className="trip-value" key={value + detail}>
           {value} <small>{unit}</small>
         </span>
         <span className="trip-detail" id={`${id}-who`}>

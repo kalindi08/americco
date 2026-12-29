@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo } from "@/features/home/photography";
-import { listPackages } from "@/lib/api/catalog";
+import { collectionCandidates } from "@/lib/api/catalog";
 import { CollectionCopy } from "./collection-copy";
 import { CollectionReveal } from "./collection-reveal";
 import {
@@ -13,10 +13,6 @@ import {
 import type { CollectionId, PackageSummary } from "./model";
 import { PackageCollectionCarousel } from "./package-collection-carousel";
 import { CardGridSkeleton } from "./skeleton";
-
-async function loadCatalogue() {
-  return listPackages({ country: "", style: "", length: "", page: 1 }, 24);
-}
 
 function CollectionBand({
   copy,
@@ -44,7 +40,8 @@ function CollectionBand({
             <CollectionCopy short={copy.short} more={copy.more} />
             {list.length ? (
               <p className="collection-count">
-                {list.length} published{" "}
+                {list.length}{" "}
+                {list.some((item) => item.indication) ? "" : "published "}
                 {list.length === 1 ? "holiday" : "holidays"}
               </p>
             ) : null}
@@ -55,7 +52,12 @@ function CollectionBand({
           </Link>
         </div>
         {list.length ? (
-          <PackageCollectionCarousel list={list} label={copy.heading} />
+          <PackageCollectionCarousel
+            list={
+              list.some((item) => item.indication) ? list.slice(0, 8) : list
+            }
+            label={copy.heading}
+          />
         ) : (
           <div className="catalog-notice collection-empty" role="status">
             <p>
@@ -74,7 +76,7 @@ function CollectionBand({
 }
 
 export async function HomeCollections() {
-  const result = await loadCatalogue();
+  const result = await collectionCandidates();
   const items = result.state === "ok" ? result.data.items : [];
   return (
     <div className="home-collections">

@@ -2,8 +2,9 @@
 
 import { categoryNames, type PackageSummary } from "@/features/catalog/model";
 import type { Card } from "@/features/destinations/model";
-import { listPackages } from "@/lib/api/catalog";
+import { listPackages, previewItems } from "@/lib/api/catalog";
 import {
+  jerusalemPreview,
   listCategories,
   listFeatured,
   listHolidayCountries,
@@ -63,10 +64,11 @@ function packageQuery(q: string) {
 }
 
 export async function loadDockCatalog() {
-  const [featured, categories, countries] = await Promise.all([
+  const [featured, categories, countries, preview] = await Promise.all([
     listFeatured(),
     listCategories(),
     listHolidayCountries(),
+    previewItems(),
   ]);
   return {
     enquiries: process.env.ENQUIRIES === "enabled",
@@ -88,10 +90,12 @@ export async function loadDockCatalog() {
           })),
     places:
       countries.state === "ok"
-        ? countries.data.items.filter(published).map((item) => ({
-            value: item.slug,
-            label: item.name,
-          }))
+        ? countries.data.items
+            .filter((item) => preview || published(item))
+            .map((item) => ({
+              value: item.slug,
+              label: item.name,
+            }))
         : [],
     experiences: experiences.map((item) => ({
       slug: item.slug,
@@ -132,8 +136,21 @@ export async function searchTravel(raw: string): Promise<{
     !experienceHits.length
   )
     return { state: "unavailable", hits: [] };
+  const city =
+    needle.length >= 2 && "jerusalem".includes(needle)
+      ? await jerusalemPreview()
+      : null;
   const hits = [
     ...experienceHits,
+    ...(city &&
+    !(
+      places.state === "ok" &&
+      places.data.items.some(
+        (place) => place.path === city.card.path && published(place),
+      )
+    )
+      ? [placeHit(city.card)]
+      : []),
     ...(places.state === "ok"
       ? places.data.items.filter(published).map(placeHit)
       : []),

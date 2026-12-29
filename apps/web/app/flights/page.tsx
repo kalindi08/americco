@@ -1,12 +1,14 @@
 import { Suspense } from "react";
-import Link from "next/link";
+import { PlanAction } from "@/features/plan/plan-action";
 import { connection } from "next/server";
-import { ArrowLeft, MapPin } from "lucide-react";
+
 import "@fontsource-variable/newsreader/standard.css";
 import { Button } from "@/components/ui/button";
-import { Brand } from "@/features/home/brand";
+import { PageHeader } from "@/features/catalog/page-header";
+import "../catalog.css";
 import { SiteFooter } from "@/features/home/footer";
-import { Photo } from "@/features/home/photography";
+import { PhotoCredits } from "@/features/catalog/photo-credits";
+import { airportPhoto } from "@/features/flights/flight-art";
 import { Discovery } from "@/features/flights/discovery";
 import { flightOptions } from "@/lib/api/flights";
 import { previewFlight } from "./actions";
@@ -27,11 +29,7 @@ async function SearchPanel({ to }: { to?: string }) {
           Flight search isn&apos;t available yet. You can still plan a trip on
           the homepage.
         </p>
-        <Button asChild className="mt-5">
-          <Link href="/" prefetch={false}>
-            Plan a trip
-          </Link>
-        </Button>
+        <PlanAction href="/" className="mt-5" />
       </div>
     );
   if (!options)
@@ -48,7 +46,17 @@ async function SearchPanel({ to }: { to?: string }) {
         </form>
       </div>
     );
-  return <Discovery options={options} previewAction={previewFlight} to={to} />;
+  const photos = new Set(options.airports.map(airportPhoto));
+  return (
+    <>
+      <Discovery options={options} previewAction={previewFlight} to={to} />
+      <div className="container-page">
+        <PhotoCredits
+          photos={Array.from(photos).flatMap((key) => (key ? [{ key }] : []))}
+        />
+      </div>
+    </>
+  );
 }
 
 export default async function Flights({
@@ -65,43 +73,12 @@ export default async function Flights({
       <a className="skip-link" href="#flight-details">
         Skip to flight search
       </a>
-      <header className="site-header">
-        <div className="container-page header-inner">
-          <Link href="/" prefetch={false}>
-            <Brand />
-          </Link>
-          <Link href="/" prefetch={false} className="saved-link">
-            <ArrowLeft size={18} /> Trip planner
-          </Link>
-        </div>
-      </header>
+      <PageHeader current="/flights" />
       <main>
-        <div className="discovery-banner">
-          <div className="cover-photo">
-            <Photo name="valley" />
-          </div>
-          <div className="container-page hero-top">
-            <div className="hero-copy">
-              <h1>Find a flight</h1>
-              <p>
-                Sample routes only
-                <br />
-                No live fares or bookings.
-              </p>
-            </div>
-            <p className="location">
-              <MapPin size={16} /> Cappadocia, Türkiye
-            </p>
-          </div>
-        </div>
-        <div
-          className="container-page discovery-body"
-          id="flight-details"
-          tabIndex={-1}
-        >
+        <div className="discovery-body" id="flight-details" tabIndex={-1}>
           <Suspense
             fallback={
-              <p role="status" className="flight-notice">
+              <p role="status" className="flight-notice loading-flight">
                 Loading sample airports…
               </p>
             }

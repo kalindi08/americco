@@ -73,15 +73,6 @@
 .brand-group {
   gap: 1rem;
 }
-.preview-link {
-  font-size: 0.75rem;
-  line-height: 1.25rem;
-  font-weight: 500;
-  color: #ffffffc4;
-  min-height: 2.75rem;
-  text-decoration: underline dotted;
-  text-underline-offset: 0.24rem;
-}
 .desktop-nav {
   gap: clamp(1.3rem, 2.6vw, 2.75rem);
 }
@@ -96,7 +87,6 @@
   text-shadow: 0 1px 4px #04182680;
 }
 .desktop-nav a:hover,
-.preview-link:hover,
 .saved-link:hover {
   color: var(--accent);
 }
@@ -120,16 +110,6 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--sun);
-}
-.plan-action {
-  font-size: 0.9375rem;
-  min-height: 2.75rem;
-  padding: 0.625rem 1.25rem;
-  background: white;
-  color: var(--brand);
-}
-.plan-action:hover {
-  background: #e6f1ef;
 }
 .icon-control {
   width: 2.75rem;
@@ -168,30 +148,9 @@
 .cover-photo {
   z-index: -1;
   overflow: hidden;
-  container-type: inline-size;
-}
-.cover-photo .accordion-gallery {
-  position: absolute;
-  inset: 0;
-}
-.cover-photo .accordion-gallery.is-changing {
-  gap: 6px;
-}
-.cover-photo .ag-panel {
-  flex-grow: 0;
-  overflow: hidden;
-  clip-path: inset(0);
-}
-.cover-photo .accordion-gallery:not(.is-ready) .ag-panel:first-child {
-  flex-grow: 1;
-}
-.cover-photo .ag-panel__media {
-  width: 100cqw;
-}
-.cover-photo .ag-panel__media picture,
-.cover-photo .ag-panel__media img {
-  width: 100%;
-  height: 100%;
+  /* Keep the changing background separate from the stationary booking form. */
+  contain: strict;
+  transform: translateZ(0);
 }
 .homepage picture,
 .idea-detail picture {
@@ -1309,6 +1268,52 @@ html:has(.review-dialog) {
     transform: translateY(6px);
   }
 }
+/* The active destination stays in place behind its quick preview. */
+.dialog-shade:has(+ .review-dialog .featured-preview) {
+  background: rgb(4 30 48 / 0.38);
+}
+.review-dialog:has(.featured-preview) {
+  --preview-photo: min(11.5rem, 30vw);
+  inset: auto 0 max(1rem, env(safe-area-inset-bottom));
+  width: min(36rem, 100% - 2rem);
+  padding: 1.25rem;
+  padding-left: calc(var(--preview-photo) + 1.25rem);
+}
+.review-dialog:has(.featured-preview) > p {
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.featured-preview {
+  display: grid;
+  justify-items: start;
+  gap: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.featured-preview picture {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--preview-photo);
+  background: var(--brand);
+}
+.featured-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 539px) {
+  .review-dialog:has(.featured-preview) {
+    --preview-photo: min(9rem, 21dvh);
+    padding: calc(var(--preview-photo) + 1rem) 1rem 1rem;
+  }
+  .featured-preview picture {
+    width: 100%;
+    height: var(--preview-photo);
+  }
+  .featured-preview a {
+    width: 100%;
+  }
+}
 .menu-drawer {
   left: auto;
   margin: 0;
@@ -1318,13 +1323,11 @@ html:has(.review-dialog) {
   border-radius: 0;
 }
 .drawer-links,
-.style-picker,
 .idea-detail {
   display: grid;
   gap: 1rem;
 }
 .drawer-links a,
-.style-picker button,
 .shortlist li,
 .shortlist li > button:first-child {
   display: flex;
@@ -1337,21 +1340,11 @@ html:has(.review-dialog) {
 .shortlist li {
   border-bottom: 1px solid var(--border);
 }
-.style-picker button {
-  border: 1px solid var(--border);
-  padding: 1rem;
-  border-radius: var(--radius-button);
-}
-.style-picker button:hover,
 .shortlist li > button:hover,
 .drawer-links a:hover {
   color: var(--accent);
   background: var(--background);
 }
-.style-picker svg {
-  color: var(--accent);
-}
-.style-picker svg:last-child,
 .shortlist .icon-control {
   margin-left: auto;
 }
@@ -1882,9 +1875,6 @@ html:has(.review-dialog) {
   #home .finder {
     grid-template-columns: 1fr;
   }
-  .preview-link {
-    font-size: 0.6875rem;
-  }
   .location {
     max-width: 8.5rem;
   }
@@ -1994,13 +1984,10 @@ html:has(.review-dialog) {
   background: var(--brand);
   color: var(--background);
 }
-.promo-label,
-.logo-loop-pause {
+.promo-label {
   position: relative;
   z-index: 2;
   background: inherit;
-}
-.promo-label {
   display: flex;
   align-items: center;
   flex: none;
@@ -2010,12 +1997,6 @@ html:has(.review-dialog) {
   font-weight: 500;
   letter-spacing: 0;
   white-space: nowrap;
-}
-.logo-loop {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  flex: 1;
 }
 .promo-row .logoloop {
   --logoloop-gap: 0px;
@@ -2054,18 +2035,6 @@ html:has(.review-dialog) {
 }
 .promo-israel .promo-item span {
   color: #f8f8f5b0;
-}
-.logo-loop-pause {
-  flex: none;
-  min-width: 2.75rem;
-  min-height: 3rem;
-  padding: 0 0.75rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.8125rem;
-  white-space: nowrap;
 }
 .promo-offers :focus-visible,
 .promo-israel :focus-visible {
@@ -2149,9 +2118,6 @@ html:has(.review-dialog) {
     overflow-x: auto;
   }
   .promo-row .logoloop__list[aria-hidden="true"] {
-    display: none;
-  }
-  .logo-loop-pause {
     display: none;
   }
   .fade-content {

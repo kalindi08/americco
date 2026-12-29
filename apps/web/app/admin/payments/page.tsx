@@ -30,9 +30,9 @@ export default async function AdminPayments() {
       </div>
       <div id="details" tabIndex={-1} className="container-page catalog-body">
         <p>
-          Americco Holidays does not take customer payments. The public footer
-          lists a FastMyTrip payment option only after that method is verified
-          for the relevant booking channel.
+          Americco Holidays does not take customer payments. The footer shows
+          the payment categories supplied by Americco until verified
+          channel-specific records are available.
         </p>
         {published.length ? (
           <ul>
@@ -45,16 +45,15 @@ export default async function AdminPayments() {
           </ul>
         ) : (
           <p role="status">
-            No verified FastMyTrip payment methods are recorded. The public
-            payment strip currently shows labelled sample marks.
+            No channel-specific records yet. The footer shows general payment
+            options.
           </p>
         )}
         <section aria-labelledby="payment-fixture-preview">
           <h2 id="payment-fixture-preview">Development fixture preview</h2>
           <p>
-            These marks are labelled sample artwork. They are not payment
-            brands. The public footer uses them until verified FastMyTrip
-            methods replace them.
+            These sample marks and payment options are for internal layout
+            testing only.
           </p>
           <div className="payment-preview">
             <BrandLogoMarquee

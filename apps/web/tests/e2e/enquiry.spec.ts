@@ -107,7 +107,7 @@ test("LEAD-01 bus enquiry by phone fits a small screen", async ({ page }) => {
   await page.getByRole("option", { name: /Jaipur/ }).click();
   await page.getByRole("combobox", { name: "To", exact: true }).fill("Udaipur");
   await page.getByRole("option", { name: /Udaipur/ }).click();
-  await page.getByRole("button", { name: "Review journey" }).click();
+  await page.getByRole("button", { name: "Review trip" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Ask an expert" }).click();
   await expect(dialog).toContainText("Jaipur to Udaipur");

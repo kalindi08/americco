@@ -928,7 +928,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
           active: false,
           samples: [],
         };
-        root.setPointerCapture?.(event.pointerId);
+        // Pointer capture retargets Chrome clicks. Capture only after the drag threshold in onMove.
         schedule();
       };
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { PlanAction } from "@/features/plan/plan-action";
 import Link from "next/link";
 
 const faqs = [
@@ -22,11 +23,13 @@ const faqs = [
 
 export function SupportPanel({
   enquiries,
+  onCall,
   onCallback,
   onPlan,
   onNavigate,
 }: {
   enquiries: boolean;
+  onCall?: () => void;
   onCallback: () => void;
   onPlan: () => void;
   onNavigate: () => void;
@@ -46,14 +49,17 @@ export function SupportPanel({
         ))}
       </div>
       <div className="dock-support-actions">
+        {onCall ? (
+          <button type="button" className="text-action" onClick={onCall}>
+            Call us
+          </button>
+        ) : null}
         {enquiries ? (
           <button type="button" className="quote-primary" onClick={onCallback}>
             Request callback
           </button>
         ) : null}
-        <button type="button" className="text-action" onClick={onPlan}>
-          Plan a trip
-        </button>
+        <PlanAction onClick={onPlan} />
         <Link
           href="/contact"
           prefetch={false}

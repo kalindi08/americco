@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Photo } from "../home/photography";
+import { Photo, type Photograph } from "../home/photography";
 import { cardSummary, type Card } from "./model";
 
-// Places without a reviewed photograph use the text layout, never a stand-in image.
+const cityPhotos: Record<string, Photograph> = {
+  "/destinations/india/goa": "india-view-33",
+  "/destinations/india/mumbai": "india-view-46",
+  "/destinations/india/new-delhi": "india-view-8",
+  "/destinations/india/rajasthan": "india-jaisalmer",
+};
 export function PlaceCards({
   list,
   names = {},
@@ -14,9 +19,11 @@ export function PlaceCards({
   heading?: "h2" | "h3";
 }) {
   const Title = heading;
+
   return (
     <ul className="place-grid">
       {list.map((place) => {
+        const photo = cityPhotos[place.path] ?? place.photo?.key;
         const interests = place.categories
           .map((slug) => names[slug])
           .filter(Boolean);
@@ -24,12 +31,12 @@ export function PlaceCards({
           <li
             key={place.path}
             className="place-card"
-            data-photo={place.photo ? "" : undefined}
+            data-photo={photo ? "" : undefined}
           >
             <Link href={place.path} prefetch={false} className="place-link">
-              {place.photo && (
+              {photo && (
                 <span className="place-photo">
-                  <Photo name={place.photo.key} lazy />
+                  <Photo name={photo} lazy />
                 </span>
               )}
               <span className="place-text">

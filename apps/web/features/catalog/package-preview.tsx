@@ -7,13 +7,17 @@ import { Dialog } from "@/components/ui/dialog";
 import { HolidayEnquiryForm } from "@/features/enquiry/holiday-form";
 import { Photo } from "@/features/home/photography";
 import { InclusionList } from "./inclusion-icons";
+import { RouteCredit } from "./route-credit";
+import { dayPhotos } from "./day-photos";
 import { ItineraryTimeline } from "./itinerary-timeline";
 import {
   durationLabel,
   formatPrice,
+  referenceAmount,
   type PackageDetail,
   type PackageSummary,
 } from "./model";
+import { GroupRates } from "./group-rates";
 import { loadPackagePreview } from "./preview-actions";
 
 function countrySlug(path: string) {
@@ -157,10 +161,13 @@ export function PackagePreview({
             </div>
           )}
           <p className="tour-place">
-            {item.stops
+            {(item.groupTour ? item.stops.slice(0, 4) : item.stops)
               .filter((stop, i) => stop !== item.stops[i - 1])
               .join(" · ")}
           </p>
+          {item.groupTour && (
+            <GroupRates tour={item.groupTour} slug={item.slug} />
+          )}
           {status === "loading" ? (
             <div
               className="package-preview-skeleton"
@@ -203,21 +210,27 @@ export function PackagePreview({
                   </ul>
                 </>
               )}
-              <h3>Day-by-day itinerary</h3>
-              <ItineraryTimeline days={detail.itinerary} />
+              <h3>Your itinerary</h3>
+              <ItineraryTimeline
+                days={detail.itinerary}
+                photos={detail.photos}
+              />
+              {Array.from(
+                new Set(dayPhotos(detail.itinerary, detail.photos)),
+              ).map((name) =>
+                name ? <RouteCredit name={name} key={name} /> : null,
+              )}
             </>
-          ) : status !== "loading" ? (
-            <p>
-              {item.price
-                ? `From ${formatPrice(item.price)}`
-                : "A starting price is not confirmed for this holiday."}
-            </p>
           ) : null}
-          {detail ? (
+          {!item.groupTour && (detail || status !== "loading") ? (
             <p>
-              {item.price
-                ? `From ${formatPrice(item.price)}`
-                : "A starting price is not confirmed for this holiday."}
+              {item.indication
+                ? "Indicative · " +
+                  referenceAmount(item.indication) +
+                  " for a comparable trip. Request a quote for your dates."
+                : item.price
+                  ? "From " + formatPrice(item.price)
+                  : "A starting price is not confirmed for this holiday."}
             </p>
           ) : null}
           <div className="tour-preview-actions">
@@ -254,6 +267,7 @@ export function PackagePreview({
               destination={country}
               packageSlug={item.slug}
               packageTitle={item.title}
+              packagePhoto={photos[0]?.key}
             />
           ) : (
             <p>

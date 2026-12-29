@@ -6,6 +6,8 @@ import { DetailSkeleton } from "./skeleton";
 
 function internalNavigation(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
+  // Carousel drags cancel clicks before navigation, after document capture.
+  if (target.closest("[data-swap-root]")) return false;
   const link = target.closest("a");
   if (!link || link.target === "_blank" || link.hasAttribute("download"))
     return false;
@@ -23,17 +25,21 @@ export function RouteLoading() {
   const pathname = usePathname();
   const search = useSearchParams();
   const route = `${pathname}?${search.toString()}`;
-  const [from, setFrom] = useState<string | null>(null);
-  const pending = from === route;
+  // A completed transition discards its pending state, including on Back.
+  return <NavigationProgress key={route} />;
+}
+
+function NavigationProgress() {
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     if (!pending) return;
-    const timer = window.setTimeout(() => setFrom(null), 10000);
+    const timer = window.setTimeout(() => setPending(false), 10000);
     return () => window.clearTimeout(timer);
   }, [pending]);
 
   useEffect(() => {
-    const start = () => setFrom(route);
+    const start = () => setPending(true);
     const onClick = (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -53,16 +59,13 @@ export function RouteLoading() {
       if ((form.method || "get").toLowerCase() !== "get") return;
       start();
     };
-    const onPopState = () => start();
     document.addEventListener("click", onClick, true);
     document.addEventListener("submit", onSubmit);
-    window.addEventListener("popstate", onPopState);
     return () => {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("submit", onSubmit);
-      window.removeEventListener("popstate", onPopState);
     };
-  }, [route]);
+  }, []);
 
   if (!pending) return null;
   return (

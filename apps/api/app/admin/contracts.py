@@ -39,6 +39,28 @@ class AdminPackageDetail(AdminPackageSummary):
     exclusions: list[str]
     source_urls: list[str]
     photos: list[str]
+    duration_nights: int | None = None
+    short_description: str | None = None
+    start_place: str | None = None
+    end_place: str | None = None
+    route: str | None = None
+    highlights: list[str] = []
+    interests: list[str] = []
+    accommodation: str | None = None
+    meals: str | None = None
+    transport: str | None = None
+    optional_activities: list[str] = []
+    seasonal: str | None = None
+    editorial_status: str = "research_draft"
+    commercial_status: str = "pricing_pending"
+    market_min_minor: int | None = None
+    market_max_minor: int | None = None
+    suggested_price_minor: int | None = None
+    market_currency: str | None = None
+    content_locked: bool = False
+    last_verified_at: datetime | None = None
+    faqs: list[dict[str, str]] = []
+    market_observations: list[dict[str, object]] = []
 
 
 class PackagePatch(Contract):
@@ -51,6 +73,28 @@ class PackagePatch(Contract):
     featured: bool | None = None
     source_urls: list[SourceUrl] | None = Field(default=None, max_length=8)
     photos: list[Slug] | None = Field(default=None, min_length=1, max_length=8)
+    duration_nights: int | None = Field(default=None, ge=0, le=59)
+    short_description: str | None = Field(default=None, min_length=1, max_length=280)
+    start_place: str | None = Field(default=None, min_length=1, max_length=80)
+    end_place: str | None = Field(default=None, min_length=1, max_length=80)
+    route: str | None = Field(default=None, min_length=1, max_length=4000)
+    highlights: list[Line] | None = Field(default=None, max_length=8)
+    interests: list[str] | None = Field(default=None, max_length=6)
+    accommodation: str | None = Field(default=None, min_length=1, max_length=4000)
+    meals: str | None = Field(default=None, min_length=1, max_length=4000)
+    transport: str | None = Field(default=None, min_length=1, max_length=4000)
+    optional_activities: list[Line] | None = Field(default=None, max_length=8)
+    seasonal: str | None = Field(default=None, min_length=1, max_length=4000)
+    editorial_status: (
+        Literal[
+            "research_draft",
+            "content_reviewed",
+            "pricing_pending",
+            "pricing_approved",
+            "ready_for_publication",
+        ]
+        | None
+    ) = None
 
 
 class PackageQuery(Contract):

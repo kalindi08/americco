@@ -352,3 +352,42 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.ah-form .ah-field:focus-within label {
+  color: var(--accent);
+}
+.ah-form :is(input, select, textarea):not([type="checkbox"], [type="radio"]) {
+  border-color: #bccdce;
+  scroll-margin-block: 6rem;
+}
+.ah-form .ah-field [aria-invalid="true"] {
+  border-color: var(--error);
+  background: #fff8f6;
+}
+.ah-error {
+  line-height: 1.5;
+}
+.ah-form .ah-counter-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+@media (max-width: 767px) {
+  :is(.custom-trip, .enquiry-panel)
+    :is(.ah-combobox, .dial-code)
+    .ah-combobox-list {
+    position: fixed;
+    inset: auto 0 var(--keyboard-gap, 0);
+    width: 100%;
+    z-index: 32;
+    max-height: min(36dvh, var(--suggestion-height, 16rem));
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -8px 30px #102d3d20;
+    padding: 0.6rem 0.85rem calc(0.6rem + env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    animation: ah-step-in 0.25s;
+  }
+  :is(.custom-trip, .enquiry-panel) .ah-combobox-list:empty {
+    display: none;
+  }
+}

@@ -17,6 +17,24 @@ export const metadata = placeMetadata({
 
 const faqs = [
   {
+    group: "planning",
+    question: "What should I include in a trip request?",
+    answer:
+      "Choose a destination, then add your departure city, dates and group size. Use the notes for room preferences, an accessible route or a special occasion. Use test details in this preview.",
+  },
+  {
+    group: "holidays",
+    question: "What does the price per person cover?",
+    answer:
+      "Indicative prices come from comparable trips. Check the trip length and price date on the itinerary page. Room sharing, flights, taxes and transfers may differ, so ask for a quote for your dates.",
+  },
+  {
+    group: "planning",
+    question: "Can I plan a trip with flexible dates?",
+    answer:
+      "Yes. Choose Dates are flexible in the holiday form and mention the month and number of nights you have in mind.",
+  },
+  {
     group: "booking",
     question: "Can I book a holiday on this site?",
     answer:
@@ -32,13 +50,13 @@ const faqs = [
     group: "holidays",
     question: "Why are some holidays labelled as samples?",
     answer:
-      "The current itineraries are labelled samples. They have no live prices or availability.",
+      "Sample itineraries show a possible route. Comparison prices are indicative and availability still needs confirmation.",
   },
   {
     group: "holidays",
     question: "What if a country has no package?",
     answer:
-      "Use Customize your holiday or Request a quote. Those pages do not invent prices, hotels or inclusions.",
+      "Choose Customize a holiday and tell us the stops you have in mind, your preferred dates and the pace you like.",
   },
   {
     group: "offices",
@@ -49,11 +67,11 @@ const faqs = [
 ] as const;
 
 const groups = [
-  ["booking", "Booking", "/help?topic=booking"],
-  ["destinations", "Destinations", "/destinations"],
-  ["holidays", "Holiday packages", "/holidays"],
-  ["offices", "Offices", "/our-offices"],
-  ["planning", "Planning", "/customize"],
+  ["booking", "Booking"],
+  ["destinations", "Destinations"],
+  ["holidays", "Holiday packages"],
+  ["offices", "Offices"],
+  ["planning", "Planning"],
 ] as const;
 
 export default async function HelpPage({
@@ -64,19 +82,19 @@ export default async function HelpPage({
   const params = await searchParams;
   const query =
     typeof params.q === "string" ? params.q.trim().slice(0, 80) : "";
-  const topic = typeof params.topic === "string" ? params.topic : "";
+  const topic = groups.find(([slug]) => slug === params.topic)?.[0] ?? "";
   const enquiries = process.env.ENQUIRIES === "enabled";
   const visible = faqs.filter((item) => {
     const haystack = `${item.question} ${item.answer}`.toLowerCase();
     const matchesQuery = !query || haystack.includes(query.toLowerCase());
-    const matchesTopic = !topic || topic === "planning" || item.group === topic;
+    const matchesTopic = !topic || item.group === topic;
     return matchesQuery && matchesTopic;
   });
   return (
     <Shell skip="Skip to help">
       <CompanyHero
         title="Help"
-        lede="Practical answers for this planning preview. Visa and entry advice is not published here."
+        lede="Find answers about itineraries, prices and planning your trip."
         photo="japan"
       >
         <form className="help-search" action="/help" method="get">
@@ -86,7 +104,7 @@ export default async function HelpPage({
             name="q"
             type="search"
             defaultValue={query}
-            placeholder="Search help"
+            placeholder="Try flights, prices or dates"
           />
           <button type="submit" className="quote-primary">
             Search
@@ -98,9 +116,13 @@ export default async function HelpPage({
           <nav aria-labelledby="help-topics">
             <h2 id="help-topics">Browse by topic</h2>
             <ul className="category-list">
-              {groups.map(([slug, name, href]) => (
+              {groups.map(([slug, name]) => (
                 <li key={slug}>
-                  <Link href={href} prefetch={false}>
+                  <Link
+                    href={"/help?topic=" + slug + "#faqs"}
+                    aria-current={topic === slug ? "page" : undefined}
+                    prefetch={false}
+                  >
                     {name}
                     <ArrowRight size={18} aria-hidden="true" />
                   </Link>
@@ -109,7 +131,18 @@ export default async function HelpPage({
             </ul>
           </nav>
           <section className="detail-section" aria-labelledby="faqs">
-            <h2 id="faqs">Questions</h2>
+            <h2 id="faqs">
+              {topic
+                ? groups.find((group) => group[0] === topic)?.[1]
+                : query
+                  ? "Search results"
+                  : "Questions"}
+            </h2>
+            {(topic || query) && visible.length > 0 && (
+              <Link href="/help#faqs" className="text-action" prefetch={false}>
+                All questions
+              </Link>
+            )}
             {visible.length ? (
               <div className="faq-list help-faq">
                 {visible.map((item) => (
@@ -134,7 +167,7 @@ export default async function HelpPage({
               <h2>Still need help?</h2>
               <p>
                 {enquiries
-                  ? "Use the quote page for a destination. Holiday quote storage is not a separate approved form yet."
+                  ? "Try the enquiry form with sample details. Requests stay in this preview and no messages are sent."
                   : "Use the quote page for a destination. This preview does not collect contact details while enquiries are switched off."}
               </p>
               <div className="quote-actions">

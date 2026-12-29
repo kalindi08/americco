@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ChevronDown,
-  Clock3,
-  Compass,
-  MapPin,
-  Search,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUpDown, Clock3, Compass, MapPin, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Choice } from "./filters";
 import { collectionHref, type CollectionFilters } from "./collections";
@@ -50,10 +43,11 @@ export function CollectionFilterForm({
         <Search size={18} />
         <span>Search</span>
         <input
+          type="search"
           name="q"
           value={draft.q}
           maxLength={80}
-          placeholder="Package title"
+          placeholder="Trip or place"
           onChange={(event) => setDraft({ ...draft, q: event.target.value })}
         />
       </label>
@@ -88,7 +82,7 @@ export function CollectionFilterForm({
           }
         />
         <Choice
-          icon={ChevronDown as LucideIcon}
+          icon={ArrowUpDown}
           name="sort"
           label="Sort"
           placeholder="Editorial order"

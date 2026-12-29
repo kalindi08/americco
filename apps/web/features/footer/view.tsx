@@ -1,5 +1,7 @@
+import { PlanAction } from "@/features/plan/plan-action";
 import Link from "next/link";
-import { ArrowRight, Compass, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+import { HomeLink } from "../home/home-link";
 import { Brand } from "../home/brand";
 import { BackToTop } from "./back-to-top";
 import { FooterCta } from "./cta";
@@ -9,12 +11,7 @@ import type { FooterNav } from "./nav";
 import { FooterPresence } from "./presence";
 import { FooterRecognition, type PublicAffiliation } from "./recognition";
 import { PaymentMethodsStrip } from "./payments";
-import {
-  footerAffiliationItems,
-  footerPaymentItems,
-  usingSampleAffiliations,
-  usingSamplePayments,
-} from "./preview";
+import { footerAffiliationItems, footerPaymentItems } from "./preview";
 import { FooterVisibility } from "./visibility";
 import type { PaymentMethod } from "../payments/methods";
 import "@/features/form/forms.css";
@@ -34,8 +31,6 @@ export function FooterView({
   const year = new Date().getFullYear();
   const affiliationItems = footerAffiliationItems(affiliations);
   const paymentItems = footerPaymentItems(payments);
-  const sampleAffiliations = usingSampleAffiliations(affiliations);
-  const samplePayments = usingSamplePayments(payments);
   return (
     <FooterVisibility cta={<FooterCta />}>
       <footer
@@ -60,9 +55,9 @@ export function FooterView({
         </div>
         <div className="container-page footer-main">
           <div className="footer-brand">
-            <Link prefetch={false} href="/">
+            <HomeLink>
               <Brand />
-            </Link>
+            </HomeLink>
             <p>
               Americco Holidays helps travellers from India plan flights and
               holidays. FastMyTrip remains responsible for booking and payment.
@@ -88,17 +83,7 @@ export function FooterView({
                 </span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link
-                prefetch={false}
-                href="/customize"
-                className="footer-contact-action"
-              >
-                <span>
-                  <Compass size={16} aria-hidden="true" />
-                  Plan a trip
-                </span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <PlanAction href="/customize" />
             </div>
           </div>
         </div>
@@ -107,24 +92,15 @@ export function FooterView({
         </div>
         {affiliationItems.length ? (
           <div className="container-page">
-            <FooterRecognition
-              items={affiliationItems}
-              preview={sampleAffiliations}
-            />
+            <FooterRecognition items={affiliationItems} />
           </div>
         ) : null}
         <div className="container-page footer-close">
           {paymentItems.length ? (
-            <PaymentMethodsStrip
-              items={paymentItems}
-              preview={samplePayments}
-            />
+            <PaymentMethodsStrip items={paymentItems} />
           ) : null}
           <div className="footer-bar">
-            <p>
-              © {year} Americco Holidays Pvt Ltd. Americco Holidays plans trips.
-              FastMyTrip handles booking and payment.
-            </p>
+            <p>© {year} Americco Holidays Pvt Ltd.</p>
             <nav aria-label="Legal">
               <Link prefetch={false} href="/terms">
                 Terms and conditions

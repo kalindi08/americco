@@ -88,6 +88,15 @@ for (const width of [320, 375, 390, 768, 1024, 1440]) {
     await expect(
       page.getByText("Booking and payment are disabled"),
     ).toBeVisible();
+    await expect(
+      page.getByRole("status").filter({
+        hasText: "FastMyTrip handoff is unavailable",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Continue to FastMyTrip" }),
+    ).toBeDisabled();
+    await expect(page.locator('a[href*="fastmytrip"]')).toHaveCount(0);
     await fits(page, width);
     if ([320, 390, 768, 1440].includes(width)) await audit(page);
 
@@ -143,7 +152,7 @@ test("WEB-05 validates, searches one way direct and recovers from no match", asy
     .fill(new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10));
   await page.getByRole("radio", { name: "One way" }).check();
   await expect(page.locator("#return")).toHaveCount(0);
-  await page.getByRole("checkbox", { name: "Direct flights only" }).check();
+  await page.getByRole("checkbox", { name: "Non-stop only" }).check();
 
   const party = page.getByRole("button", { name: /Travellers & class/ });
   await party.click();
@@ -166,6 +175,10 @@ test("WEB-05 validates, searches one way direct and recovers from no match", asy
   await expect(page.locator(".flight-feedback")).toContainText(
     "1 adult, 1 infant · Business",
   );
+  await expect(
+    page.getByRole("button", { name: "Continue to FastMyTrip" }),
+  ).toBeDisabled();
+  expect(page.url()).not.toMatch(/fastmytrip/i);
 
   await page
     .getByRole("button", { name: "Swap departure and arrival airports" })
@@ -198,4 +211,19 @@ test("WEB-05 homepage links to discovery and keeps the local planner", async ({
     .getByRole("link", { name: "Trip planner" })
     .click();
   await expect(page.getByRole("button", { name: "Review trip" })).toBeVisible();
+});
+
+test("A changed destination keeps only its public prefill on refresh", async ({
+  page,
+}) => {
+  await page.goto("/flights");
+  await page.getByRole("button", { name: /Bombay|Mumbai.*Dubai/ }).click();
+  await expect(page).toHaveURL(/\/flights\?to=DXB$/);
+  await page.reload();
+  await expect(
+    page.getByRole("combobox", { name: "To", exact: true }),
+  ).toHaveValue("Dubai");
+  await expect(
+    page.getByRole("combobox", { name: "From", exact: true }),
+  ).toHaveValue("Nagpur");
 });

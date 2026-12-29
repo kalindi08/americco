@@ -1,0 +1,108 @@
+/* Arrow Fill Button by @hyperiux, adapted to the header, drawer and footer. */
+.plan-fill {
+  --dot: 2rem;
+  --edge: 0.3125rem;
+  --inset: calc((100% - var(--dot)) / 2) var(--edge)
+    calc((100% - var(--dot)) / 2) calc(100% - var(--edge) - var(--dot));
+  --sweep: 450ms cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --fill: #fff;
+  --ink: #006c6d;
+  display: inline-flex;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(var(--dot) + var(--edge) * 2 + 2px);
+  padding: 0 3.25rem 0 1.125rem;
+  background: var(--ink);
+  color: var(--fill);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.plan-action,
+.site-footer .plan-fill {
+  --ink: #fff;
+  --fill: #00696a;
+}
+.footer-contact .plan-fill {
+  width: min(100%, 20.5rem);
+  font-size: 0.875rem;
+}
+.plan-fill.plan-compact {
+  --dot: 1.25rem;
+  --edge: 0.1875rem;
+  padding: 0 1.625rem 0 0.35rem;
+  font-size: 0.75rem;
+}
+.plan-compact svg {
+  width: 14px;
+}
+.plan-fill::before,
+.plan-reveal,
+.plan-arrows {
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.plan-fill::before {
+  content: "";
+  z-index: 1;
+  inset: var(--inset);
+  background: var(--fill);
+  transition: inset var(--sweep);
+}
+.plan-reveal {
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  padding: inherit;
+  color: var(--ink);
+  clip-path: inset(var(--inset));
+  transition: clip-path var(--sweep);
+}
+.plan-arrows {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  right: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  color: var(--ink);
+  overflow: hidden;
+}
+.plan-arrows svg {
+  grid-area: 1/1;
+  transition: transform var(--sweep);
+  stroke-width: 2;
+}
+.plan-fill:is(:focus-visible, :active, [data-pressed]),
+.travel-action-dock
+  [data-dock="plan"]:is(:focus-visible, :active, [data-pressed]) {
+  --inset: 0px 0px 0px 0px;
+  --incoming: translateX(0) scale(1);
+  --outgoing: translateX(120%) scale(0);
+}
+@media (hover: hover) {
+  .plan-fill:hover,
+  .travel-action-dock [data-dock="plan"]:hover {
+    --inset: 0px 0px 0px 0px;
+    --incoming: translateX(0) scale(1);
+    --outgoing: translateX(120%) scale(0);
+  }
+}
+.plan-arrows svg:first-child {
+  transform: var(--incoming, translateX(-120%) scale(0));
+}
+.plan-arrows svg:last-child {
+  transform: var(--outgoing, none);
+}

@@ -1,6 +1,6 @@
 # Flight discovery and FastMyTrip handoff
 
-**Status:** Milestone 1 in REVIEW (WEB-05, local PARTNER-POC, DATA-01 design only). **Date:** 22 December 2026.
+**Status:** Milestone 1 remains local. Public FastMyTrip discovery is recorded in [FASTMYTRIP_DISCOVERY](FASTMYTRIP_DISCOVERY.md). Live handoff stays off. **Date:** 26 December 2026.
 
 Americco owns flight search, results, itinerary and fare review. FastMyTrip owns passenger details, payment, reservation, ticketing and confirmation. Americco never builds a second booking or payment engine. No FastMyTrip contract exists yet, so everything below that touches FastMyTrip is a requirement, not a description of an existing API.
 
@@ -31,6 +31,8 @@ The API resolves one provider from configuration. `FASTMYTRIP_MODE=development_m
 | `nearby_airports`, `live_inventory`, `revalidation`, `handoff` | always false                              | Cannot be enabled by any current provider |
 
 Future providers implement the same `FlightProvider` protocol in `apps/api/app/flights/provider.py`: a FastMyTrip API provider (Mode C or D), a documented deep-link provider (Mode B) and an authorized catalog provider (D-13). Each must report only capabilities stated in the partner documentation. The form renders only reported options.
+
+The FastMyTrip capability adapter in `apps/api/app/integrations/fastmytrip.py` now also exposes fail-closed `begin_handoff`, `revalidate` and `verify_status` methods. Disabled and development-mock adapters both return unavailable. Sample results on `/flights` show an inactive **Continue to FastMyTrip** control. No live redirect exists. Public findings are in [FASTMYTRIP_DISCOVERY](FASTMYTRIP_DISCOVERY.md).
 
 ### Development fixtures
 
@@ -123,3 +125,5 @@ Disabled (MEMORY D-13). If authorized, a backend worker, never a customer reques
 | M3         | Intent schema and migration, local mock landing page scope                                                                   |
 | M4         | DISC-01 contract, sandbox, approved destinations, offer mapping and staging verification                                     |
 | Production | Any fallback link (Mode A) explicitly approved; disclosures; no real bookings or load tests on FastMyTrip without permission |
+
+Public FastMyTrip navigation on 26 December 2026 did not produce an authorized contract. DISC-01 stays BLOCKED.

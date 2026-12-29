@@ -23,6 +23,7 @@ from app.db.models import (
     PackageCategory,
     PackageCategoryLink,
     PackageMedia,
+    PackagePriceObservation,
 )
 from app.destinations.models import Country
 
@@ -67,6 +68,16 @@ async def list_packages(engine: AsyncEngine, query: PackageQuery) -> AdminPackag
                 )
             )
         rows = (await conn.execute(stmt)).all()
+        categories: dict[UUID, list[str]] = {}
+        if rows:
+            links = await conn.execute(
+                select(PackageCategoryLink.package_id, PackageCategory.slug)
+                .join(PackageCategory, PackageCategory.id == PackageCategoryLink.category_id)
+                .where(PackageCategoryLink.package_id.in_([row.id for row in rows]))
+                .order_by(PackageCategory.slug)
+            )
+            for package_id, category in links:
+                categories.setdefault(package_id, []).append(category)
         items = [
             AdminPackageSummary(
                 slug=row.slug,
@@ -75,7 +86,7 @@ async def list_packages(engine: AsyncEngine, query: PackageQuery) -> AdminPackag
                 source=row.source,
                 duration_days=row.duration_days,
                 style=row.style,
-                categories=await _categories(conn, row.id),
+                categories=categories.get(row.id, []),
                 country=row.country,
                 featured=row.featured,
             )
@@ -101,6 +112,27 @@ async def get_package(engine: AsyncEngine, slug: str) -> AdminPackageDetail:
                     Package.exclusions,
                     Package.source_urls,
                     Package.featured,
+                    Package.duration_nights,
+                    Package.short_description,
+                    Package.start_place,
+                    Package.end_place,
+                    Package.route,
+                    Package.highlights,
+                    Package.interests,
+                    Package.accommodation,
+                    Package.meals,
+                    Package.transport,
+                    Package.optional_activities,
+                    Package.seasonal,
+                    Package.editorial_status,
+                    Package.commercial_status,
+                    Package.market_min_minor,
+                    Package.market_max_minor,
+                    Package.suggested_price_minor,
+                    Package.market_currency,
+                    Package.content_locked,
+                    Package.last_verified_at,
+                    Package.faqs,
                     Country.slug.label("country"),
                 )
                 .outerjoin(Country, Package.country_id == Country.id)
@@ -111,7 +143,16 @@ async def get_package(engine: AsyncEngine, slug: str) -> AdminPackageDetail:
             raise HTTPException(404)
         days = (
             await conn.execute(
-                select(ItineraryDay.day_number, ItineraryDay.title, ItineraryDay.description)
+                select(
+                    ItineraryDay.day_number,
+                    ItineraryDay.title,
+                    ItineraryDay.description,
+                    ItineraryDay.location,
+                    ItineraryDay.activities,
+                    ItineraryDay.optional_activities,
+                    ItineraryDay.meals,
+                    ItineraryDay.accommodation,
+                )
                 .where(ItineraryDay.package_id == row.id)
                 .order_by(ItineraryDay.day_number)
             )
@@ -124,6 +165,28 @@ async def get_package(engine: AsyncEngine, slug: str) -> AdminPackageDetail:
                 .order_by(PackageMedia.sort_order)
             )
         ).scalars()
+        observations = (
+            await conn.execute(
+                select(
+                    PackagePriceObservation.source_website,
+                    PackagePriceObservation.source_url,
+                    PackagePriceObservation.checked_at,
+                    PackagePriceObservation.currency,
+                    PackagePriceObservation.displayed_price_minor,
+                    PackagePriceObservation.basis,
+                    PackagePriceObservation.departure,
+                    PackagePriceObservation.duration_days,
+                    PackagePriceObservation.travel_window,
+                    PackagePriceObservation.hotel_category,
+                    PackagePriceObservation.occupancy,
+                    PackagePriceObservation.flights_included,
+                    PackagePriceObservation.taxes_included,
+                    PackagePriceObservation.conditions,
+                )
+                .where(PackagePriceObservation.package_id == row.id)
+                .order_by(PackagePriceObservation.checked_at)
+            )
+        ).all()
         return AdminPackageDetail(
             slug=row.slug,
             title=row.title,
@@ -136,13 +199,62 @@ async def get_package(engine: AsyncEngine, slug: str) -> AdminPackageDetail:
             featured=row.featured,
             overview=row.overview,
             itinerary=[
-                {"day": day.day_number, "title": day.title, "description": day.description}
+                {
+                    "day": day.day_number,
+                    "title": day.title,
+                    "description": day.description,
+                    "location": day.location,
+                    "activities": list(day.activities or []),
+                    "optional_activities": list(day.optional_activities or []),
+                    "meals": day.meals,
+                    "accommodation": day.accommodation,
+                }
                 for day in days
             ],
             inclusions=row.inclusions,
             exclusions=row.exclusions,
             source_urls=row.source_urls,
             photos=list(photos),
+            duration_nights=row.duration_nights,
+            short_description=row.short_description,
+            start_place=row.start_place,
+            end_place=row.end_place,
+            route=row.route,
+            highlights=list(row.highlights or []),
+            interests=list(row.interests or []),
+            accommodation=row.accommodation,
+            meals=row.meals,
+            transport=row.transport,
+            optional_activities=list(row.optional_activities or []),
+            seasonal=row.seasonal,
+            editorial_status=row.editorial_status,
+            commercial_status=row.commercial_status,
+            market_min_minor=row.market_min_minor,
+            market_max_minor=row.market_max_minor,
+            suggested_price_minor=row.suggested_price_minor,
+            market_currency=row.market_currency,
+            content_locked=bool(row.content_locked),
+            last_verified_at=row.last_verified_at,
+            faqs=list(row.faqs or []),
+            market_observations=[
+                {
+                    "source_website": item.source_website,
+                    "source_url": item.source_url,
+                    "checked_at": item.checked_at.isoformat(),
+                    "currency": item.currency,
+                    "displayed_price_minor": item.displayed_price_minor,
+                    "basis": item.basis,
+                    "departure": item.departure,
+                    "duration_days": item.duration_days,
+                    "travel_window": item.travel_window,
+                    "hotel_category": item.hotel_category,
+                    "occupancy": item.occupancy,
+                    "flights_included": item.flights_included,
+                    "taxes_included": item.taxes_included,
+                    "conditions": item.conditions,
+                }
+                for item in observations
+            ],
         )
 
 
@@ -158,6 +270,7 @@ async def patch_package(
         if package is None:
             raise HTTPException(404)
         values = change.model_dump(exclude_none=True, exclude={"itinerary", "categories", "photos"})
+        values["content_locked"] = True
         if values:
             await conn.execute(update(Package).where(Package.id == package.id).values(**values))
         if change.itinerary is not None:
@@ -173,6 +286,11 @@ async def patch_package(
                         day_number=stop.day,
                         title=stop.title,
                         description=stop.description,
+                        location=stop.location,
+                        activities=list(stop.activities),
+                        optional_activities=list(stop.optional_activities),
+                        meals=stop.meals,
+                        accommodation=stop.accommodation,
                     )
                 )
         if change.categories is not None:

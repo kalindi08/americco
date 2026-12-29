@@ -1,3 +1,4 @@
+import { visitsCountry } from "../../features/catalog/model";
 import "server-only";
 import { cache } from "react";
 import {
@@ -7,6 +8,7 @@ import {
 } from "../../features/catalog/model";
 import {
   directoryApiQuery,
+  readDirectory,
   sectionNames,
   type Airport,
   type Attraction,
@@ -28,7 +30,7 @@ import {
   type Region,
   type RegionCount,
 } from "../../features/destinations/model";
-import { packageSummary, page, result } from "./catalog";
+import { packageSummary, page, result, previewItems } from "./catalog";
 import { localApi } from "./client";
 import {
   all,
@@ -323,6 +325,37 @@ export async function listCountries(filters: Directory) {
   return result(status === 404 ? 503 : status, page(data, card));
 }
 
+// One missing directory page must not erase the countries already available to the form.
+export async function customizeCountries() {
+  const countries = new Map<string, Card>();
+  for (let page = 1; page <= 12; page++) {
+    const result = await listCountries({ ...readDirectory({}), page });
+    if (result.state !== "ok") {
+      const holidays = await listHolidayCountries();
+      if (holidays.state === "ok") {
+        for (const country of holidays.data.items)
+          if (!countries.has(country.slug))
+            countries.set(country.slug, country);
+      }
+      if (!countries.size) return { state: "unavailable" as const };
+      break;
+    }
+    for (const country of result.data.items)
+      countries.set(country.slug, country);
+    if (result.data.offset + result.data.limit >= result.data.total)
+      return {
+        state: "ok" as const,
+        data: [...countries.values()],
+        partial: false,
+      };
+  }
+  return {
+    state: "ok" as const,
+    data: [...countries.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    partial: true,
+  };
+}
+
 export async function listCities(country: string, offset = 0) {
   const query = new URLSearchParams({
     offset: String(offset),
@@ -336,7 +369,126 @@ export async function listCities(country: string, offset = 0) {
   return result(status === 404 ? 404 : status, page(data, card));
 }
 
+// A real city record takes precedence over this local itinerary-based entry.
+export const jerusalemPreview = cache(async () => {
+  const items = await previewItems();
+  if (!items) return null;
+  const packages = items.filter(
+    (item) =>
+      (item.groupTour || item.indication) &&
+      item.destination.path.split("/")[2] === "israel" &&
+      (item.stops.includes("Jerusalem") ||
+        item.destination.name === "Jerusalem" ||
+        item.title.includes("Jerusalem")),
+  );
+  const oldCity = packages.find(
+    (item) => item.slug === "jerusalem-old-city-draft",
+  );
+  if (!oldCity?.indication) return null;
+  const card: Card = {
+    kind: "city",
+    name: "Jerusalem",
+    slug: "jerusalem",
+    path: "/destinations/israel/jerusalem",
+    context: "Israel",
+    summary:
+      "Walk the Old City quarters, look across the rooftops from the Mount of Olives and spend a day in Jerusalem’s museums.",
+    photo: oldCity.photo,
+    review: true,
+    categories: [],
+  };
+  const city: City = {
+    ...card,
+    kind: "city",
+    categories: [],
+    country: { name: "Israel", slug: "israel", path: "/destinations/israel" },
+    packages,
+    introduction: null,
+    airports: [],
+    attractions: [],
+    itineraries: [],
+    related: [],
+    gallery: [],
+    guides: [],
+    faqs: [],
+    sources: [],
+    seo_title: null,
+    seo_description: null,
+    published_at: null,
+    last_verified_at: null,
+    updated_at: oldCity.indication.checked_at,
+  };
+  return { card, city };
+});
+
+async function placePackages(
+  published: PackageSummary[],
+  country: string,
+  city?: string,
+) {
+  const items = await previewItems();
+  if (!items) return published;
+  const matching = items.filter(
+    (item) =>
+      (item.groupTour || (item.source === "research" && item.indication)) &&
+      visitsCountry(item, country) &&
+      (!city || item.stops.includes(city) || item.destination.name === city),
+  );
+  const priced = published.map(
+    (item) =>
+      items.find(
+        (local) => local.slug === item.slug && local.source === "sample",
+      ) ?? item,
+  );
+  return [...matching.slice(0, 6), ...priced];
+}
+
 export async function listHolidayCountries() {
+  const items = await previewItems();
+  if (items) {
+    const countries = new Map<string, Card>();
+    for (const { destination, photo, source, groupTour } of items) {
+      if (groupTour) continue;
+      const slug = destination.path.split("/")[2];
+      if (slug && (!countries.has(slug) || source !== "research"))
+        countries.set(slug, {
+          kind: "country",
+          slug,
+          name: destination.country,
+          path: "/destinations/" + slug,
+          context: "",
+          summary: "",
+          photo,
+          categories: [],
+          review: source === "research",
+        });
+    }
+    if (
+      items.some((item) => item.groupTour?.countries.includes("palestine")) &&
+      !countries.has("palestine")
+    ) {
+      countries.set("palestine", {
+        kind: "country",
+        slug: "palestine",
+        name: "Palestine",
+        path: "/destinations/palestine",
+        context: "",
+        summary: "",
+        photo: null,
+        categories: [],
+        review: true,
+      });
+    }
+    const options = [...countries.values()].sort((a, b) =>
+      a.name.localeCompare(b.name, "en"),
+    );
+    return result(200, {
+      items: options,
+      offset: 0,
+      limit: options.length,
+      total: options.length,
+    });
+  }
   const query = new URLSearchParams({ holidays: "true", limit: "24" });
   const { status, data } = await localApi(
     "/api/v1/destinations/countries",
@@ -464,6 +616,14 @@ export const getCountry = cache(
     const continent = link(data.continent, true);
     const region = data.region === null ? null : link(data.region, true);
     const cities = all(data.cities, card, 48);
+    if (
+      cities &&
+      slug === "israel" &&
+      !cities.some((city) => city.slug === "jerusalem")
+    ) {
+      const preview = await jerusalemPreview();
+      if (preview) cities.unshift(preview.card);
+    }
     const attractions = all(data.attractions, card, 12);
     const related = all(data.related, card, 4);
     const offices = all(data.offices, office, 50);
@@ -504,7 +664,7 @@ export const getCountry = cache(
         itineraries,
         related,
         offices,
-        packages,
+        packages: await placePackages(packages, slug),
       },
     };
   },
@@ -517,6 +677,14 @@ export const getCity = cache(
       undefined,
       { params: { country, city: slug } },
     );
+    if (
+      [404, 408, 429, 502, 503, 504].includes(status) &&
+      country === "israel" &&
+      slug === "jerusalem"
+    ) {
+      const preview = await jerusalemPreview();
+      if (preview) return { state: "ok", data: preview.city };
+    }
     const base = place(data, `/destinations/${country}/${slug}`);
     if (!base || !record(data)) return result<City>(status, null);
     const { airports, itineraries, packages } = shared(data);
@@ -543,7 +711,7 @@ export const getCity = cache(
         attractions,
         itineraries,
         related,
-        packages,
+        packages: await placePackages(packages, country, base.name),
       },
     };
   },

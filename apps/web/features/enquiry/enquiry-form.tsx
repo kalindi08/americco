@@ -55,15 +55,20 @@ function Field({
 export function EnquiryForm({
   trip,
   summary,
+  preference = "",
   onBack,
   onClose,
 }: {
   trip: EnquiryTrip;
   summary: string;
+  preference?: string;
   onBack: () => void;
   onClose: () => void;
 }) {
-  const [contact, setContact] = useState<Contact>(emptyContact);
+  const [contact, setContact] = useState<Contact>({
+    ...emptyContact,
+    message: preference,
+  });
   const [checked, setChecked] = useState(false);
   const [state, setState] = useState<Outcome | "idle" | "sending">("idle");
   const started = useRef(0);

@@ -23,6 +23,7 @@ export type Leg = { from: Spot; to: Spot; date: string };
 export type Party = { adults: number; children: number; infants: number };
 export type Trip = {
   kind: Kind;
+  directOnly?: boolean;
   legs: Leg[];
   back: string;
   party: Party;

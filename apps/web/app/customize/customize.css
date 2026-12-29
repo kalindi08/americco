@@ -1,0 +1,231 @@
+.custom-trip {
+  background: #fcf8f0;
+  min-height: 100svh;
+  padding: clamp(7rem, 10vw, 9rem) 0 7rem;
+  color: #102d3d;
+}
+.custom-trip #details {
+  max-width: 1250px;
+}
+.country-choice h1,
+.country-choice h2,
+.country-grid span {
+  font: 600 clamp(2.65rem, 5.45vw, 5rem)/1.05 var(--editorial);
+  letter-spacing: -0.035em;
+}
+.country-choice h2 {
+  font-size: clamp(1.55rem, 3vw, 2.55rem);
+  margin: 2rem 0 1rem;
+}
+.country-search {
+  position: relative;
+  margin-top: 1rem;
+}
+.country-search label {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.country-search #destination {
+  width: 100%;
+  background: white;
+  border: 1px solid #c7d1d0;
+  border-radius: 0.75rem;
+  height: clamp(3.5rem, 6vw, 4.5rem);
+  padding-inline: 3.4rem;
+  font-size: clamp(1rem, 1.9vw, 1.45rem);
+  box-shadow: 0 6px 16px #09253509;
+}
+.country-search > svg,
+.country-search > button {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 1;
+  color: #005e60;
+}
+.country-search > svg {
+  left: 1.1rem;
+  pointer-events: none;
+}
+.country-search > button {
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.country-search .ah-combobox-list {
+  background: white;
+  box-shadow: 0 12px 25px #102d3d17;
+  animation: choice-up 0.2s;
+}
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.country-grid button {
+  background: white;
+  border-radius: 0.85rem;
+  text-align: left;
+  border: 1px solid #d7d4cc;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 14px #102d3d09;
+  transition:
+    translate 0.25s,
+    box-shadow 0.2s;
+  animation: choice-up 0.35s backwards;
+}
+.country-grid button:nth-child(2) {
+  animation-delay: 60ms;
+}
+.country-grid button:nth-child(3) {
+  animation-delay: 120ms;
+}
+.country-grid button:nth-child(4) {
+  animation-delay: 180ms;
+}
+.country-grid button[aria-pressed="true"] {
+  outline: 2px solid #007572;
+  background: #e5f2ee;
+}
+.country-grid button:focus-visible {
+  outline: 3px solid #005e60;
+  outline-offset: 4px;
+}
+.country-grid picture {
+  display: block;
+  aspect-ratio: 1.5;
+  overflow: hidden;
+  background: #e5f2ee;
+}
+.country-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.country-grid span {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+.country-grid span svg {
+  color: #005e60;
+  width: 2.45rem;
+  padding-right: 0.8rem;
+  border-right: 1px solid #d7d4cc;
+}
+.country-grid small {
+  display: none;
+}
+.country-grid button > svg {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.6rem;
+  color: white;
+  background: #007572;
+  padding: 4px;
+  border-radius: 100%;
+  width: 30px;
+  height: 30px;
+}
+.country-grid button > svg path {
+  stroke-dasharray: 26;
+  animation: country-tick 0.22s;
+}
+@keyframes country-tick {
+  from {
+    stroke-dashoffset: 26;
+  }
+}
+@keyframes choice-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.country-next {
+  margin: 2rem 0 1rem auto;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.25rem;
+  gap: 1rem;
+  background: #007572;
+  color: white;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.country-next:disabled {
+  background: #58656c;
+  cursor: not-allowed;
+}
+.country-next svg {
+  transition: translate 0.2s;
+}
+.country-next:enabled:hover svg {
+  translate: 5px;
+}
+@media (hover: hover) {
+  .country-grid button:hover {
+    translate: 0 -3px;
+  }
+  .country-grid button:hover img {
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 860px) {
+  .country-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .country-grid span svg {
+    display: none;
+  }
+  .country-grid span {
+    padding: 0.65rem 0.65rem 0.15rem;
+  }
+  .country-grid small {
+    display: block;
+    padding: 0 0.65rem 0.55rem;
+  }
+  .country-next {
+    width: 100%;
+    margin-top: 1.25rem;
+  }
+  .country-choice h2 {
+    margin: 1.5rem 0 0.75rem;
+  }
+}
+
+.catalog-page:has(.custom-trip) .inner-masthead {
+  background: #102d3d;
+}
+.homepage .country-grid picture {
+  position: relative;
+  height: auto;
+  width: 100%;
+}
+.country-search .ah-combobox-list:empty {
+  display: none;
+}
+.country-search .ah-combobox-list button {
+  min-height: 44px;
+}
+
+.country-pending {
+  min-height: 34rem;
+  animation: choice-up 0.2s 0.25s both;
+}
+.country-pending .country-grid {
+  margin-top: 6rem;
+}
+.country-pending .skeleton {
+  aspect-ratio: 1.2;
+}

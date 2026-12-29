@@ -12,6 +12,10 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.goto("/about");
     const footer = page.locator(".site-footer");
     await expect(footer).toBeVisible();
+    await expect(footer).not.toContainText("Americco Holidays plans trips.");
+    await expect(footer).not.toContainText(
+      "FastMyTrip handles booking and payment.",
+    );
     await expect(
       page.getByRole("heading", { name: "Your next journey starts here" }),
     ).toBeVisible();
@@ -26,7 +30,9 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await expect(
       footer.getByRole("link", { name: "Israel", exact: true }),
     ).toBeVisible();
-    await expect(footer.getByText("FastMyTrip global presence")).toBeVisible();
+    await expect(
+      footer.getByText("Americco Holidays global presence"),
+    ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);

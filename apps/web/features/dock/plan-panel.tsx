@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PlanAction } from "@/features/plan/plan-action";
 import { HolidayEnquiryForm } from "@/features/enquiry/holiday-form";
 
 export function PlanPanel({
@@ -19,14 +19,7 @@ export function PlanPanel({
           The guided planning form is switched off in this environment. Open the
           customize page to review the published planning path.
         </p>
-        <Link
-          href="/customize"
-          prefetch={false}
-          className="quote-primary"
-          onClick={onNavigate}
-        >
-          Plan a trip
-        </Link>
+        <PlanAction href="/customize" onClick={onNavigate} />
       </div>
     );
   return <HolidayEnquiryForm kind="customize" destination="" places={places} />;

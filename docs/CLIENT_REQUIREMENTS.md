@@ -1,8 +1,28 @@
 # Client and product requirement inventory
 
-**Last updated:** 26 December 2026, 21:00 IST  
-**Worktree:** `C:\Projects\americco-cursor` on `feat/M1-functional-foundation`  
-**Live site:** `main` `bc45e66`
+## 29 December 2026 · Americco pilgrimage brochures
+
+Owner supplied Baitul Muqaddas Ziyarat, Holy Land Pilgrimage and Holy Land with Petra PDFs for website integration. Keep the two 10-day tours and the 11-day route distinct, including their different rates and inclusions. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
+
+## 29 December 2026 · Responsive UI review
+
+The owner supplied 18 desktop and phone references. The authorized changes cover the nine matched views, dock clearance and the two footer text changes. Preserve the existing homepage planner, hero, preloader, marquees and Featured Destinations. [Report and local evidence](UI_REFERENCE_REVIEW.md).
+
+28 December 2026. The four supplied images govern the homepage planner. Verified the scoped interactions, layout and reduced motion in Chrome. No change to the broader phase status. [Planner evidence](handoffs/cursor.md#four-service-planner).
+
+28 December 2026. Three additional local verifications cover flight destination refresh, interior navigation and directory transitions. [Interior review](handoffs/cursor.md#interior-review-and-local-approval).
+
+28 December 2026. The owner requested all holiday prices in INR per person. Verified on 200 research itineraries and six samples. Comparisons remain indicative. [INR evidence](handoffs/cursor.md#per-person-inr-comparisons).
+
+27 December 2026. Owner requested visibility for all research packages including Jerusalem on the local site. Implemented and verified with labelled market comparisons and existing enquiry options. [Local storefront evidence](handoffs/cursor.md#local-storefront-catalogue).
+
+27 December 2026. CP7-01 now shows confirmed membership names. CP7-07 remains open for branded artwork. The owner chose to retain existing Call and WhatsApp alternatives under CP4-13. All 200 research drafts have pricing evidence for review. [Catalogue report](PACKAGE_CATALOGUE_REPORT.md) and [handoff](handoffs/cursor.md#market-research-and-photo-credits).
+
+**26 December 2026 · Catalogue pilot and FastMyTrip discovery.** See [session evidence](handoffs/cursor.md#active-work).
+
+**Last updated:** 27 December 2026<br>
+**Checkout:** `C:\Projects\americco` on `main` `9120313`<br>
+**Live site:** `bc45e66`
 
 This file is the requirement inventory. [TASKS.md](TASKS.md) remains the engineering backlog and ID registry. Missing client facts stay in [reports/client-requirements.md](reports/client-requirements.md). Do not treat this inventory as launch approval.
 
@@ -17,26 +37,26 @@ This file is the requirement inventory. [TASKS.md](TASKS.md) remains the enginee
 
 ## Completion snapshot
 
-Counted from the 256 inventory rows below on 26 December 2026. One row is NOT APPLICABLE and is excluded. BLOCKED, PARTIAL, IMPLEMENTED, NOT STARTED and DEFERRED stay in the denominator.
+Counted from the 256 inventory rows below on 28 December 2026. One row is NOT APPLICABLE and is excluded. BLOCKED, PARTIAL, IMPLEMENTED, NOT STARTED and DEFERRED stay in the denominator.
 
 | Scope | VERIFIED | Denominator | Percent |
 | --- | ---: | ---: | ---: |
-| All inventoried requirements | 114 | 255 | 44.7% |
+| All inventoried requirements | 126 | 255 | 49.4% |
 | Homepage | 5 | 10 | 50.0% |
 | Catalog | 35 | 55 | 63.6% |
-| Destinations | 8 | 14 | 57.1% |
-| Flights | 1 | 5 | 20.0% |
-| Enquiry | 9 | 14 | 64.3% |
+| Destinations | 9 | 14 | 64.3% |
+| Flights | 2 | 5 | 40.0% |
+| Enquiry | 10 | 14 | 71.4% |
 | Admin | 2 | 12 | 16.7% |
-| Dock and footer | 34 | 45 | 75.6% |
+| Dock and footer | 37 | 45 | 82.2% |
 | Integrations | 0 | 17 | 0.0% |
 | Security and operations | 2 | 16 | 12.5% |
-| Production | 4 | 29 | 13.8% |
+| Production | 7 | 29 | 24.1% |
 | Discovery and design | 0 | 6 | 0.0% |
-| Inner pages | 14 | 23 | 60.9% |
+| Inner pages | 17 | 23 | 73.9% |
 | Deferred growth | 0 | 9 | 0.0% |
 
-Status counts: VERIFIED 114, PARTIAL 63, BLOCKED 26, NOT STARTED 29, IMPLEMENTED 16, DEFERRED 7, NOT APPLICABLE 1.
+Status counts: VERIFIED 126, PARTIAL 57, BLOCKED 26, NOT STARTED 26, IMPLEMENTED 13, DEFERRED 7, NOT APPLICABLE 1.
 
 These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 9.1 figure of 31/38 = 81.6%, because those reports excluded BLOCKED items.
 
@@ -50,7 +70,7 @@ These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 
 | FR-04 | catalog | PARTIAL | WEB-04 | Package detail with itinerary and honest CTA. Price basis and inclusions wait on verified data. |
 | FR-05 | catalog | PARTIAL | WEB-05, API-01 | Unsupported services stay hidden or enquiry-only. Admin publish exists locally for packages. |
 | FR-06 | flights | PARTIAL | WEB-05, LEAD-01 | Search forms validate dates and party locally. Hotels and Bus remain planning previews. |
-| FR-07 | integrations | BLOCKED | BOOK-02, PARTNER-01 | Review and FastMyTrip handoff. No approved partner contract. |
+| FR-07 | integrations | BLOCKED | BOOK-02, PARTNER-01 | Review and FastMyTrip handoff. Public discovery recorded. No approved partner contract. Live handoff off. |
 | FR-08 | integrations | BLOCKED | BOOK-01, BOOK-05 | Handoff idempotency. Partner sessions are not available. |
 | FR-09 | integrations | PARTIAL | BOOK-05, LEAD-01 | Failure, retry or enquiry path. Enquiry exists locally. Partner failure handling does not. |
 | FR-10 | enquiry | PARTIAL | LEAD-01 | Enquiry capture, spam controls and stored success/error states. Local only. Production collection is off. |
@@ -105,11 +125,11 @@ These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 
 | M3-UI | homepage | PARTIAL | M3-UI | Compact homepage search, stacking and featured-card checks are local. Secondary nav, loading heroes and queued live bugs remain. |
 | HOME-SEARCH | homepage | VERIFIED | M3-UI, WEB-02 | Compact homepage search keeps Review trip on a 1280×720 first screen. Local Playwright and browser checks passed. Owner review is still open. |
 | HOME-AIRPORT | homepage | VERIFIED | M3-UI, WEB-02 | Airport suggestions stay above homepage marquees. Local `elementFromPoint` and browser checks passed. |
-| HOME-CARDS | homepage | VERIFIED | WEB-02 | Featured destination cards open the sample itinerary or country page after the stacking fix. |
-| BUG-FLT-URL | flights | NOT STARTED | BUG-FLT-URL | Flight search writes destination changes back to the URL. |
+| HOME-CARDS | homepage | VERIFIED | WEB-02 | Featured cards open a preview first. View destination opens the matching page. Checked all 18 deck and grid targets. |
+| BUG-FLT-URL | flights | VERIFIED | BUG-FLT-URL | Destination changes persist through refresh using the existing airport prefill. The default route has a clean URL. |
 | BUG-FLT-DONE | flights | NOT STARTED | BUG-FLT-DONE | Traveller dialog and review copy stay truthful, with no fake FastMyTrip handoff. |
-| BUG-NAV | inner | NOT STARTED | BUG-NAV | Align secondary page nav with homepage nav. |
-| BUG-LOAD | inner | NOT STARTED | BUG-LOAD | Directory loading states keep the destination or holiday heading. |
+| BUG-NAV | inner | VERIFIED | BUG-NAV | Desktop and mobile menus include the travel links, including Travel guide. Active links, Escape, focus return and outside dismissal checked. |
+| BUG-LOAD | inner | VERIFIED | BUG-LOAD | A delayed directory transition leaves the heading visible with a slim progress indicator. |
 
 ## 4. Admin, enquiry and security
 
@@ -147,7 +167,7 @@ These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 
 | BOOK-04 | integrations | BLOCKED | BOOK-04 | Price or availability revalidation where the contract supports it. |
 | BOOK-05 | integrations | NOT STARTED | BOOK-05 | Partner timeout, retry and honest fallback. |
 | BOOK-06 | integrations | BLOCKED | BOOK-06 | Authenticated parent status webhook. |
-| M5-FMT | integrations | BLOCKED | M5-FMT | FastMyTrip handoff waits on DISC-01. No live booking. |
+| M5-FMT | integrations | BLOCKED | M5-FMT | FastMyTrip handoff waits on DISC-01. Public discovery recorded. Inactive sample CTA only. No live booking. |
 | AUTH-02 | deferred | DEFERRED | AUTH-02 | Optional customer OIDC, profile and wishlist. |
 | CHAT-01 | deferred | DEFERRED | CHAT-01 | Grounded chatbot with human escalation. |
 | PARTNER-02 | deferred | DEFERRED | PARTNER-02 | Real-time search only with a documented API. |
@@ -172,7 +192,7 @@ These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 
 | CLIENT-P1-8 | catalog | IMPLEMENTED | CLIENT-P1-8 | Client Phases 1–8 exist locally on 3200. Not on `main`. |
 | CLIENT-P8-5 | catalog | IMPLEMENTED | CLIENT-P1-8 | Phase 8.5 verification and Explore by Experience correction. |
 | CLIENT-P9-1 | inner | IMPLEMENTED | CLIENT-P9-1 | Phase 9.1 public-page audit and redesign. Homepage identity unchanged. |
-| DOCK-REDESIGN | dock | IMPLEMENTED | DOCK-REDESIGN | Six-action dock with inactive Call and WhatsApp. Local checks passed. Owner review remains. |
+| DOCK-REDESIGN | dock | IMPLEMENTED | DOCK-REDESIGN | Six desktop actions. Phones show five shortcuts with Call inside Support. Local checks passed. Owner review remains. |
 
 ## 7. Client Phases 1–8 line items
 
@@ -216,9 +236,9 @@ Source: [PHASE_1_TO_8_VERIFICATION.md](PHASE_1_TO_8_VERIFICATION.md). PASS is re
 | CP3-09 | enquiry | BLOCKED | CLIENT-P1-8 | Production enquiries. |
 | CP3-10 | enquiry | NOT APPLICABLE | JOB-01 | Customer email. No mail provider is configured. |
 | CP4-01 | dock | VERIFIED | DOCK-REDESIGN | Dock global on public pages and hidden for staff. |
-| CP4-02 | dock | VERIFIED | DOCK-REDESIGN | Idle label rotation and hover pause. |
-| CP4-03 | dock | VERIFIED | DOCK-REDESIGN | One expanded label. |
-| CP4-04 | dock | PARTIAL | DOCK-REDESIGN | Pointer magnification. Later hover fix exists; scale values were not remeasured in Phase 8.5. |
+| CP4-02 | dock | VERIFIED | DOCK-REDESIGN | Desktop rotates every five seconds and resumes 2.2 seconds after pointer exit. |
+| CP4-03 | dock | VERIFIED | DOCK-REDESIGN | One expanded desktop label and persistent short mobile labels. |
+| CP4-04 | dock | VERIFIED | DOCK-REDESIGN | Per-action icon feedback replaces proximity scaling per owner reference. All 30 desktop transitions retained the correct pointer target. |
 | CP4-05 | dock | VERIFIED | DOCK-REDESIGN | Search, Ctrl/Cmd+K and Escape. |
 | CP4-06 | dock | VERIFIED | DOCK-REDESIGN | Experience hits and interest hrefs. |
 | CP4-07 | dock | PARTIAL | DOCK-REDESIGN | Empty and loading search states. |
@@ -249,22 +269,22 @@ Source: [PHASE_1_TO_8_VERIFICATION.md](PHASE_1_TO_8_VERIFICATION.md). PASS is re
 | CP6-08 | dock | VERIFIED | CLIENT-P1-8 | Staff routes omit the footer. |
 | CP6-09 | dock | VERIFIED | CLIENT-P1-8 | Visible Pause removed from the footer. |
 | CP6-10 | dock | BLOCKED | CLIENT-P1-8 | Socials, phones, WhatsApp and privacy. |
-| CP7-01 | dock | VERIFIED | CLIENT-P1-8 | Labelled sample affiliation marks on local preview. |
-| CP7-02 | dock | VERIFIED | CLIENT-P1-8 | No real affiliation claim. |
+| CP7-01 | dock | VERIFIED | CLIENT-P1-8 | Five owner-confirmed membership names in plain text. |
+| CP7-02 | dock | VERIFIED | CLIENT-P1-8 | Only owner-confirmed memberships are shown. |
 | CP7-03 | dock | VERIFIED | CLIENT-P1-8 | Recognition row motion. |
-| CP7-04 | dock | PARTIAL | CLIENT-P1-8 | Hover, focus, hidden tab and reduced motion for recognition. |
+| CP7-04 | dock | PARTIAL | CLIENT-P1-8 | Chrome hover, focus, resume and reduced motion passed. Hidden tab verification pending. |
 | CP7-05 | dock | VERIFIED | CLIENT-P1-8 | Recognition dock clearance. |
-| CP7-06 | production | IMPLEMENTED | CLIENT-P1-8 | Production hides sample affiliation marks. Unit tests exist. Production browser pass was not run. |
+| CP7-06 | production | VERIFIED | CLIENT-P1-8 | Owner-approved labelled examples remain visible in local production mode. Replace before launch. |
 | CP7-07 | dock | BLOCKED | CLIENT-P1-8 | Verified affiliation logos. |
-| CP8-01 | dock | VERIFIED | CLIENT-P1-8 | Labelled sample payment marks on local preview. |
+| CP8-01 | dock | VERIFIED | CLIENT-P1-8 | Six payment categories use original icons. |
 | CP8-02 | dock | VERIFIED | CLIENT-P1-8 | No Visa, PayPal or RuPay claim. |
 | CP8-03 | dock | VERIFIED | CLIENT-P1-8 | Payment row moves opposite the recognition row. |
-| CP8-04 | dock | PARTIAL | CLIENT-P1-8 | Hover, focus and reduced motion for payments. |
+| CP8-04 | dock | VERIFIED | CLIENT-P1-8 | Chrome hover, focus, resume and reduced motion passed. |
 | CP8-05 | dock | VERIFIED | CLIENT-P1-8 | Payment heading. |
-| CP8-06 | production | IMPLEMENTED | CLIENT-P1-8 | Production hides sample payment marks. Unit tests exist. Production browser pass was not run. |
-| CP8-07 | integrations | BLOCKED | CLIENT-P1-8 | Verified FastMyTrip payment methods. Americco does not take customer payments. |
+| CP8-06 | production | VERIFIED | CLIENT-P1-8 | Local production mode shows categories without fixture brands. |
+| CP8-07 | integrations | BLOCKED | CLIENT-P1-8 | Exact FastMyTrip brands and market coverage remain unverified. Americco does not take payments. |
 
-Phase 4 originally recorded Call and WhatsApp as hidden. The later dock redesign shows them as visible and inactive. CP4-13 remains BLOCKED until verified numbers exist.
+Phase 4 originally recorded Call and WhatsApp as hidden. Both now open panels with alternate contact paths. CP4-13 remains BLOCKED until verified numbers exist.
 
 ## 8. Phase 8.5 corrections
 
@@ -277,9 +297,9 @@ Phase 4 originally recorded Call and WhatsApp as hidden. The later dock redesign
 | CP85-05 | dock | VERIFIED | CLIENT-P1-8 | Quick View hides the dock. |
 | CP85-06 | dock | VERIFIED | CLIENT-P1-8 | Listing Enquire and detail quote stay clear of the dock at 390 px. |
 | CP85-07 | catalog | VERIFIED | CLIENT-P1-8 | Footer experience links open experience pages. |
-| CP85-08 | production | IMPLEMENTED | CLIENT-P1-8 | Sample Fixture and Pay marks hide when `APP_ENV=production`. |
+| CP85-08 | production | VERIFIED | CLIENT-P1-8 | Local preview uses owner-confirmed membership names in plain text and general payment categories with original icons. |
 | CP85-09 | catalog | VERIFIED | CLIENT-P1-8 | Package gallery keeps focus after a photograph change. |
-| CP85-10 | dock | VERIFIED | CLIENT-P1-8 | Visible footer Pause stays removed. |
+| CP85-10 | dock | VERIFIED | CLIENT-P1-8 | The four homepage and footer marquees omit playback buttons and retain automatic hover and focus pauses. |
 | CP85-11 | security | IMPLEMENTED | QA-02 | Physical devices remain unverified. |
 
 ## 9. Phase 9.1 audit items
@@ -300,7 +320,7 @@ Source: [PHASE_9_1_UI_AUDIT.md](PHASE_9_1_UI_AUDIT.md).
 | CP91-10 | destinations | VERIFIED | CLIENT-P9-1 | Breadcrumbs, heroes and missing-photo honesty. |
 | CP91-11 | inner | VERIFIED | CLIENT-P9-1 | Legal measure on terms. |
 | CP91-12 | inner | VERIFIED | CLIENT-P9-1 | No second design system. |
-| CP91-13 | dock | PARTIAL | CLIENT-P9-1 | Dock overlap on mid-page actions. |
+| CP91-13 | dock | VERIFIED | CLIENT-P9-1 | Contact date fields and office actions cleared the dock at 390 px. |
 | CP91-14 | destinations | VERIFIED | CLIENT-P9-1 | Offices country selection. |
 | CP91-15 | destinations | VERIFIED | CLIENT-P9-1 | Offices keep Natural Earth geometry. |
 | CP91-16 | destinations | VERIFIED | CLIENT-P9-1 | Offices distinguish unpublished addresses. |
@@ -313,13 +333,13 @@ Source: [PHASE_9_1_UI_AUDIT.md](PHASE_9_1_UI_AUDIT.md).
 | CP91-23 | catalog | VERIFIED | CLIENT-P9-1 | Empty collection recovery. |
 | CP91-24 | catalog | VERIFIED | CLIENT-P9-1 | Experience pages. |
 | CP91-25 | catalog | VERIFIED | CLIENT-P9-1 | Package detail quote. |
-| CP91-26 | destinations | PARTIAL | CLIENT-P9-1 | Mixed city cards when a city has no reviewed photograph. |
-| CP91-27 | enquiry | PARTIAL | CLIENT-P9-1 | Customize duplicate destination fields. |
+| CP91-26 | destinations | VERIFIED | CLIENT-P9-1 | City lists use consistent text cards when coverage is incomplete. Reviewed photos remain in the gallery. |
+| CP91-27 | enquiry | VERIFIED | CLIENT-P9-1 | Customize has one destination field after country selection. |
 | CP91-28 | catalog | BLOCKED | CLIENT-P9-1 | Published Israel and pilgrimage packages. |
 | CP91-29 | destinations | BLOCKED | CLIENT-P9-5 | Missing destination photographs and verified guides. |
 | CP91-30 | inner | VERIFIED | CLIENT-P9-1 | About without invented history. |
 | CP91-31 | inner | VERIFIED | CLIENT-P9-1 | Help grouping. |
-| CP91-32 | inner | PARTIAL | CLIENT-P9-1 | Help still-need-help copy. |
+| CP91-32 | inner | VERIFIED | CLIENT-P9-1 | Help invitation links to working enquiry options without internal workflow text. |
 | CP91-33 | inner | VERIFIED | CLIENT-P9-1 | Terms page. |
 | CP91-34 | flights | VERIFIED | CLIENT-P9-1 | Flights sample-fare honesty and layout. |
 | CP91-35 | inner | VERIFIED | CLIENT-P9-1 | 404 recovery. |
@@ -330,7 +350,7 @@ Source: [PHASE_9_1_UI_AUDIT.md](PHASE_9_1_UI_AUDIT.md).
 | CP91-40 | inner | VERIFIED | CLIENT-P9-1 | Overflow 320–1920. |
 | CP91-41 | inner | VERIFIED | CLIENT-P9-1 | Before and after screenshots. |
 | CP91-42 | inner | VERIFIED | CLIENT-P9-1 | Long names and filters. |
-| CP91-43 | dock | PARTIAL | CLIENT-P9-1 | Dock clearance on every mid-page control. |
+| CP91-43 | dock | PARTIAL | CLIENT-P9-1 | Known contact collisions fixed. Exhaustive mid-page and device coverage pending. |
 | CP91-44 | security | IMPLEMENTED | QA-02 | Physical devices, Firefox and WebKit for 9.1. |
 
 ## 10. Client Phases 9.2–9.10

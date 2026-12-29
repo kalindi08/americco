@@ -15,6 +15,7 @@ export function Dialog({
   drawer = false,
   banner = false,
   preview = false,
+  flightReview = false,
 }: {
   title: string;
   description: string;
@@ -24,6 +25,7 @@ export function Dialog({
   drawer?: boolean;
   banner?: boolean;
   preview?: boolean;
+  flightReview?: boolean;
 }) {
   return (
     <DialogPrimitive.Root
@@ -39,6 +41,7 @@ export function Dialog({
             "review-dialog",
             drawer && "menu-drawer",
             banner && "promo-dialog",
+            flightReview && "air-review",
             preview && "preview-dialog",
           )}
           onCloseAutoFocus={(event) => {

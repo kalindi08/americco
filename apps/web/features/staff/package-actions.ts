@@ -23,10 +23,20 @@ export async function savePackage(slug: string, form: FormData) {
   const itinerary = Array.from({ length: duration }, (_, index) => {
     const day = index + 1;
     const description = String(form.get(`day-${day}-description`) ?? "").trim();
+    const location = String(form.get(`day-${day}-location`) ?? "").trim();
+    const meals = String(form.get(`day-${day}-meals`) ?? "").trim();
+    const accommodation = String(
+      form.get(`day-${day}-accommodation`) ?? "",
+    ).trim();
     return {
       day,
       title: String(form.get(`day-${day}-title`) ?? "").trim(),
       description: description || null,
+      location: location || null,
+      activities: lines(form.get(`day-${day}-activities`)).slice(0, 8),
+      optional_activities: lines(form.get(`day-${day}-optional`)).slice(0, 6),
+      meals: meals || null,
+      accommodation: accommodation || null,
     };
   });
   const photos = String(form.get("photos") ?? "")
@@ -53,6 +63,21 @@ export async function savePackage(slug: string, form: FormData) {
       featured: form.get("featured") === "on",
       source_urls,
       photos,
+      short_description:
+        String(form.get("short_description") ?? "").trim() || undefined,
+      route: String(form.get("route") ?? "").trim() || undefined,
+      start_place: String(form.get("start_place") ?? "").trim() || undefined,
+      end_place: String(form.get("end_place") ?? "").trim() || undefined,
+      highlights: lines(form.get("highlights")).slice(0, 8),
+      interests: lines(form.get("interests")).slice(0, 6),
+      accommodation:
+        String(form.get("accommodation") ?? "").trim() || undefined,
+      meals: String(form.get("meals") ?? "").trim() || undefined,
+      transport: String(form.get("transport") ?? "").trim() || undefined,
+      optional_activities: lines(form.get("optional_activities")).slice(0, 8),
+      seasonal: String(form.get("seasonal") ?? "").trim() || undefined,
+      editorial_status:
+        String(form.get("editorial_status") ?? "").trim() || undefined,
     },
     csrf: true,
   });

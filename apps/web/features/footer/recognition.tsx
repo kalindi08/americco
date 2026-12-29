@@ -1,6 +1,7 @@
 import {
   BrandLogoMarquee,
   type BrandLogoItem,
+  type MembershipName,
 } from "../marquee/brand-logo-marquee";
 
 export type PublicAffiliation = {
@@ -12,7 +13,9 @@ export type PublicAffiliation = {
   public_url: string | null;
 };
 
-function toLogo(item: PublicAffiliation | BrandLogoItem): BrandLogoItem {
+function toLogo(
+  item: PublicAffiliation | MembershipName,
+): BrandLogoItem | MembershipName {
   if ("organization_name" in item)
     return {
       id: item.slug,
@@ -29,10 +32,8 @@ function toLogo(item: PublicAffiliation | BrandLogoItem): BrandLogoItem {
 
 export function FooterRecognition({
   items,
-  preview = false,
 }: {
-  items: Array<PublicAffiliation | BrandLogoItem>;
-  preview?: boolean;
+  items: Array<PublicAffiliation | MembershipName>;
 }) {
   const logos = items.map(toLogo);
   if (!logos.length) return null;
@@ -43,11 +44,6 @@ export function FooterRecognition({
     >
       <h2 id="footer-recognition">Travel affiliations</h2>
       <BrandLogoMarquee items={logos} label="Travel affiliations" />
-      {preview ? (
-        <p className="footer-strip-note">
-          Sample marks for preview. Verified affiliations will replace these.
-        </p>
-      ) : null}
     </section>
   );
 }

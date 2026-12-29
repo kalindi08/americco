@@ -60,14 +60,13 @@ export default async function ContactPage({
     places.unshift({ value: destination, label: destinationName });
   const enquiries = process.env.ENQUIRIES === "enabled";
   return (
-    <Shell skip="Skip to contact">
+    <Shell current="/contact" skip="Skip to contact">
       <div className="page-band enquiry-band">
         <div className="container-page">
           <h1>Contact</h1>
           <p className="lede">
-            Ask about a destination, request a quote, or open a FastMyTrip
-            branch page. Street addresses, phone numbers and business hours stay
-            unpublished until they are verified.
+            Ask about a destination, request a holiday quote or find a
+            FastMyTrip branch.
           </p>
         </div>
       </div>
@@ -81,8 +80,8 @@ export default async function ContactPage({
             />
             <div className="enquiry-photo-copy">
               <p>
-                Planning stays on this site. Booking and payment stay with
-                FastMyTrip.
+                Share your dates, your starting point and the places you want to
+                see.
               </p>
             </div>
           </div>
@@ -91,9 +90,9 @@ export default async function ContactPage({
             <p>
               {destination
                 ? `You asked about ${destinationName}.`
-                : "Choose a destination, then request a quote or customize a holiday."}{" "}
+                : "Start with the places you have in mind."}{" "}
               {enquiries
-                ? "Local test holiday enquiries can be sent from this page. Use fictional details only."
+                ? "No one will contact you in this preview."
                 : "Enquiries are switched off on this preview, so this page does not collect contact details."}
             </p>
             {enquiries && (
@@ -102,6 +101,11 @@ export default async function ContactPage({
                 destination={destination}
                 packageSlug={packageSlug}
                 packageTitle={packageTitle}
+                packagePhoto={
+                  selected?.state === "ok"
+                    ? selected.data.photo?.key
+                    : undefined
+                }
                 places={places}
               />
             )}
@@ -124,18 +128,17 @@ export default async function ContactPage({
           </section>
         </div>
         <section className="enquiry-aside" aria-labelledby="channels">
-          <h2 id="channels">How to reach planning</h2>
+          <h2 id="channels">Contact and branch information</h2>
           <p>
-            The form on this page is the published contact channel for this
-            preview. Branch country pages belong to FastMyTrip. They are not
-            Americco office addresses.
+            Use the form above to plan a trip. For branch information, choose a
+            country below.
           </p>
           <Link href="/our-offices" prefetch={false} className="text-action">
             Open global presence <ArrowRight size={18} />
           </Link>
           <h2 id="branches">Branch countries</h2>
           <p className="results-note">
-            These are FastMyTrip branches, not Americco office claims.
+            The branches listed here belong to FastMyTrip.
           </p>
           {offices.state === "ok" && (
             <ul className="region-pick">

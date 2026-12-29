@@ -1,0 +1,222 @@
+{
+  "dharamshala-mcleod-draft": {
+    "source_url": "https://www.vktours.com/destination/himachal/package/himachal-003",
+    "source_website": "www.vktours.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1350000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Twin sharing, GST extra"
+  },
+  "kashmir-pahalgam-draft": {
+    "source_url": "https://www.rayviatourandtravel.com/tour/4-nights-5-days-kashmir-budget-tour-package/",
+    "source_website": "www.rayviatourandtravel.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1325000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Double sharing, budget category"
+  },
+  "meghalaya-shillong-draft": {
+    "source_url": "https://northeasttourplanner.com/itinerary/meghalaya-five-night-six-days",
+    "source_website": "northeasttourplanner.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2200000,
+    "basis": "per_person",
+    "duration_days": 6,
+    "conditions": "Starting rate varies by group size"
+  },
+  "kaziranga-wildlife-draft": {
+    "source_url": "https://travenjo.com/kaziranga-tour-packages/",
+    "source_website": "travenjo.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1825000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Five days including Kaziranga"
+  },
+  "puri-konark-draft": {
+    "source_url": "https://www.localaids.in/activity/puri-konark-puri-tour-package",
+    "source_website": "www.localaids.in",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1850000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Puri and Konark with Chilika"
+  },
+  "bodh-gaya-draft": {
+    "source_url": "https://nishantravels.com/tour/nt-10-015-rajgir-nalanda-bodh-gaya-3n-4d",
+    "source_website": "nishantravels.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 645000,
+    "basis": "per_person",
+    "duration_days": 4,
+    "conditions": "Patna departure, Rajgir and Nalanda"
+  },
+  "ranthambore-safari-draft": {
+    "source_url": "https://www.gujaratadventureclub.com/camps/jaipur-ranthambore-tour-package",
+    "source_website": "www.gujaratadventureclub.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2175000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Jaipur and Ranthambore combined"
+  },
+  "ahmedabad-modhera-draft": {
+    "source_url": "https://www.universaladventures.in/tours/patan-modhera-with-statue-of-unity-tour-package",
+    "source_website": "www.universaladventures.in",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2199900,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Modhera and Patan from Ahmedabad"
+  },
+  "gir-wildlife-draft": {
+    "source_url": "https://www.girsafaritour.in/gir-and-diu-holiday.php",
+    "source_website": "www.girsafaritour.in",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 699900,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Gir and Diu combined"
+  },
+  "chennai-draft": {
+    "source_url": "https://www.hellotravel.com/deals/104132.html",
+    "source_website": "www.hellotravel.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1150000,
+    "basis": "per_person",
+    "duration_days": 4,
+    "conditions": "Chennai city itinerary"
+  },
+  "bengaluru-mysore-draft": {
+    "source_url": "https://www.inmysore.com/tour-packages/from-bangalore/bangalore-mysore-coorg-tour-5-days",
+    "source_website": "www.inmysore.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2250000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Two adults with comfort hotels and Coorg extension"
+  },
+  "ajanta-ellora-draft": {
+    "source_url": "https://www.namasteindiatrip.com/package/ajanta-ellora-caves-tour",
+    "source_website": "www.namasteindiatrip.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 1474000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Five-day cave tour"
+  },
+  "hoi-an-draft": {
+    "source_url": "https://agrimaholidays.com/da-nang-and-hoi-an/",
+    "source_website": "agrimaholidays.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 4349900,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Twin sharing, overseas taxes extra"
+  },
+  "saigon-mekong-draft": {
+    "source_url": "https://trawel.in/holidays/ho-chi-minh-city-5-day-heritage-culture-mekong-delta-escape-vietnam",
+    "source_website": "trawel.in",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 5900000,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Two travellers with Mekong excursion"
+  },
+  "belgium-bruges-draft": {
+    "source_url": "https://www.trailfinders.com/tours/europe/belgium/tour-bruges-christmas-markets",
+    "source_website": "www.trailfinders.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "GBP",
+    "displayed_price_minor": 44500,
+    "basis": "per_person",
+    "duration_days": 4,
+    "conditions": "Seasonal city break, two adults sharing"
+  },
+  "croatia-plitvice-draft": {
+    "source_url": "https://www.plitviceactive.com/en/",
+    "source_website": "www.plitviceactive.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "EUR",
+    "displayed_price_minor": 58500,
+    "basis": "per_person",
+    "duration_days": 3,
+    "conditions": "Three-day active trip for four participants"
+  },
+  "temples-and-terraces-of-bali": {
+    "source_url": "https://www.vktours.com/destination/bali/package/bali-002",
+    "source_website": "www.vktours.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 3050000,
+    "basis": "per_person",
+    "duration_days": 6,
+    "conditions": "Twin sharing, GST and TCS extra"
+  },
+  "dubai-creek-to-coast": {
+    "source_url": "https://vktours.com/destination/dubai/package/dubai-005",
+    "source_website": "vktours.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2990000,
+    "basis": "per_person",
+    "duration_days": 4,
+    "conditions": "Twin sharing, GST and TCS extra"
+  },
+  "swiss-valleys-by-rail": {
+    "source_url": "https://eurocursions.com/railpackage/glimpses-of-switzerland/",
+    "source_website": "eurocursions.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 18483500,
+    "basis": "per_person",
+    "duration_days": 8,
+    "conditions": "Rail itinerary, listed INR equivalent"
+  },
+  "rajasthan-in-colour": {
+    "source_url": "https://www.treksandtrails.org/tours/rajasthan-tour-with-khatu-shyam-jaipur-pushkar-jodhpur-and-udaipur-174016",
+    "source_website": "www.treksandtrails.org",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2205000,
+    "basis": "per_person",
+    "duration_days": 7,
+    "conditions": "Includes GST and Khatu Shyam visit"
+  },
+  "island-days-in-krabi": {
+    "source_url": "https://yatraved.com/tours/international/thailand/krabi-four-island-tour.html",
+    "source_website": "yatraved.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "INR",
+    "displayed_price_minor": 2999900,
+    "basis": "per_person",
+    "duration_days": 5,
+    "conditions": "Land only, four islands"
+  },
+  "the-valleys-of-cappadocia": {
+    "source_url": "https://www.onenationtravel.com/trip/4-day-cappadocia-tour-from-istanbul/",
+    "source_website": "www.onenationtravel.com",
+    "checked_at": "2026-12-28T04:44:00+05:30",
+    "currency": "USD",
+    "displayed_price_minor": 81000,
+    "basis": "per_person",
+    "duration_days": 4,
+    "conditions": "Double occupancy, includes domestic flights"
+  }
+}

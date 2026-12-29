@@ -1,0 +1,3415 @@
+{
+  "tiberias-kinneret-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/5-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 88800,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Galilee market reference only. From price per person. Tour visiting Jerusalem, Galilee, Bethlehem, Jericho, Dead Sea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/6-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 95500,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Galilee market reference only. From price per person. Tour visiting Caesarea, Haifa, Akko, Galilee, Nazareth. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem, Ben Gurion Airport"
+    }
+  ],
+  "jerusalem-museums-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/tel-aviv-4-day-highlights-of-israel-tour-package/",
+      "currency": "USD",
+      "displayed_price_minor": 59800,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Jerusalem market reference only. From price per person. Tour visiting Masada, Ein Gedi, Dead Sea, Tel Aviv, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/4-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 75600,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Jerusalem market reference only. From price per person. Tour visiting Jerusalem, Galilee, Nazareth, Tiberias, Caesarea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    }
+  ],
+  "jaffa-neve-tzedek-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/tel-aviv-city-break-touring-package/",
+      "currency": "USD",
+      "displayed_price_minor": 48000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Tel Aviv market reference only. From price per person. Tour visiting Tel Aviv, Masada, Ein Gedi, Dead Sea, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Ben Gurion Airport"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/tel-aviv-4-day-highlights-of-israel-tour-package/",
+      "currency": "USD",
+      "displayed_price_minor": 59800,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Tel Aviv market reference only. From price per person. Tour visiting Masada, Ein Gedi, Dead Sea, Tel Aviv, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv"
+    }
+  ],
+  "masada-ein-gedi-trails-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/5-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 97300,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Dead Sea market reference only. From price per person. Tour visiting Masada, Ein Gedi, Dead Sea, Bethlehem, Jericho. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/5-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 88800,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Dead Sea market reference only. From price per person. Tour visiting Jerusalem, Galilee, Bethlehem, Jericho, Dead Sea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    }
+  ],
+  "nazareth-cana-tabor-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/5-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 97300,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Nazareth market reference only. From price per person. Tour visiting Masada, Ein Gedi, Dead Sea, Bethlehem, Jericho. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/6-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 95500,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Nazareth market reference only. From price per person. Tour visiting Caesarea, Haifa, Akko, Galilee, Nazareth. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem, Ben Gurion Airport"
+    }
+  ],
+  "capernaum-tabgha-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/5-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 88800,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Galilee market reference only. From price per person. Tour visiting Jerusalem, Galilee, Bethlehem, Jericho, Dead Sea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/6-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 95500,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Galilee market reference only. From price per person. Tour visiting Caesarea, Haifa, Akko, Galilee, Nazareth. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem, Ben Gurion Airport"
+    }
+  ],
+  "israel-bauhaus-coast-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/tel-aviv-city-break-touring-package/",
+      "currency": "USD",
+      "displayed_price_minor": 48000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Tel Aviv market reference only. From price per person. Tour visiting Tel Aviv, Masada, Ein Gedi, Dead Sea, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Ben Gurion Airport"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/tel-aviv-4-day-highlights-of-israel-tour-package/",
+      "currency": "USD",
+      "displayed_price_minor": 59800,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Tel Aviv market reference only. From price per person. Tour visiting Masada, Ein Gedi, Dead Sea, Tel Aviv, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv"
+    }
+  ],
+  "haifa-bahai-ridge-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/4-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 75600,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Haifa market reference only. From price per person. Tour visiting Jerusalem, Galilee, Nazareth, Tiberias, Caesarea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/3-day-highlights-of-israel-tour-from-tel-aviv/",
+      "currency": "USD",
+      "displayed_price_minor": 52800,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Haifa market reference only. From price per person. Tour visiting Caesarea, Akko, Haifa, Tel Aviv, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv"
+    }
+  ],
+  "caesarea-zichron-draft": [
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/4-day-christian-holy-land-package-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 75600,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Caesarea market reference only. From price per person. Tour visiting Jerusalem, Galilee, Nazareth, Tiberias, Caesarea. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv, Jerusalem"
+    },
+    {
+      "source_website": "Tourist Israel",
+      "source_url": "https://www.touristisrael.com/tours/3-day-highlights-of-israel-tour-from-tel-aviv/",
+      "currency": "USD",
+      "displayed_price_minor": 52800,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Caesarea market reference only. From price per person. Tour visiting Caesarea, Akko, Haifa, Tel Aviv, Jerusalem. Route and inclusions may differ from this draft.",
+      "departure": "Tel Aviv"
+    }
+  ],
+  "agra-fatehpur-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttar-pradesh-tour-packages/blend-of-mughal-and-rajput-culture?pkgId=PKG010103&packageClassId=0&destination=PKG010103_uttar%20pradesh__0&destTag=Uttar%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1900000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Agra market reference only. Starting price per adult. Overnight stops: Agra / Jaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttar-pradesh-tour-packages/mathura-vrindavan-agra-bateshwar-bhakti-yatra?pkgId=PKG014077&packageClassId=1&destination=PKG014077_uttar%20pradesh__0&destTag=Uttar%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3610000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Agra market reference only. Starting price per adult. Overnight stops: Agra / Vrindavan. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "amritsar-golden-temple-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/himachal-pradesh-tour-packages/himachal-dalhousie-amritsar?pkgId=PKG013477&packageClassId=0&destination=PKG013477_himachal%20pradesh__0&destTag=Himachal%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2090000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Amritsar market reference only. Starting price per adult. Overnight stops: Dalhousie / Amritsar. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/amritsar-wagah-border-tour",
+      "currency": "INR",
+      "displayed_price_minor": 761000,
+      "duration_days": 3,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Amritsar market reference only. Displayed amount for Amritsar \u2192 Wagah Border. Route and inclusions may differ from this draft.",
+      "departure": "Amritsar"
+    }
+  ],
+  "rishikesh-haridwar-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/romantic-getaway-to-garhwal?pkgId=PKG014766&packageClassId=1&destination=PKG014766_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6240000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Rishikesh market reference only. Starting price per adult. Overnight stops: Mussoorie / Rishikesh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/uttarakhand-mussoorie-with-rishikesh?pkgId=PKG013482&packageClassId=0&destination=PKG013482_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1740000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Rishikesh market reference only. Starting price per adult. Overnight stops: Mussoorie / Rishikesh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "nainital-lakes-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/romantic-getaway-to-kumaon?pkgId=PKG014767&packageClassId=2&destination=PKG014767_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7320000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Nainital market reference only. Starting price per adult. Overnight stops: Nainital / Corbett. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/uttarakhand-lakes-and-jungles?pkgId=PKG003559&packageClassId=0&destination=PKG003559_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3070000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Nainital market reference only. Starting price per adult. Overnight stops: Nainital / Corbett. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "mussoorie-dhanaulti-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/uttarakhand-hills-and-jungle?pkgId=PKG013486&packageClassId=0&destination=PKG013486_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2890000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Mussoorie market reference only. Starting price per adult. Overnight stops: Corbett / Mussoorie. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/romantic-getaway-to-garhwal?pkgId=PKG014766&packageClassId=1&destination=PKG014766_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6240000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Mussoorie market reference only. Starting price per adult. Overnight stops: Mussoorie / Rishikesh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "manali-solang-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/himachal-pradesh-tour-packages/himachal-shimla-manali?pkgId=PKG013471&packageClassId=0&destination=PKG013471_himachal%20pradesh__0&destTag=Himachal%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2230000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Manali market reference only. Starting price per adult. Overnight stops: Shimla / Manali. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/himachal-pradesh-tour-packages/himachal-manali-chandigarh-5n?pkgId=PKG010799&packageClassId=0&destination=PKG010799_himachal%20pradesh__0&destTag=Himachal%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2190000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Manali market reference only. Starting price per adult. Overnight stops: Manali / Chandigarh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "shimla-kufri-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/himachal-pradesh-tour-packages/mesmerizing-shimla?pkgId=PKG013468&packageClassId=0&destination=PKG013468_himachal%20pradesh__0&destTag=Himachal%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1540000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Shimla market reference only. Starting price per adult. Overnight stops: Shimla. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/himachal-pradesh-tour-packages/himachal-shimla-manali?pkgId=PKG013471&packageClassId=0&destination=PKG013471_himachal%20pradesh__0&destTag=Himachal%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2230000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Shimla market reference only. Starting price per adult. Overnight stops: Shimla / Manali. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "dharamshala-mcleod-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/dharamshala-weekend-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1109000,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Dharamshala market reference only. Displayed amount for Delhi \u2192 Dharamshala \u2192 McLeodganj. Route and inclusions may differ from this draft.",
+      "departure": "Delhi"
+    }
+  ],
+  "ladakh-leh-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/ladakh-tour-packages/magical-ladakh?pkgId=PKG008878&packageClassId=0&destination=PKG008878_ladakh__0&destTag=Ladakh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4400000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Leh market reference only. Starting price per adult. Overnight stops: Leh / Nubra Valley / Pangong / Leh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/glimpses-of-ladakh-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1598000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Leh market reference only. Displayed amount for Leh \u2192 Sham Valley \u2192 Nubra Valley \u2192 Pangong Lake \u2192 Leh. Route and inclusions may differ from this draft.",
+      "departure": "Leh"
+    }
+  ],
+  "ladakh-nubra-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/ladakh-tour-packages/magical-ladakh?pkgId=PKG008878&packageClassId=0&destination=PKG008878_ladakh__0&destTag=Ladakh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4400000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Nubra market reference only. Starting price per adult. Overnight stops: Leh / Nubra Valley / Pangong / Leh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/buddhist-leh-ladakh-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2503000,
+      "duration_days": 7,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Nubra market reference only. Displayed amount for Leh \u2192 Sham Valley \u2192 Nubra Valley \u2192 Pangong Lake \u2192 Leh. Route and inclusions may differ from this draft.",
+      "departure": "Leh"
+    }
+  ],
+  "kashmir-pahalgam-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/special-kashmir-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1216000,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Pahalgam market reference only. Displayed amount for Srinagar \u2192 Gulmarg \u2192 Pahalgam \u2192 Srinagar. Route and inclusions may differ from this draft.",
+      "departure": "Srinagar"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/honeymoon-in-kashmir",
+      "currency": "INR",
+      "displayed_price_minor": 2047000,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Pahalgam market reference only. Displayed amount for Srinagar \u2192 Gulmarg \u2192 Pahalgam \u2192 Srinagar. Route and inclusions may differ from this draft.",
+      "departure": "Srinagar"
+    }
+  ],
+  "darjeeling-tea-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/darjeeling-gangtok-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1514000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Darjeeling market reference only. Displayed amount for Bagdogra \u2192 Gangtok \u2192 Tsomgo Lake \u2192 Darjeeling. Route and inclusions may differ from this draft.",
+      "departure": "Bagdogra"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/sikkim-tour-packages/west-bengal-queen-of-hills?pkgId=PKG011003&packageClassId=0&destination=PKG011003_sikkim__0&destTag=Sikkim&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2280000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Darjeeling market reference only. Starting price per adult. Overnight stops: Darjeeling. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "sikkim-gangtok-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/darjeeling-gangtok-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1514000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Gangtok market reference only. Displayed amount for Bagdogra \u2192 Gangtok \u2192 Tsomgo Lake \u2192 Darjeeling. Route and inclusions may differ from this draft.",
+      "departure": "Bagdogra"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/sikkim-tour-packages/awesome-gangtok?pkgId=PKG010766&packageClassId=0&destination=PKG010766_sikkim__0&destTag=Sikkim&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2160000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Gangtok market reference only. Starting price per adult. Overnight stops: Gangtok. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "meghalaya-shillong-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/shillong-cherrapunji-kamakhya-temple-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2244400,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Shillong market reference only. Displayed amount for Guwahati \u2192 Shillong \u2192 Cherrapunji \u2192 Dawki \u2192 Guwahati. Route and inclusions may differ from this draft.",
+      "departure": "Guwahati"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/glimpses-of-assam",
+      "currency": "INR",
+      "displayed_price_minor": 1576000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Shillong market reference only. Displayed amount for Guwahati \u2192 Kaziranga \u2192 Shillong \u2192 Cherrapunji \u2192 Guwahati. Route and inclusions may differ from this draft.",
+      "departure": "Guwahati"
+    }
+  ],
+  "kaziranga-wildlife-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/jorhat-majuli-kaziranga-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 1512800,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Kaziranga market reference only. Displayed amount for Guwahati \u2192 Jorhat \u2192 Majuli \u2192 Kaziranga \u2192 Guwahati. Route and inclusions may differ from this draft.",
+      "departure": "Guwahati"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/glimpses-of-assam",
+      "currency": "INR",
+      "displayed_price_minor": 1576000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Kaziranga market reference only. Displayed amount for Guwahati \u2192 Kaziranga \u2192 Shillong \u2192 Cherrapunji \u2192 Guwahati. Route and inclusions may differ from this draft.",
+      "departure": "Guwahati"
+    }
+  ],
+  "puri-konark-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/bhubaneswar-konark-puri-gopalpur-package",
+      "currency": "INR",
+      "displayed_price_minor": 2067200,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Puri market reference only. Displayed amount for Bhubaneswar \u2192 Konark \u2192 Puri \u2192 Chilika \u2192 Gopalpur. Route and inclusions may differ from this draft.",
+      "departure": "Bhubaneswar"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/puri-konark-tour-packages",
+      "currency": "INR",
+      "displayed_price_minor": 1439600,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Puri market reference only. Displayed amount for Bhubaneswar \u2192 Konark \u2192 Puri. Route and inclusions may differ from this draft.",
+      "departure": "Bhubaneswar"
+    }
+  ],
+  "khajuraho-orchha-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/khajuraho-dance-festival-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1671000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Khajuraho market reference only. Displayed amount for Khajuraho \u2192 Raneh Falls \u2192 Khajuraho. Route and inclusions may differ from this draft.",
+      "departure": "Khajuraho"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/madhya-pradesh-tour-packages/royal-heritage-trail-of-madhya-pradesh?pkgId=PKG015468&packageClassId=0&destination=PKG015468_madhya%20pradesh__0&destTag=Madhya%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3350000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Khajuraho market reference only. Starting price per adult. Overnight stops: Gwalior / Orchha / Khajuraho. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "ayodhya-prayagraj-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttar-pradesh-tour-packages/kashi-ayodhya-divya-yatra?pkgId=PKG015938&packageClassId=2&destination=PKG015938_uttar%20pradesh__0&destTag=Uttar%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6980000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Ayodhya market reference only. Starting price per adult. Overnight stops: Varanasi / Ayodhya. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/uttar-pradesh-darshan-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2106300,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ayodhya market reference only. Displayed amount for Varanasi \u2192 Prayagraj \u2192 Ayodhya \u2192 Naimisharanya. Route and inclusions may differ from this draft.",
+      "departure": "Varanasi"
+    }
+  ],
+  "bodh-gaya-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/varanasi-bodhgaya-prayagraj-package",
+      "currency": "INR",
+      "displayed_price_minor": 2081300,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Bodhgaya market reference only. Displayed amount for Varanasi \u2192 Prayagraj \u2192 Bodhgaya. Route and inclusions may differ from this draft.",
+      "departure": "Varanasi"
+    }
+  ],
+  "jaipur-city-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttar-pradesh-tour-packages/blend-of-mughal-and-rajput-culture?pkgId=PKG010103&packageClassId=0&destination=PKG010103_uttar%20pradesh__0&destTag=Uttar%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1900000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jaipur market reference only. Starting price per adult. Overnight stops: Agra / Jaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttar-pradesh-tour-packages/golden-triangle?pkgId=PKG005420&packageClassId=0&destination=PKG005420_uttar%20pradesh__0&destTag=Uttar%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2890000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jaipur market reference only. Starting price per adult. Overnight stops: Delhi / Agra / Jaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "jaisalmer-desert-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/jaisalmer-trails?pkgId=PKG010121&packageClassId=0&destination=PKG010121_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2230000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jaisalmer market reference only. Starting price per adult. Overnight stops: Jaisalmer. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/jewels-of-marwar-a-luxury-journey-through-jodhpur-jaisalmer?pkgId=PKG015259&packageClassId=2&destination=PKG015259_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 19020000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jaisalmer market reference only. Starting price per adult. Overnight stops: Jodhpur / Jaisalmer. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "ranthambore-safari-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/ranthambore-weekend",
+      "currency": "INR",
+      "displayed_price_minor": 797000,
+      "duration_days": 3,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ranthambore market reference only. Displayed amount for Delhi \u2192 Ranthambore \u2192 Delhi. Route and inclusions may differ from this draft.",
+      "departure": "Delhi"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/rajasthan-wildlife-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2390000,
+      "duration_days": 7,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ranthambore market reference only. Displayed amount for Jaipur \u2192 Sariska \u2192 Bharatpur \u2192 Ranthambore \u2192 Jaipur. Route and inclusions may differ from this draft.",
+      "departure": "Jaipur"
+    }
+  ],
+  "kutch-rann-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/gujarat-tour-packages/experience-kutch-of-gujarat?pkgId=PKG015219&packageClassId=0&destination=PKG015219_gujarat__0&destTag=Gujarat&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3400000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Bhuj market reference only. Starting price per adult. Overnight stops: Ahmedabad / Bajana / Bhuj. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "ahmedabad-modhera-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/gujarat-dekho",
+      "currency": "INR",
+      "displayed_price_minor": 1086000,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ahmedabad market reference only. Displayed amount for Ahmedabad \u2192 Vadodara \u2192 Statue Of Unity \u2192 Ahmedabad. Route and inclusions may differ from this draft.",
+      "departure": "Ahmedabad"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/dwarka-somnath-gir-diu-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2385100,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ahmedabad market reference only. Displayed amount for Ahmedabad \u2192 Dwarka \u2192 Somnath \u2192 Gir \u2192 Diu \u2192 Ahmedabad. Route and inclusions may differ from this draft.",
+      "departure": "Ahmedabad"
+    }
+  ],
+  "gir-wildlife-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/dwarka-somnath-gir-diu-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2385100,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Gir market reference only. Displayed amount for Ahmedabad \u2192 Dwarka \u2192 Somnath \u2192 Gir \u2192 Diu \u2192 Ahmedabad. Route and inclusions may differ from this draft.",
+      "departure": "Ahmedabad"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/grand-gujarat-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1893000,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Gir market reference only. Displayed amount for Ahmedabad \u2192 Jamnagar \u2192 Dwarka \u2192 Somnath \u2192 Gir \u2192 Ahmedabad. Route and inclusions may differ from this draft.",
+      "departure": "Ahmedabad"
+    }
+  ],
+  "lonavala-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/maharashtra-tour-packages/maharashtra-scenic-lonavala?pkgId=PKG010939&packageClassId=0&destination=PKG010939_maharashtra__0&destTag=Maharashtra&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2370000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Lonavala market reference only. Starting price per adult. Overnight stops: Lonavala. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/maharashtra-tour-packages/maharashtra-scenic-lonavala-with-mumbai?pkgId=PKG010988&packageClassId=0&destination=PKG010988_maharashtra__0&destTag=Maharashtra&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3950000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Lonavala market reference only. Starting price per adult. Overnight stops: Lonavala / Mumbai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "mysore-coorg-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/karnataka-tour-packages/coorg-wayanad-honeymoon-luxury-holiday?pkgId=PKG015228&packageClassId=2&destination=PKG015228_karnataka__0&destTag=Karnataka&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 14000000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Coorg market reference only. Starting price per adult. Overnight stops: Coorg / Wayanad. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/tamil-nadu-ooty-mysore-bangalore?pkgId=PKG009454&packageClassId=0&destination=PKG009454_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2880000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Mysore market reference only. Starting price per adult. Overnight stops: Mysore / Ooty / Bangalore. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "chikmagalur-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/karnataka-tour-packages/karnataka-luxury-getaway?pkgId=PKG015900&packageClassId=2&destination=PKG015900_karnataka__0&destTag=Karnataka&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 9090000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Chikmagalur market reference only. Starting price per adult. Overnight stops: Coorg / Chikmagalur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/karnataka-tour-packages/bangalore-chikmagalur-and-coorg-royal-circuit?pkgId=PKG014923&packageClassId=2&destination=PKG014923_karnataka__0&destTag=Karnataka&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 13090000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Chikmagalur market reference only. Starting price per adult. Overnight stops: Bangalore / Chikmagalur / Coorg. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "ooty-nilgiris-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/ooty-kodaikanal-short-tour-tamil-nadu?pkgId=PKG010704&packageClassId=0&destination=PKG010704_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2720000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Ooty market reference only. Starting price per adult. Overnight stops: Ooty / Kodaikanal. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/special-package-for-karnataka",
+      "currency": "INR",
+      "displayed_price_minor": 1474000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ooty market reference only. Displayed amount for Bangalore \u2192 Mysore \u2192 Ooty \u2192 Bangalore. Route and inclusions may differ from this draft.",
+      "departure": "Bangalore"
+    }
+  ],
+  "kodaikanal-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/ooty-kodaikanal-short-tour-tamil-nadu?pkgId=PKG010704&packageClassId=0&destination=PKG010704_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2720000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kodaikanal market reference only. Starting price per adult. Overnight stops: Ooty / Kodaikanal. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/kodaikanal-getaway?pkgId=PKG015166&packageClassId=0&destination=PKG015166_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2260000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kodaikanal market reference only. Starting price per adult. Overnight stops: Kodaikanal. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "madurai-rameswaram-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/kodai-madurai-getaway?pkgId=PKG015172&packageClassId=0&destination=PKG015172_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2420000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Madurai market reference only. Starting price per adult. Overnight stops: Kodaikanal / Madurai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/tirupati-rameshwaram-kanyakumari-madurai-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3890000,
+      "duration_days": 8,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Madurai market reference only. Displayed amount for Tirupati \u2192 Trichy \u2192 Thanjavur \u2192 Rameshwaram \u2192 Kanyakumari \u2192 Madurai. Route and inclusions may differ from this draft.",
+      "departure": "Tirupati"
+    }
+  ],
+  "munnar-thekkady-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/kerala-tour-packages/kerala-delight?pkgId=PKG012980&packageClassId=1&destination=PKG012980_kerala__0&destTag=Kerala&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3750000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Munnar market reference only. Starting price per adult. Overnight stops: Kochi / Munnar / Thekkady / Alleppey. Route and inclusions may differ from this draft."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/kerala-tour-packages/honeymoon-special-affectionate-kerala?pkgId=PKG011191&packageClassId=1&destination=PKG011191_kerala__0&destTag=Kerala&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6700000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Munnar market reference only. Starting price per adult. Overnight stops: Munnar / Thekkady / Alleppey / Kochi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "wayanad-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/kerala-tour-packages/best-of-north-kerala-with-taj-hotels?pkgId=PKG012608&packageClassId=1&destination=PKG012608_kerala__0&destTag=Kerala&isNewPdp=false",
+      "currency": "INR",
+      "displayed_price_minor": 5890000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Wayanad market reference only. Starting price per adult. Overnight stops: Wayanad / Bekal. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/karnataka-tour-packages/coorg-wayanad-honeymoon-luxury-holiday?pkgId=PKG015228&packageClassId=2&destination=PKG015228_karnataka__0&destTag=Karnataka&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 14000000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Wayanad market reference only. Starting price per adult. Overnight stops: Coorg / Wayanad. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "alleppey-kumarakom-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/scenic-kerala?pkgId=PKG009685&packageClassId=0&destination=PKG009685_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2520000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Alleppey market reference only. Starting price per adult. Overnight stops: Alleppey / Kumarakom / Kovalam. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/cochin-munnar-alleppey-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1481300,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Alleppey market reference only. Displayed amount for Cochin \u2192 Munnar \u2192 Alleppey \u2192 Cochin. Route and inclusions may differ from this draft.",
+      "departure": "Cochin"
+    }
+  ],
+  "kovalam-varkala-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/backwater-and-beaches-of-kerala-with-taj-hotels?pkgId=PKG010739&packageClassId=2&destination=PKG010739_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6860000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kovalam market reference only. Starting price per adult. Overnight stops: Kumarakom / Varkala / Kovalam. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/tamil-nadu-tour-packages/scenic-kerala?pkgId=PKG009685&packageClassId=0&destination=PKG009685_tamil%20nadu__0&destTag=Tamil%20Nadu&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2520000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kovalam market reference only. Starting price per adult. Overnight stops: Alleppey / Kumarakom / Kovalam. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "hyderabad-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/andhra-pradesh-tour-packages/srisailam-hyderabad-spiritual-tour?pkgId=PKG015225&packageClassId=0&destination=PKG015225_andhra%20pradesh__0&destTag=Andhra%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1540000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Hyderabad market reference only. Starting price per adult. Overnight stops: Srisailam / Hyderabad. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "tirupati-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/andhra-pradesh-tour-packages/tirupati-divine-darshan?pkgId=PKG015602&packageClassId=0&destination=PKG015602_andhra%20pradesh__0&destTag=Andhra%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2280000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Tirupati market reference only. Starting price per adult. Overnight stops: Tirupati. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/andhra-pradesh-tour-packages/tirupati-bhakti-darshan?pkgId=PKG015640&packageClassId=0&destination=PKG015640_andhra%20pradesh__0&destTag=Andhra%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4050000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Tirupati market reference only. Starting price per adult. Overnight stops: Tirupati. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "udaipur-city-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/taj-fateh-prakash-palace-udaipur-short-break?pkgId=PKG014847&packageClassId=2&destination=PKG014847_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11970000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Udaipur market reference only. Starting price per adult. Overnight stops: Udaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/rajasthan-architectural-delight?pkgId=PKG010102&packageClassId=0&destination=PKG010102_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2000000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Udaipur market reference only. Starting price per adult. Overnight stops: Mount Abu / Udaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "jodhpur-city-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/jodhpur-heritage-tour?pkgId=PKG015281&packageClassId=0&destination=PKG015281_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1350000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jodhpur market reference only. Starting price per adult. Overnight stops: Jodhpur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/regal-rajasthan-a-luxury-journey-through-jodhpur-and-jawai?pkgId=PKG015230&packageClassId=2&destination=PKG015230_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 20440000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Jodhpur market reference only. Starting price per adult. Overnight stops: Jodhpur / Jawai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "jim-corbett-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/romantic-getaway-to-kumaon?pkgId=PKG014767&packageClassId=2&destination=PKG014767_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7320000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Corbett market reference only. Starting price per adult. Overnight stops: Nainital / Corbett. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/uttarakhand-tour-packages/uttarakhand-lakes-and-jungles?pkgId=PKG003559&packageClassId=0&destination=PKG003559_uttarakhand__0&destTag=Uttarakhand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3070000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Corbett market reference only. Starting price per adult. Overnight stops: Nainital / Corbett. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "kanha-safari-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/kanha-pench-wildlife-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1850000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Kanha market reference only. Displayed amount for Nagpur \u2192 Pench \u2192 Kanha \u2192 Jabalpur. Route and inclusions may differ from this draft.",
+      "departure": "Nagpur"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/madhya-pradesh-tour-packages/central-india-wildlife-odyssey?pkgId=PKG015459&packageClassId=0&destination=PKG015459_madhya%20pradesh__0&destTag=Madhya%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5200000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kanha market reference only. Starting price per adult. Overnight stops: Jabalpur / Kanha / Pench. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "bandhavgarh-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/madhya-pradesh-tour-packages/tiger-trails-of-madhya-pradesh?pkgId=PKG015455&packageClassId=0&destination=PKG015455_madhya%20pradesh__0&destTag=Madhya%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4370000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Bandhavgarh market reference only. Starting price per adult. Overnight stops: Jabalpur / Bandhavgarh / Kanha. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/madhya-pradesh-tour-packages/bandhavgarh-getaways-with-wildlife-safari?pkgId=PKG015719&packageClassId=0&destination=PKG015719_madhya%20pradesh__0&destTag=Madhya%20Pradesh&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3870000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Bandhavgarh market reference only. Starting price per adult. Overnight stops: Bandhavgarh. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "south-goa-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/goa-tour-packages/amazing-goa?pkgId=PKG010953&packageClassId=0&destination=PKG010953_goa__0&destTag=Goa&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2300000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Goa market reference only. Starting price per adult. Overnight stops: Goa. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/goa-tour-packages/incredible-goa?pkgId=PKG010955&packageClassId=0&destination=PKG010955_goa__0&destTag=Goa&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1860000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Goa market reference only. Starting price per adult. Overnight stops: Goa. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "kochi-fort-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/kerala-tour-packages/kerala-quick-kochi?pkgId=PKG008988&packageClassId=0&destination=PKG008988_kerala__0&destTag=Kerala&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 1340000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Kochi market reference only. Starting price per adult. Overnight stops: Kochi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/incredible-kerala-4-days-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1175000,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Cochin market reference only. Displayed amount for Cochin \u2192 Munnar \u2192 Alleppey \u2192 Cochin. Route and inclusions may differ from this draft.",
+      "departure": "Cochin"
+    }
+  ],
+  "chennai-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/tirupati-tour",
+      "currency": "INR",
+      "displayed_price_minor": 706000,
+      "duration_days": 3,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Chennai market reference only. Displayed amount for Chennai \u2192 Tirupati \u2192 Tirumala \u2192 Chennai. Route and inclusions may differ from this draft.",
+      "departure": "Chennai"
+    }
+  ],
+  "coorg-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/karnataka-tour-packages/karnataka-luxury-getaway?pkgId=PKG015900&packageClassId=2&destination=PKG015900_karnataka__0&destTag=Karnataka&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 9090000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Coorg market reference only. Starting price per adult. Overnight stops: Coorg / Chikmagalur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/karnataka-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 1491000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Coorg market reference only. Displayed amount for Bangalore \u2192 Mysore \u2192 Coorg \u2192 Nagarhole \u2192 Bangalore. Route and inclusions may differ from this draft.",
+      "departure": "Bangalore"
+    }
+  ],
+  "mount-abu-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/rajasthan-tour-packages/rajasthan-architectural-delight?pkgId=PKG010102&packageClassId=0&destination=PKG010102_rajasthan__0&destTag=Rajasthan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2000000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:01+00:00",
+      "conditions": "Mount Abu market reference only. Starting price per adult. Overnight stops: Mount Abu / Udaipur. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "bengaluru-mysore-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/special-package-for-karnataka",
+      "currency": "INR",
+      "displayed_price_minor": 1474000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Bangalore market reference only. Displayed amount for Bangalore \u2192 Mysore \u2192 Ooty \u2192 Bangalore. Route and inclusions may differ from this draft.",
+      "departure": "Bangalore"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/karnataka-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 1491000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Bangalore market reference only. Displayed amount for Bangalore \u2192 Mysore \u2192 Coorg \u2192 Nagarhole \u2192 Bangalore. Route and inclusions may differ from this draft.",
+      "departure": "Bangalore"
+    }
+  ],
+  "ajanta-ellora-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/ajanta-ellora-caves-tour",
+      "currency": "INR",
+      "displayed_price_minor": 1474000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ajanta market reference only. Displayed amount for Mumbai \u2192 Aurangabad \u2192 Ajanta Caves \u2192 Ellora Caves \u2192 Mumbai. Route and inclusions may differ from this draft.",
+      "departure": "Mumbai"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/ajanta-ellora-caves-tour-from-aurangabad",
+      "currency": "INR",
+      "displayed_price_minor": 1033200,
+      "duration_days": 3,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ajanta market reference only. Displayed amount for Aurangabad \u2192 Ajanta Caves \u2192 Ellora Caves \u2192 Aurangabad. Route and inclusions may differ from this draft.",
+      "departure": "Aurangabad"
+    }
+  ],
+  "dubai-city-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/dubai-tour-packages/ultimate-deal-dubai?pkgId=PKG015757&packageClassId=1&destination=PKG015757_dubai__1&destTag=United%20Arab%20Emirates&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3470000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Dubai market reference only. Starting price per adult. Overnight stops: Dubai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/dubai-tour-packages/ultimate-deal-dubai-with-abu-dhabi?pkgId=PKG015761&packageClassId=1&destination=PKG015761_dubai__1&destTag=United%20Arab%20Emirates&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4190000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Dubai market reference only. Starting price per adult. Overnight stops: Dubai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "dubai-abu-dhabi-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/majestic-dubai-tour",
+      "currency": "INR",
+      "displayed_price_minor": 4500000,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Abu Dhabi market reference only. Displayed amount for Dubai \u2192 Abu Dhabi. Route and inclusions may differ from this draft.",
+      "departure": "Dubai"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/dubai-tour-packages/classic-dubai-with-abu-dhabi?pkgId=PKG012838&packageClassId=0&destination=PKG012838_dubai__1&destTag=United%20Arab%20Emirates&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7230000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Abu Dhabi market reference only. Starting price per adult. Overnight stops: Dubai / Abu Dhabi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "abu-dhabi-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/dubai-tour-packages/abu-dhabi-buy-1-get-1-free?pkgId=PKG012823&packageClassId=1&destination=PKG012823_dubai__1&destTag=United%20Arab%20Emirates&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3890000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Abu Dhabi market reference only. Starting price per adult. Overnight stops: Abu Dhabi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/majestic-dubai-tour",
+      "currency": "INR",
+      "displayed_price_minor": 4500000,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Abu Dhabi market reference only. Displayed amount for Dubai \u2192 Abu Dhabi. Route and inclusions may differ from this draft.",
+      "departure": "Dubai"
+    }
+  ],
+  "chiang-mai-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/thailand-tour-packages/unique-chiang-mai-chiang-rai?pkgId=PKG010862&packageClassId=0&destination=PKG010862_thailand__1&destTag=Thailand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7870000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Chiang Mai market reference only. Starting price per adult. Overnight stops: Chiang Mai / Chiang Rai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "koh-samui-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/bangkok-koh-samui-tour",
+      "currency": "INR",
+      "displayed_price_minor": 2600000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Koh Samui market reference only. Displayed amount for Bangkok \u2192 Koh Samui. Route and inclusions may differ from this draft.",
+      "departure": "Bangkok"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/thailand-tour-packages/classic-krabi-koh-samui?pkgId=PKG010800&packageClassId=0&destination=PKG010800_thailand__1&destTag=Thailand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4940000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Koh Samui market reference only. Starting price per adult. Overnight stops: Krabi / Koh Samui. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "krabi-railay-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/thailand-tour-packages/phuket-and-krabi-buy-1-get-1-free?pkgId=PKG013924&packageClassId=0&destination=PKG013924_thailand__1&destTag=Thailand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3320000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Krabi market reference only. Starting price per adult. Overnight stops: Krabi / Phuket. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/thailand-tour-packages/super-deal-phuket-krabi-4n-5d?pkgId=PKG014729&packageClassId=1&destination=PKG014729_thailand__1&destTag=Thailand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5750000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Krabi market reference only. Starting price per adult. Overnight stops: Phuket / Krabi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "hanoi-halong-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/vietnam-honeymoon-tour",
+      "currency": "INR",
+      "displayed_price_minor": 4207800,
+      "duration_days": 6,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Hanoi market reference only. Displayed amount for Hanoi \u2192 Sapa \u2192 Halong Bay \u2192 Hanoi. Route and inclusions may differ from this draft.",
+      "departure": "Hanoi"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/vietnam-tour-packages/magical-vietnam-winter?pkgId=PKG014863&packageClassId=1&destination=PKG014863_vietnam__1&destTag=Vietnam&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 13040000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Hanoi market reference only. Starting price per adult. Overnight stops: Hanoi / Ha Long Bay / Hanoi / Da Nang. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "hoi-an-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/hanoi-halong-da-nang-hoi-an-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3721700,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Hoi An market reference only. Displayed amount for Hanoi \u2192 Halong Bay \u2192 Da Nang \u2192 Hoi An. Route and inclusions may differ from this draft.",
+      "departure": "Hanoi"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/hanoi-danang-ho-chi-minh-city-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3413200,
+      "duration_days": 7,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Hoi An market reference only. Displayed amount for Hanoi \u2192 Da Nang \u2192 Hoi An \u2192 Ho Chi Minh City. Route and inclusions may differ from this draft.",
+      "departure": "Hanoi"
+    }
+  ],
+  "saigon-mekong-draft": [
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/hanoi-halong-saigon-my-tho-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3492900,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ho Chi Minh market reference only. Displayed amount for Hanoi \u2192 Halong Bay \u2192 Ho Chi Minh City \u2192 My Tho. Route and inclusions may differ from this draft.",
+      "departure": "Hanoi"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/hanoi-danang-ho-chi-minh-city-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3413200,
+      "duration_days": 7,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Ho Chi Minh market reference only. Displayed amount for Hanoi \u2192 Da Nang \u2192 Hoi An \u2192 Ho Chi Minh City. Route and inclusions may differ from this draft.",
+      "departure": "Hanoi"
+    }
+  ],
+  "tokyo-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/japan-tour-packages/japan-van-tours-06-nights-07-days?pkgId=PKG014790&packageClassId=1&destination=PKG014790_japan__1&destTag=Japan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 19260000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Tokyo market reference only. Starting price per adult. Overnight stops: Narita / Tokyo / Osaka. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "osaka-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/japan-tour-packages/japan-van-tours-06-nights-07-days?pkgId=PKG014790&packageClassId=1&destination=PKG014790_japan__1&destTag=Japan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 19260000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Osaka market reference only. Starting price per adult. Overnight stops: Narita / Tokyo / Osaka. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "nepal-kathmandu-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/nepal-tour-packages/beautiful-nepal?pkgId=PKG010492&packageClassId=0&destination=PKG010492_nepal__1&destTag=Nepal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2100000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Kathmandu market reference only. Starting price per adult. Overnight stops: Kathmandu. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/nepal-tour-packages/kathmandu-with-pokhara-by-surface?pkgId=PKG013578&packageClassId=0&destination=PKG013578_nepal__1&destTag=Nepal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2590000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Kathmandu market reference only. Starting price per adult. Overnight stops: Kathmandu / Pokhara. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "nepal-pokhara-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/nepal-tour-packages/kathmandu-with-pokhara-by-surface?pkgId=PKG013578&packageClassId=0&destination=PKG013578_nepal__1&destTag=Nepal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2590000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Pokhara market reference only. Starting price per adult. Overnight stops: Kathmandu / Pokhara. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/5-days-nepal-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 2750000,
+      "duration_days": 5,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Pokhara market reference only. Displayed amount for Kathmandu \u2192 Pokhara \u2192 Chitwan \u2192 Kathmandu. Route and inclusions may differ from this draft.",
+      "departure": "Kathmandu"
+    }
+  ],
+  "bhutan-paro-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/bhutan-tour-packages/incredible-bhutan?pkgId=PKG003525&packageClassId=0&destination=PKG003525_bhutan__1&destTag=Bhutan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3440000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Paro market reference only. Starting price per adult. Overnight stops: Thimphu / Paro. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/bhutan-tour-packages/striking-bhutan?pkgId=PKG003451&packageClassId=0&destination=PKG003451_bhutan__1&destTag=Bhutan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4300000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Paro market reference only. Starting price per adult. Overnight stops: Thimphu / Paro. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "bhutan-thimphu-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/bhutan-tour-packages/incredible-bhutan?pkgId=PKG003525&packageClassId=0&destination=PKG003525_bhutan__1&destTag=Bhutan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3440000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Thimphu market reference only. Starting price per adult. Overnight stops: Thimphu / Paro. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/india-tour-packages/bhutan-tour-packages/striking-bhutan?pkgId=PKG003451&packageClassId=0&destination=PKG003451_bhutan__1&destTag=Bhutan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4300000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Thimphu market reference only. Starting price per adult. Overnight stops: Thimphu / Paro. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "maldives-male-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/maldives-tour-packages/maldives-siyam-world?pkgId=PKG013523&packageClassId=2&destination=PKG013523_maldives__1&destTag=Maldives&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 16070000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Male market reference only. Starting price per adult. Overnight stops: Male. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/maldives-tour-packages/maldives-villa-park?pkgId=PKG012616&packageClassId=2&destination=PKG012616_maldives__1&destTag=Maldives&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 12630000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Male market reference only. Starting price per adult. Overnight stops: Male. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "seychelles-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/seychelles-tour-packages/classic-seychelles?pkgId=PKG015748&packageClassId=0&destination=PKG015748_seychelles__1&destTag=Seychelles&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11690000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Mahe market reference only. Starting price per adult. Overnight stops: Praslin Island / Mahe Island. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/seychelles-tour-packages/classic-seychelles-mahe-island-praslin-la-digue?pkgId=PKG015191&packageClassId=0&destination=PKG015191_seychelles__1&destTag=Seychelles&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11400000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Mahe market reference only. Starting price per adult. Overnight stops: Praslin Island / La Digue Island / Mahe Island. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "oman-muscat-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/oman-tour-packages/classic-oman?pkgId=PKG010385&packageClassId=0&destination=PKG010385_oman__1&destTag=Oman&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7980000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Muscat market reference only. Starting price per adult. Overnight stops: Muscat. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/oman-tour-packages/classic-oman-with-jabal-akhdar?pkgId=PKG015831&packageClassId=0&destination=PKG015831_oman__1&destTag=Oman&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10070000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Muscat market reference only. Starting price per adult. Overnight stops: Muscat / Jabal Akhdar / Bidiya / Muscat. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "egypt-cairo-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/egypt-tour-packages/egyptian-dhamaka-winter?pkgId=PKG015248&packageClassId=2&destination=PKG015248_egypt__1&destTag=Egypt&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 17720000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Cairo market reference only. Starting price per adult. Overnight stops: Cairo. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/egypt-tour-packages/egyptian-delight-winter?pkgId=PKG014071&packageClassId=1&destination=PKG014071_egypt__1&destTag=Egypt&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 14080000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Cairo market reference only. Starting price per adult. Overnight stops: Cairo / Nile Cruise. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "kenya-mara-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kenya-tour-packages/kenyan-dhamaka-winter?pkgId=PKG015409&packageClassId=1&destination=PKG015409_kenya__1&destTag=Kenya&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 23520000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Masai Mara market reference only. Starting price per adult. Overnight stops: Nairobi / Lake Naivasha / Masai Mara / Lake Naivasha. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kenya-tour-packages/kenyan-discovery-winter?pkgId=PKG015333&packageClassId=2&destination=PKG015333_kenya__1&destTag=Kenya&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 27430000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Masai Mara market reference only. Starting price per adult. Overnight stops: Nairobi / Amboseli / Lake Naivasha / Masai Mara. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "kenya-amboseli-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kenya-tour-packages/kenyan-discovery-winter?pkgId=PKG015333&packageClassId=2&destination=PKG015333_kenya__1&destTag=Kenya&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 27430000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Amboseli market reference only. Starting price per adult. Overnight stops: Nairobi / Amboseli / Lake Naivasha / Masai Mara. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kenya-tour-packages/elegant-escapes-in-kenya-summer?pkgId=PKG016112&packageClassId=1&destination=PKG016112_kenya__1&destTag=Kenya&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 20810000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Amboseli market reference only. Starting price per adult. Overnight stops: Nairobi / Amboseli / Lake Naivasha / Masai Mara. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "south-africa-cape-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/south-africa-tour-packages/best-of-south-africa-winter?pkgId=PKG015240&packageClassId=2&destination=PKG015240_south%20africa__1&destTag=South%20Africa&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 27550000,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Cape Town market reference only. Starting price per adult. Overnight stops: Cape Town / Mossel Bay / Cape Town. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "france-nice-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/france-tour-packages/passionate-paris-with-nice?pkgId=PKG014522&packageClassId=0&destination=PKG014522_france__1&destTag=France&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 12540000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Nice market reference only. Starting price per adult. Overnight stops: Paris / Nice. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "italy-venice-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/italy-tour-packages/italian-charm?pkgId=PKG014514&packageClassId=0&destination=PKG014514_italy__1&destTag=Italy&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 14070000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Venice market reference only. Starting price per adult. Overnight stops: Rome / Florence / Venice. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "spain-barcelona-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/spain-tour-packages/spanish-delights?pkgId=PKG014548&packageClassId=0&destination=PKG014548_spain__1&destTag=Spain&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 8550000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Barcelona market reference only. Starting price per adult. Overnight stops: Madrid / Barcelona. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/spain-tour-packages/spanish-delights-summer?pkgId=PKG016057&packageClassId=0&destination=PKG016057_spain__1&destTag=Spain&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 8250000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Barcelona market reference only. Starting price per adult. Overnight stops: Madrid / Barcelona. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "spain-andalusia-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/spain-tour-packages/highlights-of-spain?pkgId=PKG014542&packageClassId=0&destination=PKG014542_spain__1&destTag=Spain&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 12230000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Seville market reference only. Starting price per adult. Overnight stops: Madrid / Seville / Barcelona. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/spain-tour-packages/highlights-of-spain-summer?pkgId=PKG016064&packageClassId=0&destination=PKG016064_spain__1&destTag=Spain&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 12120000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Seville market reference only. Starting price per adult. Overnight stops: Madrid / Seville / Barcelona. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "portugal-lisbon-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/portugal-tour-packages/lively-lisbon?pkgId=PKG014518&packageClassId=1&destination=PKG014518_portugal__1&destTag=Portugal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5590000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Lisbon market reference only. Starting price per adult. Overnight stops: Lisbon. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/portugal-tour-packages/lively-lisbon-summer?pkgId=PKG016059&packageClassId=1&destination=PKG016059_portugal__1&destTag=Portugal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5440000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Lisbon market reference only. Starting price per adult. Overnight stops: Lisbon. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "portugal-porto-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/portugal-tour-packages/best-of-portugal?pkgId=PKG014524&packageClassId=1&destination=PKG014524_portugal__1&destTag=Portugal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11770000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Porto market reference only. Starting price per adult. Overnight stops: Lisbon / Porto / Lisbon. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/portugal-tour-packages/best-of-portugal-summer?pkgId=PKG016060&packageClassId=1&destination=PKG016060_portugal__1&destTag=Portugal&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10190000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Porto market reference only. Starting price per adult. Overnight stops: Lisbon / Porto / Lisbon. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "austria-vienna-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer?pkgId=PKG014516&packageClassId=0&destination=PKG014516_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10590000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Vienna market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer-summer?pkgId=PKG016042&packageClassId=0&destination=PKG016042_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10600000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Vienna market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "czech-prague-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer?pkgId=PKG014516&packageClassId=0&destination=PKG014516_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10590000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Prague market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer-summer?pkgId=PKG016042&packageClassId=0&destination=PKG016042_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10600000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Prague market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "hungary-budapest-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer?pkgId=PKG014516&packageClassId=0&destination=PKG014516_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10590000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Budapest market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/hungary-tour-packages/east-european-explorer-summer?pkgId=PKG016042&packageClassId=0&destination=PKG016042_hungary__1&destTag=Hungary&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 10600000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Budapest market reference only. Starting price per adult. Overnight stops: Prague / Vienna / Budapest. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "uk-london-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/united-kingdom-tour-packages/london-delights?pkgId=PKG014534&packageClassId=0&destination=PKG014534_united%20kingdom__1&destTag=United%20Kingdom&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 9270000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "London market reference only. Starting price per adult. Overnight stops: London. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/united-kingdom-tour-packages/london-delights-summer?pkgId=PKG016065&packageClassId=0&destination=PKG016065_united%20kingdom__1&destTag=United%20Kingdom&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 8660000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "London market reference only. Starting price per adult. Overnight stops: London. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "uk-scotland-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/united-kingdom-tour-packages/scottish-delights?pkgId=PKG014545&packageClassId=0&destination=PKG014545_united%20kingdom__1&destTag=United%20Kingdom&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 15290000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Edinburgh market reference only. Starting price per adult. Overnight stops: Edinburgh / Inverness / Glasgow. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/united-kingdom-tour-packages/scottish-delights-summer?pkgId=PKG016061&packageClassId=0&destination=PKG016061_united%20kingdom__1&destTag=United%20Kingdom&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 15210000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Edinburgh market reference only. Starting price per adult. Overnight stops: Edinburgh / Inverness / Glasgow. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "iceland-south-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/iceland-tour-packages/ideal-iceland?pkgId=PKG014718&packageClassId=0&destination=PKG014718_iceland__1&destTag=Iceland&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 9220000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Reykjavik market reference only. Starting price per adult. Overnight stops: Reykjavik. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/iceland-tour-packages/ideal-iceland-summer?pkgId=PKG016066&packageClassId=0&destination=PKG016066_iceland__1&destTag=Iceland&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11360000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Reykjavik market reference only. Starting price per adult. Overnight stops: Reykjavik. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "norway-fjords-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/norway-tour-packages/norway-in-a-nutshell?pkgId=PKG015625&packageClassId=0&destination=PKG015625_norway__1&destTag=Norway&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 13150000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Bergen market reference only. Starting price per adult. Overnight stops: Oslo / Bergen. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "finland-helsinki-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/finland-tour-packages/best-of-finland?pkgId=PKG016090&packageClassId=0&destination=PKG016090_finland__1&destTag=Finland&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 9060000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Helsinki market reference only. Starting price per adult. Overnight stops: Helsinki / Rovaniemi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "denmark-copenhagen-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/denmark-tour-packages/denmark-adventure?pkgId=PKG015139&packageClassId=1&destination=PKG015139_denmark__1&destTag=Denmark&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 19330000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Copenhagen market reference only. Starting price per adult. Overnight stops: Copenhagen. Route and inclusions may differ from this draft."
+    }
+  ],
+  "georgia-tbilisi-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/georgia-tour-packages/georgia-buy-1-get-1-free?pkgId=PKG013979&packageClassId=0&destination=PKG013979_georgia__1&destTag=Georgia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 2340000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Tbilisi market reference only. Starting price per adult. Overnight stops: Tbilisi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/georgia-tour-packages/georgia-van-tour-tbilisi-with-kazbegi?pkgId=PKG015515&packageClassId=1&destination=PKG015515_georgia__1&destTag=Georgia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5270000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Tbilisi market reference only. Starting price per adult. Overnight stops: Tbilisi. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "armenia-yerevan-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/armenia-tour-packages/classic-armenia?pkgId=PKG012991&packageClassId=0&destination=PKG012991_armenia__1&destTag=Armenia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 5240000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Yerevan market reference only. Starting price per adult. Overnight stops: Yerevan. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/armenia-tour-packages/unique-armenia?pkgId=PKG013762&packageClassId=0&destination=PKG013762_armenia__1&destTag=Armenia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7680000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Yerevan market reference only. Starting price per adult. Overnight stops: Yerevan. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "kazakhstan-almaty-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kazakhstan-tour-packages/almaty-buy-1-get-1-free?pkgId=PKG014038&packageClassId=0&destination=PKG014038_kazakhstan__1&destTag=Kazakhstan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 3680000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Almaty market reference only. Starting price per adult. Overnight stops: Almaty. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/kazakhstan-tour-packages/winter-kazakhstan?pkgId=PKG015509&packageClassId=1&destination=PKG015509_kazakhstan__1&destTag=Kazakhstan&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6350000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Almaty market reference only. Starting price per adult. Overnight stops: Almaty. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "australia-sydney-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/australia-tour-packages/iconic-new-south-wales-self-drive-special?pkgId=PKG012235&packageClassId=0&destination=PKG012235_australia__1&destTag=Australia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 16900000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Sydney market reference only. Starting price per adult. Overnight stops: Sydney / Blue Mountains / Sydney. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/australia-tour-packages/hello-sydney-winter?pkgId=PKG015644&packageClassId=2&destination=PKG015644_australia__1&destTag=Australia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7560000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Sydney market reference only. Starting price per adult. Overnight stops: Sydney. Route and inclusions may differ from this draft."
+    }
+  ],
+  "australia-reef-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/australia-tour-packages/credible-cairns?pkgId=PKG015573&packageClassId=0&destination=PKG015573_australia__1&destTag=Australia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 7770000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Cairns market reference only. Starting price per adult. Overnight stops: Cairns. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/australia-tour-packages/candid-cairns?pkgId=PKG012391&packageClassId=0&destination=PKG012391_australia__1&destTag=Australia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6460000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Cairns market reference only. Starting price per adult. Overnight stops: Cairns. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "new-zealand-south-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/new-zealand-tour-packages/north-south-discovery-winter?pkgId=PKG015231&packageClassId=0&destination=PKG015231_new%20zealand__1&destTag=New%20Zealand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 16010000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Queenstown market reference only. Starting price per adult. Overnight stops: Auckland / Rotorua / Queenstown / Christchurch. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/new-zealand-tour-packages/naturally-new-zealand?pkgId=PKG015920&packageClassId=1&destination=PKG015920_new%20zealand__1&destTag=New%20Zealand&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 21530000,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Queenstown market reference only. Starting price per adult. Overnight stops: Auckland / Rotorua / Queenstown / Christchurch. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "brazil-rio-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/brazil-tour-packages/brazilian-fiesta-rio-carnival-special?pkgId=PKG015214&packageClassId=2&destination=PKG015214_brazil__1&destTag=Brazil&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 39580000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Rio de Janeiro market reference only. Starting price per adult. Overnight stops: Rio De Janeiro / Iguassu. Route and inclusions may differ from this draft."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/brazil-tour-packages/wonders-of-brazil-argentina?pkgId=PKG015957&packageClassId=1&destination=PKG015957_brazil__1&destTag=Brazil&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 38060000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Rio de Janeiro market reference only. Starting price per adult. Overnight stops: Rio De Janeiro / Foz do Iguacu / Buenos Aires. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    }
+  ],
+  "cambodia-angkor-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/cambodia-tour-packages/cambodia-by-van-tours?pkgId=PKG014240&packageClassId=1&destination=PKG014240_cambodia__1&destTag=Cambodia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 6220000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Siem Reap market reference only. Starting price per adult. Overnight stops: Phnom Penh / Siem Reap. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Namaste India Trip",
+      "source_url": "https://www.namasteindiatrip.com/package/cambodia-thailand-tour",
+      "currency": "INR",
+      "displayed_price_minor": 3750000,
+      "duration_days": 7,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T10:45:21+00:00",
+      "conditions": "Siem Reap market reference only. Displayed amount for Bangkok \u2192 Pattaya \u2192 Siem Reap. Route and inclusions may differ from this draft.",
+      "departure": "Bangkok"
+    }
+  ],
+  "malaysia-penang-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/malaysia-tour-packages/classic-kuala-lumpur-penang?pkgId=PKG012870&packageClassId=0&destination=PKG012870_malaysia__1&destTag=Malaysia&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 4260000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Penang market reference only. Starting price per adult. Overnight stops: Kuala Lumpur / Penang. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "china-beijing-draft": [
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/china-tour-packages/china-van-tour-05-nights-06-days?pkgId=PKG014346&packageClassId=1&destination=PKG014346_china__1&destTag=China&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 8620000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Beijing market reference only. Starting price per adult. Overnight stops: Shanghai / Beijing. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms."
+    },
+    {
+      "source_website": "Thomas Cook India",
+      "source_url": "https://www.thomascook.in/holidays/international-tour-packages/china-tour-packages/classic-beijing-shanghai?pkgId=PKG001683&packageClassId=0&destination=PKG001683_china__1&destTag=China&isNewPdp=true",
+      "currency": "INR",
+      "displayed_price_minor": 11200000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T10:49:18+00:00",
+      "conditions": "Beijing market reference only. Starting price per adult. Overnight stops: Beijing / Shanghai. Route and inclusions may differ from this draft. Flights listed. Confirm fare terms.",
+      "hotel_category": "Standard"
+    }
+  ],
+  "jerusalem-old-city-draft": [
+    {
+      "source_website": "myisraeltours.com",
+      "source_url": "https://myisraeltours.com/group-tours-israel/jerusalem-and-dead-sea-city-break-5-days/",
+      "currency": "USD",
+      "displayed_price_minor": 95800,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Jerusalem and Dead Sea city break, tourist class, two sharing, 6\u201310 Dec 2026. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "galilee-nazareth-draft": [
+    {
+      "source_website": "spirittours.us",
+      "source_url": "https://www.spirittours.us/circuitos/st-tsa3-6d?lang=en",
+      "currency": "USD",
+      "displayed_price_minor": 150300,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Sea of Galilee to Jerusalem circuit, double occupancy. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "holy-land-pilgrimage-draft": [
+    {
+      "source_website": "myisraeltours.com",
+      "source_url": "https://myisraeltours.com/group-tours-israel/heritage-of-the-holy-land-8-days/",
+      "currency": "USD",
+      "displayed_price_minor": 159700,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Holy Land group tour for 7\u201314 Jan 2027. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "tel-aviv-jaffa-draft": [
+    {
+      "source_website": "18-35.travel",
+      "source_url": "https://18-35.travel/trips/abraham-tlalim-tours-discover-jerusalem-and-tel-aviv-5-day-tour",
+      "currency": "USD",
+      "displayed_price_minor": 40800,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Jerusalem and Tel Aviv, shared accommodation, land only, secondary listing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "haifa-acre-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/tours/5-day-classical-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 97300,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Classic Israel circuit with Haifa and Akko. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "caesarea-sharon-coast-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/packages-of/caesarea-package-tours/",
+      "currency": "USD",
+      "displayed_price_minor": 77000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Holy Land circuit including Caesarea, listed on the Caesarea collection. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "eilat-red-sea-draft": [
+    {
+      "source_website": "israeliguide.com",
+      "source_url": "https://www.israeliguide.com/category/our-tours/tour-packages/mini-package-tours/page/2/",
+      "currency": "USD",
+      "displayed_price_minor": 71000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Negev and Eilat regional circuit with optional Petra extension, shorter than the resort draft. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "israel-family-circuit-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/type/package-tours/",
+      "currency": "USD",
+      "displayed_price_minor": 118400,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Christian Holy Land group route, adult context only, no family rate. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "israel-private-heritage-draft": [
+    {
+      "source_website": "noahtours.com",
+      "source_url": "https://noahtours.com/tours/8-day-jewish-heritage-israel-tour-small-group-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 599800,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Heritage circuit, superior double room, confirm private guide terms. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "rajasthan-lakes-draft": [
+    {
+      "source_website": "expedia.com",
+      "source_url": "https://www.expedia.com/things-to-do/8-day-rajasthan-tour-udaipur-jodhpur-jaisalmer-bikaner-jaipur.a2071746.activity-details?location=Jagdish+Temple&rid=6106468&swp=off",
+      "currency": "USD",
+      "displayed_price_minor": 53000,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Rajasthan circuit including Udaipur, current adult display in the indexed listing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "kashmir-gulmarg-draft": [
+    {
+      "source_website": "tourtravelworld.com",
+      "source_url": "https://www.tourtravelworld.com/packages/4-night5-days-kashmir-honeymoon-package-213131.html",
+      "currency": "INR",
+      "displayed_price_minor": 1650000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Gulmarg and Kashmir, standard category. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "mumbai-coast-draft": [
+    {
+      "source_website": "traeminentindiatours.com",
+      "source_url": "https://www.traeminentindiatours.com/packages/mumbai-tour-with-dharavi-slum-bollywood-tour",
+      "currency": "USD",
+      "displayed_price_minor": 31200,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Mumbai city tour with Dharavi and film industry visits, twin share. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "goa-coast-draft": [
+    {
+      "source_website": "farevibe.com",
+      "source_url": "https://farevibe.com/en/packages/goa-beach-escape/",
+      "currency": "USD",
+      "displayed_price_minor": 68000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Goa beach itinerary for a minimum of two. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "kerala-backwaters-draft": [
+    {
+      "source_website": "aerosafar.com",
+      "source_url": "https://www.aerosafar.com/packages/kerala-backwaters-bliss",
+      "currency": "INR",
+      "displayed_price_minor": 2620000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kerala backwaters departure on 13 Nov 2026, historical adult fare. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "varanasi-ganges-draft": [
+    {
+      "source_website": "visit-to-india.com",
+      "source_url": "https://visit-to-india.com/tours/spiritual-soul-varanasi.php",
+      "currency": "USD",
+      "displayed_price_minor": 68000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Varanasi and Sarnath, double occupancy. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "himalayan-foothills-draft": [
+    {
+      "source_website": "traveltriangle.com",
+      "source_url": "https://traveltriangle.com/packages/4nights-5days-shimla-tour?id=4217&travelmonth=12",
+      "currency": "INR",
+      "displayed_price_minor": 1250000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Shimla stay, twin sharing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "tamil-temple-trail-draft": [
+    {
+      "source_website": "vishnubalajitravels.com",
+      "source_url": "https://vishnubalajitravels.com/tour/pancha-bhoota-temples-tour-madurai/",
+      "currency": "INR",
+      "displayed_price_minor": 1050000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Temple circuit from Madurai. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "andaman-islands-draft": [
+    {
+      "source_website": "tourtravelworld.com",
+      "source_url": "https://www.tourtravelworld.com/packages/port-blair-south-andaman-7-days-standard-tour-package-5252.html",
+      "currency": "INR",
+      "displayed_price_minor": 2799900,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Port Blair and South Andaman, shared room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "bali-highlands-coast-draft": [
+    {
+      "source_website": "ziffyholidays.com",
+      "source_url": "https://ziffyholidays.com/bali-highlights-tour-6-days/",
+      "currency": "USD",
+      "displayed_price_minor": 89900,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Bali highlights, land package. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "thailand-bangkok-phuket-draft": [
+    {
+      "source_website": "gofindorient.com",
+      "source_url": "https://www.gofindorient.com/thailand-tours/bangkok-phuket-escape.html",
+      "currency": "USD",
+      "displayed_price_minor": 76900,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Bangkok and Phuket tour. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "turkiye-istanbul-cappadocia-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/252020",
+      "currency": "USD",
+      "displayed_price_minor": 220000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Istanbul and Cappadocia guided itinerary. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "mauritius-lagoon-draft": [
+    {
+      "source_website": "exotictravelnet.com",
+      "source_url": "https://exotictravelnet.com/outbound-packages/mauritius/helicopter-culture-beach/",
+      "currency": "USD",
+      "displayed_price_minor": 166000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Mauritius island programme, two sharing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "paris-switzerland-draft": [
+    {
+      "source_website": "yatraforfun.com",
+      "source_url": "https://yatraforfun.com/tour/103216770-lucerne-to-paris-tour-6-day",
+      "currency": "USD",
+      "displayed_price_minor": 80400,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Lucerne to Paris, reverse direction. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "singapore-malaysia-draft": [
+    {
+      "source_website": "phoenixtrips.in",
+      "source_url": "https://www.phoenixtrips.in/holiday-packages/6-days-and5-nights-singapore-and-malaysia-tour.htm",
+      "currency": "INR",
+      "displayed_price_minor": 5199900,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Singapore and Malaysia, adult tariff including listed taxes. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "new-york-city-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/252518?date=05.10.2026",
+      "currency": "USD",
+      "displayed_price_minor": 116900,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "New York city break, private double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "jordan-petra-draft": [
+    {
+      "source_website": "travelfromindia.com",
+      "source_url": "https://travelfromindia.com/news/jordan-tour-package-2027",
+      "currency": "USD",
+      "displayed_price_minor": 79900,
+      "duration_days": 8,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Jordan group itinerary including Petra and Wadi Rum. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "italy-rome-florence-draft": [
+    {
+      "source_website": "highlightstravel.com",
+      "source_url": "https://www.highlightstravel.com/italy/tours/7-day-rome-florence",
+      "currency": "USD",
+      "displayed_price_minor": 291900,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Rome and Florence, two per room in low season. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "greece-athens-islands-draft": [
+    {
+      "source_website": "greecetours.com",
+      "source_url": "https://www.greecetours.com/package/athens-mykonos-santorini-7-days-6-nights/",
+      "currency": "EUR",
+      "displayed_price_minor": 120000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Athens, Mykonos and Santorini, lower end of seasonal range. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "negev-mitzpe-ramon-draft": [
+    {
+      "source_website": "hike-israel.com",
+      "source_url": "https://www.hike-israel.com/inntoinn/negev-trek/",
+      "currency": "USD",
+      "displayed_price_minor": 60000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Negev inn-to-inn trek for four hikers, two per room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "ein-hod-carmel-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/packages-of/haifa-package-tours/",
+      "currency": "USD",
+      "displayed_price_minor": 80100,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Haifa stop on a Holy Land circuit, no Carmel stay confirmed. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "timna-eilat-draft": [
+    {
+      "source_website": "israeliguide.com",
+      "source_url": "https://www.israeliguide.com/category/our-tours/tour-packages/mini-package-tours/page/2/",
+      "currency": "USD",
+      "displayed_price_minor": 71000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Negev and Eilat regional circuit, Timna admission unconfirmed. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "judean-hills-draft": [
+    {
+      "source_website": "10adventures.com",
+      "source_url": "https://www.10adventures.com/tour/judean-mountains-hiking-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 62500,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Judean Mountains walking tour. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "dead-sea-wellness-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/destination/dead-sea-and-masada-tours/",
+      "currency": "USD",
+      "displayed_price_minor": 59800,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Tel Aviv departure with a Dead Sea stop, no spa stay implied. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "israel-slow-north-south-draft": [
+    {
+      "source_website": "touristisrael.com",
+      "source_url": "https://www.touristisrael.com/tours/10-day-israel-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 162500,
+      "duration_days": 10,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Classic Israel circuit, seasonal departures. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "delhi-monuments-draft": [
+    {
+      "source_website": "travelxamp.com",
+      "source_url": "https://travelxamp.com/packages/delhi-old-and-new-3-days/",
+      "currency": "INR",
+      "displayed_price_minor": 1250000,
+      "duration_days": 3,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Delhi city sightseeing and food walk, twin share, land only. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "kolkata-heritage-draft": [
+    {
+      "source_website": "benchmarkholidays.com",
+      "source_url": "https://www.benchmarkholidays.com/packages/cultural-kolkata-escape",
+      "currency": "INR",
+      "displayed_price_minor": 1699900,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kolkata cultural break with three nights in the city. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "sundarbans-mangrove-draft": [
+    {
+      "source_website": "agrimaholidays.com",
+      "source_url": "https://agrimaholidays.com//kolkata-and-sundarbans/",
+      "currency": "INR",
+      "displayed_price_minor": 2419900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kolkata and Sundarbans, lowest twin-share column. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "lucknow-nawabi-draft": [
+    {
+      "source_website": "s2holidays.com",
+      "source_url": "https://www.s2holidays.com/packages/lucknow-nawabi-heritage-and-agra-3n-4d",
+      "currency": "INR",
+      "displayed_price_minor": 1299900,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Lucknow heritage and Agra circuit. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "pushkar-ajmer-draft": [
+    {
+      "source_website": "hoteldekha.com",
+      "source_url": "https://hoteldekha.com/tours/jaipur-pushkar-ajmer-tour-package-3-nights-4-days",
+      "currency": "INR",
+      "displayed_price_minor": 1010000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Jaipur, Pushkar and Ajmer combined route. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "bikaner-heritage-draft": [
+    {
+      "source_website": "universaladventures.in",
+      "source_url": "https://www.universaladventures.in/tours/bikaner-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 899900,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Bikaner round trip. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "hampi-draft": [
+    {
+      "source_website": "onatripholidays.com",
+      "source_url": "https://www.onatripholidays.com/packages/OAT-ID-KARNATAKA-02",
+      "currency": "INR",
+      "displayed_price_minor": 1330000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Hampi and Badami, room choice and taxes subject to quote. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "pondicherry-draft": [
+    {
+      "source_website": "web.tickthetrip.in",
+      "source_url": "https://web.tickthetrip.in/tours/pondicherry-family-holiday/",
+      "currency": "INR",
+      "displayed_price_minor": 1999900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Pondicherry family break. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "mahabalipuram-draft": [
+    {
+      "source_website": "tropertours.in",
+      "source_url": "https://tropertours.in/tours/beach-escape-in-tamil-nadu-4-days/",
+      "currency": "INR",
+      "displayed_price_minor": 999900,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Beach circuit including Mahabalipuram and Pondicherry. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "kanyakumari-draft": [
+    {
+      "source_website": "ppthetraveller.com",
+      "source_url": "https://ppthetraveller.com/india/tour-package/4-days-3-nights-kanyakumari-tour-package",
+      "currency": "INR",
+      "displayed_price_minor": 2200000,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kanyakumari stay, depends on party size. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "araku-vizag-draft": [
+    {
+      "source_website": "ivanziholidays.in",
+      "source_url": "https://ivanziholidays.in/vizag-araku-annavaram-5d4n.html",
+      "currency": "INR",
+      "displayed_price_minor": 999900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Vizag, Araku and Annavaram. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "spiti-valley-draft": [
+    {
+      "source_website": "spitivalleytours.in",
+      "source_url": "https://spitivalleytours.in/trip/spiti-valley-tour-package-from-delhi/",
+      "currency": "INR",
+      "displayed_price_minor": 1565000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Delhi departure, twelve-person group, lowest listed column. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "chopta-tungnath-draft": [
+    {
+      "source_website": "travellinglark.com",
+      "source_url": "https://www.travellinglark.com/5-days-tour-packages-for-chopta-tungnath",
+      "currency": "INR",
+      "displayed_price_minor": 649900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Chopta, Tungnath and Chandrashila trek. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "lakshadweep-draft": [
+    {
+      "source_website": "traveltriangle.com",
+      "source_url": "https://traveltriangle.com/packages/5-nights-6-days-lakshadweep-tour?id=42349",
+      "currency": "INR",
+      "displayed_price_minor": 2980000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Lakshadweep stay, twin sharing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "gokarna-draft": [
+    {
+      "source_website": "chalosafar.in",
+      "source_url": "https://chalosafar.in/gokarna-tour-package/",
+      "currency": "INR",
+      "displayed_price_minor": 999000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Gokarna vegetarian group holiday. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "konkan-coast-draft": [
+    {
+      "source_website": "s2holidays.com",
+      "source_url": "https://www.s2holidays.com/packages/konkan-coast-darshan-5n-6d",
+      "currency": "INR",
+      "displayed_price_minor": 1449900,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Konkan coastal circuit. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "java-borobudur-draft": [
+    {
+      "source_website": "tourhq.com",
+      "source_url": "https://www.tourhq.com/tours/26309/explore-borobudur-mount-bromo-amp-ijen-volcano-crater-over-a-6-day-trip",
+      "currency": "USD",
+      "displayed_price_minor": 70000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Yogyakarta to Ijen via Borobudur, extended route. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "lombok-draft": [
+    {
+      "source_website": "rinjanidawnadventures.com",
+      "source_url": "https://rinjanidawnadventures.com/tour/secret-lombok-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 142000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Lombok wilderness programme, standard booking. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "kyoto-draft": [
+    {
+      "source_website": "asiawondertours.com",
+      "source_url": "https://asiawondertours.com/en/tour/6-days-kyoto-osaka-cultural-immersion/",
+      "currency": "USD",
+      "displayed_price_minor": 189900,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kyoto and Osaka cultural circuit. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "seoul-draft": [
+    {
+      "source_website": "signaturesofasia.com",
+      "source_url": "https://signaturesofasia.com/tours/5-day-best-of-seoul.html",
+      "currency": "USD",
+      "displayed_price_minor": 350000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Seoul tour based on two travellers. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "sri-lanka-south-draft": [
+    {
+      "source_website": "nictic.com",
+      "source_url": "https://nictic.com/tours/south-coast-beach-escape",
+      "currency": "USD",
+      "displayed_price_minor": 84000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Sri Lanka southern coast, private group of one to ten. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "sri-lanka-hills-draft": [
+    {
+      "source_website": "volatatravels.com",
+      "source_url": "https://www.volatatravels.com/sri-lanka-tours/6-days-habarana-kandy-waskaduwa-tour-4-star",
+      "currency": "USD",
+      "displayed_price_minor": 75100,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kandy and Habarana, two adults sharing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "maldives-lagoon-draft": [
+    {
+      "source_website": "ziffyholidays.com",
+      "source_url": "https://ziffyholidays.com/kuramathi-island-resort-maldives-5-days/",
+      "currency": "USD",
+      "displayed_price_minor": 169900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kuramathi resort land package. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "oman-desert-draft": [
+    {
+      "source_website": "experiencesportal.com",
+      "source_url": "https://experiencesportal.com/things-to-do-in-muscat/5-days-package-tour-dina",
+      "currency": "USD",
+      "displayed_price_minor": 130000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Oman circuit including Wahiba Sands. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "qatar-doha-draft": [
+    {
+      "source_website": "aljabertravelsandtours.com",
+      "source_url": "https://aljabertravelsandtours.com/experience-qatar/",
+      "currency": "USD",
+      "displayed_price_minor": 81500,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Doha stay at Lusail. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "egypt-luxor-draft": [
+    {
+      "source_website": "egyptbestvacations.com",
+      "source_url": "https://egyptbestvacations.com/tour/luxor-highlights-in-5-days-tour-package/",
+      "currency": "USD",
+      "displayed_price_minor": 70000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Luxor twin room, May through September. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "morocco-marrakech-draft": [
+    {
+      "source_website": "vamosfugir.pt",
+      "source_url": "https://vamosfugir.pt/en/trips/marrakech-city-break-riad",
+      "currency": "EUR",
+      "displayed_price_minor": 20400,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Marrakech standard riad with breakfast and transfers for four nights. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "morocco-fes-draft": [
+    {
+      "source_website": "desertbrise-travel.com",
+      "source_url": "https://www.desertbrise-travel.com/tour/moroccan-cities-tour-5-days-in-casablanca-rabat-fes-marrakech",
+      "currency": "USD",
+      "displayed_price_minor": 79000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Moroccan cities including Fes, private itinerary. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "tanzania-serengeti-draft": [
+    {
+      "source_website": "gladofafricasafari.com",
+      "source_url": "https://gladofafricasafari.com/tours/7-days-western-serengeti-safari",
+      "currency": "USD",
+      "displayed_price_minor": 250000,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Western Serengeti safari. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "tanzania-zanzibar-draft": [
+    {
+      "source_website": "abakombetours.com",
+      "source_url": "https://www.abakombetours.com/tour/zanzibar-beach-holiday-5-day/",
+      "currency": "USD",
+      "displayed_price_minor": 72000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Zanzibar beach programme for one to seven travellers. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "south-africa-kruger-draft": [
+    {
+      "source_website": "africainbound.com",
+      "source_url": "https://www.africainbound.com/itineraries/kruger-big-five-safari",
+      "currency": "USD",
+      "displayed_price_minor": 175000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Kruger safari including five nights. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "france-loire-draft": [
+    {
+      "source_website": "itineraryfrance.com",
+      "source_url": "https://www.itineraryfrance.com/en/france-tour-packages/loire-valley-chateaux-5-days",
+      "currency": "EUR",
+      "displayed_price_minor": 160000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Loire chateaux, lower of two options based on two travellers. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "italy-amalfi-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/182967",
+      "currency": "USD",
+      "displayed_price_minor": 289700,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Amalfi and Pompeii from Rome. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "greece-crete-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/129621",
+      "currency": "USD",
+      "displayed_price_minor": 54200,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Crete tour, private single room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "greece-corfu-draft": [
+    {
+      "source_website": "globaljourneys.com",
+      "source_url": "https://www.globaljourneys.com/trip/gadventures-egcahw",
+      "currency": "USD",
+      "displayed_price_minor": 63700,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Corfu, Delphi and Athens group route, multi-share. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "switzerland-lucerne-draft": [
+    {
+      "source_website": "touristjourney.com",
+      "source_url": "https://touristjourney.com/tours/lucerne-switzerland-5-day-tour-package/",
+      "currency": "USD",
+      "displayed_price_minor": 90400,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Lucerne package. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "germany-bavaria-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/237031",
+      "currency": "USD",
+      "displayed_price_minor": 108000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Munich and Bavaria with Salzburg, double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "netherlands-amsterdam-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/302669",
+      "currency": "USD",
+      "displayed_price_minor": 86200,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Amsterdam with Rotterdam and Giethoorn, double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "belgium-bruges-draft": [
+    {
+      "source_website": "viajesnuestros.com",
+      "source_url": "https://viajesnuestros.com/en/idea/66710094/belgica-3-noches-en-brujas-con-visita-guiada-en-espanol-por-la-ciudad-medieval",
+      "currency": "USD",
+      "displayed_price_minor": 63500,
+      "duration_days": 4,
+      "basis": "unknown",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Bruges city break, listing shows a total as well as a per-person heading, confirm basis. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "croatia-dubrovnik-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/202594",
+      "currency": "USD",
+      "displayed_price_minor": 98400,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Dubrovnik to Split by boat, private double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "croatia-plitvice-draft": [
+    {
+      "source_website": "realadventures.com",
+      "source_url": "https://www.realadventures.com/1274089_4-Days-Plitvice-Kayak-Adventure",
+      "currency": "USD",
+      "displayed_price_minor": 65900,
+      "duration_days": 4,
+      "basis": "package_total",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Plitvice and kayaking, quoted per trip, confirm party size. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "ireland-west-draft": [
+    {
+      "source_website": "ibtravelin.com",
+      "source_url": "https://www.ibtravelin.com/en/tours/europe/traditional-ireland/",
+      "currency": "USD",
+      "displayed_price_minor": 150000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Ireland including Galway and Moher, January 2027 double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "sweden-stockholm-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/181674",
+      "currency": "USD",
+      "displayed_price_minor": 86400,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Copenhagen to Stockholm group itinerary. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "uzbekistan-samarkand-draft": [
+    {
+      "source_website": "caj.uz",
+      "source_url": "https://www.caj.uz/en/tour/small-group-tour-2",
+      "currency": "USD",
+      "displayed_price_minor": 56000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Samarkand on Uzbekistan winter departure, 15\u201319 Jan 2027. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "canada-banff-draft": [
+    {
+      "source_website": "superalitravel.com",
+      "source_url": "https://superalitravel.com/en/tour/winter-rockies-vancouver-calgary-pickup-banff-lake-louise-kamloops-victoria-vancouver-6-day.html",
+      "currency": "CAD",
+      "displayed_price_minor": 127500,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Calgary to Vancouver via Banff, twin-share land itinerary. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "canada-quebec-draft": [
+    {
+      "source_website": "uniglobephillipstravel.com",
+      "source_url": "https://www.uniglobephillipstravel.com/leisure/5-day-focus-on-montreal-and-quebec-city",
+      "currency": "CAD",
+      "displayed_price_minor": 116500,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Montreal and Quebec City. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "usa-california-draft": [
+    {
+      "source_website": "ibtravelin.com",
+      "source_url": "https://www.ibtravelin.com/en/tours/americas/treasures-of-the-pacific/",
+      "currency": "USD",
+      "displayed_price_minor": 178500,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "San Francisco to Los Angeles, December 2026 double room. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "usa-arizona-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/28314",
+      "currency": "USD",
+      "displayed_price_minor": 188600,
+      "duration_days": 7,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Grand Canyon camping circuit from Las Vegas, promotional rate. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "usa-florida-draft": [
+    {
+      "source_website": "tourradar.com",
+      "source_url": "https://www.tourradar.com/t/205231",
+      "currency": "USD",
+      "displayed_price_minor": 259000,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Southern Florida, Miami to Key West. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "mexico-cancun-draft": [
+    {
+      "source_website": "enjoyour.travel",
+      "source_url": "https://enjoyour.travel/offers/cancun-special",
+      "currency": "USD",
+      "displayed_price_minor": 39900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Cancun resort promotion, adult rate, check eligibility and fees. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "mexico-city-draft": [
+    {
+      "source_website": "toursandfun.com",
+      "source_url": "https://toursandfun.com/tour/5-day-tour-mexico-city-sun-and-moon-pyramids-san-miguel-and-guanajuato/P00006666/tf/22-12-2026/5/1-0",
+      "currency": "USD",
+      "displayed_price_minor": 181257,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Mexico City and central Mexico, extended circuit. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "peru-cusco-draft": [
+    {
+      "source_website": "perucuzco.com",
+      "source_url": "https://perucuzco.com/packages/cultural/cusco-machu-picchu-rainbow-mountain-6-day/",
+      "currency": "USD",
+      "displayed_price_minor": 82000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Cusco and Machu Picchu, two sharing. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "argentina-iguazu-draft": [
+    {
+      "source_website": "signaturetours.com.ar",
+      "source_url": "https://signaturetours.com.ar/1045856/4-day-iguazu-falls-with-luxury-resort-airfare-from-buenos-aires/en",
+      "currency": "USD",
+      "displayed_price_minor": 67980,
+      "duration_days": 4,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Iguazu with resort stay and Buenos Aires airfare. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "chile-atacama-draft": [
+    {
+      "source_website": "patagoniahero.com",
+      "source_url": "https://www.patagoniahero.com/chile/atacama-discovery-5-days.html",
+      "currency": "USD",
+      "displayed_price_minor": 164900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Atacama and San Pedro, per adult. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "cuba-havana-draft": [
+    {
+      "source_website": "socaislands.com",
+      "source_url": "https://socaislands.com/trips/the-havana-trip",
+      "currency": "USD",
+      "displayed_price_minor": 239900,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Havana small group tour, double occupancy. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "jamaica-draft": [
+    {
+      "source_website": "viajaya.es",
+      "source_url": "https://www.viajaya.es/en/plan-jamaica-montego-bay",
+      "currency": "USD",
+      "displayed_price_minor": 73812,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Montego Bay all-inclusive hotel, indicative rate. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "fiji-draft": [
+    {
+      "source_website": "onthegotours.com",
+      "source_url": "https://www.onthegotours.com/Fiji/Fiji-Beach-Break-6-days",
+      "currency": "USD",
+      "displayed_price_minor": 155000,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Fiji beach break, two sharing, use the booking panel figure. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "philippines-palawan-draft": [
+    {
+      "source_website": "umetravel.com",
+      "source_url": "https://www.umetravel.com/philippines-tours/palawan-underground-river-and-island-escape.html",
+      "currency": "USD",
+      "displayed_price_minor": 149900,
+      "duration_days": 6,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Puerto Princesa, underground river and Honda Bay, private group of two. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ],
+  "laos-luang-draft": [
+    {
+      "source_website": "expatsholidays.com",
+      "source_url": "https://www.expatsholidays.com/tour-item/5-day-cultural-luang-parbang-tour/",
+      "currency": "USD",
+      "displayed_price_minor": 99500,
+      "duration_days": 5,
+      "basis": "per_person",
+      "checked_at": "2026-12-27T17:25:36+00:00",
+      "conditions": "Luang Prabang cultural tour. Indexed market reference only. Confirm current dates, itinerary, fees and inclusions."
+    }
+  ]
+}

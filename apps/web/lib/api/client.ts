@@ -21,8 +21,11 @@ const cacheMs = 60_000;
 const cacheLimit = 500;
 const memory = new Map<string, { expires: number; data: unknown }>();
 
+const inFlight = new Map<string, Promise<ResponseData>>();
+
 export function clearApiCache() {
   memory.clear();
+  inFlight.clear();
 }
 
 // Server-only: callers supply a fixed OpenAPI path, never a URL from a visitor.
@@ -58,9 +61,35 @@ export async function localApi(
   const hit = cached ? memory.get(target) : undefined;
   if (hit && hit.expires > Date.now())
     return { status: 200, data: structuredClone(hit.data) };
+  if (!cached) return request(origin + target, body);
+  const pending = inFlight.get(target);
+  if (pending) return structuredClone(await pending);
+
+  // Metadata and page rendering can request the same public record concurrently.
+  const read = request(origin + target);
+  inFlight.set(target, read);
+  try {
+    const result = await read;
+    // A publish may have invalidated this request before it completed.
+    if (result.status === 200 && inFlight.get(target) === read) {
+      memory.delete(target);
+      if (memory.size >= cacheLimit)
+        memory.delete(memory.keys().next().value ?? "");
+      memory.set(target, {
+        expires: Date.now() + cacheMs,
+        data: structuredClone(result.data),
+      });
+    }
+    return result;
+  } finally {
+    if (inFlight.get(target) === read) inFlight.delete(target);
+  }
+}
+
+async function request(url: string, body?: string): Promise<ResponseData> {
   const signal = AbortSignal.timeout(3000);
   try {
-    const response = await fetch(origin + target, {
+    const response = await fetch(url, {
       cache: "no-store",
       redirect: "error",
       signal,
@@ -73,15 +102,6 @@ export async function localApi(
           }),
     });
     const data: unknown = response.ok ? await response.json() : null;
-    if (cached && response.status === 200) {
-      memory.delete(target);
-      if (memory.size >= cacheLimit)
-        memory.delete(memory.keys().next().value ?? "");
-      memory.set(target, {
-        expires: Date.now() + cacheMs,
-        data: structuredClone(data),
-      });
-    }
     return { status: response.status, data };
   } catch {
     return { status: signal.aborted ? 408 : 503, data: null };

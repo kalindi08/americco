@@ -109,3 +109,28 @@
     transform: scale(1.04);
   }
 }
+
+.experience-index .experience-card-copy {
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+.experience-index .experience-card-photo::after {
+  background: linear-gradient(180deg, transparent 10%, rgb(6 25 40 / 0.86) 86%);
+}
+.experience-index .experience-card-name {
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .experience-index .experience-card:hover .experience-card-photo img {
+    transform: none;
+  }
+  .experience-index .experience-card-more svg {
+    transition: transform 180ms var(--ease);
+  }
+  .experience-index
+    .experience-card:is(:hover, :focus-visible)
+    .experience-card-more
+    svg {
+    transform: translateX(3px);
+  }
+}

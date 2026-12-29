@@ -66,6 +66,12 @@ test("WEB-03 filters live in the URL and can be cleared", async ({ page }) => {
     page.getByRole("heading", { name: "6 sample holidays" }),
   ).toBeVisible();
   await expect(page.locator(".tour-duration").first()).toContainText("nights");
+  const tile = page.getByRole("button", { name: "Beach", exact: true });
+  await tile.click();
+  await expect(tile).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByLabel("Travel style")).toHaveValue("beach");
+  await tile.click();
+  await expect(page.getByLabel("Travel style")).toHaveValue("");
   await page.getByLabel("Travel style").selectOption("culture");
   await page.getByRole("button", { name: "Show holidays" }).click();
   await expect(page).toHaveURL(/\/holidays\?style=culture$/);
@@ -256,6 +262,14 @@ test("WEB-03 package cards expose working actions", async ({ page }) => {
       name: "Photograph 2 of 2",
     }),
   ).toHaveAttribute("aria-pressed", "true");
+  // OS share sheets cannot be completed by headless Chrome. Exercise the
+  // real clipboard fallback here and test the native boundary separately.
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "share", {
+      value: undefined,
+      configurable: true,
+    });
+  });
   const engine = page.context().browser()?.browserType().name();
   if (engine === "chromium") {
     await page
@@ -269,7 +283,16 @@ test("WEB-03 package cards expose working actions", async ({ page }) => {
     .click();
   await expect(
     page.locator(".tour-card").first().locator("[aria-live='polite']"),
-  ).toHaveText(/Share sheet opened|Package link copied/);
+  ).toHaveText("Package link copied");
+  if (engine === "chromium") {
+    const link = await page
+      .locator(".tour-card .trip-title a")
+      .first()
+      .getAttribute("href");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      new URL(link!, page.url()).href,
+    );
+  }
 });
 
 test("WEB-03 package cards respect reduced motion", async ({ page }) => {
@@ -293,4 +316,38 @@ test("catalogue menu works on phones", async ({ page }) => {
   ).toHaveAttribute("aria-current", "page");
   await menu.getByRole("link", { name: "Holiday packages" }).click();
   await expect(page).toHaveURL(/\/holidays$/);
+});
+
+test("WEB-03 package share respects native cancellation and shares the selected URL", async ({
+  page,
+}) => {
+  await page.goto("/holidays");
+  const card = page.locator(".tour-card").first();
+  const share = card.getByRole("button", { name: /Share / });
+  await page.evaluate(() => {
+    let cancelled = false;
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async ({ url }: ShareData) => {
+        if (!cancelled) {
+          cancelled = true;
+          document.body.dataset.share = "cancelled";
+          throw new DOMException("Cancelled", "AbortError");
+        }
+        document.body.dataset.share = url;
+      },
+    });
+  });
+  await share.click();
+  await expect(page.locator("body")).toHaveAttribute("data-share", "cancelled");
+  await expect(card.locator("[aria-live='polite']")).toBeEmpty();
+  await share.click();
+  const href = await card.locator(".trip-title a").getAttribute("href");
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-share",
+    new URL(href!, page.url()).href,
+  );
+  await expect(card.locator("[aria-live='polite']")).toHaveText(
+    "Share sheet opened",
+  );
 });

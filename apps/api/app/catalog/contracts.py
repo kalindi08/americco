@@ -55,6 +55,16 @@ class ItineraryStop(BaseModel):
     day: int
     title: str
     description: str | None
+    location: str | None = None
+    activities: list[str] = []
+    optional_activities: list[str] = []
+    meals: str | None = None
+    accommodation: str | None = None
+
+
+class PackageFaq(BaseModel):
+    question: str
+    answer: str
 
 
 class PackageDetail(PackageSummary):
@@ -63,6 +73,19 @@ class PackageDetail(PackageSummary):
     photos: list[Photo]
     inclusions: list[str]
     exclusions: list[str]
+    duration_nights: int | None = None
+    short_description: str | None = None
+    start_place: str | None = None
+    end_place: str | None = None
+    route: str | None = None
+    highlights: list[str] = []
+    interests: list[str] = []
+    accommodation: str | None = None
+    meals: str | None = None
+    transport: str | None = None
+    optional_activities: list[str] = []
+    seasonal: str | None = None
+    faqs: list[PackageFaq] = []
 
 
 class PackagePage(BaseModel):

@@ -131,6 +131,29 @@ class Package(Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     researched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     source_urls: Mapped[list[str]] = mapped_column(ARRAY(String(300)), server_default=text("'{}'"))
+    duration_nights: Mapped[int | None] = mapped_column(SmallInteger)
+    short_description: Mapped[str | None] = mapped_column(String(280))
+    start_place: Mapped[str | None] = mapped_column(String(80))
+    end_place: Mapped[str | None] = mapped_column(String(80))
+    route: Mapped[str | None] = mapped_column(Text)
+    highlights: Mapped[list[str]] = mapped_column(ARRAY(String(200)), server_default=text("'{}'"))
+    interests: Mapped[list[str]] = mapped_column(ARRAY(String(40)), server_default=text("'{}'"))
+    accommodation: Mapped[str | None] = mapped_column(Text)
+    meals: Mapped[str | None] = mapped_column(Text)
+    transport: Mapped[str | None] = mapped_column(Text)
+    optional_activities: Mapped[list[str]] = mapped_column(
+        ARRAY(String(200)), server_default=text("'{}'")
+    )
+    seasonal: Mapped[str | None] = mapped_column(Text)
+    faqs: Mapped[list[dict[str, str]]] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+    editorial_status: Mapped[str] = mapped_column(String(32), server_default="research_draft")
+    commercial_status: Mapped[str] = mapped_column(String(32), server_default="pricing_pending")
+    last_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    market_min_minor: Mapped[int | None] = mapped_column(BigInteger)
+    market_max_minor: Mapped[int | None] = mapped_column(BigInteger)
+    suggested_price_minor: Mapped[int | None] = mapped_column(BigInteger)
+    market_currency: Mapped[str | None] = mapped_column(String(3))
+    content_locked: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -167,6 +190,45 @@ class ItineraryDay(Base):
     day_number: Mapped[int] = mapped_column(SmallInteger)
     title: Mapped[str] = mapped_column(String(120))
     description: Mapped[str | None] = mapped_column(Text)
+    location: Mapped[str | None] = mapped_column(String(80))
+    activities: Mapped[list[str]] = mapped_column(ARRAY(String(200)), server_default=text("'{}'"))
+    optional_activities: Mapped[list[str]] = mapped_column(
+        ARRAY(String(200)), server_default=text("'{}'")
+    )
+    meals: Mapped[str | None] = mapped_column(String(200))
+    accommodation: Mapped[str | None] = mapped_column(String(200))
+
+
+class PackagePriceObservation(Base):
+    __tablename__ = "package_price_observations"
+    __table_args__ = (
+        UniqueConstraint("package_id", "source_url", "checked_at", name="observation_unique"),
+        CheckConstraint("source_url ~ '^https://'", name="observation_url"),
+        CheckConstraint("currency ~ '^[A-Z]{3}$'", name="observation_currency"),
+        CheckConstraint("displayed_price_minor > 0", name="observation_price"),
+        CheckConstraint(
+            "basis IN ('per_person', 'per_room', 'package_total', 'unknown')",
+            name="observation_basis",
+        ),
+        Index("package_price_observations_package", "package_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    package_id: Mapped[UUID] = mapped_column(ForeignKey("packages.id", ondelete="CASCADE"))
+    source_website: Mapped[str] = mapped_column(String(120))
+    source_url: Mapped[str] = mapped_column(String(300))
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    currency: Mapped[str] = mapped_column(String(3))
+    displayed_price_minor: Mapped[int] = mapped_column(BigInteger)
+    basis: Mapped[str] = mapped_column(String(16))
+    departure: Mapped[str | None] = mapped_column(String(80))
+    duration_days: Mapped[int | None] = mapped_column(SmallInteger)
+    travel_window: Mapped[str | None] = mapped_column(String(120))
+    hotel_category: Mapped[str | None] = mapped_column(String(80))
+    occupancy: Mapped[str | None] = mapped_column(String(80))
+    flights_included: Mapped[bool | None] = mapped_column(Boolean)
+    taxes_included: Mapped[bool | None] = mapped_column(Boolean)
+    conditions: Mapped[str | None] = mapped_column(Text)
 
 
 class PackageMedia(Base):

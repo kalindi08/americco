@@ -5,7 +5,7 @@ import { Photo } from "./photography";
 import type { Idea } from "./ideas";
 
 export type CardActions = {
-  open: (idea: Idea) => void;
+  open: (idea: Idea, source: HTMLButtonElement) => void;
   saved: string[];
   toggle: (idea: Idea) => void;
 };
@@ -34,30 +34,45 @@ export function Save({
 
 export function Cards({
   list,
+  prices,
   places,
   open,
   saved,
   toggle,
-}: CardActions & { list: Idea[]; places?: boolean }) {
+}: CardActions & {
+  list: Idea[];
+  prices?: Record<string, string>;
+  places?: boolean;
+}) {
   return (
     <ul className={places ? "destination-grid" : "holiday-grid"}>
       {list.map((idea) => (
         <li key={idea.place} className="trip-card">
-          <button
-            type="button"
-            className="card-action"
-            onClick={() => open(idea)}
-            aria-label={places ? `Explore ${idea.place}` : undefined}
-          >
-            <span className="card-photo">
-              <Photo name={places ? idea.photo : idea.cover} />
-            </span>
-            {places ? (
+          {places ? (
+            <button
+              type="button"
+              className="card-action"
+              aria-haspopup="dialog"
+              onClick={(event) => open(idea, event.currentTarget)}
+              aria-label={`Explore ${idea.place}`}
+            >
+              <span className="card-photo">
+                <Photo name={idea.photo} />
+              </span>
               <span className="place-title">
                 {idea.place}
                 <ArrowRight size={18} />
               </span>
-            ) : (
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="card-action"
+              onClick={(event) => open(idea, event.currentTarget)}
+            >
+              <span className="card-photo">
+                <Photo name={idea.cover} />
+              </span>
               <span className="trip-text">
                 <span className="flex items-center gap-2 text-sm font-medium text-accent">
                   <CalendarDays size={16} />
@@ -73,9 +88,14 @@ export function Cards({
                 <span className="text-sm leading-relaxed text-muted-foreground">
                   {idea.stops.join("  ·  ")}
                 </span>
+                {prices?.[idea.slug] && (
+                  <span className="text-sm font-medium">
+                    Indicative · {prices[idea.slug]}
+                  </span>
+                )}
               </span>
-            )}
-          </button>
+            </button>
+          )}
           <Save
             idea={idea}
             saved={saved.includes(idea.place)}

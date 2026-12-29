@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { MapPin } from "lucide-react";
@@ -129,6 +130,14 @@ export default async function CountryPage({ params }: Props) {
               <section className="detail-section" aria-labelledby="holidays">
                 <h2 id="holidays">Holidays in {place.name}</h2>
                 <PackageCards list={place.packages} />
+                {place.packages.some((item) => item.indication) && (
+                  <Link
+                    className="text-action"
+                    href={"/holidays?country=" + place.slug}
+                  >
+                    All holidays in {place.name}
+                  </Link>
+                )}
               </section>
             ) : (
               <QuoteInvite place={place.name} destination={place.slug} />

@@ -1,24 +1,17 @@
 "use client";
 
+import { TripDialog } from "../plan/trip-dialog";
+import { PlanAction } from "../plan/plan-action";
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
-import {
-  ArrowRight,
-  ChevronRight,
-  Heart,
-  Menu,
-  Mountain,
-  Palmtree,
-  Landmark,
-  Building2,
-  X,
-} from "lucide-react";
+import { ArrowRight, ChevronRight, Heart, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { EnquiryAvailability } from "../enquiry/availability";
+import { HomeLink } from "./home-link";
 import { Spotlight } from "./spotlight";
 import { Photo } from "./photography";
-import { Finder } from "./finder";
+import { Finder, type PlannerPlace } from "./finder";
 import { FlightFinder } from "./flight-finder";
 import { StayFinder } from "./stay-finder";
 import { BusFinder } from "./bus-finder";
@@ -27,13 +20,17 @@ import { Cards } from "./cards";
 import { Deck } from "./deck";
 import { PromoMarquees } from "./promo-marquees";
 import type { FeaturedCountry } from "../destinations/model";
-import type { PackageSummary } from "../catalog/model";
+import { PackageCollectionCarousel } from "../catalog/package-collection-carousel";
+import {
+  referenceAmount,
+  type PackageSummary,
+  type Style,
+} from "../catalog/model";
 import {
   filters,
   ideas,
   itineraries,
   matches,
-  styles,
   type Idea,
   type Filters,
 } from "./ideas";
@@ -44,13 +41,7 @@ const navigation = [
   ["Holiday packages", "/holidays"],
   ["Travel guide", "#guide"],
 ] as const;
-const styleIcons = {
-  Beach: Palmtree,
-  Mountains: Mountain,
-  Culture: Landmark,
-  City: Building2,
-};
-type Panel = "menu" | "saved" | "plan" | "preview" | Idea;
+type Panel = "menu" | "saved" | "plan" | Idea;
 const skipTargets: Record<Tab, string> = {
   flights: "#flight-search",
   hotels: "#stay-search",
@@ -68,24 +59,33 @@ function focusSection(id: string) {
 
 export function Explorer({
   brand,
+  planStyles,
   today,
   enquiries,
   details,
   featuredCountries = [],
   israelPackages = [],
+  holidayCountries,
+  plannerPlaces,
+  samplePackages = [],
   collections,
 }: {
   brand: ReactNode;
+  planStyles: ReactNode;
   today: string;
   enquiries: boolean;
   details: boolean;
   featuredCountries?: FeaturedCountry[];
   israelPackages?: PackageSummary[];
+  holidayCountries?: Record<string, string>;
+  plannerPlaces?: PlannerPlace[];
+  samplePackages?: PackageSummary[];
   collections?: ReactNode;
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
   const [expanded, setExpanded] = useState(false);
+  const [featured, setFeatured] = useState<Idea | FeaturedCountry | null>(null);
   const [tab, setTab] = useState<Tab>("flights");
   const [draft, setDraft] = useState(filters);
   const [selection, setSelection] = useState<Filters | null>(null);
@@ -101,6 +101,13 @@ export function Explorer({
         ? previous.filter((place) => place !== idea.place)
         : [...previous, idea.place],
     );
+  }
+  function previewDestination(
+    place: Idea | FeaturedCountry,
+    source: HTMLButtonElement,
+  ) {
+    trigger.current = source;
+    setFeatured(place);
   }
   function open(next: Panel) {
     if (!panel)
@@ -122,6 +129,33 @@ export function Explorer({
     } else requestAnimationFrame(() => focusSection(id));
   }
   function search(value: Filters) {
+    const country = holidayCountries?.[value.place];
+    if (
+      holidayCountries &&
+      (!value.place || country || value.place === "Jerusalem")
+    ) {
+      const query = new URLSearchParams();
+      const city = value.place === "Jerusalem";
+      if (city && !value.length && !value.style) {
+        window.location.assign("/destinations/israel/jerusalem");
+        return;
+      }
+      if (city) query.set("q", value.place);
+      else if (country) query.set("country", country);
+      if (value.style) query.set("style", value.style.toLowerCase());
+      if (value.length)
+        query.set(
+          "length",
+          value.length === "1–4 days"
+            ? "1-4"
+            : value.length === "5–7 days"
+              ? "5-7"
+              : "8-plus",
+        );
+      const path = city ? "/packages/israel" : "/holidays";
+      window.location.assign(query.size ? path + "?" + query : path);
+      return;
+    }
     setSelection(value);
     setDraft(value);
     navigate("holidays");
@@ -141,7 +175,34 @@ export function Explorer({
       {name}
     </a>
   ));
-  const cardActions = { open, saved, toggle };
+  const comparison =
+    panel && typeof panel !== "string"
+      ? samplePackages.find((item) => item.slug === panel.slug)?.indication
+      : undefined;
+  const packages = results.map((idea): PackageSummary => {
+    const photo = { key: idea.cover, alt: idea.place };
+    return (
+      samplePackages.find((p) => p.slug === idea.slug) ?? {
+        slug: idea.slug,
+        title: idea.title,
+        destination: {
+          name: idea.place,
+          country: idea.placeSlug.includes("/") ? idea.region : idea.place,
+          path: "/destinations/" + idea.placeSlug,
+        },
+        duration_days: idea.days,
+        style: idea.style.toLowerCase() as Style,
+        stops: idea.stops,
+        photo,
+        photos: [photo],
+        inclusions: [],
+        price: null,
+        source: "sample",
+        categories: [],
+        featured: false,
+      }
+    );
+  });
   return (
     <EnquiryAvailability value={enquiries}>
       <a className="skip-link" href={skipTargets[tab]}>
@@ -150,14 +211,7 @@ export function Explorer({
       <header className="site-header">
         <div className="container-page header-inner">
           <div className="brand-group">
-            <a href="#home">{brand}</a>
-            <button
-              className="preview-link"
-              type="button"
-              onClick={() => open("preview")}
-            >
-              Preview
-            </button>
+            <HomeLink>{brand}</HomeLink>
           </div>
           <nav className="desktop-nav" aria-label="Main">
             {links}
@@ -173,9 +227,7 @@ export function Explorer({
               <span>Saved</span>
               {saved.length > 0 && <b>{saved.length}</b>}
             </button>
-            <Button className="plan-action" onClick={() => open("plan")}>
-              Plan a trip <ArrowRight size={18} />
-            </Button>
+            <PlanAction className="plan-action" onClick={() => open("plan")} />
             <button
               className="icon-control open-menu"
               type="button"
@@ -205,6 +257,8 @@ export function Explorer({
               hotels: <StayFinder today={today} />,
               holidays: (
                 <Finder
+                  places={plannerPlaces}
+                  today={today}
                   value={draft}
                   change={setDraft}
                   search={() => search(draft)}
@@ -247,10 +301,22 @@ export function Explorer({
             </div>
             <div id="destination-list">
               {expanded ? (
-                <Cards places list={ideas} {...cardActions} />
+                <Cards
+                  places
+                  list={ideas}
+                  saved={saved}
+                  toggle={toggle}
+                  open={previewDestination}
+                />
               ) : (
                 <>
-                  <Deck {...cardActions} countries={featuredCountries} />
+                  <Deck
+                    saved={saved}
+                    toggle={toggle}
+                    countries={featuredCountries}
+                    previewOpen={featured !== null}
+                    onPreview={previewDestination}
+                  />
                   {featuredCountries.some((place) => place.review) && (
                     <p className="featured-note">
                       Destination pages are drafts for review. Facts have not
@@ -265,9 +331,12 @@ export function Explorer({
                   <ul className="destination-grid">
                     {featuredCountries.map((place) => (
                       <li key={place.path} className="trip-card">
-                        <Link
-                          href={place.path}
-                          prefetch={false}
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          onClick={(event) =>
+                            previewDestination(place, event.currentTarget)
+                          }
                           className="card-action"
                           aria-label={place.name}
                         >
@@ -278,7 +347,7 @@ export function Explorer({
                             {place.name}
                             <ArrowRight size={18} aria-hidden="true" />
                           </span>
-                        </Link>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -295,66 +364,119 @@ export function Explorer({
         </section>
         {collections}
         <section
-          className="container-page home-section holidays"
+          className="collection-band collection-india holidays"
           aria-labelledby="holidays"
         >
-          <div className="section-heading">
-            <h2 id="holidays" tabIndex={-1}>
-              {selection ? "Holiday results" : "Holiday packages"}
-            </h2>
-            {selection ? (
+          <div className="container-page collection-inner">
+            <div className="section-heading collection-heading">
+              <h2 id="holidays" tabIndex={-1}>
+                {selection ? "Holiday results" : "Holiday packages"}
+              </h2>
+              {selection ? (
+                <button
+                  className="text-action"
+                  onClick={() => {
+                    setSelection(null);
+                    setDraft(filters);
+                    navigate("holidays");
+                  }}
+                >
+                  Reset <X size={18} />
+                </button>
+              ) : (
+                <button className="text-action" onClick={() => search(filters)}>
+                  View all<span className="hidden sm:inline"> holidays</span>
+                  <ArrowRight size={18} />
+                </button>
+              )}
+            </div>
+            <p className="results-note" role="status">
+              {selection
+                ? `${results.length} sample ${results.length === 1 ? "match" : "matches"} · ${Object.values(selection).filter(Boolean).join(" · ") || "All destinations"}`
+                : "Sample itineraries for this preview. No live prices or availability."}
+            </p>
+            {results.length ? (
+              <PackageCollectionCarousel
+                label="Holiday packages"
+                list={packages}
+                sampleActions={(_, index) => {
+                  const idea = results[index]!;
+                  return {
+                    open: () => open(idea),
+                    toggle: () => toggle(idea),
+                    saved: saved.includes(idea.place),
+                  };
+                }}
+              />
+            ) : (
+              <div className="no-results">
+                <h3>No sample holidays match these filters</h3>
+                <Button variant="outline" onClick={() => search(filters)}>
+                  Show all holidays
+                </Button>
+              </div>
+            )}
+            {selection && (
               <button
-                className="text-action"
+                className="text-action mt-4"
                 onClick={() => {
-                  setSelection(null);
-                  setDraft(filters);
-                  navigate("holidays");
+                  setTab("holidays");
+                  requestAnimationFrame(() => {
+                    const field =
+                      document.querySelector<HTMLElement>("#finder select");
+                    field?.scrollIntoView({ block: "center" });
+                    field?.focus({ preventScroll: true });
+                  });
                 }}
               >
-                Reset <X size={18} />
-              </button>
-            ) : (
-              <button className="text-action" onClick={() => search(filters)}>
-                View all<span className="hidden sm:inline"> holidays</span>
+                Edit search
                 <ArrowRight size={18} />
               </button>
             )}
           </div>
-          <p className="results-note" role="status">
-            {selection
-              ? `${results.length} sample ${results.length === 1 ? "match" : "matches"} · ${Object.values(selection).filter(Boolean).join(" · ") || "All destinations"}`
-              : "Sample itineraries for this preview. No live prices or availability."}
-          </p>
-          {results.length ? (
-            <Cards list={results} {...cardActions} />
-          ) : (
-            <div className="no-results">
-              <h3>No sample holidays match these filters</h3>
-              <Button variant="outline" onClick={() => search(filters)}>
-                Show all holidays
-              </Button>
-            </div>
-          )}
-          {selection && (
-            <button
-              className="text-action mt-4"
-              onClick={() => {
-                setTab("holidays");
-                requestAnimationFrame(() => {
-                  const field =
-                    document.querySelector<HTMLElement>("#finder select");
-                  field?.scrollIntoView({ block: "center" });
-                  field?.focus({ preventScroll: true });
-                });
-              }}
-            >
-              Edit search
-              <ArrowRight size={18} />
-            </button>
-          )}
         </section>
       </main>
-      {panel && (
+      {featured && (
+        <Dialog
+          title={"place" in featured ? featured.place : featured.name}
+          description={"place" in featured ? featured.region : featured.context}
+          onDismiss={() => setFeatured(null)}
+          onRestore={() => trigger.current?.focus({ preventScroll: true })}
+        >
+          <div className="featured-preview">
+            <Photo
+              name={featured.photo}
+              sizes="(max-width: 539px) 96vw, 190px"
+              decorative
+            />
+            <p>{"place" in featured ? featured.notes : featured.summary}</p>
+            {"review" in featured && featured.review && (
+              <p className="text-xs text-muted-foreground">
+                Draft destination guide
+              </p>
+            )}
+            <Button asChild>
+              <Link
+                href={
+                  "placeSlug" in featured
+                    ? `/destinations/${featured.placeSlug}`
+                    : featured.path
+                }
+                prefetch={false}
+              >
+                View destination <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </Dialog>
+      )}
+      <TripDialog
+        open={panel === "plan"}
+        onDismiss={() => setPanel(null)}
+        onRestore={restore}
+        styles={planStyles}
+      />
+      {panel && panel !== "plan" && (
         <Dialog
           key={typeof panel === "string" ? panel : panel.place}
           drawer={panel === "menu"}
@@ -363,19 +485,15 @@ export function Explorer({
               ? {
                   menu: "Explore",
                   saved: "Saved holidays",
-                  plan: "Plan a trip",
-                  preview: "Homepage preview",
                 }[panel]
               : panel.title
           }
           description={
             panel === "saved"
               ? "Your shortlist lasts until you refresh or leave this page."
-              : panel === "plan"
-                ? "Pick a travel style to explore sample itineraries."
-                : typeof panel === "string"
-                  ? preview
-                  : `${panel.place}, ${panel.region} · ${panel.days} days · Sample itinerary`
+              : typeof panel === "string"
+                ? preview
+                : `${panel.place}, ${panel.region} · ${panel.days} days · Sample itinerary`
           }
           onDismiss={() => setPanel(null)}
           onRestore={restore}
@@ -385,33 +503,11 @@ export function Explorer({
               <nav className="drawer-links" aria-label="Mobile">
                 {links}
               </nav>
-              <Button className="mt-6 w-full" onClick={() => open("plan")}>
-                Plan a trip <ArrowRight size={18} />
-              </Button>
+              <PlanAction
+                className="mt-6 w-full"
+                onClick={() => open("plan")}
+              />
             </>
-          )}
-          {panel === "preview" && (
-            <p>
-              Plan a flight, explore destinations, try the holiday filters and
-              save ideas for this visit. No details are sent to FastMyTrip.
-            </p>
-          )}
-          {panel === "plan" && (
-            <div className="style-picker">
-              {styles.map((style) => {
-                const Icon = styleIcons[style];
-                return (
-                  <button
-                    key={style}
-                    onClick={() => search({ ...filters, style })}
-                  >
-                    <Icon size={18} />
-                    {style}
-                    <ChevronRight size={18} />
-                  </button>
-                );
-              })}
-            </div>
           )}
           {panel === "saved" &&
             (saved.length ? (
@@ -455,7 +551,11 @@ export function Explorer({
               </p>
               <p>{panel.notes}</p>
               <p className="text-sm text-muted-foreground">
-                Preview only. Dates, prices and booking are unavailable.
+                {comparison
+                  ? "Indicative · " +
+                    referenceAmount(comparison) +
+                    " for a comparable trip."
+                  : "Preview only. Dates, prices and booking are unavailable."}
               </p>
               <Button
                 onClick={() => toggle(panel)}

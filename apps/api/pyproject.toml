@@ -20,7 +20,13 @@ package = false
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["app/catalog/build_research.py"]
+extend-exclude = [
+    "app/catalog/build_research.py",
+    "app/catalog/build_bulk.py",
+    "app/catalog/bulk_routes.py",
+    "app/catalog/bulk_india.py",
+    "app/catalog/bulk_intl.py",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]

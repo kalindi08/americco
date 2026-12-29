@@ -12,7 +12,7 @@ export function FooterPresence({ cards }: { cards: PresenceCard[] }) {
       aria-labelledby="footer-presence-title"
     >
       <p className="footer-kicker" id="footer-presence-title">
-        FastMyTrip global presence
+        Americco Holidays global presence
       </p>
       <ul className="footer-presence-track">
         {cards.map((card) => (

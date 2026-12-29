@@ -153,9 +153,14 @@ test("Phase 4 idle labels rotate and pause on hover", async ({ browser }) => {
     "Plan a trip",
   );
   await page.getByRole("heading", { name: "About Americco Holidays" }).hover();
-  await expect(dock.locator("button.is-expanded")).not.toHaveAttribute(
-    "aria-label",
-    "Plan a trip",
+  await expect(dock.locator("button.is-expanded")).toHaveAttribute(
+    "data-dock",
+    "plan",
+  );
+  await expect(dock.locator("button.is-expanded")).toHaveAttribute(
+    "data-dock",
+    "support",
+    { timeout: 3500 },
   );
   await context.close();
 });
@@ -298,7 +303,9 @@ test("Phase 4 plan and support stay honest", async ({ page }) => {
   await skipIntro(page);
   await page.goto("/help");
   await page.getByRole("button", { name: "Plan a trip" }).click();
-  await expect(page.getByRole("dialog", { name: "Plan a trip" })).toBeVisible();
+  const picker = page.getByRole("dialog", { name: "Plan a trip" });
+  await expect(picker.getByRole("link", { name: "Wildlife" })).toBeVisible();
+  await picker.getByRole("button", { name: "Customize your trip" }).click();
   await expect(
     page.getByRole("form", { name: "Holiday enquiry" }),
   ).toBeVisible();
@@ -310,4 +317,84 @@ test("Phase 4 plan and support stay honest", async ({ page }) => {
     support.getByText(/No live chat agent is available/),
   ).toBeVisible();
   await expect(support.getByText(/online now|agent is online/i)).toHaveCount(0);
+});
+
+test("Dock adapts its width, resumes after pointer dismissal and respects keyboard focus", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/about");
+  const dock = page.getByRole("toolbar", { name: "Travel actions" });
+  const active = dock.locator(".is-expanded");
+  const hover = async (id: string) => {
+    await dock.locator('[data-dock="' + id + '"] .travel-dock-icon').hover();
+    await expect(active).toHaveAttribute("data-dock", id);
+    await dock.evaluate(async (node) => {
+      await new Promise(requestAnimationFrame);
+      await Promise.allSettled(
+        node.getAnimations({ subtree: true }).map((a) => a.finished),
+      );
+    });
+    await expect(dock.locator("button:hover")).toHaveAttribute("data-dock", id);
+    const box = (await dock.boundingBox())!;
+    expect(box.height).toBe(56);
+    expect(
+      Math.abs(box.x + box.width / 2 - page.viewportSize()!.width / 2),
+    ).toBeLessThan(1);
+    return box.width;
+  };
+  const small = await hover("call");
+  const large = await hover("callback");
+  expect(large - small).toBeGreaterThan(35);
+  await hover("call");
+  await hover("callback");
+  await active.locator(".travel-dock-label").click();
+  await expect(
+    page.getByRole("dialog", { name: "Request callback" }),
+  ).toBeVisible();
+  await page.mouse.move(40, 40);
+  await page.keyboard.press("Escape");
+  await expect(dock.locator('[data-dock="callback"]')).toBeFocused();
+  await expect(active).toHaveAttribute("data-dock", "plan", { timeout: 3500 });
+  await page.keyboard.press("End");
+  await expect(active).toHaveAttribute("data-dock", "support");
+  await page.keyboard.press("ArrowRight");
+  await expect(active).toHaveAttribute("data-dock", "search");
+});
+
+test("Dock mobile shortcuts, central support, call path and scroll direction", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: "no-preference",
+  });
+  const page = await context.newPage();
+  await page.goto("/about");
+  const dock = page.getByRole("toolbar", { name: "Travel actions" });
+  await expect(dock.locator("button")).toHaveCount(5);
+  await expect(dock.locator(".travel-dock-short")).toHaveText([
+    "Search",
+    "Plan a trip",
+    "Support",
+    "Callback",
+    "WhatsApp",
+  ]);
+  const support = dock.getByRole("button", { name: "Travel support" });
+  await support.tap();
+  await page.getByRole("dialog").getByRole("button", { name: "Call us" }).tap();
+  await expect(page.getByRole("dialog", { name: "Call us" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dock).toBeVisible();
+  await page.evaluate(() => window.scrollBy({ top: 250, behavior: "instant" }));
+  const bar = page.locator(".travel-action-landmark");
+  await expect(bar).toHaveClass(/is-away/);
+  await page.evaluate(() =>
+    window.scrollBy({ top: -100, behavior: "instant" }),
+  );
+  await expect(bar).not.toHaveClass(/is-away/, { timeout: 550 });
+  await expect(dock).toBeVisible();
+  await context.close();
 });

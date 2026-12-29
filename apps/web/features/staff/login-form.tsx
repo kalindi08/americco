@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,7 @@ const messages: Record<StaffOutcome, string> = {
 export function StaffLoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  const [shown, setShown] = useState(false);
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"password" | "mfa" | "enroll">("password");
@@ -28,46 +30,44 @@ export function StaffLoginForm() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function onPassword(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError("");
-    const outcome = await loginStaff(email, password);
-    setBusy(false);
-    if (outcome === "enroll") {
-      const enrolled = await enrollStaff();
-      if (typeof enrolled === "string") {
-        setError(messages[enrolled]);
+    try {
+      if (step !== "password") {
+        const outcome = await confirmStaffMfa(code);
+        if (outcome === "ready") {
+          router.replace("/admin");
+          router.refresh();
+        } else setError(messages[outcome]);
         return;
       }
-      setSecret(enrolled.secret);
-      setStep("enroll");
-      return;
+      const outcome = await loginStaff(email, password);
+      if (outcome === "mfa" || outcome === "enroll") {
+        setPassword("");
+        setShown(false);
+        if (outcome === "enroll") {
+          const enrolled = await enrollStaff();
+          if (typeof enrolled === "string") {
+            setError(messages[enrolled]);
+            return;
+          }
+          setSecret(enrolled.secret);
+        }
+        setStep(outcome);
+      } else setError(messages[outcome]);
+    } catch {
+      setError(messages.unavailable);
+    } finally {
+      setBusy(false);
     }
-    if (outcome === "mfa") {
-      setStep("mfa");
-      return;
-    }
-    setError(messages[outcome]);
-  }
-
-  async function onCode(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy(true);
-    setError("");
-    const outcome = await confirmStaffMfa(code);
-    setBusy(false);
-    if (outcome === "ready") {
-      router.replace("/admin");
-      router.refresh();
-      return;
-    }
-    setError(messages[outcome]);
   }
 
   if (step === "password")
     return (
-      <form className="staff-form" onSubmit={(event) => void onPassword(event)}>
+      <form className="staff-form" onSubmit={(event) => void submit(event)}>
         <label htmlFor="staff-email">Email</label>
         <input
           id="staff-email"
@@ -78,15 +78,24 @@ export function StaffLoginForm() {
           required
         />
         <label htmlFor="staff-password">Password</label>
-        <input
-          id="staff-password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          minLength={12}
-          required
-        />
+        <div className="staff-password">
+          <input
+            id="staff-password"
+            type={shown ? "text" : "password"}
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            minLength={12}
+            required
+          />
+          <button
+            type="button"
+            aria-label={shown ? "Hide password" : "Show password"}
+            onClick={() => setShown(!shown)}
+          >
+            {shown ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
         {error && (
           <p className="staff-error" role="alert">
             {error}
@@ -99,7 +108,7 @@ export function StaffLoginForm() {
     );
 
   return (
-    <form className="staff-form" onSubmit={(event) => void onCode(event)}>
+    <form className="staff-form" onSubmit={(event) => void submit(event)}>
       {step === "enroll" && (
         <p>
           Add this key to an authenticator app, then enter the six-digit code.

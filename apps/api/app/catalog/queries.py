@@ -113,7 +113,16 @@ async def _days(conn: AsyncConnection, ids: Sequence[UUID]) -> dict[UUID, list[I
     days: dict[UUID, list[ItineraryStop]] = {}
     for row in rows:
         days.setdefault(row.package_id, []).append(
-            ItineraryStop(day=row.day_number, title=row.title, description=row.description)
+            ItineraryStop(
+                day=row.day_number,
+                title=row.title,
+                description=row.description,
+                location=row.location,
+                activities=list(row.activities or []),
+                optional_activities=list(row.optional_activities or []),
+                meals=row.meals,
+                accommodation=row.accommodation,
+            )
         )
     return days
 
@@ -227,9 +236,23 @@ async def packages(
 async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDetail | None:
     row = (
         await conn.execute(
-            _joined(Package.overview, Package.exclusions).where(
-                Package.slug == slug, visible_package(samples)
-            )
+            _joined(
+                Package.overview,
+                Package.exclusions,
+                Package.duration_nights,
+                Package.short_description,
+                Package.start_place,
+                Package.end_place,
+                Package.route,
+                Package.highlights,
+                Package.interests,
+                Package.accommodation,
+                Package.meals,
+                Package.transport,
+                Package.optional_activities,
+                Package.seasonal,
+                Package.faqs,
+            ).where(Package.slug == slug, visible_package(samples))
         )
     ).first()
     if row is None:
@@ -241,4 +264,17 @@ async def package(conn: AsyncConnection, slug: str, samples: bool) -> PackageDet
         overview=row.overview,
         itinerary=days.get(row.id, []),
         exclusions=row.exclusions,
+        duration_nights=row.duration_nights,
+        short_description=row.short_description,
+        start_place=row.start_place,
+        end_place=row.end_place,
+        route=row.route,
+        highlights=list(row.highlights or []),
+        interests=list(row.interests or []),
+        accommodation=row.accommodation,
+        meals=row.meals,
+        transport=row.transport,
+        optional_activities=list(row.optional_activities or []),
+        seasonal=row.seasonal,
+        faqs=list(row.faqs or []),
     )

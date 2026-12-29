@@ -1,0 +1,1036 @@
+/* The ticket belongs to the homepage planner only. */
+#home .search-panel {
+  --sea: #006f70;
+  --ink: #062842;
+  --ticket: #fff8ef;
+  --sub: #555f63;
+  padding: clamp(3.15rem, 4vw, 3.6rem) clamp(0.8rem, 1.55vw, 1.4rem)
+    clamp(1rem, 1.7vw, 1.65rem);
+  border-radius: 1.4rem;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 14px 44px #08283730;
+}
+#home .search-panel .service-dock {
+  padding: 0.38rem;
+  gap: 0.35rem;
+  translate: -50% -32%;
+  border-radius: 1.5rem;
+  background: #02334f;
+  align-items: center;
+  box-shadow: 0 12px 30px #08283726;
+  z-index: 5;
+}
+#home .service-dock:before {
+  display: none;
+}
+#home .service-dock [role="tab"] {
+  color: white;
+  font-weight: 650;
+  font-size: clamp(0.925rem, 1.25vw, 1.1rem);
+  padding: 0.6rem 1.25rem;
+  min-height: 2.9rem;
+  border-radius: 1.1rem;
+}
+#home .service-dock [role="tab"] svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+#home .service-dock [aria-selected="true"] {
+  background: #007579;
+}
+#home .service-forms {
+  position: relative;
+}
+#home .service-forms [role="tabpanel"] {
+  display: flow-root;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 350ms ease,
+    visibility 0s;
+}
+#home .service-forms > [inert] {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 350ms ease,
+    visibility 0s 350ms;
+}
+#home .ticket-options {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  flex-wrap: wrap;
+  padding: 0 0.6rem;
+  margin-bottom: 0.8rem;
+}
+#home .ticket-options .trip-kind {
+  margin: 0;
+  min-width: 0;
+  background: #faf3e9;
+  border-radius: 3rem;
+  box-shadow: inset 0 0 0 1px #7061500f;
+  gap: 0.12rem;
+  padding: 0.22rem;
+}
+#home .ticket-options .trip-kind label {
+  font-size: clamp(0.9rem, 1.18vw, 1.06rem);
+  padding-inline: 1.2rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  font-weight: 650;
+  line-height: 1.1;
+  border-radius: 3rem;
+  color: var(--ink);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+#home .ticket-options .trip-kind label:hover {
+  background: #e4f1ed;
+}
+#home .ticket-options .trip-kind label:has(:checked) {
+  color: white;
+  background: var(--sea);
+}
+#home .direct-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 2.75rem;
+  font-size: clamp(0.91rem, 1.25vw, 1.08rem);
+}
+#home .direct-check input {
+  appearance: none;
+  margin: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid var(--sea);
+  border-radius: 0.36rem;
+  transition: background 0.2s;
+}
+#home .direct-check svg {
+  position: absolute;
+  left: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: white;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#home .direct-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.28s ease;
+}
+#home .direct-check input:checked {
+  background: var(--sea);
+}
+#home .direct-check input:checked + svg path {
+  stroke-dashoffset: 0;
+}
+#home .planner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  min-height: 2.75rem;
+  font-size: 0.86rem;
+  font-weight: 550;
+  color: var(--sea);
+}
+#home .planner-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#home .service-forms .trip-row {
+  display: block;
+  position: relative;
+  border: 1px solid #e1dcd4;
+  box-shadow:
+    0 3px 8px #3024131a,
+    0 8px 18px #30241309;
+  border-radius: 1.35rem;
+  background: var(--ticket);
+  overflow: visible;
+}
+#home .service-forms .trip-row::after {
+  display: none;
+}
+#home .service-forms .trip-row:focus-within {
+  z-index: 4;
+}
+#home .service-forms .trip-row .trip-route {
+  display: grid;
+  grid-template-columns: 1fr 15% 1fr;
+  gap: 0;
+  background: none;
+  overflow: visible;
+}
+#home .service-forms .trip-cell {
+  background: transparent;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+}
+#home .service-forms .trip-cell:focus-within,
+#home .holiday-place:focus-within {
+  outline: 2px solid var(--sea);
+  outline-offset: -3px;
+}
+#home .service-forms .trip-row .airport-field,
+#home .service-forms .holiday-place {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  height: clamp(11rem, 15vw, 13.7rem);
+  padding: 1rem clamp(1.1rem, 2vw, 2rem);
+  gap: 0.2rem;
+  isolation: isolate;
+  border-radius: 1.3rem 0 0 0;
+}
+#home .service-forms .trip-route .airport-field:last-child {
+  border-radius: 0 1.3rem 0 0;
+}
+#home .service-forms .stay-row .airport-field,
+#home .service-forms .holiday-place {
+  border-radius: 1.3rem 1.3rem 0 0;
+}
+#home .ticket-scene {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  isolation: isolate;
+  border-radius: inherit;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 10%, #0001 30%, black 60%);
+}
+#home .trip-route .airport-field:first-child .ticket-scene {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 34%,
+    black 61%,
+    black 88%,
+    transparent
+  );
+}
+#home .trip-route .airport-field:last-child .ticket-scene {
+  mask-image: linear-gradient(90deg, transparent 36%, black 69%);
+}
+#home .ticket-scene span {
+  position: absolute;
+  inset: 0 0 0 9%;
+  display: block;
+}
+#home .trip-route .ticket-scene span {
+  left: 31%;
+}
+#home .ticket-scene span + span {
+  animation: ticket-in 0.35s ease both;
+}
+#home .ticket-scene picture,
+#home .ticket-scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s ease;
+}
+#home .ticket-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--ticket), transparent 11%);
+  pointer-events: none;
+}
+#home .ticket-scene [data-photo="india-delhi"] img {
+  object-position: 50% 63%;
+  filter: sepia(0.22) saturate(1.35);
+}
+#home .ticket-scene [data-photo="israel-jerusalem"] img {
+  object-position: 50% 31%;
+  filter: saturate(1.26);
+}
+#home .stay-row .ticket-scene img {
+  object-position: 50% 68%;
+}
+#home .ticket-fields .trip-party button::before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  right: 8%;
+  width: 0.53rem;
+  height: 0.53rem;
+  border: solid var(--sea);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+#home .ticket-fields .trip-party button {
+  padding-right: 1rem;
+}
+#home .airport-field:hover .ticket-scene img,
+#home .holiday-place:hover .ticket-scene img {
+  transform: scale(1.035);
+}
+#home .search-panel .airport-field > label,
+#home .holiday-place > span {
+  font-size: clamp(0.9rem, 1.23vw, 1.12rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--sub);
+}
+#home .search-panel .airport-field input.trip-value,
+#home .holiday-place strong {
+  min-width: 0;
+  width: 60%;
+  height: 1.25em;
+  min-height: 44px;
+  margin: 0;
+  font: 650 clamp(2rem, 3.1vw, 3rem)/1.18 var(--editorial);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-shadow: 0 0 8px var(--ticket);
+}
+#home .search-panel .airport-field input.trip-value:focus {
+  background: linear-gradient(90deg, #fff8efbb, transparent 80%);
+  border-radius: 0.3rem;
+  width: 100%;
+  padding-inline: 0.12rem;
+}
+#home .search-panel .airport-field input.trip-value[data-long] {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+}
+#home .search-panel .airport-field input.trip-value::placeholder {
+  font: inherit;
+  color: var(--ink);
+  font-size: 0.82em;
+}
+#home .search-panel .stay-row .airport-field input.trip-value,
+#home .holiday-place strong {
+  width: 65%;
+  font-size: clamp(2.4rem, 3.9vw, 3.8rem);
+}
+#home .holiday-place strong {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+#home .holiday-place strong[data-long] {
+  font-size: clamp(1.4rem, 2.7vw, 2.5rem);
+}
+#home .holiday-place select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+#home .search-panel .airport-field .trip-detail,
+#home .holiday-place > span:last-of-type {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  max-width: 65%;
+  font-size: clamp(0.8rem, 1.13vw, 1.05rem);
+  line-height: 1.3;
+  color: #434d52;
+  font-weight: 550;
+  white-space: normal;
+  overflow: visible;
+  text-shadow:
+    0 0 6px var(--ticket),
+    0 0 10px var(--ticket);
+}
+#home .search-panel .trip-detail [role="status"] {
+  background: var(--ticket);
+  border-radius: 0.3rem;
+  color: #923e21;
+  padding: 0.15rem 0.25rem;
+  font-size: 0.81rem;
+}
+#home .search-panel .airport-field .trip-detail:has(b) {
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(0.76rem, 1vw, 0.95rem);
+}
+#home .iata {
+  display: inline-flex;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--sea);
+  color: white;
+  text-shadow: none;
+  border-radius: 0.4rem;
+  padding: 0.28rem 0.56rem;
+}
+#home .search-panel .airport-field .trip-detail svg,
+#home .holiday-place svg {
+  color: var(--sea);
+  flex: none;
+}
+#home .search-panel .airport-field:has(.airport-menu:not([hidden])) {
+  z-index: 4;
+}
+#home .search-panel .airport-menu {
+  width: clamp(19rem, 32vw, 28rem);
+}
+#home .search-panel .trip-route .airport-field:last-child .airport-menu {
+  left: auto;
+  right: 0;
+}
+#home .route-bridge {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  z-index: 1;
+  color: var(--sea);
+}
+#home .route-bridge > svg {
+  width: 100%;
+  max-width: 11rem;
+}
+#home .route-bridge .swap {
+  position: static;
+  translate: none;
+  background: var(--ticket);
+  width: 3rem;
+  height: 3rem;
+  border-color: #0a334321;
+  box-shadow: 0 4px 10px #0a334327;
+  color: var(--sea);
+}
+#home .route-bridge .swap:hover {
+  border-color: var(--sea);
+}
+#home .route-bridge .is-reversed {
+  transform: scaleX(-1);
+}
+#home .coach,
+#home .route-plane {
+  offset-path: path("M10 57 Q90 -12 170 57");
+  offset-rotate: 0deg;
+  offset-distance: 50%;
+  animation: route-journey 4.4s linear infinite;
+}
+#home .route-plane {
+  offset-rotate: auto;
+  animation-delay: -2.2s;
+}
+@keyframes route-journey {
+  0% {
+    offset-distance: 8%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 92%;
+    opacity: 0;
+  }
+}
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ticket-change {
+  from {
+    opacity: 0.55;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#home .ticket-fields {
+  display: grid;
+  position: relative;
+  align-items: center;
+  grid-template-columns: 1.05fr 0.65fr 1.05fr 1.28fr 1.03fr;
+  border-top: 2px dashed #b8b7b0;
+  padding: 1.1rem 1.3%;
+  min-height: clamp(6rem, 7.8vw, 7rem);
+}
+#home .ticket-fields::before,
+#home .ticket-fields::after {
+  content: "";
+  position: absolute;
+  width: 1.17rem;
+  height: 2.34rem;
+  top: 0;
+  transform: translateY(-50%);
+  background: white;
+  box-shadow: inset -3px 0 5px #392c161a;
+  left: -2px;
+  border-radius: 0 2rem 2rem 0;
+}
+#home .ticket-fields::after {
+  left: auto;
+  right: -2px;
+  transform: translateY(-50%) rotate(180deg);
+}
+#home .holiday-ticket .ticket-fields {
+  grid-template-columns: 1.24fr 1fr 1fr 1fr 1.1fr;
+}
+#home .bus-row .ticket-fields {
+  grid-template-columns: 1.1fr 1fr 1.3fr 1fr;
+}
+#home .bus-row .return-bus {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+#home .multi .ticket-fields {
+  grid-template-columns: 1fr 1.25fr 1fr;
+}
+#home .ticket-field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  position: relative;
+  padding-inline: clamp(0.5rem, 1.65vw, 1.5rem);
+  border-left: 1px solid #c4c3bd;
+}
+#home .ticket-field:first-child {
+  border: 0;
+}
+#home .ticket-field > svg {
+  flex: none;
+  color: var(--sea);
+  width: clamp(1.25rem, 2vw, 1.85rem);
+  height: auto;
+  stroke-width: 1.75;
+}
+#home .ticket-fields .trip-cell {
+  width: 100%;
+  position: static;
+  justify-content: center;
+  gap: 0.12rem;
+  min-height: 3.6rem;
+}
+#home .ticket-fields .trip-cell:hover .trip-value {
+  color: var(--sea);
+}
+#home .ticket-fields .trip-cell:focus-within {
+  outline: none;
+}
+#home .ticket-field:focus-within {
+  outline: 2px solid var(--sea);
+  border-radius: 0.5rem;
+}
+#home .ticket-field .trip-value,
+#home .ticket-field .trip-value small {
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.32;
+  font-size: clamp(0.98rem, 1.57vw, 1.5rem);
+  letter-spacing: -0.045em;
+}
+#home .ticket-field .trip-party button {
+  width: 100%;
+  align-items: stretch;
+}
+#home .ticket-field .trip-label,
+#home .ticket-field .trip-detail,
+#home .ticket-field .trip-date > label {
+  color: var(--sub);
+  font-size: clamp(0.79rem, 1.02vw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+#home .ticket-field .trip-cell input,
+#home .ticket-field select {
+  cursor: pointer;
+}
+#home .ticket-field .ticket-choice svg {
+  position: absolute;
+  right: 4%;
+  bottom: 0.85rem;
+  color: var(--sea);
+}
+#home .ticket-field .ticket-choice .trip-value {
+  font-family: var(--editorial);
+  font-size: clamp(1rem, 1.5vw, 1.45rem);
+  padding-right: 0.55rem;
+  white-space: normal;
+}
+#home .nights {
+  text-align: center;
+  border-left: 1px solid #c4c3bd;
+  line-height: 2;
+}
+#home .nights span {
+  display: inline-block;
+  background: #e3f1eb;
+  color: #005f60;
+  font-size: clamp(0.8rem, 1.13vw, 1.05rem);
+  font-weight: 650;
+  border-radius: 1.5rem;
+  padding: 0.22rem 0.68rem;
+  line-height: 1.35;
+}
+#home .ticket-field .trip-value,
+#home .nights span {
+  animation: ticket-change 0.35s ease;
+}
+#home .ticket-fields .panel-action {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.5rem;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  background: var(--sea);
+  border-radius: 4rem;
+  box-shadow: none;
+  color: white;
+  font-size: clamp(0.95rem, 1.49vw, 1.4rem);
+  font-weight: 650;
+  min-height: clamp(3.15rem, 4.2vw, 3.9rem);
+  letter-spacing: -0.025em;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+#home .ticket-fields .panel-action:hover {
+  background: #005857;
+  transform: translateY(-2px);
+}
+#home .ticket-fields .panel-action:active {
+  transform: translateY(0);
+}
+#home .ticket-fields .panel-action svg {
+  width: 1.24em;
+  height: 1.24em;
+}
+#home .multi .ticket-fields .panel-action {
+  grid-column: 3;
+}
+#home .service-forms .trip-remove {
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 1140px) {
+  #home .ticket-field {
+    padding-inline: 0.65rem;
+    gap: 0.5rem;
+  }
+  #home .ticket-fields .panel-action {
+    gap: 0.3rem;
+    font-size: 1rem;
+  }
+  #home .holiday-ticket .ticket-field > svg,
+  #home .return-bus .ticket-field > svg {
+    display: none;
+  }
+  #home .ticket-field .ticket-choice .trip-value {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 970px) {
+  #home .ticket-fields .panel-action {
+    grid-column: 1/-1;
+    justify-self: center;
+    max-width: 22rem;
+  }
+  #home .ticket-fields {
+    grid-template-columns: 1fr 0.6fr 1fr 1.15fr;
+    gap: 0.8rem 0;
+  }
+  #home .holiday-ticket .ticket-fields,
+  #home .bus-row .return-bus {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #home .bus-row .ticket-fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #home .ticket-field .ticket-choice svg {
+    bottom: 0.92rem;
+  }
+  #home .ticket-field .trip-value,
+  #home .ticket-field .trip-value small {
+    font-size: 1.05rem;
+  }
+  #home .ticket-field > svg {
+    width: 1.25rem;
+  }
+  #home .service-forms .trip-row .airport-field {
+    padding-inline: 1rem;
+  }
+  #home .search-panel .airport-field input.trip-value {
+    width: 90%;
+    font-size: 1.93rem;
+  }
+  #home .service-dock [role="tab"] {
+    padding-inline: 0.95rem;
+  }
+  #home .ticket-options .trip-kind label {
+    font-size: 0.88rem;
+    padding-inline: 0.95rem;
+  }
+  #home .trip-route .airport-field:first-child .ticket-scene,
+  #home .trip-route .airport-field:last-child .ticket-scene {
+    mask-image: linear-gradient(90deg, transparent 34%, #0006 60%, black 80%);
+  }
+}
+@media (min-width: 768px) and (max-width: 970px) {
+  #home
+    .service-forms
+    .trip-row
+    .trip-route
+    .airport-field:first-child
+    .ticket-scene {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 33%,
+      black 74%,
+      #000a 90%,
+      transparent
+    );
+  }
+}
+@media (max-width: 767px) {
+  #home .ticket-fields .trip-party button::before {
+    right: 0.35rem;
+  }
+  #home .ticket-fields .trip-party button .trip-detail {
+    margin-right: 0.25rem;
+  }
+
+  #home .search-panel {
+    margin-top: 2rem;
+    padding: 3.2rem 0.65rem 0.72rem;
+    border-radius: 1.1rem;
+  }
+  #home .search-panel .service-dock {
+    max-width: calc(100% - 1rem);
+    width: calc(100% - 1rem);
+    gap: 0.1rem;
+    padding: 0.27rem;
+    border-radius: 1.2rem;
+  }
+  #home .service-dock [role="tab"] {
+    font-size: 0.87rem;
+    min-height: 2.8rem;
+    padding: 0.4rem 0.15rem;
+    gap: 0.25rem;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #home .service-dock [role="tab"] svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  #home .ticket-options {
+    padding: 0;
+    margin-bottom: 0.62rem;
+    gap: 0.22rem 0.8rem;
+  }
+  #home .ticket-options .trip-kind {
+    gap: 0.05rem;
+    padding: 0.17rem;
+  }
+  #home .ticket-options .trip-kind label {
+    font-size: 0.84rem;
+    padding: 0 0.7rem;
+    min-height: 2.45rem;
+  }
+  #home .planner-link,
+  #home .direct-check {
+    font-size: 0.81rem;
+    min-height: 2.5rem;
+    gap: 0.3rem;
+  }
+  #home .direct-check input,
+  #home .direct-check svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  #home .service-forms .trip-row .trip-route {
+    grid-template-columns: 1fr;
+  }
+  #home .service-forms .trip-row .airport-field,
+  #home .service-forms .holiday-place {
+    padding: 0.8rem 1rem;
+    height: 9.25rem;
+    gap: 0.12rem;
+  }
+  #home .service-forms .stay-row .airport-field,
+  #home .service-forms .holiday-place {
+    height: 11.75rem;
+  }
+  #home .service-forms .trip-route .airport-field:first-child {
+    border-radius: 1.3rem 1.3rem 0 0;
+  }
+  #home .service-forms .trip-route .airport-field:last-child {
+    border-radius: 0;
+    border-top: 1px solid #d2cec2;
+  }
+  #home .service-forms .bus-row .airport-field {
+    height: 7.9rem;
+  }
+  #home .service-forms .trip-route .airport-field .ticket-scene,
+  #home .service-forms .ticket-scene {
+    mask-image:
+      linear-gradient(90deg, transparent 30%, #0002 46%, black 75%),
+      linear-gradient(0deg, transparent 0%, black 28%);
+    mask-composite: intersect;
+  }
+  #home .service-forms .ticket-scene span {
+    left: 27%;
+  }
+  #home .search-panel .trip-route .airport-field:first-child .airport-menu {
+    top: calc(100% + 1.5rem);
+  }
+  #home .route-bridge {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    gap: 0.3rem;
+    z-index: 5;
+  }
+  #home .route-bridge > svg {
+    width: 6.6rem;
+    background: var(--ticket);
+    border-radius: 3rem;
+    padding: 0 0.45rem;
+  }
+  #home .route-bridge .swap {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  #home .route-bridge .swap svg {
+    transform: rotate(90deg);
+  }
+  #home .search-panel .airport-field .trip-detail {
+    max-width: 70%;
+    font-size: 0.8rem;
+  }
+  #home .search-panel .trip-detail [role="status"] {
+    background: var(--ticket);
+    border-radius: 0.3rem;
+    color: #923e21;
+    padding: 0.15rem 0.25rem;
+    font-size: 0.81rem;
+  }
+  #home .search-panel .airport-field .trip-detail:has(b) {
+    gap: 0.2rem;
+  }
+  #home .search-panel .airport-field input.trip-value,
+  #home .search-panel .stay-row .airport-field input.trip-value,
+  #home .holiday-place strong {
+    width: 93%;
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+  #home .search-panel .airport-field input.trip-value[data-long] {
+    font-size: 1.5rem;
+  }
+  #home .search-panel .airport-field input.trip-value::placeholder {
+    font-size: 1.45rem;
+  }
+  #home .iata {
+    font-size: 0.76rem;
+    padding: 0.15rem 0.4rem;
+  }
+  #home .search-panel .airport-menu {
+    width: 100%;
+    max-width: none;
+  }
+  #home .ticket-fields,
+  #home .holiday-ticket .ticket-fields,
+  #home .multi .ticket-fields,
+  #home .bus-row .ticket-fields,
+  #home .bus-row .return-bus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.12rem 0.58rem 0.7rem;
+    gap: 0.62rem 0;
+  }
+  #home .ticket-fields .panel-action,
+  #home .multi .ticket-fields .panel-action {
+    max-width: 100%;
+    grid-column: 1/-1;
+    min-height: 3rem;
+    font-size: 1.125rem;
+  }
+  #home .ticket-field {
+    gap: 0.44rem;
+    padding: 0 0.5rem;
+  }
+  #home .ticket-fields .trip-cell {
+    min-height: 3.12rem;
+  }
+  #home .ticket-fields .trip-value,
+  #home .ticket-fields .trip-value small {
+    font-size: 1rem;
+  }
+  #home .ticket-fields .trip-detail,
+  #home .ticket-fields .trip-label,
+  #home .ticket-fields .trip-date > label {
+    font-size: 0.79rem;
+  }
+  #home .nights {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -55%);
+    border: 0;
+    white-space: nowrap;
+    line-height: 1;
+  }
+  #home .nights span {
+    font-size: 0.8rem;
+  }
+  #home
+    .ticket-fields
+    .ticket-field:nth-child(4):last-of-type:not(.return-bus *):not(
+      .holiday-ticket *
+    ),
+  #home .bus-row .ticket-fields:not(.return-bus) .ticket-field:nth-child(3) {
+    grid-column: 1/-1;
+    border-left: none;
+  }
+  #home .holiday-ticket .ticket-field:nth-child(3),
+  #home .return-bus .ticket-field:nth-child(3) {
+    border-left: 0;
+  }
+  #home .ticket-fields .trip-party button {
+    gap: 0.25rem;
+    display: flex;
+    align-items: center;
+    flex-flow: row wrap;
+  }
+  #home .ticket-fields .trip-party button .trip-detail {
+    margin-left: auto;
+  }
+  #home .ticket-field .ticket-choice svg {
+    right: 0.1rem;
+    bottom: 0.7rem;
+  }
+  #home .ticket-field .ticket-choice .trip-value {
+    font-size: 1.07rem;
+    white-space: normal;
+    line-height: 1.15;
+  }
+  #home .service-forms .trip-route .airport-field .trip-detail {
+    max-width: 95%;
+  }
+}
+@media (max-width: 539px) {
+  #home .service-dock [role="tab"] {
+    flex-direction: column;
+    font-size: clamp(0.69rem, 3.1vw, 0.84rem);
+    height: 3.3rem;
+    border-radius: 0.94rem;
+  }
+  #home .ticket-options .trip-kind {
+    width: 100%;
+  }
+  #home .ticket-options .trip-kind label {
+    flex: 1 0 auto;
+    padding: 0 0.3rem;
+    min-height: 2.55rem;
+    font-size: clamp(0.72rem, 3.52vw, 0.91rem);
+  }
+  #home #finder .trip-kind label {
+    padding: 0 0.17rem;
+    font-size: clamp(0.64rem, 3.15vw, 0.88rem);
+  }
+  #home .route-bridge > svg {
+    width: 5.1rem;
+  }
+  #home .ticket-field > svg {
+    display: none;
+  }
+  #home
+    .ticket-fields:not(.return-bus)
+    .ticket-field:has(#party, #stay-guests)
+    > svg {
+    display: block;
+    width: 1.13rem;
+  }
+  #home
+    .ticket-fields:not(.return-bus)
+    .ticket-field:has(#party, #stay-guests)
+    button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 0.45rem;
+  }
+  #home .ticket-field:has(#party, #stay-guests) .trip-label {
+    grid-column: 1/-1;
+    text-align: left;
+  }
+  #home .ticket-field:has(#party, #stay-guests) .trip-value {
+    text-align: left;
+  }
+  #home .service-forms .multi .ticket-field:has(#party) > svg {
+    display: none;
+  }
+  #home .service-forms .multi .ticket-field:has(#party) button {
+    display: flex;
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
+  }
+  #home .service-forms .multi .ticket-field:has(#party) .trip-detail {
+    margin: 0;
+  }
+
+  #home .ticket-field .ticket-choice .trip-value {
+    font-size: clamp(0.92rem, 4vw, 1.12rem);
+  }
+}
+@media (max-width: 360px) {
+  #home .ticket-options .trip-kind label {
+    padding: 0 0.14rem;
+  }
+  #home .ticket-field {
+    padding: 0 0.27rem;
+  }
+  #home .ticket-fields .trip-value,
+  #home .ticket-fields .trip-value small {
+    font-size: 0.92rem;
+  }
+  #home .planner-link,
+  #home .direct-check {
+    font-size: 0.71rem;
+  }
+  #home .ticket-options {
+    column-gap: 0.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .search-panel *,
+  #home .service-forms [role="tabpanel"] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

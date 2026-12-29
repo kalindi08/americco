@@ -1,0 +1,609 @@
+.ah-form.quote-journey {
+  container: quote / inline-size;
+  width: 100%;
+  display: block;
+  --accent: #007572;
+  --border: #cbd8d6;
+  --sea: #005e60;
+  color: #102d3d;
+  max-width: 1260px;
+  margin: 1rem auto;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 5px 22px #102d3d0d;
+  border: 1px solid #dfe6e5;
+  min-width: 0;
+}
+.quote-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  align-items: start;
+  padding: 3.5cqi;
+  gap: 1.4rem 5cqi;
+}
+.quote-journey .ah-steps {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem;
+}
+.quote-journey .ah-steps li {
+  font-size: clamp(0.79rem, 1.55cqi, 1.08rem);
+  border: none;
+  background: white;
+  padding: 0 0.5rem 0 0;
+  z-index: 1;
+}
+.quote-journey .ah-steps li + li {
+  padding: 0 0 0 0.5rem;
+}
+.quote-journey .ah-steps span {
+  width: 2em;
+  height: 2em;
+  font-size: 1em;
+  flex: none;
+}
+.quote-journey .ah-steps .is-current {
+  font-weight: 600;
+}
+.quote-journey .ah-steps:before,
+.quote-journey .ah-steps:after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 2px;
+  background: #dfe6e5;
+}
+.quote-journey .ah-steps:after {
+  background: #007572;
+  transform: scaleX(0.5);
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.quote-journey .ah-steps:has(.is-done):after {
+  transform: scaleX(1);
+}
+.quote-main,
+.quote-main > * {
+  min-width: 0;
+}
+.quote-main .quote-preview {
+  font-size: 0.85rem;
+  background: #fcf8f0;
+  border-radius: 0.45rem;
+  padding: 0.4rem 0.7rem;
+  display: inline-block;
+  margin: 0;
+}
+.quote-journey .quote-heading,
+.quote-summary h2,
+.quote-fold h3 {
+  font: 600 clamp(2rem, 4.3cqi, 3.4rem)/1.08 var(--editorial);
+  letter-spacing: -0.035em;
+  margin: 1.3rem 0;
+  scroll-margin-top: 10rem;
+}
+.quote-fold h3 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+.quote-journey .ah-step-panel,
+.quote-fold > div {
+  display: grid;
+  gap: 1.12rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.quote-pair,
+.quote-journey .ah-dates,
+.quote-journey .ah-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.quote-icon {
+  position: relative;
+  min-width: 0;
+}
+.quote-icon > svg {
+  position: absolute;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--sea);
+  z-index: 1;
+  pointer-events: none;
+}
+.quote-journey .quote-icon label {
+  padding-left: 1.85rem;
+}
+.quote-journey .ah-field label,
+.quote-journey legend,
+.quote-journey .ah-counter > span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #102d3d;
+}
+.quote-journey .ah-field :is(input, textarea) {
+  font-size: 1rem;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 0.55rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.quote-journey .ah-field input:focus,
+.quote-journey textarea:focus {
+  border-color: var(--sea);
+  box-shadow: 0 0 0 3px #00757222;
+}
+.quote-journey .ah-field input[type="date"] {
+  padding-inline: 0.65rem;
+}
+.quote-journey .ah-field input[type="date"]:focus {
+  animation: quote-pop 0.22s;
+}
+.quote-journey .ah-check label {
+  align-items: center;
+}
+.quote-travellers,
+.quote-journey .ah-quiet,
+.quote-toggle,
+.quote-moods span {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 600;
+}
+.quote-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.quote-journey .ah-counter {
+  align-items: start;
+  flex-direction: column;
+}
+.quote-journey .ah-counter-controls {
+  gap: 0;
+  border-radius: 0.6rem;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.quote-journey .ah-counter-controls button {
+  border: 0;
+  color: var(--sea);
+}
+.quote-journey .ah-counter-controls button:disabled {
+  opacity: 0.4;
+}
+.quote-journey .ah-counter-controls output {
+  width: 3rem;
+}
+.quote-journey .ah-counter-controls button:active,
+.quote-moods button:active {
+  transform: scale(0.97);
+}
+.quote-toggle {
+  justify-content: space-between;
+  min-height: 48px;
+  border-block: 1px solid #dfe6e5;
+  color: var(--sea);
+}
+.quote-toggle svg,
+.quote-overview button svg {
+  transition: rotate 0.25s;
+}
+.quote-toggle[aria-expanded="true"] svg,
+.quote-summary[data-expanded="true"] button svg {
+  rotate: 180deg;
+}
+.quote-fold,
+.quote-more {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.35s,
+    opacity 0.3s,
+    margin 0.35s;
+}
+.quote-fold > div,
+.quote-more > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.quote-fold[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -1.12rem;
+}
+.quote-moods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.quote-moods button,
+.quote-journey .ah-choice {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #bccdce;
+  border-radius: 0.65rem;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.15s;
+}
+.quote-journey .quote-moods picture {
+  display: block;
+  aspect-ratio: 1.5;
+  width: 100%;
+  height: auto;
+}
+.quote-moods img,
+.quote-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.quote-moods span {
+  font-size: 0.88rem;
+  padding: 0.6rem 0.45rem;
+}
+.quote-moods button[aria-pressed="true"],
+.quote-journey .ah-choice.is-selected {
+  background: #e5f2ee;
+  border-color: #007572;
+  box-shadow: inset 0 0 0 1px #007572;
+}
+.quote-moods button:focus-visible,
+.quote-journey .ah-choice:focus-within {
+  outline: 3px solid #005e60;
+  outline-offset: -4px;
+}
+.quote-journey .choice-check {
+  position: absolute;
+  top: 0.42rem;
+  right: 0.42rem;
+  background: #007572;
+  border-radius: 50%;
+  color: white;
+  padding: 2px;
+}
+.choice-check path,
+.quote-journey .is-done path {
+  stroke-dasharray: 26;
+  animation: quote-check 0.22s;
+}
+@keyframes quote-check {
+  from {
+    stroke-dashoffset: 26;
+  }
+}
+@keyframes quote-pop {
+  from {
+    scale: 0.96;
+    opacity: 0.6;
+  }
+}
+.quote-journey legend {
+  margin-bottom: 0.8rem;
+}
+.quote-budget legend:after {
+  content: "A guide for planning. Final prices may vary.";
+  display: block;
+  font-size: 0.88rem;
+  color: #58656c;
+  font-weight: 400;
+}
+.quote-journey .quote-budget .ah-choice-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.quote-journey .ah-choice {
+  min-height: 56px;
+  gap: 0.8rem;
+}
+.quote-journey .ah-choice svg:first-of-type {
+  color: var(--sea);
+}
+.quote-journey .ah-choice.is-selected svg:first-of-type {
+  animation: quote-pop 0.25s;
+}
+.quote-budget .ah-choice {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 6.3rem;
+  padding: 0.7rem 0.1rem;
+  font-size: clamp(0.79rem, 1.22cqi, 0.95rem);
+  text-align: center;
+  font-weight: 600;
+}
+.quote-budget input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.quote-limit {
+  justify-self: end;
+  color: #58656c;
+  margin-top: -1rem;
+}
+.quote-journey .ah-submit {
+  min-height: 50px;
+  justify-self: start;
+  padding-inline: 1.65rem;
+  font-weight: 600;
+  border-radius: 0.6rem;
+}
+.quote-journey .ah-submit svg {
+  transition: translate 0.2s;
+}
+.quote-journey .ah-submit:hover svg {
+  translate: 4px;
+}
+.quote-journey .ah-actions {
+  justify-content: space-between;
+}
+.quote-journey .ah-phone {
+  grid-template-columns: minmax(7rem, 35%) minmax(0, 1fr);
+  gap: 0;
+  position: relative;
+}
+.quote-journey .dial-code {
+  position: relative;
+}
+.quote-journey .dial-code input {
+  border-radius: 0.55rem 0 0 0.55rem;
+  padding-right: 1.35rem;
+  text-overflow: ellipsis;
+}
+.quote-journey .dial-code svg {
+  position: absolute;
+  right: 0.35rem;
+  top: 1rem;
+  pointer-events: none;
+}
+.quote-journey .ah-phone > input {
+  border-radius: 0 0.55rem 0.55rem 0;
+  border-left: none;
+}
+.dial-code ul {
+  width: min(15rem, 80cqi);
+}
+.dial-code li,
+.quote-journey .ah-combobox-list button {
+  min-height: 44px;
+  padding: 0.65rem;
+  cursor: pointer;
+}
+.dial-code li:hover,
+.dial-code li[aria-selected="true"] {
+  background: #e5f2ee;
+}
+.quote-summary {
+  grid-column: 2;
+  grid-row: 1/3;
+  position: sticky;
+  top: 1rem;
+  background: #fcf8f0;
+  border-radius: 0.95rem;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.quote-image {
+  aspect-ratio: 1.48;
+  background: #e5f2ee;
+  overflow: hidden;
+}
+.quote-image {
+  position: relative;
+}
+.quote-summary .quote-image :is(.ticket-scene, span, picture) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.quote-summary .incoming-scene {
+  opacity: 0;
+}
+.quote-summary h2 {
+  font-size: clamp(2rem, 3.5cqi, 3rem);
+  margin: 0 0 0.7rem;
+}
+.quote-facts,
+.quote-more > div {
+  padding: 1.5rem;
+}
+.quote-more > div {
+  padding-top: 0;
+}
+.quote-summary p {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  margin: 0;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid #e5ded4;
+}
+.quote-summary p svg {
+  width: 21px;
+  flex: none;
+  color: #005e60;
+}
+.quote-summary p span {
+  animation: ah-count 0.25s;
+}
+.quote-more p:last-child {
+  border: none;
+  font-size: 0.9rem;
+}
+.quote-overview button {
+  display: none;
+}
+@container quote (max-width:880px) {
+  .quote-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: clamp(0.8rem, 4cqi, 1.5rem);
+    gap: 1rem;
+  }
+  .quote-summary {
+    position: static;
+    border: 1px solid #dfd9d0;
+  }
+  .quote-overview {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    padding: 0.55rem;
+  }
+  .quote-image {
+    width: 21%;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 0.5rem;
+  }
+  .quote-facts {
+    padding: 0;
+    flex: 1;
+  }
+  .quote-facts p,
+  .quote-more p {
+    font-size: 0.83rem;
+    padding: 0.1rem 0;
+    border: none;
+  }
+  .quote-summary h2 {
+    font-size: 1.27rem;
+    margin: 0;
+  }
+  .quote-facts p svg {
+    display: none;
+  }
+  .quote-overview button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .quote-summary[data-expanded="false"] .quote-more {
+    grid-template-rows: 0fr;
+  }
+  .quote-more > div {
+    padding: 0 0.75rem;
+  }
+  .quote-more p {
+    padding: 0.5rem 0;
+  }
+}
+@container quote (max-width:580px) {
+  .quote-pair,
+  .quote-counts {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .quote-journey .ah-counter {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .quote-journey .ah-counter-controls output {
+    width: 2rem;
+  }
+  .quote-moods,
+  .quote-journey .quote-budget .ah-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .quote-journey .ah-dates,
+  .quote-journey .ah-choice-grid {
+    gap: 0.55rem;
+  }
+  .quote-journey .ah-submit {
+    width: 100%;
+    padding-inline: 0.5rem;
+  }
+  .quote-journey .ah-actions {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+    font-size: 0.89rem;
+  }
+  .quote-journey .ah-dates label {
+    font-size: 0.84rem;
+    padding: 0;
+  }
+  .quote-journey .ah-dates svg,
+  .quote-journey .ah-choice-grid:not(.quote-budget *) .choice-check {
+    display: none;
+  }
+  .quote-journey .ah-dates input[type="date"] {
+    padding-inline: 0.25rem;
+  }
+  .quote-journey .ah-choice {
+    gap: 0.45rem;
+  }
+  .quote-journey .ah-choice input[type="radio"] {
+    flex: none;
+  }
+}
+@container quote (max-width:345px) {
+  .quote-journey .ah-dates {
+    grid-template-columns: 1fr;
+  }
+  .quote-journey .ah-steps li {
+    font-size: 0.72rem;
+  }
+  .quote-facts p {
+    font-size: 0.75rem;
+  }
+  .quote-budget .ah-choice {
+    font-size: 0.71rem;
+  }
+  .quote-journey .ah-choice {
+    padding-inline: 0.25rem;
+  }
+}
+
+.quote-journey .ah-combobox-list:empty {
+  display: none;
+}
+.quote-journey .quote-fold:not([inert]) > div {
+  padding: 3px;
+}
+.quote-journey .ah-choice svg {
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .quote-journey .ah-field input[role="combobox"],
+  .country-search input {
+    scroll-margin-block: 5rem 42dvh;
+  }
+}
+
+.quote-journey #package-label {
+  padding-left: 1.85rem;
+  font-weight: 600;
+}
+.quote-journey #enquiry-package {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  overflow-wrap: anywhere;
+  background: #f8faf9;
+}

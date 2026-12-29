@@ -1,3 +1,4 @@
+import { PlanStyles } from "@/features/plan/styles";
 import { connection } from "next/server";
 import "@/app/home.css";
 import "@/app/catalog.css";
@@ -8,5 +9,5 @@ import { TravelActionDock } from "./travel-action-dock";
 export async function TravelDockHost() {
   await connection();
   const catalog = await loadDockCatalog();
-  return <TravelActionDock catalog={catalog} />;
+  return <TravelActionDock planStyles={<PlanStyles />} catalog={catalog} />;
 }
