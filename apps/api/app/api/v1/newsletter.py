@@ -35,7 +35,7 @@ async def create_subscription(
     resources: Annotated[Runtime, Depends(runtime)],
 ) -> NewsletterReceipt:
     """Store a consented newsletter email. Sends nothing: no mail provider is configured."""
-    if resources.settings.enquiries != "enabled":
+    if resources.settings.app_env == "production" or resources.settings.enquiries != "enabled":
         raise HTTPException(404)
     await check_read_limit(request, resources, "newsletter")
     if is_automated(payload):

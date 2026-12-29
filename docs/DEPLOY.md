@@ -5,11 +5,16 @@ The public site runs on one Hostinger KVM VPS (Ubuntu 24.04) with Docker Compose
 
 Production differs from local Compose:
 
-- `APP_ENV=production`: `/foundation` returns 404. Destination drafts in `review`, labelled sample holidays
-  and the labelled sample flight search are public until the client supplies replacement docs.
-- FastMyTrip stays a labelled sample preview (`FASTMYTRIP_MODE=development_mock`). No live fares, booking
-  or partner calls. Enquiries are off (`ENQUIRIES=disabled`) until the privacy notice and key
-  management are reviewed (DISC-05).
+- With `APP_ENV=production`, `/foundation` returns 404. Destination drafts retain review labels.
+- `AMERICCO_CATALOGUE=approved` serves the versioned display extract, three owner tours and the
+  six published examples. Update the extract and its validation together when releasing more trips.
+  Private workstation exports never load in production. Indicative prices require a quote.
+- FastMyTrip stays disabled. `SAMPLE_FLIGHTS=true` runs only the labelled offline flight examples.
+  No partner calls, live fares, payment or booking.
+- `ENQUIRIES=enabled` on API and web pairs with the web build argument `NEXT_PUBLIC_ENQUIRY_MODE=live`.
+  Sales staff sign in at `/staff/login` with an authenticator and check `/admin/enquiries` manually.
+  Newsletter signup and automatic email delivery stay off. The retention service checks for expired
+  enquiries hourly after 180 days. Keep the encryption key backed up separately from database dumps.
 - Owner-confirmed offices are shown. Content can be updated later through the import files.
 - Every response carries `X-Robots-Tag: noindex, nofollow` until SEO-01.
 - Only Caddy publishes ports (80 and 443). The API, Postgres and Redis sit on internal networks.
@@ -77,8 +82,9 @@ If the command is started as root, it switches to `komal` before Git runs. That 
 2. Pre-deploy backup, and create any missing `.local/` secrets.
 3. Build the Compose images.
 4. Start the stack. Alembic and the insert-only content import run before api and web.
-5. Confirm postgres, redis, api, web and caddy are running.
-6. Smoke-test `/`, `/destinations`, `/our-offices`, `/flights` and `/holidays` (200), `/foundation` (404) and the `www` redirect (301) over HTTPS.
+5. Confirm postgres, redis, api, web, retention and caddy are running.
+6. Check HTTPS for public pages, Jerusalem, pilgrimage, all three tour pages and PDFs, the private
+   foundation page (404) and the www redirect (301). Check catalogue counts in a browser after streaming.
 
 The script then prints `=== Deploy complete ===`.
 
@@ -101,7 +107,7 @@ and `scripts/production_deploy.sh` adds one before every release. Take one by ha
 Restore (stops the site briefly):
 
 ```sh
-docker compose -f compose.prod.yaml stop web api worker
+docker compose -f compose.prod.yaml stop web api worker retention
 docker compose -f compose.prod.yaml run --rm --no-deps --entrypoint sh backup -c \
   'export PGPASSWORD="$(cat /run/secrets/postgres_admin)"; pg_restore -h postgres -U postgres -d americco --clean --if-exists /backups/americco-YYYYMMDDTHHMMSSZ.dump'
 docker compose -f compose.prod.yaml up -d --wait

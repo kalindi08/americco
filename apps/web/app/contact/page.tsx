@@ -92,9 +92,28 @@ export default async function ContactPage({
                 ? `You asked about ${destinationName}.`
                 : "Start with the places you have in mind."}{" "}
               {enquiries
-                ? "No one will contact you in this preview."
+                ? process.env.APP_ENV === "production"
+                  ? "Our team can reply by email or phone. Submitting this form does not book a trip."
+                  : "No one will contact you in this preview."
                 : "Enquiries are switched off on this preview, so this page does not collect contact details."}
             </p>
+            {enquiries && process.env.APP_ENV === "production" && (
+              <details>
+                <summary>How we use your enquiry</summary>
+                <p>
+                  Americco Holidays stores your trip preferences and contact
+                  details so authorised staff can respond. We encrypt your
+                  contact details and notes. Enquiry records expire after 180
+                  days. The deletion job runs hourly, and older copies can
+                  remain in rotating backups for up to 14 more days. For
+                  corrections or early deletion, email{" "}
+                  <a href="mailto:kalindi@americcoholidays.com">
+                    kalindi@americcoholidays.com
+                  </a>{" "}
+                  with your reference.
+                </p>
+              </details>
+            )}
             {enquiries && (
               <HolidayEnquiryForm
                 kind={packageSlug ? "package" : "holiday"}

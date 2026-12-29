@@ -59,10 +59,11 @@ export default async function AdminHome() {
         </div>
         {catalogue && (
           <section aria-labelledby="review-scope" className="review-scope">
-            <h2 id="review-scope">Approved for local display</h2>
+            <h2 id="review-scope">Catalogue and services</h2>
             <p>
-              The owner approved the interior design and catalogue for local
-              review. Publishing and supplier pricing require separate checks.
+              {process.env.AMERICCO_CATALOGUE === "approved"
+                ? "The public catalogue includes three Americco group tours. Prices are confirmed by quote. Open Review enquiries for customer requests."
+                : "The local catalogue is available for review."}
             </p>
             <dl>
               <div>

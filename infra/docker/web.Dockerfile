@@ -3,6 +3,7 @@ WORKDIR /srv
 ENV NEXT_TELEMETRY_DISABLED=1
 
 FROM node AS build
+ARG NEXT_PUBLIC_ENQUIRY_MODE=preview
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --no-audit --no-fund
@@ -18,5 +19,6 @@ ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production HOSTNAME=0.0.0.0 PORT=3000
 COPY --from=build /srv/apps/web/.next/standalone ./
 COPY --from=build /srv/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build /srv/apps/web/public ./apps/web/public
+COPY --from=build /srv/apps/web/content ./apps/web/content
 USER 10001
 CMD ["node", "apps/web/server.js"]

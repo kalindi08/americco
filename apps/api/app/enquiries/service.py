@@ -12,9 +12,9 @@ from app.core.crypto import FieldCipher
 from app.db.models import Enquiry
 from app.enquiries.contracts import EnquiryRequest
 
-# Placeholder until the owner approves retention and the privacy notice (DISC-05).
+# The consent notice on the three request forms uses this same retention period.
 RETENTION = timedelta(days=180)
-CONSENT_VERSION = "preview-2026-12-22"
+CONSENT_VERSION = "enquiry-2026-12-29"
 MIN_FILL_MS = 3000
 log = logging.getLogger("americco.enquiries")
 log.setLevel(logging.INFO)

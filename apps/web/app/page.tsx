@@ -29,9 +29,9 @@ import "./collections.css";
 import "./experiences.css";
 
 export const metadata = {
-  title: "Plan flights and holidays | Americco Holidays — Design preview",
+  title: "Plan flights and holidays | Americco Holidays",
   description:
-    "Review a flight plan or explore sample holidays in the Americco Holidays preview. No live fares or bookings.",
+    "Explore holiday itineraries, plan a flight route and request a personalised quote from Americco Holidays.",
 };
 
 const guide = [
@@ -45,7 +45,7 @@ const guide = [
   ],
   [
     "Can I book these trips?",
-    "These are sample itineraries. Booking and payment are disabled in this preview. The proposed booking flow would take you to FastMyTrip after you review your trip.",
+    "Request a quote to confirm your dates, price and inclusions. Online reservations and payments are unavailable.",
   ],
 ];
 

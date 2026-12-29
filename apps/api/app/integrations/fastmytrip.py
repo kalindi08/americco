@@ -111,6 +111,6 @@ class DevelopmentMock(ClosedAdapter):
 
 
 def adapter(settings: Settings) -> FastMyTrip:
-    if settings.preview_flights:
+    if settings.app_env == "development" and settings.fastmytrip_mode == "development_mock":
         return DevelopmentMock()
     return Disabled()

@@ -1,4 +1,5 @@
 "use client";
+import { IntakeNotice, IntakeReceipt } from "@/features/enquiry/notice";
 
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck } from "lucide-react";
@@ -89,10 +90,7 @@ export function CallbackForm() {
         <CircleCheck size={18} />
         <p>
           <b>Callback request received</b>
-          <span>
-            Reference {reference}. In this preview nobody will contact you. Test
-            details are deleted after {retentionDays} days.
-          </span>
+          <IntakeReceipt reference={reference} />
         </p>
       </div>
     );
@@ -108,7 +106,7 @@ export function CallbackForm() {
       }}
     >
       <p className="enquiry-note">
-        Preview only: use test details. A request does not confirm a call time.
+        <IntakeNotice preview="Preview only: use test details. A request does not confirm a call time." />
       </p>
       <TextField
         id="enquiry-name"

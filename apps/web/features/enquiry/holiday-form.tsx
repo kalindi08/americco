@@ -1,4 +1,5 @@
 "use client";
+import { IntakeNotice, IntakeReceipt } from "@/features/enquiry/notice";
 import { useKeyboardSpace } from "@/features/form/keyboard";
 
 import { useEffect, useRef, useState } from "react";
@@ -214,10 +215,7 @@ export function HolidayEnquiryForm({
         <CircleCheck size={18} />
         <p>
           <b>Enquiry received</b>
-          <span>
-            Reference {reference}. In this preview nobody will contact you. Test
-            details are deleted after {retentionDays} days.
-          </span>
+          <IntakeReceipt reference={reference} />
         </p>
       </div>
     );
@@ -250,7 +248,9 @@ export function HolidayEnquiryForm({
           }
         />
         <div className="quote-main">
-          <p className="quote-preview">Preview only. Use test details.</p>
+          <p className="quote-preview">
+            <IntakeNotice preview="Preview only. Use test details." />
+          </p>
           <h2 tabIndex={-1} className="quote-heading">
             {step ? "Contact details" : "Plan your holiday"}
           </h2>

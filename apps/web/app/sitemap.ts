@@ -5,7 +5,7 @@ import { readDirectory, type Card } from "@/features/destinations/model";
 import { officeSlug } from "@/features/offices/paths";
 import { readFilters } from "@/features/catalog/model";
 import { experienceSlugs } from "@/features/experiences/catalog";
-import { listPublishedPackages } from "@/lib/api/catalog";
+import { listPackages, listPublishedPackages } from "@/lib/api/catalog";
 import {
   listCities,
   listContinents,
@@ -62,8 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ])
       : [];
   const packages: string[] = [];
-  for (let page = 1; page <= 8; page++) {
-    const result = await listPublishedPackages({ ...readFilters({}), page });
+  const released = process.env.AMERICCO_CATALOGUE === "approved";
+  const getPage = released ? listPackages : listPublishedPackages;
+  for (let page = 1; page <= 84; page++) {
+    const result = await getPage({ ...readFilters({}), page });
     if (result.state !== "ok") break;
     packages.push(...result.data.items.map((item) => `/holidays/${item.slug}`));
     if (result.data.offset + result.data.limit >= result.data.total) break;
@@ -83,6 +85,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...regions,
     ...countries.map((item) => item.path),
     ...cities,
+    ...(released && !cities.includes("/destinations/israel/jerusalem")
+      ? ["/destinations/israel/jerusalem"]
+      : []),
     ...packages,
   ].map((path) => ({ url: absolute(path) }));
 }

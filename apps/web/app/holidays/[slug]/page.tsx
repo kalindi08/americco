@@ -309,7 +309,7 @@ export default async function Holiday({ params }: Props) {
               <details>
                 <summary>Does a quote request book this holiday?</summary>
                 <p>
-                  No. A request stores an enquiry in this preview. Nothing is
+                  No. A request is saved for the travel team. Nothing is
                   reserved and no payment is taken.
                 </p>
               </details>

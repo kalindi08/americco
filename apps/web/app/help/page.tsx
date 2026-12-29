@@ -20,7 +20,7 @@ const faqs = [
     group: "planning",
     question: "What should I include in a trip request?",
     answer:
-      "Choose a destination, then add your departure city, dates and group size. Use the notes for room preferences, an accessible route or a special occasion. Use test details in this preview.",
+      "Choose a destination, then add your departure city, dates and group size. Use the notes for room preferences, an accessible route or a special occasion.",
   },
   {
     group: "holidays",
@@ -167,7 +167,9 @@ export default async function HelpPage({
               <h2>Still need help?</h2>
               <p>
                 {enquiries
-                  ? "Try the enquiry form with sample details. Requests stay in this preview and no messages are sent."
+                  ? process.env.APP_ENV === "production"
+                    ? "Send your question to our travel team and choose how you would like us to reply."
+                    : "Try the enquiry form with sample details. Requests stay in this preview and no messages are sent."
                   : "Use the quote page for a destination. This preview does not collect contact details while enquiries are switched off."}
               </p>
               <div className="quote-actions">

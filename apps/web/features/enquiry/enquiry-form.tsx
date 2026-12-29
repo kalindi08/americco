@@ -1,4 +1,5 @@
 "use client";
+import { IntakeNotice, IntakeReceipt } from "@/features/enquiry/notice";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CircleCheck } from "lucide-react";
@@ -109,10 +110,7 @@ export function EnquiryForm({
           <CircleCheck size={18} />
           <p>
             <b>Enquiry received</b>
-            <span>
-              In this preview nobody will contact you. Test details are deleted
-              after {retentionDays} days.
-            </span>
+            <IntakeReceipt />
           </p>
         </div>
         <div className="dialog-actions">
@@ -138,7 +136,7 @@ export function EnquiryForm({
     >
       <p className="enquiry-trip">{summary}</p>
       <p className="enquiry-note">
-        Preview only: use test details. Nothing reaches our team yet.
+        <IntakeNotice preview="Preview only: use test details. Nothing reaches our team yet." />
       </p>
       <Field id="enquiry-name" label="Name" problem={problems["enquiry-name"]}>
         <input

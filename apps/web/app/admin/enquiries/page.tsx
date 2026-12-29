@@ -57,7 +57,9 @@ export default async function AdminEnquiries() {
       <div id="details" tabIndex={-1} className="container-page catalog-body">
         <p>
           Names, emails and phone numbers stay masked until a sales role reveals
-          a record. Local test enquiries only.
+          a record.
+          {process.env.APP_ENV !== "production" &&
+            " Local test enquiries only."}
         </p>
         {result.status !== 200 ? (
           <p role="status">Enquiry review is unavailable right now.</p>

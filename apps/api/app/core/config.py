@@ -33,7 +33,8 @@ class Settings(DatabaseSettings):
     staff_password: Password
     enquiry_key: Password
     fastmytrip_mode: Literal["disabled", "development_mock"] = "disabled"
-    # Off unless set: real enquiries wait on the privacy notice and key management (DISC-05).
+    sample_flights: bool = False
+    # The public release opts into intake explicitly.
     enquiries: Literal["disabled", "enabled"] = "disabled"
 
     @property
@@ -62,17 +63,16 @@ class Settings(DatabaseSettings):
     @property
     def preview_flights(self) -> bool:
         """Labelled sample flight search. Test stays disabled unless a case enables it."""
-        return self.fastmytrip_mode == "development_mock" and self.app_env in (
-            "development",
-            "production",
-        )
+        if self.app_env == "production":
+            return self.sample_flights
+        return self.app_env == "development" and self.fastmytrip_mode == "development_mock"
 
     @model_validator(mode="after")
     def restrict_runtime(self) -> Self:
         if self.db_user != "americco_reader":
             raise ValueError("API requires a read-only role")
-        if self.fastmytrip_mode == "development_mock" and self.app_env == "test":
-            raise ValueError("Mock is not used in the test environment")
+        if self.fastmytrip_mode == "development_mock" and self.app_env != "development":
+            raise ValueError("Partner mock requires local development")
         try:
             key = self.enquiry_key_bytes
         except ValueError:

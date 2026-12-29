@@ -92,7 +92,7 @@ echo "Compose runs Alembic and the insert-only content import before api and web
 "${compose[@]}" ps
 
 echo "=== [5/6] Container health ==="
-for service in postgres redis api web caddy; do
+for service in postgres redis api web caddy retention; do
 	if "${compose[@]}" ps --status running --services | grep -qx "$service"; then
 		echo "$service running"
 	else
@@ -111,13 +111,21 @@ for _ in $(seq 30); do
 	[ "$(status /)" = 200 ] && break
 	sleep 3
 done
-for path in / /destinations /our-offices /flights /holidays; do
+for path in / /destinations /our-offices /flights /holidays /contact /packages/pilgrimage /destinations/israel/jerusalem; do
 	code="$(status "$path")"
 	echo "$path $code"
 	[ "$code" = 200 ] || {
 		echo "Smoke test failed for $path" >&2
 		exit 1
 	}
+done
+for slug in baitul-muqaddas-ziyarat holy-land-pilgrimage holy-land-with-petra; do
+	for suffix in "" /brochure; do
+		path="/holidays/$slug$suffix"
+		code="$(status "$path")"
+		echo "$path $code"
+		[ "$code" = 200 ] || { echo "Smoke test failed for $path"; exit 1; }
+	done
 done
 code="$(status /foundation)"
 echo "/foundation $code"

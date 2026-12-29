@@ -58,11 +58,15 @@ def test_invalid_config(
 
 def test_production(local: None, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APP_ENV", "production")
-    monkeypatch.setenv("FASTMYTRIP_MODE", "development_mock")
+    with pytest.raises(ValidationError):
+        Settings()
+    monkeypatch.setenv("FASTMYTRIP_MODE", "disabled")
+    assert not Settings().preview_flights
+    monkeypatch.setenv("SAMPLE_FLIGHTS", "true")
     settings = Settings()
     assert settings.enquiries == "disabled"
     assert settings.preview_catalog and settings.preview_flights
-    assert adapter(settings).capabilities().source == "development_mock"
+    assert adapter(settings).capabilities().source == "disabled"
 
 
 @pytest.mark.parametrize(("env", "local_service"), [("development", True), ("production", False)])

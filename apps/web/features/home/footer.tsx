@@ -18,7 +18,10 @@ export async function SiteFooter({
   return (
     <FooterView
       nav={nav}
-      newsletter={process.env.ENQUIRIES === "enabled"}
+      newsletter={
+        process.env.APP_ENV !== "production" &&
+        process.env.ENQUIRIES === "enabled"
+      }
       affiliations={affiliations}
       payments={payments}
     />

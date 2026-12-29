@@ -23,8 +23,9 @@ x-runtime: &runtime
   <<: *backend
   environment:
     APP_ENV: production
-    FASTMYTRIP_MODE: development_mock
-    ENQUIRIES: disabled
+    FASTMYTRIP_MODE: disabled
+    SAMPLE_FLIGHTS: "true"
+    ENQUIRIES: enabled
   secrets:
     - source: reader
       target: db_password
@@ -112,6 +113,19 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
+  retention:
+    <<: *backend
+    command: ["python", "-m", "app.enquiries.retention"]
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      DB_USER: americco_seed
+    secrets:
+      - source: seed
+        target: db_password
+    depends_on:
+      worker: { condition: service_completed_successfully }
+
   api:
     <<: *runtime
     restart: unless-stopped
@@ -127,14 +141,17 @@ services:
     build:
       context: .
       dockerfile: infra/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_ENQUIRY_MODE: live
     restart: unless-stopped
     networks: [front, edge]
     logging: *logging
     security_opt: [no-new-privileges:true]
     environment:
       API_BASE_URL: http://api:8000
+      AMERICCO_CATALOGUE: approved
       APP_ENV: production
-      ENQUIRIES: disabled
+      ENQUIRIES: enabled
       SITE_URL: https://${SITE_HOST:?Set SITE_HOST in .env}
     depends_on:
       api: { condition: service_healthy }
