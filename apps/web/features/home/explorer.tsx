@@ -399,6 +399,7 @@ export function Explorer({
               <PackageCollectionCarousel
                 label="Holiday packages"
                 list={packages}
+                controls="plain"
                 sampleActions={(_, index) => {
                   const idea = results[index]!;
                   return {

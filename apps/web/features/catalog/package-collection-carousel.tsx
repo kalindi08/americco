@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import type { PackageSummary } from "./model";
 import { TourPackageCard, type SampleActions } from "./tour-package-card";
 
@@ -9,10 +9,12 @@ export function PackageCollectionCarousel({
   list,
   sampleActions,
   label,
+  controls = "morph",
 }: {
   sampleActions?: (item: PackageSummary, index: number) => SampleActions;
   list: PackageSummary[];
   label: string;
+  controls?: "plain" | "morph";
 }) {
   const heading = useId();
   const track = useRef<HTMLDivElement>(null);
@@ -77,31 +79,19 @@ export function PackageCollectionCarousel({
           {label} carousel
         </p>
         {overflow && (
-          <div className="package-carousel-controls">
-            <button
-              type="button"
-              className="tour-icon"
-              aria-label={`Previous ${label}`}
-              disabled={!canPrev}
-              onClick={() => move(-1)}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="tour-icon"
-              aria-label={`Next ${label}`}
-              disabled={!canNext}
-              onClick={() => move(1)}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          <CarouselControls
+            label={label}
+            controls={controls}
+            canPrev={canPrev}
+            canNext={canNext}
+            move={move}
+          />
         )}
       </div>
       <div
         ref={track}
         className="package-carousel-track"
+        data-carousel={label}
         tabIndex={0}
         role="region"
         aria-labelledby={heading}

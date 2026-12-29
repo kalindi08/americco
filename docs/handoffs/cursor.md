@@ -4,6 +4,20 @@ Cursor writes this file. `docs/handoffs/codex.md` is an archive. Follow the rule
 
 ## Active work
 
+### Arabic preloader greeting
+
+29 December 2026 · WEB-02 · VERIFIED locally at http://127.0.0.1:3105/. Added مرحباً with Arabic language metadata and right-to-left text after Hebrew. Six greetings share the original 1.2-second interval. Chrome confirmed the Arabic greeting appears alone at 1440 and emulated 390 pixels. Screenshots are in docs/audit/intro-arabic-{1440,390}.png. The build, focused lint and formatting passed.
+
+### Back navigation and morphing carousel arrows
+
+29 December 2026 · UX-05 · VERIFIED locally on the production build at http://127.0.0.1:3104/holidays. No commit, push or deployment. The shared interior header renders Back. Related package controls use the existing Motion and Lucide dependencies. Homepage controls, Featured Destinations and gallery styling stay unchanged.
+
+Browser history keeps the original route, query, filters, sort and page. Each entry has independent scroll and carousel coordinates and a card focus target. A bounded memory cache uses session storage only on document discard. No form values or query strings are copied. Unverified history falls back to an internal parent. Scroll correction responds to streamed content and stops on user input.
+
+Chrome at 1440 and emulated 390 checked a filtered page, a sorted collection on page two, the destination directory, a nested India search and related carousel, Forward, safe fallback and the homepage. Confirmed the same 318px carousel offset after returning. A 182px late layout shift preserved the card position with storage enabled and blocked. No physical Android device tested. The directory uses numbered pages.
+
+Evidence in docs/audit/back-3104.log, nav-e2e-3104.log, interior-back-{1440,390}.png and interior-arrow-1440.png. Seven Playwright navigation tests and 150 source unit tests passed. ESLint, TypeScript, Prettier and the local production build passed. The build retains the existing catalogue file tracing warning.
+
 ### Footer payment logos
 
 29 December 2026 · CP8-01 through CP8-06. The owner removed wallets and confirmed credit cards, debit cards, UPI, net banking and bank transfer. Four original colour marks and the [NPCI UPI artwork](https://commons.wikimedia.org/wiki/File:UPI-Logo-vector.svg) load from /payments. No new card network, market or checkout claims.

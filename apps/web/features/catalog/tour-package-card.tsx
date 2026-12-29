@@ -145,6 +145,7 @@ export function TourPackageCard({
         .filter(Boolean)
         .join(" ")}
       data-index={index}
+      data-restore-id={item.slug}
     >
       <div className="tour-card-media">
         {sample && item.photo ? (

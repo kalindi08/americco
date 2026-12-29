@@ -31,17 +31,20 @@ for (const [width, height] of [
       "Hello",
       "नमस्ते",
       "שלום",
+      "مرحباً",
       "你好",
       "Habari",
     ]);
     await expect(greetings.nth(2)).toHaveAttribute("dir", "rtl");
+    await expect(greetings.nth(3)).toHaveAttribute("lang", "ar");
+    await expect(greetings.nth(3)).toHaveAttribute("dir", "rtl");
     // Capture the greeting order on the browser's animation timeline.
     const delays = await greetings.evaluateAll((nodes) =>
       nodes.map(
         (element) => element.getAnimations()[0]?.effect?.getTiming().delay,
       ),
     );
-    expect(delays).toEqual([960, 1200, 1440, 1680, 1920]);
+    expect(delays).toEqual([960, 1160, 1360, 1560, 1760, 1960]);
     await expect(page.locator(".location")).toHaveAttribute(
       "aria-live",
       "polite",
@@ -143,8 +146,13 @@ test("WEB-02 delayed artwork never overlaps the welcome with greetings", async (
   page,
 }) => {
   await page.route(art, async (route) => {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-    await route.continue();
+    // Hold the response while it downloads so the delay doesn't add local
+    // server latency to the 350ms and accidentally exercise the 500ms fallback.
+    const [response] = await Promise.all([
+      route.fetch(),
+      new Promise((resolve) => setTimeout(resolve, 350)),
+    ]);
+    await route.fulfill({ response });
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const intro = page.locator(".home-intro");

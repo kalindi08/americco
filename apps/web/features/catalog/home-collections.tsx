@@ -57,6 +57,7 @@ function CollectionBand({
               list.some((item) => item.indication) ? list.slice(0, 8) : list
             }
             label={copy.heading}
+            controls="plain"
           />
         ) : (
           <div className="catalog-notice collection-empty" role="status">

@@ -33,6 +33,7 @@ export function PlaceCards({
             key={place.path}
             className="place-card"
             data-photo={photo ? "" : undefined}
+            data-restore-id={place.path}
           >
             <Link href={place.path} prefetch={false} className="place-link">
               {photo && (

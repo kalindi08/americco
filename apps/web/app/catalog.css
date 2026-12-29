@@ -1165,12 +1165,12 @@
       opacity 180ms var(--ease);
   }
   .tour-gallery-nav.next:hover svg,
-  .package-carousel-controls button:last-child:hover svg,
+  .package-carousel-controls .tour-icon:last-child:hover svg,
   .tour-primary:hover svg {
     transform: translateX(2px);
   }
   .tour-gallery-nav.prev:hover svg,
-  .package-carousel-controls button:first-child:hover svg {
+  .package-carousel-controls .tour-icon:first-child:hover svg {
     transform: translateX(-2px);
   }
   .tour-gallery-dots button::after {

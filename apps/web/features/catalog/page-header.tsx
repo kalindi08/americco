@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import "./interior.css";
+import { BackHost } from "../nav/back-host";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -97,36 +98,39 @@ export function PageHeader({ current }: { current?: Section }) {
     </Link>
   );
   return (
-    <header className="site-header inner-masthead">
-      <div className="container-page header-inner">
-        <Link href="/" prefetch={false}>
-          <Brand />
-        </Link>
-        <nav className="page-nav" aria-label="Main">
-          {items}
-          {action}
-        </nav>
-        <details ref={menu} className="page-menu">
-          <summary className="icon-control" aria-label="Menu">
-            <Menu size={21} />
-            <X size={21} />
-          </summary>
-          <nav
-            aria-label="Mobile"
-            onClick={(event) => {
-              if (
-                event.target instanceof Element &&
-                event.target.closest("a") &&
-                menu.current
-              )
-                menu.current.dispatchEvent(new Event("motion-close"));
-            }}
-          >
+    <>
+      <header className="site-header inner-masthead">
+        <div className="container-page header-inner">
+          <Link href="/" prefetch={false}>
+            <Brand />
+          </Link>
+          <nav className="page-nav" aria-label="Main">
             {items}
             {action}
           </nav>
-        </details>
-      </div>
-    </header>
+          <details ref={menu} className="page-menu">
+            <summary className="icon-control" aria-label="Menu">
+              <Menu size={21} />
+              <X size={21} />
+            </summary>
+            <nav
+              aria-label="Mobile"
+              onClick={(event) => {
+                if (
+                  event.target instanceof Element &&
+                  event.target.closest("a") &&
+                  menu.current
+                )
+                  menu.current.dispatchEvent(new Event("motion-close"));
+              }}
+            >
+              {items}
+              {action}
+            </nav>
+          </details>
+        </div>
+      </header>
+      <BackHost />
+    </>
   );
 }

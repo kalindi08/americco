@@ -25,7 +25,7 @@ export function HomeExperiences() {
             <ArrowRight size={18} />
           </Link>
         </div>
-        <ExperienceCarousel items={experiences} />
+        <ExperienceCarousel items={experiences} controls="plain" />
       </div>
     </section>
   );

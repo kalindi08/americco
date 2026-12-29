@@ -34,6 +34,7 @@ export default async function ExperiencesPage() {
               href={`/experiences/${item.slug}`}
               prefetch={false}
               className="experience-card"
+              data-restore-id={item.slug}
             >
               <span className="experience-card-photo">
                 <Photo

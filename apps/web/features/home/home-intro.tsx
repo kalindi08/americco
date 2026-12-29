@@ -9,6 +9,7 @@ const greetings = [
   ["en", "Hello"],
   ["hi", "नमस्ते"],
   ["he", "שלום"],
+  ["ar", "مرحباً"],
   ["zh-Hans", "你好"],
   ["sw", "Habari"],
 ] as const;
@@ -115,7 +116,7 @@ export function HomeIntro({ nonce }: { nonce?: string }) {
                 key={lang}
                 className="intro-greeting"
                 lang={lang}
-                dir={lang === "he" ? "rtl" : "ltr"}
+                dir={lang === "he" || lang === "ar" ? "rtl" : "ltr"}
               >
                 {word}
               </span>

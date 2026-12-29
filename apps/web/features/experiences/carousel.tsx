@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { CarouselControls } from "@/components/ui/carousel-controls";
 import { Photo } from "@/features/home/photography";
 import type { ExperienceCopy } from "./catalog";
 
-export function ExperienceCarousel({ items }: { items: ExperienceCopy[] }) {
+export function ExperienceCarousel({
+  items,
+  controls = "morph",
+}: {
+  items: ExperienceCopy[];
+  controls?: "plain" | "morph";
+}) {
   const heading = useId();
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -62,31 +69,19 @@ export function ExperienceCarousel({ items }: { items: ExperienceCopy[] }) {
           Explore by experience carousel
         </p>
         {overflow && (
-          <div className="package-carousel-controls">
-            <button
-              type="button"
-              className="tour-icon"
-              aria-label="Previous experiences"
-              disabled={!canPrev}
-              onClick={() => move(-1)}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="tour-icon"
-              aria-label="Next experiences"
-              disabled={!canNext}
-              onClick={() => move(1)}
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          <CarouselControls
+            label="experiences"
+            controls={controls}
+            canPrev={canPrev}
+            canNext={canNext}
+            move={move}
+          />
         )}
       </div>
       <div
         ref={track}
         className="experience-carousel-track"
+        data-carousel="experiences"
         tabIndex={0}
         role="region"
         aria-labelledby={heading}
@@ -132,6 +127,7 @@ export function ExperienceCarousel({ items }: { items: ExperienceCopy[] }) {
             href={`/experiences/${item.slug}`}
             prefetch={false}
             className="experience-card"
+            data-restore-id={item.slug}
           >
             <span className="experience-card-photo">
               <Photo

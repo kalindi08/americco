@@ -1,5 +1,13 @@
 # Project status
 
+## 29 December 2026 · Arabic preloader greeting
+
+VERIFIED locally. The introduction now shows six greetings with unchanged total duration. [Evidence](handoffs/cursor.md#arabic-preloader-greeting).
+
+## 29 December 2026 · Back navigation and morphing carousel arrows
+
+VERIFIED locally at port 3104. Returning to a package or destination preserves the selected card, filters, pagination, sorting and carousel position. Homepage controls are unchanged. Physical Android hardware remains untested. [Evidence](handoffs/cursor.md#back-navigation-and-morphing-carousel-arrows).
+
 ## 29 December 2026 · Footer payment logos
 
 CP8-01 through CP8-06 · VERIFIED on the public site. Five colour marks replace the six previous footer icons. Wallets removed. [Evidence](handoffs/cursor.md#footer-payment-logos).

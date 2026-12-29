@@ -1,5 +1,13 @@
 # Americco Holidays — Implementation Roadmap and Task Tracker
 
+## 29 December 2026 · Arabic preloader greeting
+
+WEB-02 · VERIFIED locally. Arabic now appears in the first-visit introduction. [Evidence](handoffs/cursor.md#arabic-preloader-greeting).
+
+## 29 December 2026 · Back navigation and morphing carousel arrows
+
+UX-05 · VERIFIED locally. The shared interior Back button and Motion carousel controls passed desktop and emulated mobile tests, including nested history and safe fallbacks. [Evidence](handoffs/cursor.md#back-navigation-and-morphing-carousel-arrows).
+
 ## 29 December 2026 · Footer payment logos
 
 CP8-01 through CP8-06 · VERIFIED on desktop and emulated mobile. The footer uses the five owner-confirmed payment options. [Evidence](handoffs/cursor.md#footer-payment-logos).
