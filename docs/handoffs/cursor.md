@@ -4,6 +4,16 @@ Cursor writes this file. `docs/handoffs/codex.md` is an archive. Follow the rule
 
 ## Active work
 
+### Public catalogue and sales enquiries
+
+29 December 2026 · WEB-03, WEB-04, GEO-01, LEAD-01 and DISC-05. The owner authorised release and selected the sales account. Deployed 741ab82 from main after a database backup. The previous release showed six examples because the additional catalogue and group tours depended on a workstation file. Production now uses a versioned display extract. Raw research rows, private override paths and supplier notes stay outside the release.
+
+VERIFIED locally with a production web image against the development API. Chrome at 1440, 390 and 320 checked the three itineraries, 31 days, adult and child rates, enquiry selection and byte-identical brochure downloads. A synthetic local enquiry returned a reference. Web lint, types, formatting, 147 unit tests, contract generation check, backend Ruff, mypy and 216 backend tests passed. Five integration tests excluded. Separate Phase 9.2 edits in the development checkout were excluded from the deployed build.
+
+VERIFIED on https://americcoholidays.com with desktop Chrome and emulated 390px Chrome. All three itineraries and matching downloads passed. Confirmed 209 holidays, eight pilgrimage packages, Jerusalem, contact steps and staff sign-in guard. Sitemap contains 209 distinct holiday paths. Deployment checks passed including the www redirect and /foundation 404. Intake enabled, partner disabled and retention running with zero restarts at check time. Locally verified 209 distinct covers and 381 working assets. Screenshots under docs/audit/release-live-* are excluded from Git.
+
+First sign-in requires authenticator enrolment. Sales staff must check /admin/enquiries manually. No production test enquiry, customer data inspection, outbound email, partner access, reservation or payment. Confirm operating dates, inclusions and prices individually. The automatic expiry interval has not elapsed in production.
+
 ### Americco pilgrimage brochures
 
 29 December 2026 · WEB-03, WEB-04, GEO-01, LEAD-01 · VERIFIED locally at http://127.0.0.1:3100/packages/pilgrimage. Owner itineraries in apps/web/features/catalog/owner-tours.ts feed the existing private catalogue preview. No database, partner, booking or deployment changes. Keep the published catalogue separate until public release is authorized. Five-page brochure copies are in apps/web/content/itineraries. Removed local file launch links and metadata, preserving all page text. The brochures retain their printed business contact details. No change to site contact channels.

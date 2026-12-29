@@ -1,5 +1,9 @@
 # Client and product requirement inventory
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+The owner authorised the public itinerary release, enquiry intake and the initial sales account. The three operator brochures include adult and child rates. Confirm dates and prices by quote. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Owner supplied Baitul Muqaddas Ziyarat, Holy Land Pilgrimage and Holy Land with Petra PDFs for website integration. Keep the two 10-day tours and the 11-day route distinct, including their different rates and inclusions. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

@@ -1,5 +1,9 @@
 # Production checklist
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+Release 741ab82 passed deployment checks after backup. Confirm sales authenticator enrolment on first use. Monitor the retention service and the staff inbox. No public newsletter, automated notifications, reservation or payment processing. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Confirm brochure terms, internal business contacts printed in PDFs, cover photo rights, operation and pricing before public release. No public upload or deployment performed. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

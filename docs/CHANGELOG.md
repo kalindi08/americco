@@ -1,5 +1,9 @@
 # Changelog
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+Released 200 comparison itineraries and three Americco group tours alongside six existing holidays. Enabled staff enquiry intake with an hourly expiry check. Extended deployment checks for pilgrimage pages and brochures. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Integrated three owner pilgrimage tours, supplied cover photographs, day schedules, programme highlights, group terms, country filters and PDF downloads in the private preview. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

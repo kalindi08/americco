@@ -1,5 +1,9 @@
 # Americco Holidays — Persistent Project Memory
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+Production uses a fixed display extract with AMERICCO_CATALOGUE=approved. Keep private local overrides blocked. Sales requests use the authenticated inbox. The sample flight provider is independent of the disabled partner adapter. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Americco brochure rates have no validity window. Preserve them as on-request group rates, distinct from market references and confirmed inventory. The 48-person basis applies to Baitul only. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

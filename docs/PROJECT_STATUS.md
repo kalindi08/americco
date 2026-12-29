@@ -1,5 +1,9 @@
 # Project status
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+VERIFIED on the public site at 741ab82. The holiday directory shows 209 trips and the pilgrimage collection includes all three Americco brochures. Enquiries go to the staff inbox. Online purchase and live fares remain unavailable. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Three owner tours added to the local preview with 31 itinerary days, adult and under-12 INR rates, downloads and enquiry links. Verified in desktop and emulated phone Chrome. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

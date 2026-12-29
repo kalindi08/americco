@@ -1,5 +1,9 @@
 # Project handoff
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+Production is running release 741ab82. Use /staff/login for first-time authenticator setup and /admin/enquiries to handle requests. There are no automatic email alerts. Keep private catalogue exports off the server. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Open /packages/pilgrimage on port 3100. The first three cards use owner brochures. Website booking remains off. The dated price references for research packages are separate. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

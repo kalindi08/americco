@@ -1,5 +1,9 @@
 # Americco Holidays — Implementation Roadmap and Task Tracker
 
+## 29 December 2026 · Public catalogue and sales enquiries
+
+WEB-03, WEB-04, GEO-01 and LEAD-01 · Public catalogue and enquiry access VERIFIED. DISC-05 · Consent and expiry implemented. First user authenticator setup and end-to-end production inbox use remain untested. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 WEB-03, WEB-04, GEO-01 and LEAD-01 · VERIFIED locally for three owner pilgrimage tours. Broader launch gates remain unchanged. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
