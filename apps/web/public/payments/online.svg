@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 36" width="154" height="36">
+  <path fill="#ef6532" d="M20 1 37 9v3H3V9z"/>
+  <circle cx="20" cy="8" r="2.4" fill="#fff0ac"/>
+  <path stroke="#6637ac" stroke-width="5" d="M9 14v12m11-12v12m11-12v12"/>
+  <path fill="#48268b" d="M5 27h30v3h2v3H3v-3h2z"/>
+  <text x="44" y="24.5" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#4c2d86">Net banking</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 36" width="154" height="36">
+  <path fill="#007cc3" d="M1 16a9 9 0 0 1 9-9h10V2l12 8-12 8v-5H10a9 9 0 0 0-9 6z"/>
+  <path fill="#f47226" d="M32 20a9 9 0 0 1-9 9H13v5L1 26l12-8v5h10a9 9 0 0 0 9-6z"/>
+  <text x="38" y="24.5" font-family="Arial,sans-serif" font-size="17.5" font-weight="700" fill="#104c82">Bank transfer</text>
+</svg>
