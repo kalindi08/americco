@@ -46,7 +46,7 @@ External or publication dependencies that the storefront cannot finish locally. 
 | INT-WHATSAPP | WhatsApp Business | BLOCKED | Verified WhatsApp number and authorized mark | WhatsApp shows alternatives. Official artwork unused |
 | INT-SOCIAL | Social profiles | BLOCKED | Verified Americco profiles | Footer socials stay hidden |
 | INT-AFFIL | Affiliations and recognition logos | BLOCKED | Verified Americco memberships and authorized logo use | Five owner-confirmed names appear in text. Obtain permission before displaying association artwork |
-| INT-PAYMARKS | FastMyTrip payment marks | BLOCKED | Verified parent payment methods | Six broad categories shown with original icons. Confirm brand and market coverage before using network marks |
+| INT-PAYMARKS | FastMyTrip payment marks | BLOCKED | Verified parent payment methods | Five confirmed options including UPI are displayed. Confirm individual card networks and market coverage before adding further marks. |
 | INT-OFFSITE | Off-site backups and monitoring | NOT STARTED | Provider choice and alert owners | Daily same-disk dumps only. No uptime monitor |
 | INT-DNS-MAIL | DNS and mail preservation | PARTIAL | Owner approval before any further DNS change | Apex and `www` serve the preview. Mail records were preserved at cutover |
 

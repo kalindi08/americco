@@ -1,5 +1,9 @@
 # Changelog
 
+## 29 December 2026 · Footer payment logos
+
+Removed wallets from the footer. Added the UPI logo and original colour marks for credit cards, debit cards, net banking and bank transfer. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 Released 200 comparison itineraries and three Americco group tours alongside six existing holidays. Enabled staff enquiry intake with an hourly expiry check. Extended deployment checks for pilgrimage pages and brochures. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

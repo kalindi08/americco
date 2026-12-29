@@ -1,5 +1,9 @@
 # Project handoff
 
+## 29 December 2026 · Footer payment logos
+
+Live release 1021d87 contains only the footer payment update on top of 741ab82. Separate motion and navigation work remains outside this release. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 Production is running release 741ab82. Use /staff/login for first-time authenticator setup and /admin/enquiries to handle requests. There are no automatic email alerts. Keep private catalogue exports off the server. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

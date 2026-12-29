@@ -286,7 +286,7 @@ Source: [PHASE_1_TO_8_VERIFICATION.md](PHASE_1_TO_8_VERIFICATION.md). PASS is re
 | CP7-05 | dock | VERIFIED | CLIENT-P1-8 | Recognition dock clearance. |
 | CP7-06 | production | VERIFIED | CLIENT-P1-8 | Owner-approved labelled examples remain visible in local production mode. Replace before launch. |
 | CP7-07 | dock | BLOCKED | CLIENT-P1-8 | Verified affiliation logos. |
-| CP8-01 | dock | VERIFIED | CLIENT-P1-8 | Six payment categories use original icons. |
+| CP8-01 | dock | VERIFIED | CLIENT-P1-8 | Five confirmed options use local colour artwork including the UPI logo. Wallets removed. |
 | CP8-02 | dock | VERIFIED | CLIENT-P1-8 | No Visa, PayPal or RuPay claim. |
 | CP8-03 | dock | VERIFIED | CLIENT-P1-8 | Payment row moves opposite the recognition row. |
 | CP8-04 | dock | VERIFIED | CLIENT-P1-8 | Chrome hover, focus, resume and reduced motion passed. |

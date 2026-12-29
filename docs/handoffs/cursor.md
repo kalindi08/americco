@@ -4,6 +4,14 @@ Cursor writes this file. `docs/handoffs/codex.md` is an archive. Follow the rule
 
 ## Active work
 
+### Footer payment logos
+
+29 December 2026 · CP8-01 through CP8-06. The owner removed wallets and confirmed credit cards, debit cards, UPI, net banking and bank transfer. Four original colour marks and the [NPCI UPI artwork](https://commons.wikimedia.org/wiki/File:UPI-Logo-vector.svg) load from /payments. No new card network, market or checkout claims.
+
+VERIFIED on the production build and public site in desktop Chrome at 1440px and emulated mobile at 390px. All five SVGs decoded and had one accessible label each. Scrolling moved right and stopped with reduced motion. Evidence in docs/audit/footer-{before,after,live}-*.png. Payment Playwright test, focused lint, types, build and 150 source unit tests passed. Exclude **/.next/** when testing with a previous standalone build present. The unfiltered command also discovered three failing generated test suites.
+
+Deployed only the payment change in 1021d87 from 741ab82 after backup. Main contains it through merge 3f55e2b. Separate motion and navigation changes were excluded from this deployment.
+
 ### Public catalogue and sales enquiries
 
 29 December 2026 · WEB-03, WEB-04, GEO-01, LEAD-01 and DISC-05. The owner authorised release and selected the sales account. Deployed 741ab82 from main after a database backup. The previous release showed six examples because the additional catalogue and group tours depended on a workstation file. Production now uses a versioned display extract. Raw research rows, private override paths and supplier notes stay outside the release.

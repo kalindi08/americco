@@ -1,5 +1,9 @@
 # Bug tracker
 
+## 29 December 2026 · Footer payment logos
+
+Resolved the outdated payment row. Verified five readable marks and no wallet entry on the public footer. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 Resolved the production mismatch where only six sample holidays appeared and three owner tours returned 404. Verified the public directory, pilgrimage pages, Jerusalem, enquiry steps and brochure downloads. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

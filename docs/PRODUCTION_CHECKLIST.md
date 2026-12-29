@@ -1,5 +1,9 @@
 # Production checklist
 
+## 29 December 2026 · Footer payment logos
+
+VERIFIED on release 1021d87. Five payment images load, wallet is absent, reduced motion works and the public routes passed deployment checks. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 Release 741ab82 passed deployment checks after backup. Confirm sales authenticator enrolment on first use. Monitor the retention service and the staff inbox. No public newsletter, automated notifications, reservation or payment processing. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

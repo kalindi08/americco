@@ -1,5 +1,9 @@
 # Americco Holidays — Implementation Roadmap and Task Tracker
 
+## 29 December 2026 · Footer payment logos
+
+CP8-01 through CP8-06 · VERIFIED on desktop and emulated mobile. The footer uses the five owner-confirmed payment options. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 WEB-03, WEB-04, GEO-01 and LEAD-01 · Public catalogue and enquiry access VERIFIED. DISC-05 · Consent and expiry implemented. First user authenticator setup and end-to-end production inbox use remain untested. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

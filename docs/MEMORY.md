@@ -1,5 +1,9 @@
 # Americco Holidays — Persistent Project Memory
 
+## 29 December 2026 · Footer payment logos
+
+Owner confirmation covers five footer options. Wallets were removed. Use local colour SVGs and keep channel-specific availability separate. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 Production uses a fixed display extract with AMERICCO_CATALOGUE=approved. Keep private local overrides blocked. Sales requests use the authenticated inbox. The sample flight provider is independent of the disabled partner adapter. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).

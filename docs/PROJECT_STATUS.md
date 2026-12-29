@@ -1,5 +1,9 @@
 # Project status
 
+## 29 December 2026 · Footer payment logos
+
+CP8-01 through CP8-06 · VERIFIED on the public site. Five colour marks replace the six previous footer icons. Wallets removed. [Evidence](handoffs/cursor.md#footer-payment-logos).
+
 ## 29 December 2026 · Public catalogue and sales enquiries
 
 VERIFIED on the public site at 741ab82. The holiday directory shows 209 trips and the pilgrimage collection includes all three Americco brochures. Enquiries go to the staff inbox. Online purchase and live fares remain unavailable. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
