@@ -154,6 +154,9 @@
 .staff-form :is(input, select, textarea) {
   min-width: 0;
   max-width: 100%;
+  transition:
+    border-color 200ms var(--ease),
+    box-shadow 200ms var(--ease);
 }
 .staff-form :is(input, select, textarea):focus-visible {
   outline: 2px solid var(--focus);

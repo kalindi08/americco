@@ -16,7 +16,11 @@ export default function FadeContent({
   trigger?: "scroll" | "mount";
 }) {
   return (
-    <div className={["fade-content", className].filter(Boolean).join(" ")}>
+    <div
+      className={["fade-content", "motion-fade-in", "is-in", className]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {children}
     </div>
   );

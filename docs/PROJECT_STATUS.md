@@ -4,6 +4,10 @@
 
 VERIFIED on the public site at 741ab82. The holiday directory shows 209 trips and the pilgrimage collection includes all three Americco brochures. Enquiries go to the staff inbox. Online purchase and live fares remain unavailable. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+CLIENT-P9-2 is IMPLEMENTED locally. Chrome checked menus, reverse exits, cards, flights, itinerary, reduced motion and overflow 56/56. Owner review remains open. [Report](PHASE_9_2_MOTION.md). Phase 9.3 was not started.
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Three owner tours added to the local preview with 31 itinerary days, adult and under-12 INR rates, downloads and enquiry links. Verified in desktop and emulated phone Chrome. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
@@ -34,11 +38,11 @@ Implemented nine approved responsive views and both footer edits locally. Verifi
 
 **26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished research drafts and a fail-closed partner adapter on local `main`. See [session evidence](handoffs/cursor.md#active-work).
 
-**Last updated:** 28 December 2026<br>
-**Current development phase:** Local REVIEW after the unpublished catalogue expansion and public FastMyTrip discovery. Client Phase 9.2 is not started.<br>
+**Last updated:** 29 December 2026<br>
+**Current development phase:** Local REVIEW after Client Phase 9.2 motion polish. CLIENT-P9-2 is IMPLEMENTED locally. Phase 9.3 is not started.<br>
 **Worktree:** `C:\Projects\americco` on `main`<br>
-**Latest relevant commit:** `9120313`, matching `origin/main`. Storefront, catalogue and FastMyTrip changes are uncommitted.<br>
-**Primary checkout:** `C:\Projects\americco` remains `main` `9120313`.
+**Latest relevant commit:** `d7f35d0`, matching `origin/main`. Phase 9.2 motion changes are uncommitted.<br>
+**Primary checkout:** `C:\Projects\americco` remains `main` `d7f35d0`.
 
 This file is the live snapshot. Task IDs live in [TASKS.md](TASKS.md). The requirement inventory lives in [CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md).
 
@@ -67,9 +71,9 @@ Phase 1–8 62/74 = 83.8% and Phase 9.1 31/38 = 81.6% are historical report figu
 
 ## Deployment status
 
-- Live site: [https://americcoholidays.com](https://americcoholidays.com) serves `bc45e66` as a noindex preview. This pass did not re-deploy.
-- Local Compose project `americco-local` uses web `127.0.0.1:3200` and API `127.0.0.1:8100`. Local `main` is `9120313` with uncommitted storefront, catalogue and FastMyTrip work.
-- Production enquiries stay off. FastMyTrip stays mock or disabled. Live handoff is off.
+- Live site: [https://americcoholidays.com](https://americcoholidays.com) serves the public catalogue release `741ab82`. This Phase 9.2 pass did not re-deploy.
+- Local Compose project `americco-local` uses web `127.0.0.1:3200` and API `127.0.0.1:8100`. Local `main` is `d7f35d0` with uncommitted Phase 9.2 motion work.
+- FastMyTrip stays mock or disabled. Live handoff is off.
 - No commit, push or deploy is authorized from this tracking pass.
 
 ## Dock follow-up on 27 December
@@ -100,6 +104,7 @@ Local code exists. Owner review is still open. These items are IMPLEMENTED, not 
 - M1-REV Milestone 1
 - CLIENT-P1-8 and CLIENT-P8-5
 - CLIENT-P9-1
+- CLIENT-P9-2
 - DOCK-REDESIGN
 - M3-UI compact homepage search
 - Unpublished catalogue with 200 research drafts, Alembic `0016`, staff preview
@@ -114,7 +119,8 @@ Local code exists. Owner review is still open. These items are IMPLEMENTED, not 
 - FastMyTrip handoff, booking review and redirect
 - Analytics, hosted CI, monitoring, off-site backups and restore drill
 - Legacy redirects, staging UAT and owner handover
-- Client Phases 9.2–9.10
+- Client Phases 9.3–9.10
+- CLIENT-P9-2 owner review, physical devices, Firefox and WebKit
 - Flight URL write-back, traveller-dialog honesty, secondary nav alignment and directory loading headings
 
 ## Blocked
@@ -148,6 +154,6 @@ Recommended next work, in order:
 
 1. Owner review of the local 3200 stack, including the unpublished catalogue pilot and FastMyTrip discovery.
 2. Owner content, licence review and FastMyTrip contract decisions that unblock publication.
-3. Client Phase 9.2 motion polish, if the owner authorizes it. Do not start the remaining catalogue bulk set without a new assignment.
+3. Owner review of Client Phase 9.2 motion polish. Do not start Phase 9.3 or the remaining catalogue bulk set without a new assignment.
 
-Client Phase 9.2 was not started.
+Client Phase 9.2 is IMPLEMENTED locally. Phase 9.3 was not started.

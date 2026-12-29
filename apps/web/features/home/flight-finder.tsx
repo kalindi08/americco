@@ -351,7 +351,7 @@ export function FlightFinder({
               ? askDescription
               : "This is a planning preview. Fares and seats aren’t shown, and nothing has been booked."
           }
-          onDismiss={dismiss}
+          onDismiss={close}
           onRestore={restore}
         >
           {ask ? (

@@ -271,7 +271,7 @@
   bottom: 0;
   translate: -50% 0;
   border-color: var(--sea);
-  transition: rotate 0.25s;
+  transition: rotate 240ms var(--ease);
 }
 .air-route[data-reverse="true"] .swap {
   rotate: 180deg;

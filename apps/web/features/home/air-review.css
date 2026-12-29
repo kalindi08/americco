@@ -240,12 +240,19 @@
     text-decoration: underline;
   }
 }
-.air-review:has([data-leaving="true"]) {
+.air-review:has([data-leaving="true"]),
+.review-dialog.air-review[data-state="closed"] {
+  animation: none;
   opacity: 0;
   transform: translateY(24px);
   transition:
-    opacity 0.24s,
-    transform 0.24s;
+    opacity 0.36s,
+    transform 0.36s;
+}
+@media (max-width: 640px) {
+  .review-dialog.air-review[data-state="closed"] {
+    transform: translateY(28px);
+  }
 }
 .dialog-shade:has(+ .air-review [data-leaving="true"]) {
   opacity: 0;

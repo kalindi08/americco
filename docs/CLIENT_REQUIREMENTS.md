@@ -4,6 +4,10 @@
 
 The owner authorised the public itinerary release, enquiry intake and the initial sales account. The three operator brochures include adult and child rates. Confirm dates and prices by quote. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+CLIENT-P9-2 is IMPLEMENTED locally. Office country selection now reveals the panel. Owner review remains open. [Report](PHASE_9_2_MOTION.md). Phase 9.3 was not started.
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Owner supplied Baitul Muqaddas Ziyarat, Holy Land Pilgrimage and Holy Land with Petra PDFs for website integration. Keep the two 10-day tours and the 11-day route distinct, including their different rates and inclusions. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
@@ -24,9 +28,9 @@ The owner supplied 18 desktop and phone references. The authorized changes cover
 
 **26 December 2026 · Catalogue pilot and FastMyTrip discovery.** See [session evidence](handoffs/cursor.md#active-work).
 
-**Last updated:** 27 December 2026<br>
-**Checkout:** `C:\Projects\americco` on `main` `9120313`<br>
-**Live site:** `bc45e66`
+**Last updated:** 29 December 2026<br>
+**Checkout:** `C:\Projects\americco` on `main` `d7f35d0`<br>
+**Live site:** `741ab82`
 
 This file is the requirement inventory. [TASKS.md](TASKS.md) remains the engineering backlog and ID registry. Missing client facts stay in [reports/client-requirements.md](reports/client-requirements.md). Do not treat this inventory as launch approval.
 
@@ -60,7 +64,9 @@ Counted from the 256 inventory rows below on 28 December 2026. One row is NOT AP
 | Inner pages | 17 | 23 | 73.9% |
 | Deferred growth | 0 | 9 | 0.0% |
 
-Status counts: VERIFIED 126, PARTIAL 57, BLOCKED 26, NOT STARTED 26, IMPLEMENTED 13, DEFERRED 7, NOT APPLICABLE 1.
+Status counts: VERIFIED 126, PARTIAL 57, BLOCKED 26, NOT STARTED 25, IMPLEMENTED 14, DEFERRED 7, NOT APPLICABLE 1.
+
+Future client items recorded separately and excluded from the 255-row inventory: Visa services, Attestation, Group and fixed departures, Offers and carousel, Slot booking, FastMyTrip live integration.
 
 These figures do not reuse the Phase 1–8 figure of 62/74 = 83.8% or the Phase 9.1 figure of 31/38 = 81.6%, because those reports excluded BLOCKED items.
 
@@ -359,11 +365,11 @@ Source: [PHASE_9_1_UI_AUDIT.md](PHASE_9_1_UI_AUDIT.md).
 
 ## 10. Client Phases 9.2–9.10
 
-These phases were defined in the 9.1 audit and have not started.
+These phases were defined in the 9.1 audit. CLIENT-P9-2 is IMPLEMENTED locally. Phases 9.3–9.10 have not started.
 
 | ID | Module | Status | TASKS | Requirement |
 | --- | --- | --- | --- | --- |
-| CLIENT-P9-2 | inner | NOT STARTED | CLIENT-P9-2 | Motion polish. Office map selection is functional, not animated. |
+| CLIENT-P9-2 | inner | IMPLEMENTED | CLIENT-P9-2 | Motion polish. Office country selection reveals the panel. Owner review open. |
 | CLIENT-P9-3 | inner | NOT STARTED | CLIENT-P9-3 | Scroll performance. |
 | CLIENT-P9-4 | inner | NOT STARTED | CLIENT-P9-4 | Skeleton system. |
 | CLIENT-P9-5 | destinations | NOT STARTED | CLIENT-P9-5 | Destination photographs, verified guides, office addresses and company history. |
@@ -382,6 +388,19 @@ These phases were defined in the 9.1 audit and have not started.
 | REQ-FOOTER-GAP | dock | VERIFIED | CLIENT-P1-8 | Navy footer meets the viewport bottom. Local footer checks passed. |
 | REQ-FLAGS | destinations | VERIFIED | GEO-01 | FastMyTrip branch countries show local SVG flags. |
 | REQ-HOME-DOCK | homepage | VERIFIED | WEB-02, DOCK-REDESIGN | Homepage dock stays hidden over search and marquees, then appears after Featured destinations. |
+
+## 12. Future client items recorded only
+
+These items are outside the 255-row inventory. They were recorded during Phase 9.2 and were not implemented.
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| Visa services | NOT STARTED | Later assignment. |
+| Attestation | NOT STARTED | Later assignment. |
+| Group and fixed departures | NOT STARTED | Later assignment. |
+| Offers and carousel | NOT STARTED | Later assignment. |
+| Slot booking | NOT STARTED | Later assignment. |
+| FastMyTrip live integration | BLOCKED | Live handoff stays blocked. |
 
 ## Missing client information
 

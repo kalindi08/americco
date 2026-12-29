@@ -4,6 +4,7 @@ import { RouteLoading } from "@/features/catalog/route-loading";
 import { TravelDockHost } from "@/features/dock/host";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import "@/features/motion/motion.css";
 
 export const metadata: Metadata = {
   title: "Preview | Americco Holidays",

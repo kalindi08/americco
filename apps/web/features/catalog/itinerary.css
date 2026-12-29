@@ -140,7 +140,7 @@
   position: absolute;
   right: 0.85rem;
   top: 1.45rem;
-  transition: transform 0.25s;
+  transition: transform 320ms var(--ease);
   color: #005e60;
   width: 21px;
 }

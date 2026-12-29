@@ -1,0 +1,211 @@
+:root {
+  --motion-press: 150ms;
+  --motion-focus: 200ms;
+  --motion-check: 220ms;
+  --motion-counter: 250ms;
+  --motion-icon: 240ms;
+  --motion-accordion: 320ms;
+  --motion-tab: 300ms;
+  --motion-modal: 340ms;
+  --motion-sheet: 360ms;
+  --motion-section: 450ms;
+  --motion-image: 500ms;
+}
+
+.motion-fade-in,
+.motion-fade-up,
+.motion-stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+.motion-button,
+.motion-icon {
+  transition:
+    transform var(--motion-press) var(--ease),
+    background-color var(--motion-press) var(--ease),
+    color var(--motion-press) var(--ease),
+    box-shadow var(--motion-press) var(--ease);
+}
+
+.motion-counter {
+  display: inline-block;
+}
+
+.motion-accordion,
+.motion-tabs,
+.motion-image,
+.motion-modal,
+.motion-sheet {
+  opacity: 1;
+}
+.motion-accordion[data-open="false"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-fade-in.is-in {
+    animation: motion-fade var(--motion-section) var(--ease);
+  }
+  .motion-fade-up.is-in {
+    animation: motion-up var(--motion-section) var(--ease);
+  }
+  .motion-stagger.is-in > * {
+    animation: motion-up var(--motion-section) var(--ease) backwards;
+  }
+  .motion-stagger.is-in > *:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .motion-stagger.is-in > *:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  .motion-stagger.is-in > *:nth-child(4) {
+    animation-delay: 165ms;
+  }
+  .motion-stagger.is-in > *:nth-child(5) {
+    animation-delay: 220ms;
+  }
+  .motion-stagger.is-in > *:nth-child(6) {
+    animation-delay: 275ms;
+  }
+  .motion-stagger.is-in > *:nth-child(n + 7) {
+    animation-delay: 330ms;
+  }
+  .motion-button:active,
+  .motion-icon:active {
+    transform: scale(0.98);
+  }
+  .motion-flip:hover,
+  .motion-flip:focus-visible {
+    transform: translateY(-2px);
+  }
+  .motion-counter {
+    animation: motion-count var(--motion-counter) var(--ease);
+  }
+  .motion-accordion.is-open {
+    animation: motion-up var(--motion-accordion) var(--ease);
+  }
+  .motion-image img,
+  .motion-image picture {
+    transition: transform var(--motion-image) var(--ease);
+  }
+  .review-dialog[data-state="closed"] {
+    animation: motion-modal-out 280ms var(--ease) forwards;
+  }
+  .dialog-shade[data-state="closed"] {
+    animation: motion-shade-out 280ms var(--ease) forwards;
+  }
+  .menu-drawer[data-state="closed"] {
+    animation: motion-drawer-out var(--motion-sheet) var(--ease) forwards;
+  }
+  .air-review[data-state="closed"],
+  .dock-dialog[data-state="closed"],
+  .review-dialog:has(.counters)[data-state="closed"] {
+    animation: motion-sheet-out var(--motion-sheet) var(--ease) forwards;
+  }
+  .page-menu[open] nav {
+    animation: motion-menu-in 280ms var(--ease);
+  }
+  .page-menu[data-leaving="true"] nav {
+    animation: motion-menu-out 220ms var(--ease) forwards;
+  }
+  .page-nav a:after {
+    transition:
+      transform var(--motion-tab) var(--ease),
+      opacity var(--motion-tab) var(--ease);
+  }
+  .breadcrumb a {
+    transition: color var(--motion-focus) var(--ease);
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .air-review[data-state="closed"] {
+    animation: motion-sheet-down var(--motion-sheet) var(--ease) forwards;
+  }
+}
+@media (max-width: 991px) and (prefers-reduced-motion: no-preference) {
+  .dock-dialog[data-state="closed"] {
+    animation: motion-sheet-down var(--motion-sheet) var(--ease) forwards;
+  }
+}
+
+@keyframes motion-fade {
+  from {
+    opacity: 0.01;
+  }
+}
+@keyframes motion-up {
+  from {
+    opacity: 0.01;
+    transform: translateY(10px);
+  }
+}
+@keyframes motion-count {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+}
+@keyframes motion-modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes motion-shade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes motion-sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes motion-sheet-down {
+  to {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes motion-drawer-out {
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+@keyframes motion-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes motion-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.route-loading {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 90;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sun);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-fade-in,
+  .motion-fade-up,
+  .motion-stagger > *,
+  .motion-counter,
+  .page-menu nav {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}

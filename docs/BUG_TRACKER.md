@@ -4,6 +4,10 @@
 
 Resolved the production mismatch where only six sample holidays appeared and three owner tours returned 404. Verified the public directory, pilgrimage pages, Jerusalem, enquiry steps and brochure downloads. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+Resolved locally. Full-page route skeletons, missing reverse dialog exits, instant interior menus, stripped catalogue card motion, permanent LogoLoop `will-change`, unanimated office selection, and an interior stylesheet that overrode the shared menu and office-panel animations. [Report](PHASE_9_2_MOTION.md). Physical-device QA remains open.
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Verified that both Holy Land PDF copies omit local-file links and preserve the source text. Confirm the Baitul Giza stop before including it in the daily programme. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

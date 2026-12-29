@@ -4,6 +4,10 @@
 
 Manual sales intake is enabled. Automated notifications, marketing subscriptions, live fares, booking and payment remain unavailable. FastMyTrip is disabled in production. Labelled sample flights run independently. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+No integration was enabled. FastMyTrip live handoff stays blocked. [Report](PHASE_9_2_MOTION.md).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Brochure content uses the private catalogue on port 3100. Public release, live inventory, final prices and online reservations remain separate. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).

@@ -44,6 +44,9 @@
   height: 100%;
   object-fit: cover;
 }
+.place-card .place-link {
+  transition: transform 150ms var(--ease);
+}
 .place-text {
   display: grid;
   align-content: start;
@@ -830,6 +833,9 @@ html:has(.lightbox) {
 .office-branch-land path.is-selected {
   fill: var(--sun);
 }
+.office-panel.motion-fade-up.is-in {
+  transform-origin: top center;
+}
 .catalog-page .office-pin:focus-visible {
   outline: none;
 }
@@ -970,7 +976,28 @@ html:has(.lightbox) {
     transition: transform 180ms var(--ease);
   }
   .catalog-page .place-link:is(:hover, :focus-visible) .place-name svg {
-    transform: translateX(3px);
+    transform: translateX(4px);
+  }
+  .place-photo :is(picture, img) {
+    transition: transform 500ms var(--ease);
+  }
+  .place-card[data-photo]
+    .place-link:is(:hover, :focus-visible)
+    .place-photo
+    img {
+    transform: scale(1.05);
+  }
+  .place-card .place-link:active {
+    transform: scale(0.98);
+  }
+  .office-pin .office-marker,
+  .office-branch-land path,
+  .office-country {
+    transition:
+      fill 220ms var(--ease),
+      color 200ms var(--ease),
+      border-color 200ms var(--ease),
+      padding 200ms var(--ease);
   }
 }
 

@@ -140,16 +140,19 @@ export const LogoLoop = memo(function LogoLoop({
         return;
       }
       const rate = hovered && pauseOnHover ? hoverSpeed / speed : 1;
-      if (
-        !visible ||
-        document.hidden ||
-        root.matches(":focus-within") ||
-        !rate
-      ) {
-        loop.pause();
-      } else {
+      const moving =
+        !motion.matches &&
+        visible &&
+        !document.hidden &&
+        !root.matches(":focus-within") &&
+        !!rate;
+      if (moving) {
         loop.playbackRate = rate;
         loop.play();
+        root.setAttribute("data-moving", "");
+      } else {
+        loop.pause();
+        root.removeAttribute("data-moving");
       }
     };
     const enter = (event: PointerEvent) => {
@@ -174,6 +177,7 @@ export const LogoLoop = memo(function LogoLoop({
     sync();
     return () => {
       offsetRef.current = (Number(loop.currentTime) % duration) / duration;
+      root.removeAttribute("data-moving");
       loop.cancel();
       observer.disconnect();
       root.removeEventListener("pointerenter", enter);

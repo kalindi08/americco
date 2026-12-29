@@ -1,0 +1,34 @@
+---
+description: Efficient implementation and terminal usage
+alwaysApply: true
+---
+
+# Execution Rules
+
+- Prioritise implementation over planning.
+- Inspect only files directly relevant to the requested task.
+- Do not repeatedly scan the entire repository.
+- Read existing documentation only when relevant.
+- Avoid unnecessary terminal commands.
+- Prefer native file-reading and editing tools.
+- Never repeat successful commands without a reason.
+- Do not reinstall existing dependencies.
+- Do not repeatedly restart development servers.
+- Reuse running development servers where practical.
+- Avoid unrelated refactoring and code cleanup.
+- Do not introduce unnecessary abstractions.
+- Prefer existing components and dependencies.
+- Run targeted validation for changed functionality.
+- Reserve full production builds and comprehensive test
+  suites for major changes or dedicated QA phases.
+- Do not update multiple documentation files after
+  every minor UI change.
+- Update PROJECT_STATUS.md and TASKS.md briefly when needed.
+- Do not use the unslop or unaislop skill.
+- Do not modify unrelated components.
+- Do not commit, push or deploy without approval.
+- Continue independently unless genuinely blocked.
+- Keep completion reports concise.
+
+Use terminal commands when necessary to implement,
+diagnose or verify the requested changes.

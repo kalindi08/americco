@@ -97,6 +97,11 @@
   height: 2px;
   background: currentColor;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-nav a:after {
+    transition: transform 300ms var(--ease);
+  }
+}
 .header-actions {
   gap: clamp(1rem, 2.2vw, 2rem);
 }
@@ -1259,13 +1264,38 @@ html:has(.review-dialog) {
 }
 @media (prefers-reduced-motion: no-preference) {
   .review-dialog {
-    animation: enter 0.2s var(--ease);
+    animation: enter 0.34s var(--ease);
+  }
+  .dialog-shade {
+    animation: shade-enter 0.28s var(--ease);
+  }
+  .menu-drawer {
+    animation: sheet-enter 0.36s var(--ease);
+  }
+  .review-dialog[data-state="closed"] {
+    animation: motion-modal-out 280ms var(--ease) forwards;
+  }
+  .dialog-shade[data-state="closed"] {
+    animation: motion-shade-out 280ms var(--ease) forwards;
+  }
+  .menu-drawer[data-state="closed"] {
+    animation: motion-drawer-out 360ms var(--ease) forwards;
   }
 }
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px) scale(0.985);
+  }
+}
+@keyframes sheet-enter {
+  from {
+    transform: translateX(18px);
+  }
+}
+@keyframes shade-enter {
+  from {
+    opacity: 0;
   }
 }
 /* The active destination stays in place behind its quick preview. */

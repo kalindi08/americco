@@ -3,8 +3,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { X } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePlanPress } from "./plan-action";
+import { useExit } from "@/features/motion";
 import "./trip-dialog.css";
 
 export function TripLink({
@@ -77,21 +78,27 @@ export function TripDialog({
   onDismiss: () => void;
   onRestore: () => void;
 }) {
+  const { leaving, dismiss, reset } = useExit(onDismiss);
+  useEffect(() => {
+    if (open) reset();
+  }, [open, reset]);
+  const state = leaving ? "closed" : "open";
   return (
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (!next) onDismiss();
+        if (!next) dismiss();
       }}
     >
       <Dialog.Portal>
         <div
           className="dialog-shade trip-shade"
           aria-hidden="true"
-          data-state={open ? "open" : "closed"}
+          data-state={state}
         />
         <Dialog.Content
           className="review-dialog trip-dialog"
+          data-state={state}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             onRestore();

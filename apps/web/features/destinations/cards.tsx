@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Photo, type Photograph } from "../home/photography";
 import { cardSummary, type Card } from "./model";
+import { StaggerContainer } from "@/features/motion";
 
 const cityPhotos: Record<string, Photograph> = {
   "/destinations/india/goa": "india-view-33",
@@ -21,7 +22,7 @@ export function PlaceCards({
   const Title = heading;
 
   return (
-    <ul className="place-grid">
+    <StaggerContainer as="ul" className="place-grid">
       {list.map((place) => {
         const photo = cityPhotos[place.path] ?? place.photo?.key;
         const interests = place.categories
@@ -63,6 +64,6 @@ export function PlaceCards({
           </li>
         );
       })}
-    </ul>
+    </StaggerContainer>
   );
 }

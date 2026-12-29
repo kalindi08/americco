@@ -4,6 +4,10 @@
 
 WEB-03, WEB-04, GEO-01 and LEAD-01 · Public catalogue and enquiry access VERIFIED. DISC-05 · Consent and expiry implemented. First user authenticator setup and end-to-end production inbox use remain untested. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+CLIENT-P9-2 · IMPLEMENTED locally. Shared CSS-first motion, reverse exits and slim route progress. Owner review open. [Report](PHASE_9_2_MOTION.md). Phase 9.3 was not started.
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 WEB-03, WEB-04, GEO-01 and LEAD-01 · VERIFIED locally for three owner pilgrimage tours. Broader launch gates remain unchanged. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
@@ -34,7 +38,7 @@ WEB-02, WEB-03, WEB-04, WEB-05, UX-05 and LEAD-01 · VERIFIED locally for the re
 
 **26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished 10/10/10/5 research drafts and a fail-closed FastMyTrip adapter on `main` `9120313`. See [session evidence](handoffs/cursor.md#active-work).
 
-**Version:** 1.4 | **Date:** 26 December 2026 | **Current phase:** Local REVIEW after the unpublished catalogue expansion and public FastMyTrip discovery. Client Phase 9.2 is not started. Live site remains `bc45e66`.
+**Version:** 1.4 | **Date:** 29 December 2026 | **Current phase:** Local REVIEW after Client Phase 9.2 motion polish. CLIENT-P9-2 is IMPLEMENTED locally. Phase 9.3 is not started. Live catalogue release is `741ab82`.
 
 **Source:** PRD.md, ARCHITECTURE.md, RULES.md, DESIGN.md and [CLIENT_REQUIREMENTS.md](CLIENT_REQUIREMENTS.md). Record decisions and blockers in MEMORY.md.
 
@@ -219,8 +223,8 @@ These items continue the approved client revision after the 25 December 2026 own
 | M4-ACCT       | P1       | DEFERRED                                                                           | Customer signup and chatbot wait on an explicit PRD change.                                                                                                                                                                |
 | M5-FMT        | P0       | BLOCKED                                                                            | FastMyTrip handoff waits on DISC-01. Public discovery is recorded. Sample results show an inactive Continue to FastMyTrip control. No live booking.                                                                                                                       |
 | CLIENT-P1-8   | P0       | IMPLEMENTED                                                                        | Client Phases 1–8 verified locally on 3200, including Explore by Experience. See [PHASE_1_TO_8_VERIFICATION](PHASE_1_TO_8_VERIFICATION.md). Not on `main` or the live site.                                                |
-| CLIENT-P9-1   | P0       | IMPLEMENTED                                                                        | Website-wide UI audit and premium redesign of underdeveloped public pages on 3200. Homepage identity unchanged. See [PHASE_9_1_UI_AUDIT](PHASE_9_1_UI_AUDIT.md). Not on `main` or the live site. Phase 9.2 is not started. |
-| CLIENT-P9-2   | P0       | NOT STARTED                                                                        | Motion polish. Office map selection is functional, not animated. Do not start without owner authorization.                                                                                                                 |
+| CLIENT-P9-1   | P0       | IMPLEMENTED                                                                        | Website-wide UI audit and premium redesign of underdeveloped public pages on 3200. Homepage identity unchanged. See [PHASE_9_1_UI_AUDIT](PHASE_9_1_UI_AUDIT.md). Not on `main` or the live site. |
+| CLIENT-P9-2   | P0       | IMPLEMENTED                                                                        | Motion polish implemented locally. Office panel now reveals on country selection. See [PHASE_9_2_MOTION](PHASE_9_2_MOTION.md). Owner review open. Phase 9.3 is not started. |
 | CLIENT-P9-3   | P0       | NOT STARTED                                                                        | Scroll performance.                                                                                                                                                                                                        |
 | CLIENT-P9-4   | P0       | NOT STARTED                                                                        | Skeleton system.                                                                                                                                                                                                           |
 | CLIENT-P9-5   | P0       | NOT STARTED                                                                        | Destination photographs, verified guides, office addresses and company history. Waits on client content.                                                                                                                   |
@@ -257,7 +261,7 @@ The working production checklist is [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLI
 6. DISC-01: authorized FastMyTrip documentation, service matrix and sandbox or approved URL contract.
 7. DISC-05: privacy, retention and `/privacy` before production enquiries.
 8. INF-04 leftovers: off-site backups and monitoring. INF-03 hosted checks remain unverified.
-9. CLIENT-P9-2 through CLIENT-P9-10 stay NOT STARTED until the owner authorizes the next development phase.
+9. CLIENT-P9-3 through CLIENT-P9-10 stay NOT STARTED until the owner authorizes the next development phase. CLIENT-P9-2 is IMPLEMENTED locally and awaits owner review.
 
 ## 5. Progress and acceptance log
 
@@ -310,5 +314,6 @@ The working production checklist is [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLI
 | 27 Dec 2026 | DOCK-REDESIGN / CP4 | VERIFIED (local interactions) | Confirmed Namaste India Trip reference. Chrome 19/19 tests and 30/30 pointer transitions passed. Compact Support includes Call. Physical devices and verified contacts outstanding. [Dock verification](handoffs/cursor.md#dock-follow-up). |
 | 27 Dec 2026 | WEB-02 / CP85-10 | VERIFIED (local) | Removed four marquee playback buttons. [Chrome checks](handoffs/cursor.md#marquee-controls) passed 15/15. |
 | 27 Dec 2026 | WEB-02 / UX-04 / HOME-CARDS | VERIFIED (local) | [Featured previews](handoffs/cursor.md#featured-destination-previews) on all 18 deck and grid cards. 10 Chrome checks passed. |
+| 29 Dec 2026 | CLIENT-P9-2 · motion polish | IMPLEMENTED (local) | CSS-first kit, reverse exits, slim route progress, card and form polish. Lint, typecheck, 147 source unit tests, build and Chrome checks. Owner review and physical devices open. [Report](PHASE_9_2_MOTION.md). Phase 9.3 not started. |
 
 When working on a task, add exact PR/commit/test references and update status. Never mark entire phase done because a scaffold or mock exists.

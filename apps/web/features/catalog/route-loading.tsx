@@ -2,7 +2,6 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { DetailSkeleton } from "./skeleton";
 
 function internalNavigation(target: EventTarget | null) {
   if (!(target instanceof Element)) return false;
@@ -69,8 +68,11 @@ function NavigationProgress() {
 
   if (!pending) return null;
   return (
-    <div className="route-loading">
-      <DetailSkeleton label="Loading page" />
-    </div>
+    <div
+      className="route-loading"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading page"
+    />
   );
 }

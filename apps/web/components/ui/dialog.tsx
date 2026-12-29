@@ -4,6 +4,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { motionMs, useExit } from "@/features/motion";
 
 // The CSS backdrop and :has() scroll lock keep the nonce-only style policy intact.
 export function Dialog({
@@ -27,15 +28,21 @@ export function Dialog({
   preview?: boolean;
   flightReview?: boolean;
 }) {
+  const sheet = drawer || flightReview;
+  const { leaving, dismiss } = useExit(
+    onDismiss,
+    sheet ? motionMs.sheet : motionMs.modal,
+  );
+  const state = leaving ? "closed" : "open";
   return (
     <DialogPrimitive.Root
       open
       onOpenChange={(open) => {
-        if (!open) onDismiss();
+        if (!open) dismiss();
       }}
     >
       <DialogPrimitive.Portal>
-        <div className="dialog-shade" aria-hidden="true" />
+        <div className="dialog-shade" aria-hidden="true" data-state={state} />
         <DialogPrimitive.Content
           className={cn(
             "review-dialog",
@@ -44,6 +51,7 @@ export function Dialog({
             flightReview && "air-review",
             preview && "preview-dialog",
           )}
+          data-state={state}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             onRestore();

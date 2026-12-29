@@ -638,12 +638,6 @@
 body:has(.catalog-page, .discovery-page) .route-loading {
   inset: 0 0 auto;
   height: 3px;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--sun);
-}
-body:has(.catalog-page, .discovery-page) .route-loading > div {
-  opacity: 0;
 }
 
 @media (min-width: 1100px) {
@@ -821,7 +815,9 @@ body:has(.catalog-page, .discovery-page) .route-loading > div {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .inner-masthead .page-nav a::after,
+  .inner-masthead .page-nav a::after {
+    transition: transform var(--motion-tab) var(--ease);
+  }
   .inner-masthead .plan-link svg,
   .catalog-page .experience-arrow {
     transition: transform 220ms var(--ease);
@@ -872,11 +868,18 @@ body:has(.catalog-page, .discovery-page) .route-loading > div {
   .catalog-page main .experience-index .experience-card:hover img {
     transform: scale(1.035);
   }
-  .catalog-page
-    main
-    :is(.faq-list details[open] > p, .office-panel, .ah-step-panel),
-  .inner-masthead details[open] nav {
+  .catalog-page main :is(.faq-list details[open] > p, .ah-step-panel),
+  .inner-masthead details[open]:not(.page-menu) nav {
     animation: interior-enter 0.24s var(--ease);
+  }
+  .inner-masthead .page-menu[open] nav {
+    animation: motion-menu-in 280ms var(--ease);
+  }
+  .inner-masthead .page-menu[data-leaving="true"] nav {
+    animation: motion-menu-out 220ms var(--ease) forwards;
+  }
+  .office-panel.motion-fade-up.is-in {
+    animation: motion-up var(--motion-section) var(--ease);
   }
   @keyframes interior-enter {
     from {

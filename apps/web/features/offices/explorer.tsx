@@ -54,7 +54,11 @@ export function OfficeExplorer({ offices }: { offices: Office[] }) {
       <div className="office-stage">
         <OfficeMap selected={current?.iso2} onSelect={setSelected} />
         {current && (
-          <aside className="office-panel" aria-live="polite">
+          <aside
+            key={current.iso2}
+            className="office-panel motion-fade-up is-in"
+            aria-live="polite"
+          >
             <p className="office-panel-kicker">FastMyTrip branch country</p>
             <h2>
               <CountryFlag iso2={current.iso2} />

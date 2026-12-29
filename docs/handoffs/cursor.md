@@ -14,6 +14,14 @@ VERIFIED on https://americcoholidays.com with desktop Chrome and emulated 390px 
 
 First sign-in requires authenticator enrolment. Sales staff must check /admin/enquiries manually. No production test enquiry, customer data inspection, outbound email, partner access, reservation or payment. Confirm operating dates, inclusions and prices individually. The automatic expiry interval has not elapsed in production.
 
+### Phase 9.2 motion polish
+
+29 December 2026 · CLIENT-P9-2 · IMPLEMENTED locally on `main` `d7f35d0`. CSS-first motion kit, reverse overlay exits, slim route progress, card and form polish. Homepage widget, dock look, logo, hero, Featured Destination cards and autoplay unchanged in look. No new dependencies. This pass did not commit, push or deploy. Phase 9.3 was not started.
+
+Chrome at 1440 and emulated 390 checked menus, Plan a trip reverse exit, destination stagger, Kenya office panel, holiday card hover, flight search, itinerary day expand, reduced motion and overflow. Interior menu reverse exit now uses `motion-menu-out` after the later `interior-enter` override was removed. Lint, typecheck, 147 source unit tests, Prettier and production build passed. Interior Playwright 4/4. Plan-trip 4/4. Overflow 56/56. Catalogue tests that expect six samples failed on this 209-holiday preview host. Default `npm test` also collected `.next/standalone` copies after the build. Physical devices remain open. [Report](../PHASE_9_2_MOTION.md).
+
+Future client items recorded only: Visa services, Attestation, Group and fixed departures, Offers and carousel, Slot booking, FastMyTrip live integration.
+
 ### Americco pilgrimage brochures
 
 29 December 2026 · WEB-03, WEB-04, GEO-01, LEAD-01 · VERIFIED locally at http://127.0.0.1:3100/packages/pilgrimage. Owner itineraries in apps/web/features/catalog/owner-tours.ts feed the existing private catalogue preview. No database, partner, booking or deployment changes. Keep the published catalogue separate until public release is authorized. Five-page brochure copies are in apps/web/content/itineraries. Removed local file launch links and metadata, preserving all page text. The brochures retain their printed business contact details. No change to site contact channels.

@@ -4,6 +4,10 @@
 
 Production is running release 741ab82. Use /staff/login for first-time authenticator setup and /admin/enquiries to handle requests. There are no automatic email alerts. Keep private catalogue exports off the server. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+Review motion on [port 3100](http://127.0.0.1:3100/). Check menu reverse close, Plan a trip, office country selection, holiday cards and itinerary days. Homepage identity should look unchanged. [Report](PHASE_9_2_MOTION.md). Phase 9.3 was not started.
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Open /packages/pilgrimage on port 3100. The first three cards use owner brochures. Website booking remains off. The dated price references for research packages are separate. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
@@ -36,14 +40,14 @@ Local preview uses port 3100 and development_mock. Review the desktop and phone 
 
 **26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished research drafts and a fail-closed partner adapter on local `main`. See [session evidence](handoffs/cursor.md#active-work).
 
-**Last updated:** 28 December 2026<br>
+**Last updated:** 29 December 2026<br>
 **Reviewer audience:** owner or later developer. No secrets, credentials, customer data or environment values are recorded here.
 
 ## Overview
 
-Americco Holidays is a guest-first travel storefront for [americcoholidays.com](https://americcoholidays.com). FastMyTrip remains the parent booking platform. The live site is a noindex preview on `bc45e66`. Local checkout `C:\Projects\americco` is `main` `9120313` with uncommitted storefront, catalogue and FastMyTrip work.
+Americco Holidays is a guest-first travel storefront for [americcoholidays.com](https://americcoholidays.com). FastMyTrip remains the parent booking platform. The live site serves the public catalogue release `741ab82`. Local checkout `C:\Projects\americco` is `main` `d7f35d0` with uncommitted Phase 9.2 motion work.
 
-Current phase: local REVIEW after the unpublished catalogue expansion and public FastMyTrip discovery. Client Phase 9.2 is not started. Overall verified completion is 126 / 255 = 49.4% after the storefront checks. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Current phase: local REVIEW after Client Phase 9.2 motion polish. CLIENT-P9-2 is IMPLEMENTED locally. Overall verified completion remains 126 / 255 = 49.4% until owner review. See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Dock follow-up on 27 December
 
@@ -78,7 +82,8 @@ Modular monolith. Next.js is presentation. FastAPI owns validated business data.
 | Client Phase 9.1 | Public-page audit and redesign implemented locally. Homepage identity unchanged |
 | Compact homepage search | Local checks passed. Owner review open |
 | Catalogue | 200 unpublished research drafts. Staff preview verified locally. Owner review pending |
-| Client Phases 9.2–9.10 | Not started |
+| Client Phase 9.2 | Motion polish implemented locally. Owner review open |
+| Client Phases 9.3–9.10 | Not started |
 | FastMyTrip handoff | Blocked on DISC-01. Public discovery recorded. Adapter remains fail-closed |
 
 ## Client requirements
@@ -151,6 +156,6 @@ See [PROJECT_STATUS.md](PROJECT_STATUS.md), [BUG_TRACKER.md](BUG_TRACKER.md), [P
 
 1. Owner reviews the local 3200 stack.
 2. Owner supplies missing client facts and FastMyTrip contract details.
-3. Only after authorization: commit, merge, deploy or start Client Phase 9.2.
+3. Owner reviews Phase 9.2. Only after authorization: commit, merge, deploy or start Client Phase 9.3.
 
-Do not start Phase 9.2, commit, push or deploy from this handoff.
+Do not start Phase 9.3, commit, push or deploy from this handoff.

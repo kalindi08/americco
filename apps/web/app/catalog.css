@@ -23,17 +23,25 @@
   min-height: 2.75rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  transition: color 0.15s var(--ease);
+  transition: color 0.2s var(--ease);
 }
-.page-nav a:hover {
-  color: #b7eee4;
-}
-.page-nav a[aria-current="page"]:after {
+.page-nav a:after {
   content: "";
   position: absolute;
   inset: auto 0 0.125rem;
   height: 2px;
   background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.page-nav a:is(:hover, :focus-visible, [aria-current="page"]):after {
+  transform: scaleX(1);
+}
+.page-nav a:hover {
+  color: #b7eee4;
+}
+.page-nav a[aria-current="page"]:after {
+  transform: scaleX(1);
 }
 .page-menu {
   display: none;
@@ -524,7 +532,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  transition: color 0.15s var(--ease);
+  transition: color 200ms var(--ease);
 }
 .breadcrumb a:hover {
   color: var(--accent);
@@ -725,7 +733,18 @@
   background: var(--accent);
   color: white;
   font-weight: 500;
-  transition: background-color 0.2s var(--ease);
+  transition:
+    background-color 0.2s var(--ease),
+    transform 150ms var(--ease);
+}
+.detail-action:active {
+  transform: scale(0.98);
+}
+.detail-action svg {
+  transition: transform 240ms var(--ease);
+}
+.detail-action:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
 }
 .detail-action:hover {
   background: var(--brand);
@@ -1091,16 +1110,16 @@
       box-shadow 280ms var(--ease);
   }
   .tour-card.is-in {
-    animation: tour-in 300ms var(--ease);
+    animation: tour-in 450ms var(--ease);
   }
   .tour-card.is-in[data-index="1"] {
-    animation-delay: 40ms;
+    animation-delay: 55ms;
   }
   .tour-card.is-in[data-index="2"] {
-    animation-delay: 80ms;
+    animation-delay: 110ms;
   }
   .tour-card.is-in[data-index="3"] {
-    animation-delay: 120ms;
+    animation-delay: 165ms;
   }
   .tour-card:hover {
     transform: translateY(-4px);
@@ -1110,10 +1129,13 @@
     transition: opacity 280ms var(--ease);
   }
   .tour-gallery-slide img {
-    transition: transform 300ms var(--ease);
+    transition: transform 500ms var(--ease);
   }
   .tour-card:hover .tour-gallery-slide img {
-    transform: scale(1.04);
+    transform: scale(1.05);
+  }
+  .tour-card:active {
+    transform: scale(0.98);
   }
   .tour-icon,
   .tour-quiet,
@@ -1801,14 +1823,7 @@
   box-shadow: none;
 }
 .catalog-page .tour-card:is(:hover, :focus-within) {
-  transform: none;
   border-color: var(--accent);
-}
-.catalog-page .tour-card:hover .tour-gallery-slide img {
-  transform: none;
-}
-.catalog-page .tour-card.is-in {
-  animation: none;
 }
 .catalog-page .tour-card .trip-title {
   text-wrap: balance;

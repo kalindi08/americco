@@ -4,6 +4,10 @@
 
 Production uses a fixed display extract with AMERICCO_CATALOGUE=approved. Keep private local overrides blocked. Sales requests use the authenticated inbox. The sample flight provider is independent of the disabled partner adapter. [Evidence](handoffs/cursor.md#public-catalogue-and-sales-enquiries).
 
+## 29 December 2026 · Phase 9.2 motion polish
+
+Owner authorized CLIENT-P9-2 only. Keep homepage widget, dock look, logo, hero, Featured Destination cards and autoplay, palette and typography. Motion stays CSS-first because CSP is nonce-only. Do not start Phase 9.3. Record later client items without implementing them: Visa services, Attestation, Group and fixed departures, Offers and carousel, Slot booking, FastMyTrip live integration. [Report](PHASE_9_2_MOTION.md).
+
 ## 29 December 2026 · Americco pilgrimage brochures
 
 Americco brochure rates have no validity window. Preserve them as on-request group rates, distinct from market references and confirmed inventory. The 48-person basis applies to Baitul only. [Evidence](handoffs/cursor.md#americco-pilgrimage-brochures).
@@ -30,7 +34,7 @@ Use docs/desktop and docs/mobile as the nine paired visual references. The stand
 
 **26 December 2026 · Catalogue pilot and FastMyTrip discovery.** Unpublished research drafts and a fail-closed partner adapter on local `main`. See [session evidence](handoffs/cursor.md#active-work).
 
-**Version:** 1.4 | **Last updated:** 26 December 2026, 23:20 IST
+**Version:** 1.4 | **Last updated:** 29 December 2026
 
 **Purpose:** Record project context, user-confirmed facts, design/architecture proposals, decisions, blockers and verified work so future development sessions do not lose context. This is repository memory, not a place for passwords, customer records, tokens or private keys.
 
@@ -40,7 +44,7 @@ Use docs/desktop and docs/mobile as the nine paired visual references. The stand
 - Main website: https://americcoholidays.com/
 - Parent booking platform: https://fastmytrip.com/
 - User's goal: plan, design, implement, test and deploy a modern customer-facing travel website that transitions customers to the existing parent booking platform at the booking continuation/confirmation step.
-- Current phase: live noindex preview at https://americcoholidays.com/ on `bc45e66`. Local checkout is `C:\Projects\americco` on `main` `9120313` with uncommitted catalogue and FastMyTrip work. Client Phase 9.2 is not started. Booking and live FastMyTrip stay disabled. Destination drafts and research packages stay unpublished.
+- Current phase: live public catalogue at https://americcoholidays.com/ on `741ab82`. Local checkout is `C:\Projects\americco` on `main` `d7f35d0` with uncommitted Phase 9.2 motion work. CLIENT-P9-2 is IMPLEMENTED locally. Phase 9.3 is not started. Live FastMyTrip stays disabled.
 
 ## 2. Explicitly supplied by the user
 

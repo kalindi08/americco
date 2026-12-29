@@ -3,6 +3,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
+import { motionMs, useExit } from "@/features/motion";
 
 export function DockDialog({
   title,
@@ -19,21 +20,24 @@ export function DockDialog({
   onRestore: () => void;
   wide?: boolean;
 }) {
+  const { leaving, dismiss } = useExit(onDismiss, motionMs.sheet);
+  const state = leaving ? "closed" : "open";
   return (
     <DialogPrimitive.Root
       open
       onOpenChange={(open) => {
-        if (!open) onDismiss();
+        if (!open) dismiss();
       }}
     >
       <DialogPrimitive.Portal>
-        <div className="dialog-shade" aria-hidden="true" />
+        <div className="dialog-shade" aria-hidden="true" data-state={state} />
         <DialogPrimitive.Content
           className={
             wide
               ? "review-dialog dock-dialog is-wide"
               : "review-dialog dock-dialog"
           }
+          data-state={state}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             onRestore();
