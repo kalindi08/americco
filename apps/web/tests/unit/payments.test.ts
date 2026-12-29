@@ -23,21 +23,19 @@ const verified: PaymentMethod = {
 };
 
 describe("payment methods", () => {
-  it("lists owner-confirmed payment categories without network logos", () => {
+  it("uses local colour marks for the five confirmed categories", () => {
     expect(listPublicPaymentMethods()).toEqual([]);
     expect(paymentCategories.map((method) => method.id)).toEqual([
       "credit",
       "debit",
       "upi",
       "online",
-      "wallet",
       "transfer",
     ]);
-    expect(
-      paymentCategories.every((method) =>
-        method.src.startsWith("data:image/svg+xml"),
-      ),
-    ).toBe(true);
+    for (const method of paymentCategories) {
+      expect(method.src).toBe(`/payments/${method.id}.svg`);
+      expect(method.alt).toBe(method.name);
+    }
   });
 
   it("publishes only verified enabled FastMyTrip methods", () => {

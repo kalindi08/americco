@@ -14,9 +14,23 @@ test("Phase 8 public footer shows FastMyTrip payment categories", async ({
       "Available payment methods may vary by booking and destination.",
     ),
   ).toBeVisible();
-  await expect(
-    page.locator(".footer-payments img[alt='Credit cards']"),
-  ).toHaveCount(1);
+  const strip = page.locator(".footer-payments");
+  await strip.scrollIntoViewIfNeeded();
+  const marks = strip.getByRole("img");
+  await expect(marks).toHaveCount(5);
+  const labels = [
+    "Credit cards",
+    "Debit cards",
+    "UPI",
+    "Net banking",
+    "Bank transfer",
+  ];
+  for (const [index, label] of labels.entries()) {
+    await expect(marks.nth(index)).toHaveAccessibleName(label);
+    await expect(marks.nth(index)).toHaveJSProperty("complete", true);
+    await marks.nth(index).evaluate((img: HTMLImageElement) => img.decode());
+  }
+  await expect(strip.locator('img[alt*="wallet" i]')).toHaveCount(0);
   await expect(page.getByText("Visa")).toHaveCount(0);
   await expect(page.getByText("PayPal")).toHaveCount(0);
   await expect(page.getByText("RuPay")).toHaveCount(0);

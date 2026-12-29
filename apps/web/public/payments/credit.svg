@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 36" width="154" height="36">
+  <rect x="5" y="4" width="34" height="23" rx="4" fill="#33bced" transform="rotate(9 22 16)"/>
+  <rect x="1" y="9" width="35" height="24" rx="4" fill="#2544b3"/>
+  <path fill="#496bea" d="M1 13a4 4 0 0 1 4-4h20L6 33H5a4 4 0 0 1-4-4z"/>
+  <rect x="6" y="15" width="9" height="7" rx="1.6" fill="#ffcf52"/>
+  <path d="M7 27h4m3 0h4m3 0h4m3 0h2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <text x="47" y="24.5" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#19378c">Credit cards</text>
+</svg>

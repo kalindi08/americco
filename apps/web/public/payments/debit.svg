@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 36" width="154" height="36">
+  <rect x="6" y="5" width="36" height="25" rx="4" fill="#00ad91"/>
+  <path fill="#027869" d="M6 10h36v6H6z"/>
+  <path d="M12 23h8" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="36" cy="25" r="9" fill="#155b54" stroke="white" stroke-width="2"/>
+  <path d="m32 25 2.5 2.5 5-5.5" fill="none" stroke="#aaff98" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="24.5" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#00695d">Debit cards</text>
+</svg>
